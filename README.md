@@ -1,5 +1,7 @@
 # ROS 2 Agent 0.2.0
 
+規範見 [SPEC.md](SPEC.md)，審查紀錄見 [docs/reviews/](docs/reviews/) 與 [CODE_REVIEW.md](CODE_REVIEW.md)。
+
 自然語言 → 單次模型決策 → 確定性驗證 → ROS 2 指令預覽。**所有指令尚未執行**；不啟動 ROS 2、不控制機器人、不啟動模型。Python 3.10+，執行時無第三方相依套件。
 
 ## 執行
