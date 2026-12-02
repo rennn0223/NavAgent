@@ -5,7 +5,7 @@ import math
 import os
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 
 @dataclass(frozen=True)
@@ -35,6 +35,26 @@ class ProviderError(Exception):
     pass
 
 
+class ProviderTimeout(ProviderError):
+    pass
+
+
+class _NoRedirect(HTTPRedirectHandler):
+    # PRV-1: never follow redirects; 3xx surfaces as HTTPError instead.
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+# PRV-1: one dedicated opener. ProxyHandler({}) ignores http_proxy/https_proxy
+# environment variables so requests (and the Authorization header) go only to
+# the configured endpoint.
+_OPENER = build_opener(ProxyHandler({}), _NoRedirect())
+
+
+def _open(request, timeout):
+    return _OPENER.open(request, timeout=timeout)
+
+
 class HTTPProvider:
     def __init__(self, config):
         self.config = config
@@ -47,16 +67,25 @@ class HTTPProvider:
         request = Request(self.config.endpoint.rstrip("/") + path,
                           data=None if payload is None else json.dumps(payload).encode(), headers=headers)
         try:
-            with urlopen(request, timeout=self.config.timeout) as response:
+            with _open(request, self.config.timeout) as response:
                 raw = response.read(2_000_001)
                 if len(raw) > 2_000_000:
                     raise ProviderError("Response exceeds 2 MB limit")
                 return json.loads(raw)
         except HTTPError as exc:
             # Never persist headers, service error bodies, credentials, or exception URLs.
+            exc.close()
+            if 300 <= exc.code < 400:
+                raise ProviderError(f"Model service redirect refused (HTTP {exc.code})") from None
             raise ProviderError(f"Model service HTTP {exc.code}") from None
-        except (URLError, TimeoutError, OSError):
-            raise ProviderError("Model connection failed or timed out") from None
+        except TimeoutError:
+            raise ProviderTimeout("Model request timed out") from None
+        except URLError as exc:
+            if isinstance(exc.reason, TimeoutError):
+                raise ProviderTimeout("Model request timed out") from None
+            raise ProviderError("Model connection failed") from None
+        except OSError:
+            raise ProviderError("Model connection failed") from None
         except (ValueError, UnicodeError):
             raise ProviderError("Model service returned invalid JSON") from None
 

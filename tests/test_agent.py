@@ -1,16 +1,52 @@
 import copy
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
+import threading
+import time
 import unittest
+import urllib.request
 from unittest.mock import patch
 from ros2_agent.cli import main
 from ros2_agent.contracts import RESOURCES, load_json, load_registry, strict_json, check_schema
 from ros2_agent.evaluation import evaluate, score_case, validation_report
 from ros2_agent.harness import Harness
-from ros2_agent.providers import HTTPProvider, ModelConfig, ProviderError
+from ros2_agent.providers import HTTPProvider, ModelConfig, ProviderError, ProviderTimeout
 from ros2_agent.validation import validate
+
+PACKAGE = Path(__file__).resolve().parent.parent / 'ros2_agent'
+
+
+class _QuietServer(ThreadingHTTPServer):
+    daemon_threads = True
+    def handle_error(self, request, client_address):
+        pass  # client-side timeouts close the socket mid-response; keep test output clean
+
+
+def _handler(received, status=200, body=b'{"ok": true}', headers=None, delay=0.0):
+    """Local HTTP handler that records (method, path, Authorization) for every request."""
+    class Handler(BaseHTTPRequestHandler):
+        def _reply(self):
+            received.append((self.command, self.path, self.headers.get('Authorization')))
+            length = int(self.headers.get('Content-Length') or 0)
+            if length:
+                self.rfile.read(length)
+            if delay:
+                time.sleep(delay)
+            self.send_response(status)
+            for key, value in (headers or {}).items():
+                self.send_header(key, value)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        do_GET = do_POST = _reply
+        def log_message(self, *args):
+            pass
+    return Handler
 
 
 class FakeProvider:
@@ -39,6 +75,13 @@ class AgentTests(unittest.TestCase):
         self.environment = load_json(RESOURCES / 'environment.json')
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
+
+    def serve(self, handler):
+        server = _QuietServer(('127.0.0.1', 0), handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        return f'http://127.0.0.1:{server.server_address[1]}'
 
     def run_harness(self, content, **kwargs):
         provider = FakeProvider(content, **kwargs)
@@ -196,7 +239,7 @@ class AgentTests(unittest.TestCase):
     def test_http_transport_request_headers_and_body(self):
         provider=HTTPProvider(ModelConfig())
         response=io.BytesIO(b'{"ok":true}')
-        with patch.dict('os.environ',{'ROS2_AGENT_API_KEY':'TEST_SECRET'}), patch('ros2_agent.providers.urlopen',return_value=response) as request:
+        with patch.dict('os.environ',{'ROS2_AGENT_API_KEY':'TEST_SECRET'}), patch('ros2_agent.providers._open',return_value=response) as request:
             self.assertEqual(provider.request('/chat/completions',{'messages':[]}),{'ok':True})
         sent=request.call_args.args[0]
         self.assertEqual(sent.get_header('Authorization'),'Bearer TEST_SECRET')
@@ -206,11 +249,71 @@ class AgentTests(unittest.TestCase):
     def test_connection_timeout_is_logged_once(self):
         from urllib.error import URLError
         provider=HTTPProvider(ModelConfig())
-        with patch('ros2_agent.providers.urlopen',side_effect=URLError('secret error body')) as request:
+        with patch('ros2_agent.providers._open',side_effect=URLError('secret error body')) as request:
             result=Harness(self.registry,self.environment,provider,self.temp.name).run('list nodes')
         self.assertEqual(result['status'],'ERROR')
         self.assertEqual(request.call_count,1)
         self.assertNotIn('secret error body',Path(result['log_path']).read_text())
+
+    def test_redirect_not_followed(self):
+        """PRV-1, CODE_REVIEW D1: a 3xx is refused; the redirect target never sees the request or key."""
+        target_received = []
+        target = self.serve(_handler(target_received))
+        origin_received = []
+        origin = self.serve(_handler(origin_received, status=302, body=b'',
+                                     headers={'Location': target + '/v1/chat/completions'}))
+        provider = HTTPProvider(ModelConfig(endpoint=origin + '/v1'))
+        with patch.dict('os.environ', {'ROS2_AGENT_API_KEY': 'TEST_SECRET'}):
+            with self.assertRaises(ProviderError) as caught:
+                provider.request('/chat/completions', {'messages': []})
+        self.assertEqual(str(caught.exception), 'Model service redirect refused (HTTP 302)')
+        self.assertNotIsInstance(caught.exception, ProviderTimeout)
+        self.assertEqual(len(origin_received), 1)
+        self.assertEqual(target_received, [])
+
+    def test_environment_proxy_ignored(self):
+        """PRV-1, CODE_REVIEW D1 / R1: http_proxy must not intercept 127.0.0.1 traffic or receive the key."""
+        target_received, proxy_received = [], []
+        target = self.serve(_handler(target_received))
+        proxy = self.serve(_handler(proxy_received, body=b'{"from": "proxy"}'))
+        provider = HTTPProvider(ModelConfig(endpoint=target + '/v1'))
+        with patch.dict('os.environ', {'http_proxy': proxy, 'ROS2_AGENT_API_KEY': 'TEST_SECRET'}):
+            for name in ('no_proxy', 'NO_PROXY'):
+                os.environ.pop(name, None)
+            # Sanity check: stock urllib would route this request through the fake proxy.
+            self.assertEqual(urllib.request.getproxies().get('http'), proxy)
+            self.assertFalse(urllib.request.proxy_bypass_environment('127.0.0.1'))
+            self.assertEqual(provider.request('/models'), {'ok': True})
+        self.assertEqual(target_received, [('GET', '/v1/models', 'Bearer TEST_SECRET')])
+        self.assertEqual(proxy_received, [])
+
+    def test_timeout_distinguished_from_connection_failure(self):
+        """PRV-7, CODE_REVIEW D5: a slow service raises ProviderTimeout, not a generic connection failure."""
+        received = []
+        endpoint = self.serve(_handler(received, delay=1.0))
+        provider = HTTPProvider(ModelConfig(endpoint=endpoint + '/v1', timeout=0.2))
+        started = time.perf_counter()
+        with self.assertRaises(ProviderTimeout) as caught:
+            provider.request('/chat/completions', {'messages': []})
+        self.assertLess(time.perf_counter() - started, 3.0)
+        self.assertEqual(str(caught.exception), 'Model request timed out')
+        self.assertEqual(len(received), 1)
+
+    def test_connection_failure_message(self):
+        """CODE_REVIEW D5: a refused connection is a ProviderError but not a timeout."""
+        server = _QuietServer(('127.0.0.1', 0), _handler([]))
+        port = server.server_address[1]
+        server.server_close()  # nothing listens on this port any more
+        provider = HTTPProvider(ModelConfig(endpoint=f'http://127.0.0.1:{port}/v1'))
+        with self.assertRaises(ProviderError) as caught:
+            provider.request('/models')
+        self.assertNotIsInstance(caught.exception, ProviderTimeout)
+        self.assertEqual(str(caught.exception), 'Model connection failed')
+
+    def test_package_does_not_call_urlopen(self):
+        """PRV-1: all HTTP goes through the dedicated opener; no urlopen( anywhere in the package."""
+        for path in sorted(PACKAGE.rglob('*.py')):
+            self.assertNotIn('urlopen(', path.read_text(encoding='utf-8'), str(path))
 
 
 if __name__=='__main__': unittest.main()

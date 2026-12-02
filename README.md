@@ -25,7 +25,7 @@ python3 -m ros2_agent --provider ollama --prompt 'Go to kitchen then home'
 python3 -m ros2_agent --provider openai --endpoint https://your-compatible-service/v1 --model your-model
 ```
 
-需要驗證的 API 可設定 `ROS2_AGENT_API_KEY` 環境變數，僅用於 Authorization Header。不要把憑證放進 Endpoint、模型名稱、自然語言輸入或 Fixture。帶帳密或 Query 的 Endpoint 會被拒絕。
+需要驗證的 API 可設定 `ROS2_AGENT_API_KEY` 環境變數，僅用於 Authorization Header。不要把憑證放進 Endpoint、模型名稱、自然語言輸入或 Fixture。帶帳密或 Query 的 Endpoint 會被拒絕。模型 HTTP 請求不使用 `http_proxy`／`https_proxy` 等環境變數 proxy，也不跟隨 redirect（3xx 視為錯誤），因此 Authorization 只會送到設定的 Endpoint；需要經過 proxy 才能連到的服務目前不支援。逾時與連線失敗會分別回報。
 
 預設 vLLM：`http://127.0.0.1:8001/v1`，`nvidia/Qwen3.8-Flash-Next-FP4-Local`；Ollama：`http://127.0.0.1:11439`，`qwen3.6:35b`。可覆寫 `--endpoint`、`--model`、`--timeout`、`--max-tokens`、`--registry`、`--fixture`、`--log-dir`。已安裝 setuptools 的環境亦可 `python3 -m pip install -e .`，使用 `ros2-agent`。
 
