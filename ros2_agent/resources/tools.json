@@ -33,7 +33,7 @@
   },
   {
     "id": "navigate_to_waypoint",
-    "description": "Propose navigation to exactly one named fixture waypoint (home/家, kitchen/廚房, office/辦公室). Use canonical English keys. Multiple calls preserve order and repeats. No obstacle sensing, collision guarantee, relative motion, speed control, arbitrary coordinates, patrol loops, conditional execution, cancellation, or manipulation. The POC never executes or waits for goals; a sequence preview is not an executable completion-aware plan.",
+    "description": "Propose navigation to exactly one named fixture waypoint. Use canonical English keys. Multiple calls preserve order and repeats. No obstacle sensing, collision guarantee, relative motion, speed control, arbitrary coordinates, patrol loops, conditional execution, cancellation, or manipulation. The POC never executes or waits for goals; a sequence preview is not an executable completion-aware plan.",
     "input_schema": {"type": "object", "properties": {"waypoint": {"type": "string", "minLength": 1}}, "required": ["waypoint"], "additionalProperties": false},
     "output_description": "A future runtime could return a Nav2 goal result; POC returns a proposed command only.",
     "preconditions": [{"path": "localized", "equals": true}, {"path": "navigation_ready", "equals": true}, {"path": "waypoints", "contains_argument": "waypoint"}],

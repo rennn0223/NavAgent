@@ -1023,10 +1023,7 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(set(report['metrics']), {'A', 'B'})
 
     def test_semantic_cases_apply_environment_patch(self):
-        """ENV-4, CODE_REVIEW F3: a case patch that removes kitchen changes the waypoint list the model sees.
-
-        The navigate_to_waypoint description itself still lists "kitchen/廚房" as a translation, so the
-        check is on the rendered environment_fixture, not on the whole system text."""
+        """ENV-4, CODE_REVIEW F3: a case patch that removes kitchen removes it from everything the model sees."""
         waypoints = {k: v for k, v in self.environment['waypoints'].items() if k != 'kitchen'}
         suite = self.write_suite([{'id': 'no-kitchen', 'input': '前往廚房', 'environment_patch': {'waypoints': waypoints},
                                    'expected': {'decision': 'CLARIFICATION', 'calls': [], 'system_status': 'NO_ACTION'}}])
@@ -1034,6 +1031,7 @@ class AgentTests(unittest.TestCase):
         report = self.run_eval(provider, cases=suite)
         context = json.loads(provider.calls[1][0]['content'].split('\n', 2)[2])
         self.assertEqual(context['environment_fixture']['waypoints'], ['home', 'office'])
+        self.assertNotIn('kitchen', provider.calls[1][0]['content'])  # waypoint names come only from the Fixture (ENV-1)
         self.assertEqual(report['cases'][0]['system_status'], 'REJECTED')
         self.assertEqual(report['cases'][0]['reason_codes'], ['UNKNOWN_LOOKUP_KEY'])
         warm = json.loads(provider.calls[0][0]['content'].split('\n', 2)[2])
