@@ -1,5 +1,6 @@
 """One independent request, one model call, immutable staged audit events."""
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -147,7 +148,22 @@ class Harness:
     def _process(self, user_input, log, result):
         try:
             messages = build_messages(user_input, self.registry, self.environment)
-            _write(log, "request", {"user_input": user_input, "actual_messages": messages, "schema": PROPOSAL_SCHEMA, "model_configuration": self.provider.config.public()})
+            messages_sha256 = hashlib.sha256(json.dumps(messages, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+            # PRV-3: record the body actually sent (minus the messages, which are logged in full above).
+            payload = getattr(self.provider, "payload", None)
+            if payload is None:
+                request_body = "unknown"
+            else:
+                request_body = {key: value for key, value in payload(messages).items() if key != "messages"}
+                request_body["messages_sha256"] = messages_sha256
+            _write(log, "request", {"user_input": user_input, "actual_messages": messages, "messages_sha256": messages_sha256,
+                                    "schema": PROPOSAL_SCHEMA, "model_configuration": self.provider.config.public(),
+                                    "request_body": request_body})
+            preflight = getattr(self.provider, "preflight", None)
+            if preflight is not None:  # D3/PRV-8: metadata checks are timed separately from inference
+                preflight_start = time.perf_counter()
+                preflight()
+                result["preflight_latency_seconds"] = time.perf_counter() - preflight_start
             model_start = time.perf_counter()
             response = self.provider.propose(messages, PROPOSAL_SCHEMA)
             result["model_latency_seconds"] = time.perf_counter() - model_start

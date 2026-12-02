@@ -17,6 +17,7 @@ from ros2_agent.evaluation import evaluate, score_case, validation_report
 from ros2_agent.display import STATUS_LINES, sanitize
 from ros2_agent.harness import AuditLog, Harness
 from ros2_agent.providers import HTTPProvider, ModelConfig, ProviderError, ProviderTimeout
+import hashlib
 from ros2_agent.validation import validate
 
 PACKAGE = Path(__file__).resolve().parent.parent / 'ros2_agent'
@@ -247,14 +248,15 @@ class AgentTests(unittest.TestCase):
     def test_ollama_prevents_implicit_loading(self):
         provider=HTTPProvider(ModelConfig(provider='ollama',endpoint='http://localhost:11439',model='test'))
         with patch.object(provider,'request',side_effect=[{'models':[{'name':'test'}]}, {'models':[]}]) as request:
-            with self.assertRaises(ProviderError): provider.propose([], {})
+            with self.assertRaises(ProviderError): provider.preflight()
         self.assertEqual([c.args[0] for c in request.call_args_list],['/api/tags','/api/ps'])
 
     def test_ollama_adapter_and_hidden_fields(self):
         provider=HTTPProvider(ModelConfig(provider='ollama',endpoint='http://localhost:11439',model='test'))
         body={'message':{'content':'{}','thinking':'HIDDEN'}, 'done_reason':'stop', 'eval_count':9}
-        with patch.object(provider,'request',side_effect=[{'models':[{'name':'test'}]}, {'models':[{'name':'test'}]}, body]) as request:
+        with patch.object(provider,'request',side_effect=[body]) as request:  # load check now lives in preflight()
             result=provider.propose([], {})
+        self.assertEqual(request.call_count,1)
         self.assertEqual(request.call_args.args[0],'/api/chat')
         self.assertEqual(request.call_args.args[1]['format'],'json')
         self.assertNotIn('HIDDEN',json.dumps(result))
@@ -743,6 +745,141 @@ class AgentTests(unittest.TestCase):
             result = Harness(self.registry, self.environment, FakeProvider(json.dumps(proposal([call()]))), self.temp.name).run('x')
         self.assertEqual(result['display_text'].splitlines()[-1], STATUS_LINES['AUDIT_ERROR'])
         self.assertEqual(set(STATUS_LINES), set(EXIT_CODES))
+
+    # ---- Generation parameters, thinking, provider records (task 5) ----
+
+    SAMPLING = {'temperature': 0.7, 'top_p': 0.8, 'top_k': 20, 'min_p': 0.0,
+                'presence_penalty': 1.5, 'repetition_penalty': 1.05, 'seed': 7}
+
+    def test_payload_sends_every_set_parameter_and_thinking_switch(self):
+        """PRV-3, PRV-4, D5, CODE_REVIEW D2 / R8: all set sampling parameters and the thinking switch are sent."""
+        messages = [{'role': 'user', 'content': 'hi'}]
+        vllm = HTTPProvider(ModelConfig(**self.SAMPLING)).payload(messages)
+        self.assertEqual(vllm, {'model': ModelConfig().model, 'messages': messages, 'max_tokens': 2048, 'stream': False,
+                                'response_format': {'type': 'json_object'}, **self.SAMPLING,
+                                'chat_template_kwargs': {'enable_thinking': False}})
+        ollama = HTTPProvider(ModelConfig(provider='ollama', endpoint='http://localhost:11439', model='m', think=True,
+                                          **self.SAMPLING)).payload(messages)
+        self.assertEqual(ollama, {'model': 'm', 'messages': messages, 'stream': False, 'format': 'json', 'think': True,
+                                  'options': {'num_predict': 2048, 'temperature': 0.7, 'top_p': 0.8, 'top_k': 20, 'min_p': 0.0,
+                                              'presence_penalty': 1.5, 'repeat_penalty': 1.05, 'seed': 7}})
+        bare = HTTPProvider(ModelConfig()).payload(messages)
+        for name in self.SAMPLING:
+            self.assertNotIn(name, bare)  # unset means not sent
+        self.assertEqual(bare['chat_template_kwargs'], {'enable_thinking': False})
+        bare_ollama = HTTPProvider(ModelConfig(provider='ollama', endpoint='http://localhost:11439', model='m')).payload(messages)
+        self.assertEqual(bare_ollama['options'], {'num_predict': 2048})
+        self.assertIs(bare_ollama['think'], False)
+
+    def test_model_config_rejects_bad_sampling_values(self):
+        """PRV-3: sampling values must be finite numbers (top_k and seed integers); think must be boolean."""
+        for kwargs in [{'temperature': float('nan')}, {'top_p': float('inf')}, {'min_p': True}, {'top_k': 1.5},
+                       {'seed': '1'}, {'think': 'yes'}]:
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                ModelConfig(**kwargs)
+        self.assertEqual(ModelConfig().missing_for_evaluation(),
+                         ['temperature', 'top_p', 'top_k', 'min_p', 'presence_penalty', 'repetition_penalty'])
+        self.assertEqual(ModelConfig(**self.SAMPLING).missing_for_evaluation(), [])
+
+    def test_request_event_records_body_without_key(self):
+        """PRV-2, PRV-3, PRM-5, CODE_REVIEW D7: the request event holds the sent body (minus messages) and its hash."""
+        provider = HTTPProvider(ModelConfig(**self.SAMPLING))
+        body = {'choices': [{'message': {'content': json.dumps(proposal([call()]))}, 'finish_reason': 'stop'}]}
+        with patch.dict('os.environ', {'ROS2_AGENT_API_KEY': 'TEST_SECRET'}), patch.object(provider, 'request', return_value=body):
+            result = Harness(self.registry, self.environment, provider, self.temp.name).run('列出節點')
+        events = [json.loads(line) for line in Path(result['log_path']).read_text().splitlines()]
+        request = events[0]['data']
+        expected_hash = hashlib.sha256(json.dumps(request['actual_messages'], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        self.assertEqual(request['messages_sha256'], expected_hash)
+        self.assertEqual(request['request_body']['messages_sha256'], expected_hash)
+        self.assertNotIn('messages', request['request_body'])
+        self.assertEqual(request['request_body']['top_k'], 20)
+        self.assertEqual(request['request_body']['chat_template_kwargs'], {'enable_thinking': False})
+        self.assertNotIn('TEST_SECRET', Path(result['log_path']).read_text())
+        result, events, _ = self.run_harness(json.dumps(proposal([call()])))  # provider without payload()
+        self.assertEqual(events[0]['data']['request_body'], 'unknown')
+
+    def test_preflight_is_timed_outside_model_latency(self):
+        """PRV-8, CODE_REVIEW D3: metadata checks before inference do not count as model latency."""
+        class SlowPreflight(FakeProvider):
+            def preflight(self):
+                time.sleep(0.3)
+        provider = SlowPreflight(json.dumps(proposal([call()])))
+        result = Harness(self.registry, self.environment, provider, self.temp.name).run('列出節點')
+        self.assertEqual(result['system_status'], 'ACCEPTED')
+        self.assertLess(result['model_latency_seconds'], 0.1)
+        self.assertGreaterEqual(result['preflight_latency_seconds'], 0.3)
+        class NotLoaded(FakeProvider):
+            def preflight(self):
+                raise ProviderError('Ollama model is not already loaded')
+        provider = NotLoaded(json.dumps(proposal([call()])))
+        result = Harness(self.registry, self.environment, provider, self.temp.name).run('列出節點')
+        self.assertEqual(result['system_status'], 'PROVIDER_ERROR')
+        self.assertEqual(provider.calls, [])  # no inference after a failed load check
+
+    def test_ollama_timings_and_identity_are_kept(self):
+        """PRV-5, PRV-8, PRV-6, CODE_REVIEW D4: Ollama *_count/*_duration and the model id are logged; thinking is not."""
+        provider = HTTPProvider(ModelConfig(provider='ollama', endpoint='http://localhost:11439', model='test'))
+        chat = {'model': 'test', 'message': {'content': json.dumps(proposal([call()])), 'thinking': 'HIDDEN THOUGHT'},
+                'done_reason': 'stop', 'load_duration': 12, 'prompt_eval_count': 30, 'prompt_eval_duration': 40,
+                'eval_count': 9, 'eval_duration': 50, 'total_duration': 120, 'context': [1, 2, 3]}
+        loaded = {'models': [{'name': 'test'}]}
+        with patch.object(provider, 'request', side_effect=[loaded, loaded, chat]) as request:
+            result = Harness(self.registry, self.environment, provider, self.temp.name).run('列出節點')
+        self.assertEqual([c.args[0] for c in request.call_args_list], ['/api/tags', '/api/ps', '/api/chat'])
+        events = [json.loads(line) for line in Path(result['log_path']).read_text().splitlines()]
+        raw = next(e['data'] for e in events if e['stage'] == 'visible_raw_response')
+        self.assertEqual(raw['timings'], {'load_duration': 12, 'prompt_eval_count': 30, 'prompt_eval_duration': 40,
+                                          'eval_count': 9, 'eval_duration': 50, 'total_duration': 120})
+        self.assertEqual(raw['response_model'], 'test')
+        self.assertNotIn('HIDDEN THOUGHT', Path(result['log_path']).read_text())
+
+    def test_vllm_usage_details_and_identity_are_kept(self):
+        """PRV-5: vLLM usage keeps every numeric field and prompt_tokens_details; the response model id is kept."""
+        provider = HTTPProvider(ModelConfig())
+        body = {'model': 'served-name', 'choices': [{'message': {'content': '{}', 'reasoning_content': 'HIDDEN'}, 'finish_reason': 'stop'}],
+                'usage': {'prompt_tokens': 4, 'completion_tokens': 8, 'total_tokens': 12, 'note': 'text',
+                          'prompt_tokens_details': {'cached_tokens': 2, 'other': None}}}
+        with patch.object(provider, 'request', return_value=body):
+            result = provider.propose([], {})
+        self.assertEqual(result['usage'], {'prompt_tokens': 4, 'completion_tokens': 8, 'total_tokens': 12,
+                                           'prompt_tokens_details': {'cached_tokens': 2}})
+        self.assertEqual(result['response_model'], 'served-name')
+        self.assertEqual(result['timings'], 'unknown')
+        self.assertNotIn('HIDDEN', json.dumps(result))
+
+    def test_doctor_keeps_model_identity(self):
+        """PRV-9, CODE_REVIEW D6: doctor keeps Ollama digest and vLLM root."""
+        ollama = HTTPProvider(ModelConfig(provider='ollama', endpoint='http://localhost:11439', model='test'))
+        tags = {'models': [{'name': 'test', 'digest': 'sha256:abc', 'secret': 'x'}]}
+        with patch.object(ollama, 'request', side_effect=[tags, {'models': []}]):
+            report = ollama.doctor()
+        self.assertEqual(report['available_models'], [{'name': 'test', 'digest': 'sha256:abc'}])
+        vllm = HTTPProvider(ModelConfig())
+        with patch.object(vllm, 'request', return_value={'data': [{'id': 'served', 'root': '/models/qwen', 'max_model_len': 32768}]}):
+            report = vllm.doctor()
+        self.assertEqual(report['available_models'], [{'id': 'served', 'root': '/models/qwen', 'max_model_len': 32768}])
+
+    def test_evaluate_requires_explicit_sampling(self):
+        """PRV-3, D4: --evaluate without explicit sampling parameters exits 64 and calls no model."""
+        provider = FakeProvider(json.dumps(proposal(decision='NO_TOOL')))
+        provider.config = ModelConfig(temperature=0.7, top_p=0.8)
+        with patch('ros2_agent.cli.HTTPProvider', return_value=provider), patch('sys.stdout', new_callable=io.StringIO), \
+                patch('sys.stderr', new_callable=io.StringIO) as err:
+            self.assertEqual(main(['--log-dir', self.temp.name, '--evaluate']), 64)
+        self.assertEqual(provider.calls, [])
+        for name in ('top_k', 'min_p', 'presence_penalty', 'repetition_penalty'):
+            self.assertIn(name, err.getvalue())
+        self.assertNotIn('temperature', err.getvalue())
+        flags = ['--temperature', '0.7', '--top-p', '0.8', '--top-k', '20', '--min-p', '0', '--presence-penalty', '1.5',
+                 '--repetition-penalty', '1.05', '--seed', '7', '--think']
+        with patch('ros2_agent.cli.HTTPProvider') as factory:
+            factory.return_value = FakeProvider(json.dumps(proposal(decision='NO_TOOL')))
+            with patch('sys.stdout', new_callable=io.StringIO):
+                main(['--log-dir', self.temp.name, '--prompt', 'hi', *flags])
+        sent = factory.call_args.args[0]
+        self.assertEqual({k: getattr(sent, k) for k in self.SAMPLING}, self.SAMPLING)
+        self.assertIs(sent.think, True)
 
 
 if __name__=='__main__': unittest.main()

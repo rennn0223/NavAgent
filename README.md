@@ -27,9 +27,11 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 
 需要驗證的 API 可設定 `ROS2_AGENT_API_KEY` 環境變數，僅用於 Authorization Header。不要把憑證放進 Endpoint、模型名稱、自然語言輸入或 Fixture。帶帳密或 Query 的 Endpoint 會被拒絕。模型 HTTP 請求不使用 `http_proxy`／`https_proxy` 等環境變數 proxy，也不跟隨 redirect（3xx 視為錯誤），因此 Authorization 只會送到設定的 Endpoint；需要經過 proxy 才能連到的服務目前不支援。逾時與連線失敗會分別回報。
 
-預設 vLLM：`http://127.0.0.1:8001/v1`，`nvidia/Qwen3.8-Flash-Next-FP4-Local`；Ollama：`http://127.0.0.1:11439`，`qwen3.6:35b`。可覆寫 `--endpoint`、`--model`、`--timeout`、`--max-tokens`、`--registry`、`--fixture`、`--log-dir`。已安裝 setuptools 的環境亦可 `python3 -m pip install -e .`，使用 `ros2-agent`。
+預設 vLLM：`http://127.0.0.1:8001/v1`，`nvidia/Qwen3.8-Flash-Next-FP4-Local`；Ollama：`http://127.0.0.1:11439`，`qwen3.6:35b`。可覆寫 `--endpoint`、`--model`、`--timeout`、`--max-tokens`、`--registry`、`--fixture`、`--log-dir`。
 
-啟動本地模型前，由操作者重新確認模型 Metadata、可用 GPU/共享記憶體及兩個服務的載入狀態。`/doctor` 只讀取目前服務的模型清單、Ollama 已載入清單及主機可用記憶體；GPU 記憶體無法確認時明確為 unknown，不能當作模型載入許可。POC 不執行模型載入。Ollama 先檢查 `/api/tags`、`/api/ps`，僅對已載入的目標模型提出推論，避免未檢查就透過 chat 自動載入。外部服務的並行載入與載入狀態競態由操作者管理；不得未經檢查同時載入兩套模型。雲端相容 API 不需本地 GPU。
+取樣參數一律由命令列明確指定：`--temperature`、`--top-p`、`--top-k`、`--min-p`、`--presence-penalty`、`--repetition-penalty`、`--seed`；程式不內建任何建議值。未設定的參數不會送出（此時套用服務端或 Modelfile 預設，request body 會如實記錄未送出）。`--evaluate` 要求前六項全部設定，缺少任一項即拒絕執行並列出缺少的參數（exit code 64）。thinking 預設關閉且一律明確送出：vLLM 送 `chat_template_kwargs.enable_thinking`，Ollama 送 `think`；加 `--think` 才開啟。vLLM 的 `top_k`、`min_p`、`repetition_penalty` 以頂層欄位送出；Ollama 的參數放在 `options`，`repetition_penalty` 對應 `repeat_penalty`。已安裝 setuptools 的環境亦可 `python3 -m pip install -e .`，使用 `ros2-agent`。
+
+啟動本地模型前，由操作者重新確認模型 Metadata、可用 GPU/共享記憶體及兩個服務的載入狀態。`/doctor` 只讀取目前服務的模型清單、Ollama 已載入清單及主機可用記憶體；GPU 記憶體無法確認時明確為 unknown，不能當作模型載入許可。POC 不執行模型載入。Ollama 先檢查 `/api/tags`、`/api/ps`，僅對已載入的目標模型提出推論，避免未檢查就透過 chat 自動載入；這段檢查在模型延遲的計時之外，另記為 `preflight_latency_seconds`，讓兩種服務的模型延遲可比較。`/doctor` 會保留 Ollama 的 `digest` 與 vLLM 的 `root`，用來確認模型身分。外部服務的並行載入與載入狀態競態由操作者管理；不得未經檢查同時載入兩套模型。雲端相容 API 不需本地 GPU。
 
 ## 工具及邊界
 
@@ -84,7 +86,7 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 
 **先寫後顯示**：使用者看到的文字由 Harness 產生，先寫入 `display` 事件、再寫入 `summary`（提交標記，含 `system_status`、`model_decision`、`stages_completed`），兩者都同步成功後 CLI 才印出。任何事件寫入失敗都會停止處理，畫面只顯示 `[AUDIT_ERROR] 紀錄不完整，結果不予顯示`（單筆模式 exit code 3），原本的狀態保存在結果的 `underlying_status`；互動模式不會因此結束，可繼續輸入下一筆。缺少 `summary` 的紀錄一律視為不完整。
 
-事件包含 request（實際完整 messages、schema、使用者輸入、模型設定）、visible_raw_response、raw_tool_proposal（原始可見文字）、parsed_proposal（可解析時）、validation_result、command_preview、error（發生錯誤時）、display（使用者看到的完整文字）、summary（狀態、Latency/Usage、已寫入的事件）。回覆先記錄再解析；無回覆時不存在可保存的 raw response，保留 error 與 summary。未知 Usage 明記 `unknown`。不自動重試，不降級或修補模型提案。API 回覆僅取可見 content、finish reason、token usage；排除 thinking、reasoning_content、HTTP headers、服務錯誤 body 及憑證。意外錯誤只記安全的類型及摘要。Log 含使用者輸入，請自行管理保留期限。
+事件包含 request（實際完整 messages 與其 SHA-256、schema、使用者輸入、模型設定，以及實際送出的 request body（去掉 messages、不含金鑰））、visible_raw_response、raw_tool_proposal（原始可見文字）、parsed_proposal（可解析時）、validation_result、command_preview、error（發生錯誤時）、display（使用者看到的完整文字）、summary（狀態、Latency/Usage、已寫入的事件）。回覆先記錄再解析；無回覆時不存在可保存的 raw response，保留 error 與 summary。未知 Usage 明記 `unknown`。不自動重試，不降級或修補模型提案。API 回覆僅取可見 content、finish reason、token usage（vLLM 保留全部數值欄位與 `prompt_tokens_details`）、Ollama 的 `*_count`／`*_duration` 計時欄位（含 `load_duration`，可事後判斷是否觸發載入）及回應中的模型名稱；排除 thinking、reasoning_content、HTTP headers、服務錯誤 body 及憑證。意外錯誤只記安全的類型及摘要。Log 含使用者輸入，請自行管理保留期限。
 
 ## 固定評測
 
@@ -92,8 +94,10 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 
 ```bash
 python3 -m ros2_agent --check-validation
-python3 -m ros2_agent --evaluate --max-tokens 2048 > vllm-report.json
-python3 -m ros2_agent --provider ollama --evaluate --max-tokens 2048 > ollama-report.json
+# 依模型卡的非 thinking 建議值填入 <值>
+SAMPLING="--temperature <值> --top-p <值> --top-k <值> --min-p <值> --presence-penalty <值> --repetition-penalty <值>"
+python3 -m ros2_agent --evaluate --max-tokens 2048 $SAMPLING > vllm-report.json
+python3 -m ros2_agent --provider ollama --evaluate --max-tokens 2048 $SAMPLING > ollama-report.json
 ```
 
 每次 live 評測逐筆呼叫固定案例，不重試；所有要求另有完整 Log。`--cases` 可指定套件路徑。報表記錄資料集 hash、包含工具/Fixture/Schema 的 Prompt context hash、scorer version、完整模型設定、每筆耗時/Usage/狀態/Log 路徑。比較前須確認這些固定項與輸出上限一致。

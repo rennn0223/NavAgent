@@ -14,6 +14,15 @@ def parser():
     p.add_argument("--model")
     p.add_argument("--timeout", type=float, default=60)
     p.add_argument("--max-tokens", type=int, default=2048)
+    # PRV-3, D4: no sampling defaults here. Unset values are not sent; --evaluate refuses to run without them.
+    p.add_argument("--temperature", type=float)
+    p.add_argument("--top-p", type=float)
+    p.add_argument("--top-k", type=int)
+    p.add_argument("--min-p", type=float)
+    p.add_argument("--presence-penalty", type=float)
+    p.add_argument("--repetition-penalty", type=float)
+    p.add_argument("--seed", type=int)
+    p.add_argument("--think", action="store_true", help="Enable model thinking (Baseline: off, sent explicitly)")
     p.add_argument("--registry", type=Path, default=RESOURCES / "tools.json")
     p.add_argument("--fixture", type=Path, default=RESOURCES / "environment.json")
     p.add_argument("--log-dir", type=Path, default=Path("logs"))
@@ -29,7 +38,9 @@ def config_from(args):
     ollama = args.provider == "ollama"
     return ModelConfig(provider=args.provider, endpoint=args.endpoint or ("http://127.0.0.1:11439" if ollama else "http://127.0.0.1:8001/v1"),
                        model=args.model or ("qwen3.6:35b" if ollama else "nvidia/Qwen3.8-Flash-Next-FP4-Local"),
-                       timeout=args.timeout, max_tokens=args.max_tokens)
+                       timeout=args.timeout, max_tokens=args.max_tokens, temperature=args.temperature, top_p=args.top_p,
+                       top_k=args.top_k, min_p=args.min_p, presence_penalty=args.presence_penalty,
+                       repetition_penalty=args.repetition_penalty, seed=args.seed, think=args.think)
 
 
 def doctor(provider, registry, environment, log_dir):
@@ -70,6 +81,10 @@ def main(argv=None):
         return 1
     if args.doctor:
         return doctor(provider, registry, environment, args.log_dir)
+    if args.evaluate and provider.config.missing_for_evaluation():
+        # PRV-3: a formal evaluation must not depend on service or Modelfile sampling defaults.
+        print("評測需要明確設定取樣參數，缺少：" + ", ".join(provider.config.missing_for_evaluation()), file=sys.stderr)
+        return 64
     harness = Harness(registry, environment, provider, args.log_dir)
     if args.check_validation or args.evaluate:
         from .evaluation import evaluate, validation_report
