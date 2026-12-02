@@ -9,8 +9,8 @@
   "frame_id": "map",
   "base_frame": "base_link",
   "waypoints": {
-    "home": {"pose": {"position": {"x": 0.0, "y": 0.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}},
-    "kitchen": {"pose": {"position": {"x": 3.0, "y": 2.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}},
-    "office": {"pose": {"position": {"x": -2.0, "y": 4.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}}
+    "home": {"aliases": ["家"], "pose": {"position": {"x": 0.0, "y": 0.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}},
+    "kitchen": {"aliases": ["廚房"], "pose": {"position": {"x": 3.0, "y": 2.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}},
+    "office": {"aliases": ["辦公室"], "pose": {"position": {"x": -2.0, "y": 4.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}}
   }
 }

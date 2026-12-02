@@ -229,3 +229,23 @@ def check_registry_against_environment(registry, environment):
         for item in value.values() if isinstance(value, dict) else value if isinstance(value, list) else ():
             check_finite(item)
     check_finite(environment)
+    check_waypoint_aliases(environment)
+
+
+def check_waypoint_aliases(environment):
+    """D15, ENV-1: aliases are model-visible environment facts. Each is a nonempty string, no alias repeats,
+    and no alias equals a canonical waypoint key. The validator still accepts canonical keys only (VAL-7)."""
+    waypoints = environment.get("waypoints")
+    if not isinstance(waypoints, dict):
+        raise ValueError("Fixture waypoints must be an object")
+    seen = set()
+    for waypoint in waypoints.values():
+        aliases = waypoint.get("aliases", []) if isinstance(waypoint, dict) else None
+        if not isinstance(aliases, list):
+            raise ValueError("Waypoint aliases must be a list")
+        for alias in aliases:
+            if not isinstance(alias, str) or not alias.strip():
+                raise ValueError("Waypoint aliases must be nonempty strings")
+            if alias in seen or alias in waypoints:
+                raise ValueError("Waypoint aliases must be unique and differ from waypoint keys")
+            seen.add(alias)
