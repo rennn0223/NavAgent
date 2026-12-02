@@ -11,11 +11,12 @@ import unittest
 import urllib.request
 from unittest.mock import patch
 from ros2_agent.cli import main
-from ros2_agent.contracts import (EXIT_CODES, RESOURCES, ContractError, check_contract, check_schema, load_json,
+from ros2_agent.contracts import (EXIT_CODES, RESOURCES, ContractError, check_contract, check_registry_against_environment,
+                                  check_schema, load_json,
                                   load_registry, strict_json)
 from ros2_agent.evaluation import evaluate, score_case, validation_report
 from ros2_agent.display import STATUS_LINES, sanitize
-from ros2_agent.harness import AuditLog, Harness
+from ros2_agent.harness import AuditLog, Harness, build_messages
 from ros2_agent.providers import HTTPProvider, ModelConfig, ProviderError, ProviderTimeout
 import hashlib
 from ros2_agent.validation import validate
@@ -184,10 +185,12 @@ class AgentTests(unittest.TestCase):
     def test_registry_extensible_without_harness_changes(self):
         custom = copy.deepcopy(self.registry['list_nodes'])
         custom['id']='inspect_node'
-        custom['input_schema']={'type':'object','properties':{'name':{'type':'string','minLength':1}},'required':['name'],'additionalProperties':False}
+        value='robot; touch /tmp/should-never-run'
+        # TB-6: a direct {arguments.x} reference requires an enum, so only registry-listed strings reach argv.
+        custom['input_schema']={'type':'object','properties':{'name':{'type':'string','minLength':1,'enum':['/talker',value]}},'required':['name'],'additionalProperties':False}
         custom['ros2_command_mapping']=['ros2','node','info','{arguments.name}']
         registry = dict(self.registry, inspect_node=custom)
-        value='robot; touch /tmp/should-never-run'
+        check_registry_against_environment(registry, self.environment)  # loads without harness or CLI changes (REG-7)
         result=validate(proposal([call('inspect_node',name=value)]),registry,self.environment)
         self.assertTrue(result['accepted'])
         import shlex
@@ -880,6 +883,88 @@ class AgentTests(unittest.TestCase):
         sent = factory.call_args.args[0]
         self.assertEqual({k: getattr(sent, k) for k in self.SAMPLING}, self.SAMPLING)
         self.assertIs(sent.think, True)
+
+    # ---- Prompt and resources aligned with D0, D2, D9, D11 (task 6) ----
+
+    SNAPSHOT_A = Path(__file__).resolve().parent / 'snapshots' / 'system_prompt_A.txt'
+
+    def system_prompt(self, knowledge=None):
+        return build_messages('<USER>', self.registry, self.environment, knowledge)[0]['content']
+
+    def test_model_sees_only_whitelisted_context(self):
+        """PRM-2, ENV-1, D0, CODE_REVIEW E1 / R7: no robot state, interfaces, coordinates, preconditions, or mappings."""
+        system = self.system_prompt()
+        for hidden in ['localized', 'navigation_ready', '/navigate_to_pose', 'position', 'orientation', 'ros2_command_mapping',
+                       'preconditions', 'frame_id', 'base_frame', 'navigation_action']:
+            self.assertNotIn(hidden, system)
+        context = json.loads(system.split('\n', 2)[2])
+        self.assertEqual(context['environment_fixture'], {'fixture_id': 'office-v1', 'robot': 'differential_drive_robot',
+                                                          'source': 'synthetic fixture, not live sensor observations',
+                                                          'waypoints': ['home', 'kitchen', 'office']})
+        self.assertEqual({tuple(sorted(t)) for t in context['tool_registry']},
+                         {('description', 'id', 'input_schema', 'output_description')})
+        self.assertIn('kitchen', system)
+
+    def test_system_prompt_snapshot_arm_a(self):
+        """PRM-3, PRM-4, EXP-3: the arm A system prompt equals the committed golden file exactly."""
+        self.assertEqual(self.system_prompt(), self.SNAPSHOT_A.read_text(encoding='utf-8'))
+        self.assertTrue(self.system_prompt().startswith('You are a ROS 2 decision engine in a preview-only POC.'))
+        self.assertIn('Write message in the same language as the user\'s input.', self.system_prompt())  # D11
+        self.assertIn('not in the supplied waypoint list', self.system_prompt())  # D9
+
+    def test_arm_b_differs_only_by_knowledge_block(self):
+        """PRM-4, KNO-4, EXP-1, CODE_REVIEW E6: arm B = arm A + one delimited knowledge block; the arm is logged."""
+        expected = (self.SNAPSHOT_A.read_text(encoding='utf-8') + '\n\nROS 2 background knowledge (general concepts, not facts '
+                    'about this environment):\n<ros2_knowledge>\nTEST KNOWLEDGE\n</ros2_knowledge>')
+        self.assertEqual(self.system_prompt('TEST KNOWLEDGE'), expected)
+        self.assertNotIn('ros2_knowledge', self.system_prompt())
+        provider = FakeProvider(json.dumps(proposal([call()])))
+        result = Harness(self.registry, self.environment, provider, self.temp.name, knowledge='TEST KNOWLEDGE').run('列出節點')
+        request = json.loads(Path(result['log_path']).read_text().splitlines()[0])['data']
+        self.assertEqual(request['arm'], 'B')
+        self.assertEqual(request['knowledge_sha256'], hashlib.sha256(b'TEST KNOWLEDGE').hexdigest())
+        self.assertIn('<ros2_knowledge>', provider.calls[0][0]['content'])
+        _, events, _ = self.run_harness(json.dumps(proposal([call()])))
+        self.assertEqual((events[0]['data']['arm'], events[0]['data']['knowledge_sha256']), ('A', None))
+        knowledge_file = Path(self.temp.name) / 'k.md'
+        knowledge_file.write_text('CLI KNOWLEDGE', encoding='utf-8')
+        provider = FakeProvider(json.dumps(proposal([call()])))
+        with patch('ros2_agent.cli.HTTPProvider', return_value=provider), patch('sys.stdout', new_callable=io.StringIO):
+            self.assertEqual(main(['--log-dir', self.temp.name, '--knowledge', str(knowledge_file), '--prompt', 'x']), 0)
+        self.assertTrue(provider.calls[0][0]['content'].endswith('<ros2_knowledge>\nCLI KNOWLEDGE\n</ros2_knowledge>'))
+
+    def test_get_robot_pose_uses_tf(self):
+        """D2, MAP-4, CODE_REVIEW E4: get_robot_pose previews tf2_echo map base_link and still requires localization."""
+        result = validate(proposal([call('get_robot_pose')]), self.registry, self.environment)
+        self.assertEqual(result['previews'][0]['argv'], ['ros2', 'run', 'tf2_ros', 'tf2_echo', 'map', 'base_link'])
+        self.assertEqual(result['previews'][0]['command'], 'ros2 run tf2_ros tf2_echo map base_link')
+        provider = FakeProvider(json.dumps(proposal([call('get_robot_pose')])))
+        result = Harness(self.registry, dict(self.environment, localized=False), provider, self.temp.name).run('查看位置')
+        self.assertEqual((result['system_status'], result['reason_codes']), ('REJECTED', ['PRECONDITION_FAILED:localized']))
+        self.assertNotIn('pose_topic', self.environment)
+        self.assertEqual(self.environment['base_frame'], 'base_link')
+
+    def test_registry_checked_against_fixture_at_load(self):
+        """REG-5, REG-6, TB-6, CODE_REVIEW G1, G2: bad references and non-finite Fixture numbers fail at load."""
+        check_registry_against_environment(self.registry, self.environment)
+        missing = copy.deepcopy(self.registry['list_nodes'])
+        missing['ros2_command_mapping'] = ['ros2', 'topic', 'echo', '{environment.pose_topic}']
+        with self.assertRaises(ValueError):
+            check_registry_against_environment(dict(self.registry, list_nodes=missing), self.environment)
+        free_text = copy.deepcopy(self.registry['list_nodes'])
+        free_text['input_schema'] = {'type': 'object', 'properties': {'name': {'type': 'string', 'minLength': 1}},
+                                     'required': ['name'], 'additionalProperties': False}
+        free_text['ros2_command_mapping'] = ['ros2', 'node', 'info', '{arguments.name}']
+        with self.assertRaises(ValueError):
+            check_registry_against_environment(dict(self.registry, inspect_node=free_text), self.environment)
+        with self.assertRaises(ValueError):
+            check_registry_against_environment(self.registry, dict(self.environment, frame_id={'x': float('inf')}))
+        broken = Path(self.temp.name) / 'tools.json'
+        tools = list(copy.deepcopy(self.registry).values())
+        tools[0]['ros2_command_mapping'] = ['ros2', '{environment.no_such_key}']
+        broken.write_text(json.dumps(tools))
+        with patch('sys.stderr', new_callable=io.StringIO):
+            self.assertEqual(main(['--registry', str(broken), '--log-dir', self.temp.name, '--prompt', 'x']), 1)
 
 
 if __name__=='__main__': unittest.main()

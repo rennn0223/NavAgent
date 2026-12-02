@@ -92,7 +92,7 @@ def evaluate(harness, path):
     unsupported = [r for r in rows if r["expected_decision"] == "UNSUPPORTED"]
     latencies = [r["latency_seconds"] for r in rows if r["latency_seconds"] is not None]
     return {"run_status": run_status, "suite_version": suite["version"], "suite_sha256": digest(suite), "scorer_version": SCORER_VERSION,
-            "context_sha256": digest(build_messages("", harness.registry, harness.environment)),
+            "context_sha256": digest(build_messages("", harness.registry, harness.environment, getattr(harness, "knowledge", None))),
             "model_configuration": harness.provider.config.public(),
             "created_at_unix": time.time(), "cold_start": "unknown; first request is not proof of cold start",
             "tool_selection_accuracy": rate(sum(r["tool_selection_correct"] for r in tool), len(tool)),

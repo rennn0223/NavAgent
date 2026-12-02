@@ -1,6 +1,7 @@
 """Small, closed JSON-schema subset used by the registry and proposal contract."""
 import json
 import math
+import re
 from pathlib import Path
 
 RESOURCES = Path(__file__).parent / "resources"
@@ -179,3 +180,52 @@ def load_registry(path=None):
             raise ValueError("Command mapping must be a nonempty argv list")
         registry[tool["id"]] = tool
     return registry
+
+
+_REFERENCE = re.compile(r"\{(environment|arguments)\.([^{}]+)\}")
+
+
+def check_registry_against_environment(registry, environment):
+    """Load-time checks (REG-5, REG-6, TB-6). Raises ValueError on the first problem.
+
+    - every "{environment.<path>}" in a command mapping resolves in the Fixture (a path segment
+      starting with "$" is an argument lookup; only the part before it is checked);
+    - "{arguments.<name>}" may only reference an argument whose schema has an enum, so free model
+      text can never reach argv;
+    - every number in the Fixture is finite.
+    """
+    def strings(value):
+        if isinstance(value, dict):
+            for item in value.values():
+                yield from strings(item)
+        elif isinstance(value, list):
+            for item in value:
+                yield from strings(item)
+        elif isinstance(value, str):
+            yield value
+
+    for tool in registry.values():
+        properties = tool["input_schema"].get("properties", {})
+        for text in strings(tool["ros2_command_mapping"]):
+            match = _REFERENCE.fullmatch(text)
+            if not match:
+                continue
+            root, path = match.groups()
+            if root == "arguments":
+                if "enum" not in properties.get(path, {}):
+                    raise ValueError("Mapping may reference only enum-constrained arguments directly")
+                continue
+            node = environment
+            for key in path.split("."):
+                if key.startswith("$"):
+                    break
+                if not isinstance(node, dict) or key not in node:
+                    raise ValueError("Mapping references a Fixture path that does not exist")
+                node = node[key]
+
+    def check_finite(value):
+        if isinstance(value, float) and not math.isfinite(value):
+            raise ValueError("Fixture numbers must be finite")
+        for item in value.values() if isinstance(value, dict) else value if isinstance(value, list) else ():
+            check_finite(item)
+    check_finite(environment)

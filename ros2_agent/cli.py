@@ -2,7 +2,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from .contracts import EXIT_CODES, RESOURCES, load_json, load_registry
+from .contracts import EXIT_CODES, RESOURCES, check_registry_against_environment, load_json, load_registry
 from .harness import Harness
 from .providers import HTTPProvider, ModelConfig
 
@@ -26,6 +26,7 @@ def parser():
     p.add_argument("--registry", type=Path, default=RESOURCES / "tools.json")
     p.add_argument("--fixture", type=Path, default=RESOURCES / "environment.json")
     p.add_argument("--log-dir", type=Path, default=Path("logs"))
+    p.add_argument("--knowledge", type=Path, help="ROS 2 knowledge file appended to the system prompt (arm B); default: none (arm A)")
     p.add_argument("--prompt", help="Process one independent request and exit")
     p.add_argument("--doctor", action="store_true")
     p.add_argument("--evaluate", action="store_true")
@@ -74,10 +75,12 @@ def main(argv=None):
         # Startup only (HAR-1, CODE_REVIEW B2): a bad configuration, Registry, Fixture, or case file stops
         # here. Per-request failures, including audit failures, come back from Harness.run() as statuses.
         registry, environment = load_registry(args.registry), load_json(args.fixture)
+        check_registry_against_environment(registry, environment)
+        knowledge = args.knowledge.read_text(encoding="utf-8") if args.knowledge else None
         provider = HTTPProvider(config_from(args))
         suite = load_json(args.cases) if args.check_validation or args.evaluate else None
     except (OSError, ValueError, TypeError, KeyError):
-        print("設定、Fixture、Registry 或評測資料集無效／不可存取。", file=sys.stderr)
+        print("設定、Fixture、Registry、Knowledge 或評測資料集無效／不可存取。", file=sys.stderr)
         return 1
     if args.doctor:
         return doctor(provider, registry, environment, args.log_dir)
@@ -85,7 +88,7 @@ def main(argv=None):
         # PRV-3: a formal evaluation must not depend on service or Modelfile sampling defaults.
         print("評測需要明確設定取樣參數，缺少：" + ", ".join(provider.config.missing_for_evaluation()), file=sys.stderr)
         return 64
-    harness = Harness(registry, environment, provider, args.log_dir)
+    harness = Harness(registry, environment, provider, args.log_dir, knowledge)
     if args.check_validation or args.evaluate:
         from .evaluation import evaluate, validation_report
         try:

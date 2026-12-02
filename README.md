@@ -41,11 +41,15 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 | --- | --- | --- |
 | list_nodes | 列出節點 | ros2 node list |
 | list_topics | 列出話題與型別 | ros2 topic list -t |
-| get_robot_pose | 讀取一次定位訊息 | ros2 topic echo /amcl_pose --once |
+| get_robot_pose | 讀取機器人在 map 座標系的位姿（TF：map → base_link） | ros2 run tf2_ros tf2_echo map base_link |
 | get_navigation_status | 讀取一次導航狀態 | ros2 topic echo /navigate_to_pose/_action/status --once |
 | navigate_to_waypoint | 單一命名地點導航提案 | ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose … |
 
-導航目標目前為 `home`、`kitchen`、`office`；座標與姿態由 Fixture 提供，模型唯一動作參數為 waypoint。導航要求 Fixture `localized=true`、`navigation_ready=true`，且目標存在。沒有電池、障礙物、速度、任意座標、相對移動、條件任務、取消導航或機械臂工具；任務若需要缺少的能力，模型應回 UNSUPPORTED，不能只做部分。
+導航目標目前為 `home`、`kitchen`、`office`；座標與姿態由 Fixture 提供，模型唯一動作參數為 waypoint。導航要求 Fixture `localized=true`、`navigation_ready=true`，且目標存在。沒有電池、障礙物、速度、任意座標、相對移動、條件任務、取消導航或機械臂工具；任務若需要缺少的能力，模型應回 UNSUPPORTED，不能只做部分；指定的地點不在清單中時，模型應回 CLARIFICATION 並列出可選地點。
+
+**模型看得到什麼**：每個工具只有 `id`、`description`、`input_schema`、`output_description`；環境只有 `fixture_id`、`source`、`robot` 與 waypoint 名稱清單。前置條件、指令映射、定位與導航狀態、frame／topic／action 名稱與座標都只給程式使用，由驗證器檢查，模型看不到。System prompt 以英文撰寫，並要求模型以使用者輸入的語言回覆 message。arm A 的完整 system prompt 存在 `tests/snapshots/system_prompt_A.txt`，測試會逐字比對。
+
+`--knowledge 檔案路徑` 會把該檔內容以 `<ros2_knowledge>` 區塊附加在 system prompt 最後（arm B）；不加時沒有這個區塊（arm A）。每筆 Log 的 request 事件記錄 `arm` 與 `knowledge_sha256`。
 
 序列僅為操作提案順序，保留重複目標；本版沒有導航完成監控或任務排程。導航訊息結構依 [Nav2 NavigateToPose](https://api.nav2.org/actions/humble/navigatetopose.html)，CLI 映射依 [ROS 2 action CLI 定義](https://github.com/ros2/ros2_documentation/blob/rolling/source/ROS-Framework/interfaces/actions/Working-with-actions/Understanding-ROS2-Actions/Understanding-ROS2-Actions.rst)。Goal 使用 JSON 形式的 YAML，單一 argv token 並經 shell quoting；程式從不呼叫 shell 或 subprocess 執行預覽。
 
@@ -76,7 +80,7 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 
 `contracts.py` 定義 JSON 合約；`providers.py` 提供統一 `propose(messages, schema)` 與 HTTP adapters；`harness.py` 負責單次呼叫及紀錄；`validation.py` 驗證及映射；`cli.py` 負責文字介面；`evaluation.py` 獨立評分。Harness 不依賴 CLI 或 ROS Runtime。
 
-工具可直接新增 Registry 項目，不需重寫 CLI/Harness。Schema 支援 object、array、string、boolean、number、integer，以及 properties、required、additionalProperties=false、items、enum、minLength、maxLength、maxItems、minimum、maximum；不支援的 keyword 在載入時報錯，不會默默忽略。Preconditions 支援 Fixture 路徑的嚴格 equals，或 contains_argument（字典包含該參數鍵）。Command Mapping 為 argv list；完整字串 `{arguments.name}`、`{environment.path}` 代表可信映射引用；`$waypoint` 路徑節點使用已驗證參數作為字典鍵。JSON 物件會序列化為單一 token。Registry 及 Fixture 屬於由開發者維護的可信設定，模型不能覆寫。
+工具可直接新增 Registry 項目，不需重寫 CLI/Harness。Schema 支援 object、array、string、boolean、number、integer，以及 properties、required、additionalProperties=false、items、enum、minLength、maxLength、maxItems、minimum、maximum；不支援的 keyword 在載入時報錯，不會默默忽略。Preconditions 支援 Fixture 路徑的嚴格 equals，或 contains_argument（字典包含該參數鍵）。Command Mapping 為 argv list；完整字串 `{arguments.name}`、`{environment.path}` 代表可信映射引用；`$waypoint` 路徑節點使用已驗證參數作為字典鍵。JSON 物件會序列化為單一 token。啟動時會檢查：每個 `{environment.path}` 都能在 Fixture 中找到、`{arguments.name}` 只能用於 schema 帶 `enum` 的參數（避免模型自由文字直接進入 argv）、Fixture 數值皆為有限數；不符合即拒絕啟動。Registry 及 Fixture 屬於由開發者維護的可信設定，模型不能覆寫。
 
 驗證通過只代表滿足已定義的結構與前置條件；不保證模型理解正確、環境安全或任務已完成。CLI 工具預覽不顯示模型的自由文字解釋；其他決策先顯示程式產生的標籤（如「模型回覆（需要澄清）：」），再顯示模型的 message，內容仍需由語意測試評估。模型文字顯示前一律過濾：Unicode 控制與格式字元（ESC、CR、Backspace、C1、bidi 覆寫等）及行／段落分隔符替換為 `�`，只保留換行；超過 500 字元截斷；每一行加上 `  │ ` 前綴，模型無法清屏、改寫游標所在行或偽裝成系統訊息。每筆回應的最後一行一律是程式產生的狀態行，例如 `[ACCEPTED] 僅預覽，未執行`、`[NO_ACTION] 未執行任何操作`、`[REJECTED] 提案未通過驗證 — 未執行`。
 

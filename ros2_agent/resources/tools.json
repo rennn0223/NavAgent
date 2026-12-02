@@ -17,11 +17,11 @@
   },
   {
     "id": "get_robot_pose",
-    "description": "Read one localization pose message for the single configured robot. Does not confirm obstacles, battery, or localization quality.",
+    "description": "Read the robot pose in the map frame via TF (map to base_link) for the single configured robot. Does not confirm obstacles, battery, or localization quality.",
     "input_schema": {"type": "object", "properties": {}, "required": [], "additionalProperties": false},
-    "output_description": "One PoseWithCovarianceStamped message in a future runtime; preview only in POC.",
+    "output_description": "The map to base_link transform printed by tf2_echo in a future runtime; preview only in POC.",
     "preconditions": [{"path": "localized", "equals": true}],
-    "ros2_command_mapping": ["ros2", "topic", "echo", "{environment.pose_topic}", "--once"]
+    "ros2_command_mapping": ["ros2", "run", "tf2_ros", "tf2_echo", "{environment.frame_id}", "{environment.base_frame}"]
   },
   {
     "id": "get_navigation_status",
