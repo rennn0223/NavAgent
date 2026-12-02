@@ -1,0 +1,16 @@
+{
+  "fixture_id": "office-v1",
+  "source": "synthetic fixture, not live sensor observations",
+  "robot": "differential_drive_robot",
+  "localized": true,
+  "navigation_ready": true,
+  "pose_topic": "/amcl_pose",
+  "navigation_action": "/navigate_to_pose",
+  "navigation_status_topic": "/navigate_to_pose/_action/status",
+  "frame_id": "map",
+  "waypoints": {
+    "home": {"pose": {"position": {"x": 0.0, "y": 0.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}},
+    "kitchen": {"pose": {"position": {"x": 3.0, "y": 2.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}},
+    "office": {"pose": {"position": {"x": -2.0, "y": 4.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}}
+  }
+}

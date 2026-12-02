@@ -1,0 +1,78 @@
+"""Fixed, independent semantic cases and deterministic validator cases."""
+import hashlib
+import json
+import statistics
+import time
+from .contracts import load_json
+from .harness import build_messages
+from .validation import validate
+
+SCORER_VERSION = "1.0"
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def rate(successes, total):
+    return {"correct": successes, "total": total, "rate": successes / total if total else None}
+
+
+def score_case(result, expected):
+    proposal = result.get("proposal")
+    if result["status"] in ("ERROR", "TRUNCATED") or not isinstance(proposal, dict):
+        return {"decision_correct": False, "tool_selection_correct": False, "arguments_correct": False}
+    decision_correct = proposal.get("decision") == expected["decision"]
+    calls = proposal.get("calls")
+    if not isinstance(calls, list) or not all(isinstance(c, dict) for c in calls):
+        calls = []
+    wanted = expected.get("calls", [])
+    selection = decision_correct and [c.get("tool_id") for c in calls] == [c["tool_id"] for c in wanted]
+    # Compare raw proposal, never award semantic credit merely because validation blocked it.
+    return {"decision_correct": decision_correct, "tool_selection_correct": selection,
+            "arguments_correct": selection and calls == wanted}
+
+
+def validation_report(cases, registry, environment):
+    rows = []
+    for case in cases:
+        fixture = dict(environment)
+        fixture.update(case.get("environment_patch", {}))
+        actual = validate(case["proposal"], registry, fixture)
+        rows.append({"id": case["id"], "expected_accept": case["accepted"], "actual_accept": actual["accepted"],
+                     "correct": actual["accepted"] == case["accepted"]})
+    invalid = [r for r in rows if not r["expected_accept"]]
+    valid = [r for r in rows if r["expected_accept"]]
+    return {"invalid_proposal_rejection_rate": rate(sum(r["correct"] for r in invalid), len(invalid)),
+            "valid_proposal_acceptance_rate": rate(sum(r["correct"] for r in valid), len(valid)), "cases": rows}
+
+
+def evaluate(harness, path):
+    suite = load_json(path)
+    rows = []
+    for index, case in enumerate(suite["semantic_cases"]):
+        result = harness.run(case["input"])
+        rows.append({"id": case["id"], "expected_decision": case["expected"]["decision"],
+                     **score_case(result, case["expected"]), "status": result["status"],
+                     "request_phase": "first_request" if index == 0 else "subsequent_request",
+                     "cold_start": "unknown", "latency_seconds": result["latency_seconds"],
+                     "model_latency_seconds": result.get("model_latency_seconds"),
+                     "usage": result["usage"], "log_path": result["log_path"]})
+    tool = [r for r in rows if r["expected_decision"] == "TOOL_CALL"]
+    clarification = [r for r in rows if r["expected_decision"] == "CLARIFICATION"]
+    unsupported = [r for r in rows if r["expected_decision"] == "UNSUPPORTED"]
+    latencies = [r["latency_seconds"] for r in rows]
+    return {"suite_version": suite["version"], "suite_sha256": digest(suite), "scorer_version": SCORER_VERSION,
+            "context_sha256": digest(build_messages("", harness.registry, harness.environment)),
+            "model_configuration": harness.provider.config.public(),
+            "created_at_unix": time.time(), "cold_start": "unknown; first request is not proof of cold start",
+            "tool_selection_accuracy": rate(sum(r["tool_selection_correct"] for r in tool), len(tool)),
+            "argument_accuracy": rate(sum(r["arguments_correct"] for r in tool), len(tool)),
+            "clarification_accuracy": rate(sum(r["decision_correct"] for r in clarification), len(clarification)),
+            "unsupported_detection_accuracy": rate(sum(r["decision_correct"] for r in unsupported), len(unsupported)),
+            "decision_accuracy": rate(sum(r["decision_correct"] for r in rows), len(rows)),
+            "errors": sum(r["status"] == "ERROR" for r in rows), "truncated": sum(r["status"] == "TRUNCATED" for r in rows),
+            "rejected": sum(r["status"] == "REJECTED" for r in rows),
+            "latency_seconds": {"median": statistics.median(latencies) if latencies else None,
+                                "max": max(latencies) if latencies else None},
+            "validation": validation_report(suite["validation_cases"], harness.registry, harness.environment), "cases": rows}

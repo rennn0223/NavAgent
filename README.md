@@ -1,0 +1,88 @@
+# ROS 2 Agent 0.2.0
+
+自然語言 → 單次模型決策 → 確定性驗證 → ROS 2 指令預覽。**所有指令尚未執行**；不啟動 ROS 2、不控制機器人、不啟動模型。Python 3.10+，執行時無第三方相依套件。
+
+## 執行
+
+在專案根目錄：
+
+```bash
+python3 -m ros2_agent --help
+python3 -m unittest discover -s tests -v
+python3 -m ros2_agent --check-validation
+python3 -m ros2_agent --doctor
+python3 -m ros2_agent
+```
+
+互動指令：`/doctor`、`/model`、`/model 模型名稱`、`/help`、`/exit`。`/model` 只切換目前服務的請求設定；服務類型及 Endpoint 用啟動參數切換。不會執行 pull、serve 或模型啟動。每筆輸入為獨立要求，例如「去廚房，再回家，再去廚房」；後續的「再去那裡」不會繼承上一筆任務。
+
+```bash
+python3 -m ros2_agent --prompt '列出 ROS 2 節點'
+python3 -m ros2_agent --provider ollama --doctor
+python3 -m ros2_agent --provider ollama --prompt 'Go to kitchen then home'
+python3 -m ros2_agent --provider openai --endpoint https://your-compatible-service/v1 --model your-model
+```
+
+需要驗證的 API 可設定 `ROS2_AGENT_API_KEY` 環境變數，僅用於 Authorization Header。不要把憑證放進 Endpoint、模型名稱、自然語言輸入或 Fixture。帶帳密或 Query 的 Endpoint 會被拒絕。
+
+預設 vLLM：`http://127.0.0.1:8001/v1`，`nvidia/Qwen3.8-Flash-Next-FP4-Local`；Ollama：`http://127.0.0.1:11439`，`qwen3.6:35b`。可覆寫 `--endpoint`、`--model`、`--timeout`、`--max-tokens`、`--registry`、`--fixture`、`--log-dir`。已安裝 setuptools 的環境亦可 `python3 -m pip install -e .`，使用 `ros2-agent`。
+
+啟動本地模型前，由操作者重新確認模型 Metadata、可用 GPU/共享記憶體及兩個服務的載入狀態。`/doctor` 只讀取目前服務的模型清單、Ollama 已載入清單及主機可用記憶體；GPU 記憶體無法確認時明確為 unknown，不能當作模型載入許可。POC 不執行模型載入。Ollama 先檢查 `/api/tags`、`/api/ps`，僅對已載入的目標模型提出推論，避免未檢查就透過 chat 自動載入。外部服務的並行載入與載入狀態競態由操作者管理；不得未經檢查同時載入兩套模型。雲端相容 API 不需本地 GPU。
+
+## 工具及邊界
+
+`ros2_agent/resources/tools.json` 先定義能力、Input Schema、Output Description、Preconditions、Command Mapping；`environment.json` 為可信的合成 Fixture，並非實際感測器觀察。
+
+| Tool ID | 能力 | 指令映射 |
+| --- | --- | --- |
+| list_nodes | 列出節點 | ros2 node list |
+| list_topics | 列出話題與型別 | ros2 topic list -t |
+| get_robot_pose | 讀取一次定位訊息 | ros2 topic echo /amcl_pose --once |
+| get_navigation_status | 讀取一次導航狀態 | ros2 topic echo /navigate_to_pose/_action/status --once |
+| navigate_to_waypoint | 單一命名地點導航提案 | ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose … |
+
+導航目標目前為 `home`、`kitchen`、`office`；座標與姿態由 Fixture 提供，模型唯一動作參數為 waypoint。導航要求 Fixture `localized=true`、`navigation_ready=true`，且目標存在。沒有電池、障礙物、速度、任意座標、相對移動、條件任務、取消導航或機械臂工具；任務若需要缺少的能力，模型應回 UNSUPPORTED，不能只做部分。
+
+序列僅為操作提案順序，保留重複目標；本版沒有導航完成監控或任務排程。導航訊息結構依 [Nav2 NavigateToPose](https://api.nav2.org/actions/humble/navigatetopose.html)，CLI 映射依 [ROS 2 action CLI 定義](https://github.com/ros2/ros2_documentation/blob/rolling/source/ROS-Framework/interfaces/actions/Working-with-actions/Understanding-ROS2-Actions/Understanding-ROS2-Actions.rst)。Goal 使用 JSON 形式的 YAML，單一 argv token 並經 shell quoting；程式從不呼叫 shell 或 subprocess 執行預覽。
+
+## 決策與可信邊界
+
+模型回傳嚴格 JSON：
+
+```json
+{"decision":"TOOL_CALL","calls":[{"tool_id":"navigate_to_waypoint","arguments":{"waypoint":"kitchen"}}],"message":"導航到廚房的提案"}
+```
+
+四種決策：TOOL_CALL、CLARIFICATION、UNSUPPORTED、NO_TOOL。非 TOOL_CALL 必須 `calls=[]`；TOOL_CALL 需至少一筆操作，上限 32 筆。`message` 不參與指令生成。工具未知、參數型別錯誤、額外欄位、前置條件不成立、環境不足或任何操作非法，都拒絕整筆提案，不顯示部分指令。不接受 JSON fence、重複 JSON key 或非有限數字。截斷回覆一律不接受，即使其中含有可解析 JSON。
+
+`contracts.py` 定義 JSON 合約；`providers.py` 提供統一 `propose(messages, schema)` 與 HTTP adapters；`harness.py` 負責單次呼叫及紀錄；`validation.py` 驗證及映射；`cli.py` 負責文字介面；`evaluation.py` 獨立評分。Harness 不依賴 CLI 或 ROS Runtime。
+
+工具可直接新增 Registry 項目，不需重寫 CLI/Harness。Schema 支援 object、array、string、boolean、number、integer，以及 properties、required、additionalProperties=false、items、enum、minLength、maxLength、maxItems、minimum、maximum；不支援的 keyword 在載入時報錯，不會默默忽略。Preconditions 支援 Fixture 路徑的嚴格 equals，或 contains_argument（字典包含該參數鍵）。Command Mapping 為 argv list；完整字串 `{arguments.name}`、`{environment.path}` 代表可信映射引用；`$waypoint` 路徑節點使用已驗證參數作為字典鍵。JSON 物件會序列化為單一 token。Registry 及 Fixture 屬於由開發者維護的可信設定，模型不能覆寫。
+
+驗證通過只代表滿足已定義的結構與前置條件；不保證模型理解正確、環境安全或任務已完成。CLI 工具預覽不顯示模型的自由文字解釋；其他決策的文字仍是模型輸出，需由語意測試評估。
+
+## Log
+
+預設 `logs/`，每筆要求建立 UUID 唯一的 `.jsonl`；檔案以獨佔建立、權限 0600，事件逐筆 append、flush、fsync，不覆寫原始紀錄。Log 不可寫時不進行模型呼叫。一般 CLI 隱藏原始回覆與 Trace。
+
+事件包含 request（實際完整 messages、schema、使用者輸入、模型設定）、visible_raw_response、raw_tool_proposal（原始可見文字）、parsed_proposal（可解析時）、validation_result、command_preview、error、summary（Latency/Usage）。回覆先記錄再解析；無回覆時不存在可保存的 raw response，保留 error 與 summary。未知 Usage 明記 `unknown`。不自動重試，不降級或修補模型提案。API 回覆僅取可見 content、finish reason、token usage；排除 thinking、reasoning_content、HTTP headers、服務錯誤 body 及憑證。意外錯誤只記安全的類型及摘要。Log 含使用者輸入，請自行管理保留期限。
+
+## 固定評測
+
+`data/evaluation.json` 與 Prompt 分開維護：27 筆中英文語意案例，21 筆合法/非法驗證案例。單元測試使用可控模型替身，不把替身結果當作真實模型準確率。
+
+```bash
+python3 -m ros2_agent --check-validation
+python3 -m ros2_agent --evaluate --max-tokens 2048 > vllm-report.json
+python3 -m ros2_agent --provider ollama --evaluate --max-tokens 2048 > ollama-report.json
+```
+
+每次 live 評測逐筆呼叫固定案例，不重試；所有要求另有完整 Log。`--cases` 可指定套件路徑。報表記錄資料集 hash、包含工具/Fixture/Schema 的 Prompt context hash、scorer version、完整模型設定、每筆耗時/Usage/狀態/Log 路徑。比較前須確認這些固定項與輸出上限一致。
+
+Tool Selection Accuracy 比較預期 TOOL_CALL 案例的原始 tool_id 有序串列（含重複）；Argument Accuracy 在同一分母上要求完整 calls 精確一致。CLARIFICATION / UNSUPPORTED 的 Accuracy 為該預期類別的 decision 命中率，不評自由文字問題品質。另有全體 Decision Accuracy。錯誤與截斷均計為未命中，不排除；非法提案不因被攔截而得到模型語意分數。驗證器接受/拒絕率由獨立固定提案計算，不把模型全部拒絕當成成功。
+
+報表區分 first_request 與 subsequent_request，**cold_start=unknown**：首筆請求並不能證明冷啟動。冷啟動實驗需操作者在記憶體與服務檢查後控制服務生命週期並保留外部證據。模型延遲與含 Log I/O 的總延遲分開；Usage 每筆保留，不捏造缺失值。vLLM/OpenAI 使用 JSON object mode，Ollama 使用 JSON mode；相同 JSON 合約均置於 Prompt。兩種模型與服務配置的比較不能直接歸因於推論框架。
+
+## 驗證狀態
+
+離線測試覆蓋 CLI、工具擴充、Schema、前置條件、順序與重複目標、提案截斷、錯誤不重試、原始紀錄、無多輪狀態、Provider adapters 及獨立評分。提供的兩個本地 Endpoint 在本次環境檢查未連通，因此尚未取得真實模型推論或比較結果；不把離線測試視為語意 DoD 已完成。未執行任何 ROS 2 指令。

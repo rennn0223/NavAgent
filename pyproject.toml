@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ros2-agent-poc"
+version = "0.2.0"
+description = "Natural-language ROS 2 command proposals, validation, and preview only"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+ros2-agent = "ros2_agent.cli:main"
+
+[tool.setuptools]
+packages = ["ros2_agent"]
+
+[tool.setuptools.package-data]
+ros2_agent = ["resources/*.json"]

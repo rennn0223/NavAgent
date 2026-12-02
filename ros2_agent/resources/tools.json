@@ -1,0 +1,42 @@
+[
+  {
+    "id": "list_nodes",
+    "description": "List ROS 2 node names. Does not inspect node health, start nodes, or confirm results in this POC.",
+    "input_schema": {"type": "object", "properties": {}, "required": [], "additionalProperties": false},
+    "output_description": "ROS 2 node names when executed by a future runtime; POC returns only command preview.",
+    "preconditions": [],
+    "ros2_command_mapping": ["ros2", "node", "list"]
+  },
+  {
+    "id": "list_topics",
+    "description": "List ROS 2 topic names and types. Does not read messages or measure frequency.",
+    "input_schema": {"type": "object", "properties": {}, "required": [], "additionalProperties": false},
+    "output_description": "Topic names and types in a future runtime; preview only in POC.",
+    "preconditions": [],
+    "ros2_command_mapping": ["ros2", "topic", "list", "-t"]
+  },
+  {
+    "id": "get_robot_pose",
+    "description": "Read one localization pose message for the single configured robot. Does not confirm obstacles, battery, or localization quality.",
+    "input_schema": {"type": "object", "properties": {}, "required": [], "additionalProperties": false},
+    "output_description": "One PoseWithCovarianceStamped message in a future runtime; preview only in POC.",
+    "preconditions": [{"path": "localized", "equals": true}],
+    "ros2_command_mapping": ["ros2", "topic", "echo", "{environment.pose_topic}", "--once"]
+  },
+  {
+    "id": "get_navigation_status",
+    "description": "Read one navigation action status message. Does not cancel navigation, infer success, or verify arrival.",
+    "input_schema": {"type": "object", "properties": {}, "required": [], "additionalProperties": false},
+    "output_description": "One GoalStatusArray message in a future runtime; preview only in POC.",
+    "preconditions": [],
+    "ros2_command_mapping": ["ros2", "topic", "echo", "{environment.navigation_status_topic}", "--once"]
+  },
+  {
+    "id": "navigate_to_waypoint",
+    "description": "Propose navigation to exactly one named fixture waypoint (home/家, kitchen/廚房, office/辦公室). Use canonical English keys. Multiple calls preserve order and repeats. No obstacle sensing, collision guarantee, relative motion, speed control, arbitrary coordinates, patrol loops, conditional execution, cancellation, or manipulation. The POC never executes or waits for goals; a sequence preview is not an executable completion-aware plan.",
+    "input_schema": {"type": "object", "properties": {"waypoint": {"type": "string", "minLength": 1}}, "required": ["waypoint"], "additionalProperties": false},
+    "output_description": "A future runtime could return a Nav2 goal result; POC returns a proposed command only.",
+    "preconditions": [{"path": "localized", "equals": true}, {"path": "navigation_ready", "equals": true}, {"path": "waypoints", "contains_argument": "waypoint"}],
+    "ros2_command_mapping": ["ros2", "action", "send_goal", "{environment.navigation_action}", "nav2_msgs/action/NavigateToPose", {"pose": {"header": {"frame_id": "{environment.frame_id}"}, "pose": "{environment.waypoints.$waypoint.pose}"}}]
+  }
+]
