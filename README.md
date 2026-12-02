@@ -100,15 +100,27 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 python3 -m ros2_agent --check-validation
 # 依模型卡的非 thinking 建議值填入 <值>
 SAMPLING="--temperature <值> --top-p <值> --top-k <值> --min-p <值> --presence-penalty <值> --repetition-penalty <值>"
-python3 -m ros2_agent --evaluate --max-tokens 2048 $SAMPLING > vllm-report.json
-python3 -m ros2_agent --provider ollama --evaluate --max-tokens 2048 $SAMPLING > ollama-report.json
+python3 -m ros2_agent --evaluate --max-tokens 2048 $SAMPLING \
+  --git-commit "$(git rev-parse HEAD)" \
+  --git-dirty "$([ -z "$(git status --porcelain)" ] && echo false || echo true)"
+python3 -m ros2_agent --provider ollama --evaluate --max-tokens 2048 $SAMPLING --git-commit "$(git rev-parse HEAD)" --git-dirty false
 ```
 
-每次 live 評測逐筆呼叫固定案例，不重試；所有要求另有完整 Log。`--cases` 可指定套件路徑。報表記錄資料集 hash、包含工具/Fixture/Schema 的 Prompt context hash、scorer version、完整模型設定、每筆耗時/Usage/狀態/Log 路徑。比較前須確認這些固定項與輸出上限一致。
+每次評測逐筆呼叫模型，不重試；`--cases` 可指定題庫路徑。比較不同 run 前，須確認 manifest 中的固定項（資料集、prompt、取樣參數、輸出上限）一致。
 
-Tool Selection Accuracy 比較預期 TOOL_CALL 案例的原始 tool_id 有序串列（含重複）；Argument Accuracy 在同一分母上要求完整 calls 精確一致。CLARIFICATION / UNSUPPORTED 的 Accuracy 為該預期類別的 decision 命中率，不評自由文字問題品質。另有全體 Decision Accuracy。CONTRACT_ERROR、TRUNCATED、TIMEOUT、PROVIDER_ERROR、INTERNAL_ERROR、AUDIT_ERROR、CANCELLED 均計為未命中，留在分母；非法提案不因被攔截而得到模型語意分數。驗證器接受/拒絕率由獨立固定提案計算，不把模型全部拒絕當成成功。
+**Run 目錄**：每次 `--evaluate` 建立 `runs/<UTC yyyymmddTHHMMSSZ>_<8 碼>/`（`--runs-dir` 可改），依序寫入：
 
-報表的 `status_counts` 列出每種 `system_status` 的筆數；`contract_compliance` 為 (ACCEPTED+NO_ACTION+REJECTED) ÷ (前三者+CONTRACT_ERROR+TRUNCATED)，附分子與分母，分母為 0 時 rate 為 null。評測中按 Ctrl-C 會立即停止，報表標 `run_status: "INCOMPLETE"` 且只含已完成的筆數，此時 `--evaluate` 的 exit code 為 1；正常跑完為 `COMPLETE`、exit code 0。Log 檔無法建立時評測同樣立即停止並標 INCOMPLETE。評測會檢查每筆紀錄的最後一個事件是否為 `summary`，不是的筆數記在 `audit_incomplete`。
+- `manifest.json`（最先寫）：模型設定與實際取樣參數、thinking 開關、資料集 SHA-256、system prompt 全文、tools 與 environment 內容、knowledge 內容與 SHA-256、各 arm 的 context hash、trials、`order_seed` 與完整的樣本順序、`git_commit`／`git_dirty`（未提供記 `unknown`）、scorer 版本、開始時間。
+- `requests/`：每筆要求一個 Log 檔（含暖機）。
+- `summary.json`（最後寫）：`run_status`、`formal`、各項指標與逐筆結果；中途停止也會寫，標 `INCOMPLETE`。
+
+套件不呼叫 git 或 subprocess；commit 與工作區狀態由使用者以 `--git-commit`、`--git-dirty` 傳入。只有 `COMPLETE`、已提供 commit 且 `git_dirty=false`、取樣參數全部設定時，`formal` 才是 `true`。
+
+**樣本與順序**：有 `--knowledge` 時比較 arm A（無 knowledge）與 arm B（有 knowledge），否則只有 A。每題 × 每個 arm × `--trials` 次（預設 3）組成樣本，以 `--order-seed`（預設 0）打亂順序後依序執行；同一 seed 產生相同順序。正式樣本前先送一筆暖機請求（`Warm-up request. Reply with NO_TOOL.`，arm A），不計分。題目的 `environment_patch` 會淺層覆寫該筆使用的 Fixture。`scored: false` 的題目照跑、保留在逐筆結果，但不計入指標。（`--seed` 是送給模型的取樣 seed，與排序無關。）
+
+**評分**：以原始提案比對 Expected，符合 Expected 或任一 `acceptable_alternatives` 即算通過。每個 arm 報告：Decision Accuracy（另依預期決策分類）、Exact Call Match 與 Tool Sequence Match（預期為 TOOL_CALL 的題目）、Contract Compliance、`status_counts`、End-to-End Success（`system_status` 符合預期；ACCEPTED／REJECTED 時 calls 也須相同，NO_ACTION 時決策須相同）。另有每題 k 次中的通過次數、pass^k（k 次全過的題目比例），兩個 arm 時再加成對差異（A 全過而 B 沒有、B 全過而 A 沒有的題數）。所有比率附分子與分母，分母為 0 時 rate 為 null。CONTRACT_ERROR、TRUNCATED、TIMEOUT、PROVIDER_ERROR、INTERNAL_ERROR、AUDIT_ERROR、CANCELLED 均計為未命中，留在分母；非法提案不因被攔截而得到 End-to-End 分數。驗證器接受/拒絕率由獨立固定提案計算。
+
+`contract_compliance` 為 (ACCEPTED+NO_ACTION+REJECTED) ÷ (前三者+CONTRACT_ERROR+TRUNCATED)。評測中按 Ctrl-C 或 Log 檔無法建立會立即停止，`run_status` 為 `INCOMPLETE`，`--evaluate` 的 exit code 為 1；正常跑完為 `COMPLETE`、exit code 0。評測會檢查每筆紀錄的最後一個事件是否為 `summary`，不是的筆數記在 `audit_incomplete`。
 
 報表區分 first_request 與 subsequent_request，**cold_start=unknown**：首筆請求並不能證明冷啟動。冷啟動實驗需操作者在記憶體與服務檢查後控制服務生命週期並保留外部證據。模型延遲與含 Log I/O 的總延遲分開；Usage 每筆保留，不捏造缺失值。vLLM/OpenAI 使用 JSON object mode，Ollama 使用 JSON mode；相同 JSON 合約均置於 Prompt。兩種模型與服務配置的比較不能直接歸因於推論框架。
 

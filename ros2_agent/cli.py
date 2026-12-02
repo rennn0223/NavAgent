@@ -32,6 +32,12 @@ def parser():
     p.add_argument("--evaluate", action="store_true")
     p.add_argument("--check-validation", action="store_true", help="Run fixed validator cases without a model API")
     p.add_argument("--cases", type=Path, default=Path("data/evaluation.json"))
+    # Evaluation runs (RUN, EXP). --seed above is the sampling seed sent to the model; ordering uses --order-seed.
+    p.add_argument("--trials", type=int, default=3, help="Attempts per case and arm (k)")
+    p.add_argument("--order-seed", type=int, default=0, help="Seed for shuffling the sample order")
+    p.add_argument("--runs-dir", type=Path, default=Path("runs"))
+    p.add_argument("--git-commit", help="Commit being evaluated; pass it in, the package never calls git")
+    p.add_argument("--git-dirty", choices=["true", "false"], help="Whether the working tree has uncommitted changes")
     return p
 
 
@@ -95,9 +101,14 @@ def main(argv=None):
             if args.check_validation:
                 report = validation_report(suite["validation_cases"], registry, environment)
             else:
-                report = evaluate(harness, args.cases)
+                git_dirty = None if args.git_dirty is None else args.git_dirty == "true"
+                report = evaluate(harness, args.cases, trials=args.trials, order_seed=args.order_seed, runs_dir=args.runs_dir,
+                                  git_commit=args.git_commit, git_dirty=git_dirty)
+        except OSError:
+            print("無法建立或寫入 run 目錄。", file=sys.stderr)
+            return 1
         except (ValueError, TypeError, KeyError):
-            print("評測資料集格式無效。", file=sys.stderr)
+            print("評測資料集格式或評測參數無效。", file=sys.stderr)
             return 1
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if args.check_validation:

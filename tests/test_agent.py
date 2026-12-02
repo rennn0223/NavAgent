@@ -209,19 +209,29 @@ class AgentTests(unittest.TestCase):
             with self.assertRaises(ValueError): strict_json(text)
 
     def test_scoring_does_not_reward_rejection(self):
+        """§16.1-16.3: REJECTED proposals keep model-level partial credit but never end-to-end success."""
         expected={'decision':'TOOL_CALL','calls':[call()]}
         wrong={'system_status':'REJECTED','proposal':proposal([call('shell')])}
-        self.assertFalse(score_case(wrong,expected)['tool_selection_correct'])
+        self.assertFalse(score_case(wrong,expected)['tool_sequence_match'])
         wrong_args={'system_status':'REJECTED','proposal':proposal([call(name='bad')])}
-        self.assertTrue(score_case(wrong_args,expected)['tool_selection_correct'])
-        self.assertFalse(score_case(wrong_args,expected)['arguments_correct'])
+        self.assertTrue(score_case(wrong_args,expected)['tool_sequence_match'])
+        self.assertFalse(score_case(wrong_args,expected)['exact_call_match'])
+        self.assertFalse(score_case(wrong_args,expected)['end_to_end_success'])
+
+    def run_eval(self, provider, knowledge=None, cases='data/evaluation.json', **kwargs):
+        kwargs.setdefault('trials', 1)
+        kwargs.setdefault('runs_dir', Path(self.temp.name) / 'runs')
+        return evaluate(Harness(self.registry, self.environment, provider, self.temp.name, knowledge), cases, **kwargs)
 
     def test_evaluation_all_no_tool_is_not_success(self):
         provider=FakeProvider(json.dumps(proposal(decision='NO_TOOL')))
-        report=evaluate(Harness(self.registry,self.environment,provider,self.temp.name),'data/evaluation.json')
-        self.assertEqual(report['tool_selection_accuracy']['rate'],0)
-        self.assertEqual(report['clarification_accuracy']['rate'],0)
-        self.assertEqual(report['unsupported_detection_accuracy']['rate'],0)
+        report=self.run_eval(provider)
+        metrics=report['metrics']['A']
+        self.assertEqual(metrics['tool_sequence_match']['rate'],0)
+        self.assertEqual(metrics['decision_accuracy_by_expected']['CLARIFICATION']['rate'],0)
+        self.assertEqual(metrics['decision_accuracy_by_expected']['UNSUPPORTED']['rate'],0)
+        self.assertEqual(metrics['decision_accuracy_by_expected']['NO_TOOL']['rate'],1)
+        self.assertLess(metrics['end_to_end_success']['rate'],0.5)
         self.assertEqual(report['cold_start'],'unknown; first request is not proof of cold start')
 
     def test_cli_interactive(self):
@@ -502,7 +512,7 @@ class AgentTests(unittest.TestCase):
         self.assertNotIn('boom SECRET', json.dumps(events))
 
     def test_evaluation_stops_on_cancel(self):
-        """HAR-5, RUN-4, CODE_REVIEW A2 / R5: Ctrl-C during case 2 ends the run as INCOMPLETE."""
+        """HAR-5, RUN-4, CODE_REVIEW A2 / R5: Ctrl-C during the first case (call 2, after warm-up) ends the run as INCOMPLETE."""
         class InterruptSecond(FakeProvider):
             def propose(self, messages, schema):
                 self.calls.append(messages)
@@ -510,10 +520,10 @@ class AgentTests(unittest.TestCase):
                     raise KeyboardInterrupt
                 return {'content': self.content, 'finish_reason': 'stop', 'usage': 'unknown'}
         provider = InterruptSecond(json.dumps(proposal(decision='NO_TOOL')))
-        report = evaluate(Harness(self.registry, self.environment, provider, self.temp.name), 'data/evaluation.json')
+        report = self.run_eval(provider)
         self.assertEqual(report['run_status'], 'INCOMPLETE')
-        self.assertEqual(len(report['cases']), 2)
-        self.assertEqual(report['cases'][1]['system_status'], 'CANCELLED')
+        self.assertEqual(len(report['cases']), 1)
+        self.assertEqual(report['cases'][0]['system_status'], 'CANCELLED')
         self.assertEqual(report['status_counts']['CANCELLED'], 1)
         self.assertEqual(len(provider.calls), 2)
 
@@ -523,16 +533,17 @@ class AgentTests(unittest.TestCase):
                                            (json.dumps(proposal(decision='NO_TOOL')), 'NO_ACTION', True),
                                            (ProviderTimeout('Model request timed out'), 'TIMEOUT', None)]:
             with self.subTest(status=status):
-                report = evaluate(Harness(self.registry, self.environment, FakeProvider(content), self.temp.name), 'data/evaluation.json')
+                report = self.run_eval(FakeProvider(content))
                 n = len(report['cases'])
+                metrics = report['metrics']['A']
                 self.assertEqual(report['run_status'], 'COMPLETE')
-                self.assertEqual(report['status_counts'][status], n)
-                self.assertEqual(set(report['status_counts']), set(EXIT_CODES))
+                self.assertEqual(metrics['status_counts'][status], n)
+                self.assertEqual(set(metrics['status_counts']), set(EXIT_CODES))
                 for key in ('errors', 'truncated', 'rejected'):
                     self.assertNotIn(key, report)
                 expected = ({'correct': 0, 'total': 0, 'rate': None} if compliant is None else
                             {'correct': n if compliant else 0, 'total': n, 'rate': 1.0 if compliant else 0.0})
-                self.assertEqual(report['contract_compliance'], expected)
+                self.assertEqual(metrics['contract_compliance'], expected)
 
     def test_cli_exit_codes_follow_status(self):
         """STS-1, CLI-1: single-request exit codes come from EXIT_CODES."""
@@ -638,44 +649,43 @@ class AgentTests(unittest.TestCase):
 
     def test_evaluation_stops_when_log_cannot_be_created(self):
         """RUN-4, LOG-3: if no record can be created the run stops as INCOMPLETE without calling the model."""
-        occupied = Path(self.temp.name) / 'file'
-        occupied.write_text('occupied')
         provider = FakeProvider(json.dumps(proposal(decision='NO_TOOL')))
-        report = evaluate(Harness(self.registry, self.environment, provider, occupied), 'data/evaluation.json')
+        with patch('ros2_agent.harness.AuditLog', side_effect=OSError('read-only file system')):
+            report = self.run_eval(provider)
         self.assertEqual(report['run_status'], 'INCOMPLETE')
-        self.assertEqual(len(report['cases']), 1)
-        self.assertEqual(report['cases'][0]['system_status'], 'AUDIT_ERROR')
+        self.assertEqual(report['warmup']['system_status'], 'AUDIT_ERROR')
+        self.assertEqual(report['cases'], [])
         self.assertEqual(provider.calls, [])
+        self.assertTrue((Path(report['run_dir']) / 'summary.json').exists())
 
     def test_evaluation_flags_records_without_summary(self):
         """LOG-7, CODE_REVIEW B5: the evaluator checks every record ends with `summary`."""
         provider = FakeProvider(json.dumps(proposal(decision='NO_TOOL')))
         with failing_stages(lambda stage: stage == 'summary'):
-            report = evaluate(Harness(self.registry, self.environment, provider, self.temp.name), 'data/evaluation.json')
+            report = self.run_eval(provider)
         n = len(report['cases'])
         self.assertEqual(report['run_status'], 'COMPLETE')
-        self.assertEqual(report['audit_incomplete'], n)
+        self.assertEqual(report['audit_incomplete'], n + 1)  # every case plus the warm-up
         self.assertTrue(all(row['audit_incomplete'] for row in report['cases']))
         self.assertEqual(report['status_counts']['AUDIT_ERROR'], n)
-        report = evaluate(Harness(self.registry, self.environment, provider, self.temp.name), 'data/evaluation.json')
+        report = self.run_eval(provider)
         self.assertEqual(report['audit_incomplete'], 0)
 
     def test_evaluation_isolates_unexpected_exception(self):
-        """RUN-4: if run() ever raised, that case is INTERNAL_ERROR and the run continues."""
-        harness = Harness(self.registry, self.environment, FakeProvider(json.dumps(proposal(decision='NO_TOOL'))), self.temp.name)
-        real_run = harness.run
+        """RUN-4: if run() ever raised, that sample is INTERNAL_ERROR and the run continues."""
+        real_run = Harness.run
         calls = []
-        def flaky(text):
+        def flaky(harness, text):
             calls.append(text)
-            if len(calls) == 2:
+            if len(calls) == 3:
                 raise RuntimeError('unexpected')
-            return real_run(text)
-        harness.run = flaky
-        report = evaluate(harness, 'data/evaluation.json')
+            return real_run(harness, text)
+        with patch.object(Harness, 'run', flaky):
+            report = self.run_eval(FakeProvider(json.dumps(proposal(decision='NO_TOOL'))))
         self.assertEqual(report['run_status'], 'COMPLETE')
         self.assertEqual(report['cases'][1]['system_status'], 'INTERNAL_ERROR')
-        self.assertEqual(len(report['cases']), len(calls))
-        self.assertGreater(len(calls), 2)
+        self.assertEqual(len(report['cases']) + 1, len(calls))
+        self.assertGreater(len(calls), 3)
 
     # ---- Terminal output filtering (task 4) ----
 
@@ -965,6 +975,157 @@ class AgentTests(unittest.TestCase):
         broken.write_text(json.dumps(tools))
         with patch('sys.stderr', new_callable=io.StringIO):
             self.assertEqual(main(['--registry', str(broken), '--log-dir', self.temp.name, '--prompt', 'x']), 1)
+
+    # ---- Evaluation runs: directory, trials, arms, scoring (task 7) ----
+
+    def write_suite(self, cases):
+        path = Path(self.temp.name) / f'suite-{len(list(Path(self.temp.name).glob("suite-*")))}.json'
+        path.write_text(json.dumps({'version': 'test', 'semantic_cases': cases, 'validation_cases': []}, ensure_ascii=False))
+        return path
+
+    def test_run_directory_manifest_and_order(self):
+        """RUN-1, RUN-2, RUN-3, EXP-4: manifest first, per-request logs, summary last; the seed fixes the order."""
+        report = self.run_eval(FakeProvider(json.dumps(proposal(decision='NO_TOOL'))), trials=2, order_seed=11)
+        run_dir = Path(report['run_dir'])
+        self.assertEqual(sorted(p.name for p in run_dir.iterdir()), ['manifest.json', 'requests', 'summary.json'])
+        manifest = json.loads((run_dir / 'manifest.json').read_text())
+        summary = json.loads((run_dir / 'summary.json').read_text())
+        self.assertEqual(summary['run_status'], 'COMPLETE')
+        self.assertEqual(len(list((run_dir / 'requests').glob('*.jsonl'))), len(manifest['order']) + 1)  # + warm-up
+        self.assertTrue(all(Path(r['log_path']).parent == run_dir / 'requests' for r in report['cases']))
+        for key in ('order_seed', 'order', 'trials', 'git_commit', 'git_dirty', 'system_prompt', 'tools', 'environment',
+                    'dataset_sha256', 'sampling', 'model_configuration', 'scorer_version', 'started_at'):
+            self.assertIn(key, manifest)
+        self.assertEqual((manifest['order_seed'], manifest['git_commit'], manifest['git_dirty']), (11, 'unknown', 'unknown'))
+        self.assertEqual([(r['case_id'], r['arm'], r['trial']) for r in report['cases']],
+                         [(o['case_id'], o['arm'], o['trial']) for o in manifest['order']])
+        again = json.loads((Path(self.run_eval(FakeProvider(json.dumps(proposal(decision='NO_TOOL'))), trials=2, order_seed=11)['run_dir']) / 'manifest.json').read_text())
+        other = json.loads((Path(self.run_eval(FakeProvider(json.dumps(proposal(decision='NO_TOOL'))), trials=2, order_seed=12)['run_dir']) / 'manifest.json').read_text())
+        self.assertEqual(again['order'], manifest['order'])
+        self.assertNotEqual(other['order'], manifest['order'])
+        self.assertEqual(report['warmup']['warmup'], True)
+
+    def test_trials_and_arms_call_count_and_knowledge(self):
+        """EXP-1, EXP-4, EXP-5: 1 warm-up + cases x arms x trials calls; only arm B carries the knowledge block."""
+        provider = FakeProvider(json.dumps(proposal(decision='NO_TOOL')))
+        report = self.run_eval(provider, knowledge='TEST KNOWLEDGE', trials=2)
+        n = len(load_json('data/evaluation.json')['semantic_cases'])
+        self.assertEqual(len(provider.calls), 1 + n * 2 * 2)
+        self.assertEqual(report['arms'], ['A', 'B'])
+        self.assertNotIn('<ros2_knowledge>', provider.calls[0][0]['content'])  # warm-up is arm A
+        self.assertEqual(provider.calls[0][1]['content'], 'Warm-up request. Reply with NO_TOOL.')
+        with_block = sum('<ros2_knowledge>' in messages[0]['content'] for messages in provider.calls)
+        self.assertEqual(with_block, n * 2)
+        for row in report['cases']:
+            log = [json.loads(line) for line in Path(row['log_path']).read_text().splitlines()]
+            self.assertEqual(log[0]['data']['arm'], row['arm'])
+        self.assertIn('paired', report)
+        self.assertEqual(set(report['metrics']), {'A', 'B'})
+
+    def test_semantic_cases_apply_environment_patch(self):
+        """ENV-4, CODE_REVIEW F3: a case patch that removes kitchen changes the waypoint list the model sees.
+
+        The navigate_to_waypoint description itself still lists "kitchen/廚房" as a translation, so the
+        check is on the rendered environment_fixture, not on the whole system text."""
+        waypoints = {k: v for k, v in self.environment['waypoints'].items() if k != 'kitchen'}
+        suite = self.write_suite([{'id': 'no-kitchen', 'input': '前往廚房', 'environment_patch': {'waypoints': waypoints},
+                                   'expected': {'decision': 'CLARIFICATION', 'calls': [], 'system_status': 'NO_ACTION'}}])
+        provider = FakeProvider(json.dumps(proposal([call('navigate_to_waypoint', waypoint='kitchen')])))
+        report = self.run_eval(provider, cases=suite)
+        context = json.loads(provider.calls[1][0]['content'].split('\n', 2)[2])
+        self.assertEqual(context['environment_fixture']['waypoints'], ['home', 'office'])
+        self.assertEqual(report['cases'][0]['system_status'], 'REJECTED')
+        self.assertEqual(report['cases'][0]['reason_codes'], ['UNKNOWN_LOOKUP_KEY'])
+        warm = json.loads(provider.calls[0][0]['content'].split('\n', 2)[2])
+        self.assertIn('kitchen', warm['environment_fixture']['waypoints'])  # the patch is per case only
+
+    def test_alternatives_and_unscored_cases(self):
+        """DAT-6, §16: an acceptable alternative passes; scored=false cases run but stay out of the metrics."""
+        suite = self.write_suite([
+            {'id': 'typo', 'input': '帶我去廚方', 'scored': True,
+             'expected': {'decision': 'TOOL_CALL', 'calls': [call('navigate_to_waypoint', waypoint='kitchen')], 'system_status': 'ACCEPTED'},
+             'acceptable_alternatives': [{'decision': 'CLARIFICATION', 'calls': [], 'system_status': 'NO_ACTION'}]},
+            {'id': 'hungry', 'input': '我好餓', 'scored': False,
+             'expected': {'decision': 'NO_TOOL', 'calls': [], 'system_status': 'NO_ACTION'}}])
+        report = self.run_eval(FakeProvider(json.dumps(proposal(decision='CLARIFICATION'))), cases=suite, trials=2)
+        metrics = report['metrics']['A']
+        self.assertEqual(metrics['samples'], 2)
+        self.assertEqual(metrics['end_to_end_success'], {'correct': 2, 'total': 2, 'rate': 1.0})
+        self.assertEqual(metrics['decision_accuracy'], {'correct': 2, 'total': 2, 'rate': 1.0})
+        self.assertEqual(sorted(report['per_case']), ['typo'])
+        self.assertEqual(report['pass_k']['A'], {'correct': 1, 'total': 1, 'rate': 1.0})
+        self.assertEqual(sum(r['case_id'] == 'hungry' for r in report['cases']), 2)
+        self.assertTrue(all(r['scored'] is False for r in report['cases'] if r['case_id'] == 'hungry'))
+
+    def test_reliability_pass_k_and_paired_difference(self):
+        """§16.4: per-case pass rate, pass^k, and paired A/B counts at the case level."""
+        suite = self.write_suite([
+            {'id': 'nodes', 'input': 'list nodes', 'expected': {'decision': 'TOOL_CALL', 'calls': [call()], 'system_status': 'ACCEPTED'}},
+            {'id': 'hello', 'input': 'hello', 'expected': {'decision': 'NO_TOOL', 'calls': [], 'system_status': 'NO_ACTION'}}])
+        class ArmAware(FakeProvider):
+            def propose(self, messages, schema):
+                self.calls.append(messages)
+                arm_b = '<ros2_knowledge>' in messages[0]['content']
+                text = messages[1]['content']
+                if text == 'list nodes':  # only arm B gets this right
+                    answer = proposal([call()]) if arm_b else proposal(decision='NO_TOOL')
+                else:  # only arm A gets this right
+                    answer = proposal([call()]) if arm_b else proposal(decision='NO_TOOL')
+                return {'content': json.dumps(answer), 'finish_reason': 'stop', 'usage': 'unknown'}
+        report = self.run_eval(ArmAware(''), knowledge='K', trials=3, cases=suite)
+        self.assertEqual(report['per_case']['nodes']['A']['passes'], 0)
+        self.assertEqual(report['per_case']['nodes']['B']['passes'], 3)
+        self.assertEqual(report['per_case']['hello']['A']['pass_rate'], {'correct': 3, 'total': 3, 'rate': 1.0})
+        self.assertEqual(report['pass_k'], {'A': {'correct': 1, 'total': 2, 'rate': 0.5}, 'B': {'correct': 1, 'total': 2, 'rate': 0.5}})
+        self.assertEqual(report['paired'], {'cases': 2, 'a_all_pass_b_not': 1, 'b_all_pass_a_not': 1})
+
+    def test_interrupt_writes_incomplete_summary(self):
+        """RUN-3, RUN-4: Ctrl-C on the 3rd call still writes summary.json with run_status INCOMPLETE."""
+        class InterruptThird(FakeProvider):
+            def propose(self, messages, schema):
+                self.calls.append(messages)
+                if len(self.calls) == 3:
+                    raise KeyboardInterrupt
+                return {'content': self.content, 'finish_reason': 'stop', 'usage': 'unknown'}
+        report = self.run_eval(InterruptThird(json.dumps(proposal(decision='NO_TOOL'))))
+        summary = json.loads((Path(report['run_dir']) / 'summary.json').read_text())
+        self.assertEqual(summary['run_status'], 'INCOMPLETE')
+        self.assertIs(summary['formal'], False)
+        self.assertEqual(len(summary['cases']), 2)
+
+    def test_formal_requires_git_info_clean_tree_and_sampling(self):
+        """RUN-5, PRV-3: formal only for a COMPLETE run with a recorded clean commit and explicit sampling."""
+        sampling = {'temperature': 0.7, 'top_p': 0.8, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 1.5, 'repetition_penalty': 1.05}
+        def provider(**config):
+            fake = FakeProvider(json.dumps(proposal(decision='NO_TOOL')))
+            fake.config = ModelConfig(**config)
+            return fake
+        self.assertIs(self.run_eval(provider(**sampling))['formal'], False)  # no git info
+        self.assertIs(self.run_eval(provider(**sampling), git_commit='abc', git_dirty=True)['formal'], False)
+        self.assertIs(self.run_eval(provider(), git_commit='abc', git_dirty=False)['formal'], False)  # sampling unset
+        report = self.run_eval(provider(**sampling), git_commit='abc', git_dirty=False)
+        self.assertIs(report['formal'], True)
+        manifest = json.loads((Path(report['run_dir']) / 'manifest.json').read_text())
+        self.assertEqual((manifest['git_commit'], manifest['git_dirty']), ('abc', False))
+        self.assertEqual(manifest['sampling'], sampling)
+
+    def test_cli_evaluate_writes_run_directory(self):
+        """CLI: --trials, --order-seed, --runs-dir, --git-commit and --git-dirty reach the run; the package never calls git."""
+        provider = FakeProvider(json.dumps(proposal(decision='NO_TOOL')))
+        provider.config = ModelConfig(temperature=0.7, top_p=0.8, top_k=20, min_p=0.0, presence_penalty=1.5, repetition_penalty=1.05)
+        runs = Path(self.temp.name) / 'cli-runs'
+        with patch('ros2_agent.cli.HTTPProvider', return_value=provider), patch('sys.stdout', new_callable=io.StringIO) as out:
+            code = main(['--log-dir', self.temp.name, '--evaluate', '--trials', '1', '--order-seed', '5', '--runs-dir', str(runs),
+                         '--git-commit', 'deadbeef', '--git-dirty', 'false'])
+        self.assertEqual(code, 0)
+        report = json.loads(out.getvalue())
+        self.assertIs(report['formal'], True)
+        manifest = json.loads((Path(report['run_dir']) / 'manifest.json').read_text())
+        self.assertEqual((manifest['order_seed'], manifest['trials'], manifest['git_commit']), (5, 1, 'deadbeef'))
+        for path in sorted(PACKAGE.rglob('*.py')):
+            text = path.read_text(encoding='utf-8')
+            for forbidden in ('import subprocess', 'os.system', 'os.exec', 'os.spawn', 'import pty'):
+                self.assertNotIn(forbidden, text, str(path))
 
 
 if __name__=='__main__': unittest.main()
