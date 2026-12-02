@@ -1,6 +1,7 @@
 """Fixed, independent semantic cases and deterministic validator cases."""
 import hashlib
 import json
+from pathlib import Path
 import statistics
 import time
 from .contracts import SYSTEM_STATUSES, load_json
@@ -49,28 +50,47 @@ def validation_report(cases, registry, environment):
             "valid_proposal_acceptance_rate": rate(sum(r["correct"] for r in valid), len(valid)), "cases": rows}
 
 
+def audit_complete(log_path):
+    """LOG-7: a record is complete only if its last event is the `summary` commit marker."""
+    if not log_path:
+        return False
+    try:
+        lines = Path(log_path).read_text(encoding="utf-8").splitlines()
+        return bool(lines) and json.loads(lines[-1]).get("stage") == "summary"
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def evaluate(harness, path):
     suite = load_json(path)
     rows = []
     run_status = "COMPLETE"
     for index, case in enumerate(suite["semantic_cases"]):
-        result = harness.run(case["input"])
+        try:
+            result = harness.run(case["input"])
+        except Exception:  # insurance only: run() is designed never to raise (RUN-4)
+            result = {"system_status": "INTERNAL_ERROR", "model_decision": None, "reason_codes": [], "proposal": None,
+                      "usage": "unknown", "latency_seconds": None, "log_path": None}
         rows.append({"id": case["id"], "expected_decision": case["expected"]["decision"],
                      **score_case(result, case["expected"]), "system_status": result["system_status"],
                      "model_decision": result["model_decision"], "reason_codes": result["reason_codes"],
                      "request_phase": "first_request" if index == 0 else "subsequent_request",
                      "cold_start": "unknown", "latency_seconds": result["latency_seconds"],
                      "model_latency_seconds": result.get("model_latency_seconds"),
-                     "usage": result["usage"], "log_path": result["log_path"]})
+                     "usage": result["usage"], "log_path": result["log_path"],
+                     "audit_incomplete": not audit_complete(result["log_path"])})
         if result["system_status"] == "CANCELLED":  # HAR-5, RUN-4: stop; the run is not a formal result
             run_status = "INCOMPLETE"
+            break
+        if result["system_status"] == "AUDIT_ERROR" and result["log_path"] is None:
+            run_status = "INCOMPLETE"  # RUN-4: no record can be created, so later results cannot be trusted
             break
     counts = {status: sum(r["system_status"] == status for r in rows) for status in SYSTEM_STATUSES}
     parsed = counts["ACCEPTED"] + counts["NO_ACTION"] + counts["REJECTED"]
     tool = [r for r in rows if r["expected_decision"] == "TOOL_CALL"]
     clarification = [r for r in rows if r["expected_decision"] == "CLARIFICATION"]
     unsupported = [r for r in rows if r["expected_decision"] == "UNSUPPORTED"]
-    latencies = [r["latency_seconds"] for r in rows]
+    latencies = [r["latency_seconds"] for r in rows if r["latency_seconds"] is not None]
     return {"run_status": run_status, "suite_version": suite["version"], "suite_sha256": digest(suite), "scorer_version": SCORER_VERSION,
             "context_sha256": digest(build_messages("", harness.registry, harness.environment)),
             "model_configuration": harness.provider.config.public(),
@@ -81,7 +101,7 @@ def evaluate(harness, path):
             "unsupported_detection_accuracy": rate(sum(r["decision_correct"] for r in unsupported), len(unsupported)),
             "decision_accuracy": rate(sum(r["decision_correct"] for r in rows), len(rows)),
             "contract_compliance": rate(parsed, parsed + counts["CONTRACT_ERROR"] + counts["TRUNCATED"]),
-            "status_counts": counts,
+            "status_counts": counts, "audit_incomplete": sum(r["audit_incomplete"] for r in rows),
             "latency_seconds": {"median": statistics.median(latencies) if latencies else None,
                                 "max": max(latencies) if latencies else None},
             "validation": validation_report(suite["validation_cases"], harness.registry, harness.environment), "cases": rows}

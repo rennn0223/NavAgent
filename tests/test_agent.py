@@ -14,7 +14,7 @@ from ros2_agent.cli import main
 from ros2_agent.contracts import (EXIT_CODES, RESOURCES, ContractError, check_contract, check_schema, load_json,
                                   load_registry, strict_json)
 from ros2_agent.evaluation import evaluate, score_case, validation_report
-from ros2_agent.harness import Harness
+from ros2_agent.harness import AuditLog, Harness
 from ros2_agent.providers import HTTPProvider, ModelConfig, ProviderError, ProviderTimeout
 from ros2_agent.validation import validate
 
@@ -25,6 +25,26 @@ class _QuietServer(ThreadingHTTPServer):
     daemon_threads = True
     def handle_error(self, request, client_address):
         pass  # client-side timeouts close the socket mid-response; keep test output clean
+
+
+class _FailingFile:
+    def __init__(self, real):
+        self.real = real
+    def write(self, text):
+        raise OSError('disk full')
+    def __getattr__(self, name):
+        return getattr(self.real, name)
+
+
+def failing_stages(predicate):
+    """Make AuditLog.event fail (the file write raises OSError, e.g. disk full) for matching stages."""
+    real_event = AuditLog.event
+    def event(self, stage, data):
+        if predicate(stage):
+            with patch.object(self, 'file', _FailingFile(self.file)):
+                return real_event(self, stage, data)
+        return real_event(self, stage, data)
+    return patch.object(AuditLog, 'event', event)
 
 
 def _handler(received, status=200, body=b'{"ok": true}', headers=None, delay=0.0):
@@ -153,8 +173,10 @@ class AgentTests(unittest.TestCase):
         path = Path(self.temp.name)/'file'
         path.write_text('occupied')
         provider = FakeProvider('{}')
-        with self.assertRaises(OSError):
-            Harness(self.registry,self.environment,provider,path).run('hello')
+        result = Harness(self.registry,self.environment,provider,path).run('hello')  # LOG-3, HAR-1: no exception
+        self.assertEqual(result['system_status'],'AUDIT_ERROR')
+        self.assertIsNone(result['log_path'])
+        self.assertEqual(result['display_text'],'[AUDIT_ERROR] 紀錄不完整，結果不予顯示')
         self.assertEqual(provider.calls,[])
 
     def test_registry_extensible_without_harness_changes(self):
@@ -533,6 +555,121 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(len(provider.calls), 2)
         self.assertIn('[CANCELLED]', output.getvalue())
         self.assertIn('ros2 node list', output.getvalue())
+
+    # ---- Audit failure handling and write-before-display (task 3) ----
+
+    def test_single_audit_write_failure_hides_preview(self):
+        """LOG-6, STS-4, CODE_REVIEW B1 / R4a: a failed command_preview write yields AUDIT_ERROR, no preview, exit 3."""
+        provider = FakeProvider(json.dumps(proposal([call()])))
+        with failing_stages(lambda stage: stage == 'command_preview'):
+            result = Harness(self.registry, self.environment, provider, self.temp.name).run('列出節點')
+        self.assertEqual(result['system_status'], 'AUDIT_ERROR')
+        self.assertEqual(result['underlying_status'], 'ACCEPTED')
+        self.assertEqual(result['display_text'], '[AUDIT_ERROR] 紀錄不完整，結果不予顯示')
+        self.assertNotIn('ros2 node list', result['display_text'])
+        stages = [json.loads(line)['stage'] for line in Path(result['log_path']).read_text().splitlines()]
+        self.assertNotIn('summary', stages)  # nothing is written after the first failure
+        with failing_stages(lambda stage: stage == 'command_preview'), \
+                patch('ros2_agent.cli.HTTPProvider', return_value=FakeProvider(json.dumps(proposal([call()])))), \
+                patch('sys.stdout', new_callable=io.StringIO) as output:
+            self.assertEqual(main(['--log-dir', self.temp.name, '--prompt', '列出節點']), 3)
+        self.assertNotIn('ros2 node list', output.getvalue())
+        self.assertIn('[AUDIT_ERROR]', output.getvalue())
+
+    def test_persistent_audit_failure_does_not_end_session(self):
+        """HAR-1, CODE_REVIEW B2 / R4b: every write after `request` fails; run() returns and the session goes on."""
+        provider = FakeProvider(json.dumps(proposal([call()])))
+        with failing_stages(lambda stage: stage != 'request'):
+            result = Harness(self.registry, self.environment, provider, self.temp.name).run('列出節點')
+        self.assertEqual(result['system_status'], 'AUDIT_ERROR')
+        self.assertIsNone(result['underlying_status'])  # processing stopped before any status was decided
+        provider = FakeProvider(json.dumps(proposal([call()])))
+        with failing_stages(lambda stage: stage != 'request'), patch('ros2_agent.cli.HTTPProvider', return_value=provider), \
+                patch('builtins.input', side_effect=['列出節點', '列出節點', '/exit']), patch('sys.stdout', new_callable=io.StringIO) as output:
+            self.assertEqual(main(['--log-dir', self.temp.name]), 0)
+        self.assertEqual(len(provider.calls), 2)
+        self.assertEqual(output.getvalue().count('[AUDIT_ERROR]'), 2)
+        self.assertNotIn('無效', output.getvalue())
+
+    def test_audit_log_event_never_raises(self):
+        """LOG-5, HAR-1: write/fsync/serialisation failures return False, set failed, and stop all later writes."""
+        log = AuditLog(self.temp.name)
+        self.assertTrue(log.event('request', {'ok': True}))
+        with patch('ros2_agent.harness.os.fsync', side_effect=OSError('EIO')):
+            self.assertFalse(log.event('visible_raw_response', {}))
+        self.assertTrue(log.failed)
+        self.assertFalse(log.event('summary', {}))
+        self.assertEqual(log.stages, ['request'])
+        log.close()
+        self.assertNotIn('summary', log.path.read_text())
+        log = AuditLog(self.temp.name)
+        self.assertFalse(log.event('request', {'x': float('nan')}))  # json.dumps(allow_nan=False) -> ValueError
+        self.assertTrue(log.failed)
+        log.close()
+
+    @unittest.skipUnless(os.name == 'posix', 'POSIX permissions only')
+    def test_log_file_created_0600_with_utc_name(self):
+        """LOG-1, LOG-2, CODE_REVIEW B4: exclusive create at 0600 and a UTC timestamp + uuid4 file name."""
+        result, _, _ = self.run_harness(json.dumps(proposal([call()])))
+        path = Path(result['log_path'])
+        self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+        self.assertRegex(path.name, r'^\d{8}T\d{6}Z_[0-9a-f]{32}\.jsonl$')
+
+    def test_display_is_logged_before_summary_and_printed(self):
+        """HAR-1, LOG-4, LOG-6, LOG-7, CODE_REVIEW B3: display then summary are written, and the printed text equals display."""
+        provider = FakeProvider(json.dumps(proposal([call()])))
+        with patch('ros2_agent.cli.HTTPProvider', return_value=provider), patch('sys.stdout', new_callable=io.StringIO) as output:
+            self.assertEqual(main(['--log-dir', self.temp.name, '--prompt', '列出節點']), 0)
+        [log_file] = Path(self.temp.name).glob('*.jsonl')
+        events = [json.loads(line) for line in log_file.read_text().splitlines()]
+        self.assertEqual([e['stage'] for e in events[-2:]], ['display', 'summary'])
+        self.assertEqual(output.getvalue(), events[-2]['data']['text'] + '\n')
+        self.assertIn('ros2 node list', events[-2]['data']['text'])
+        self.assertEqual(events[-1]['data']['stages_completed'],
+                         ['request', 'visible_raw_response', 'raw_tool_proposal', 'parsed_proposal',
+                          'validation_result', 'command_preview', 'display'])
+        self.assertEqual(events[-1]['data']['system_status'], 'ACCEPTED')
+
+    def test_evaluation_stops_when_log_cannot_be_created(self):
+        """RUN-4, LOG-3: if no record can be created the run stops as INCOMPLETE without calling the model."""
+        occupied = Path(self.temp.name) / 'file'
+        occupied.write_text('occupied')
+        provider = FakeProvider(json.dumps(proposal(decision='NO_TOOL')))
+        report = evaluate(Harness(self.registry, self.environment, provider, occupied), 'data/evaluation.json')
+        self.assertEqual(report['run_status'], 'INCOMPLETE')
+        self.assertEqual(len(report['cases']), 1)
+        self.assertEqual(report['cases'][0]['system_status'], 'AUDIT_ERROR')
+        self.assertEqual(provider.calls, [])
+
+    def test_evaluation_flags_records_without_summary(self):
+        """LOG-7, CODE_REVIEW B5: the evaluator checks every record ends with `summary`."""
+        provider = FakeProvider(json.dumps(proposal(decision='NO_TOOL')))
+        with failing_stages(lambda stage: stage == 'summary'):
+            report = evaluate(Harness(self.registry, self.environment, provider, self.temp.name), 'data/evaluation.json')
+        n = len(report['cases'])
+        self.assertEqual(report['run_status'], 'COMPLETE')
+        self.assertEqual(report['audit_incomplete'], n)
+        self.assertTrue(all(row['audit_incomplete'] for row in report['cases']))
+        self.assertEqual(report['status_counts']['AUDIT_ERROR'], n)
+        report = evaluate(Harness(self.registry, self.environment, provider, self.temp.name), 'data/evaluation.json')
+        self.assertEqual(report['audit_incomplete'], 0)
+
+    def test_evaluation_isolates_unexpected_exception(self):
+        """RUN-4: if run() ever raised, that case is INTERNAL_ERROR and the run continues."""
+        harness = Harness(self.registry, self.environment, FakeProvider(json.dumps(proposal(decision='NO_TOOL'))), self.temp.name)
+        real_run = harness.run
+        calls = []
+        def flaky(text):
+            calls.append(text)
+            if len(calls) == 2:
+                raise RuntimeError('unexpected')
+            return real_run(text)
+        harness.run = flaky
+        report = evaluate(harness, 'data/evaluation.json')
+        self.assertEqual(report['run_status'], 'COMPLETE')
+        self.assertEqual(report['cases'][1]['system_status'], 'INTERNAL_ERROR')
+        self.assertEqual(len(report['cases']), len(calls))
+        self.assertGreater(len(calls), 2)
 
 
 if __name__=='__main__': unittest.main()

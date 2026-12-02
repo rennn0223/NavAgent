@@ -80,9 +80,11 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 
 ## Log
 
-預設 `logs/`，每筆要求建立 UUID 唯一的 `.jsonl`；檔案以獨佔建立、權限 0600，事件逐筆 append、flush、fsync，不覆寫原始紀錄。Log 不可寫時不進行模型呼叫。一般 CLI 隱藏原始回覆與 Trace。
+預設 `logs/`，每筆要求建立一個 `<UTC yyyymmddTHHMMSSZ>_<uuid4>.jsonl`；檔案以獨佔方式直接用權限 0600 建立，事件逐筆 append、flush、fsync，不覆寫原始紀錄。Log 檔無法建立時不呼叫模型，狀態為 AUDIT_ERROR。一般 CLI 隱藏原始回覆與 Trace。
 
-事件包含 request（實際完整 messages、schema、使用者輸入、模型設定）、visible_raw_response、raw_tool_proposal（原始可見文字）、parsed_proposal（可解析時）、validation_result、command_preview、error、summary（Latency/Usage）。回覆先記錄再解析；無回覆時不存在可保存的 raw response，保留 error 與 summary。未知 Usage 明記 `unknown`。不自動重試，不降級或修補模型提案。API 回覆僅取可見 content、finish reason、token usage；排除 thinking、reasoning_content、HTTP headers、服務錯誤 body 及憑證。意外錯誤只記安全的類型及摘要。Log 含使用者輸入，請自行管理保留期限。
+**先寫後顯示**：使用者看到的文字由 Harness 產生，先寫入 `display` 事件、再寫入 `summary`（提交標記，含 `system_status`、`model_decision`、`stages_completed`），兩者都同步成功後 CLI 才印出。任何事件寫入失敗都會停止處理，畫面只顯示 `[AUDIT_ERROR] 紀錄不完整，結果不予顯示`（單筆模式 exit code 3），原本的狀態保存在結果的 `underlying_status`；互動模式不會因此結束，可繼續輸入下一筆。缺少 `summary` 的紀錄一律視為不完整。
+
+事件包含 request（實際完整 messages、schema、使用者輸入、模型設定）、visible_raw_response、raw_tool_proposal（原始可見文字）、parsed_proposal（可解析時）、validation_result、command_preview、error（發生錯誤時）、display（使用者看到的完整文字）、summary（狀態、Latency/Usage、已寫入的事件）。回覆先記錄再解析；無回覆時不存在可保存的 raw response，保留 error 與 summary。未知 Usage 明記 `unknown`。不自動重試，不降級或修補模型提案。API 回覆僅取可見 content、finish reason、token usage；排除 thinking、reasoning_content、HTTP headers、服務錯誤 body 及憑證。意外錯誤只記安全的類型及摘要。Log 含使用者輸入，請自行管理保留期限。
 
 ## 固定評測
 
@@ -98,7 +100,7 @@ python3 -m ros2_agent --provider ollama --evaluate --max-tokens 2048 > ollama-re
 
 Tool Selection Accuracy 比較預期 TOOL_CALL 案例的原始 tool_id 有序串列（含重複）；Argument Accuracy 在同一分母上要求完整 calls 精確一致。CLARIFICATION / UNSUPPORTED 的 Accuracy 為該預期類別的 decision 命中率，不評自由文字問題品質。另有全體 Decision Accuracy。CONTRACT_ERROR、TRUNCATED、TIMEOUT、PROVIDER_ERROR、INTERNAL_ERROR、AUDIT_ERROR、CANCELLED 均計為未命中，留在分母；非法提案不因被攔截而得到模型語意分數。驗證器接受/拒絕率由獨立固定提案計算，不把模型全部拒絕當成成功。
 
-報表的 `status_counts` 列出每種 `system_status` 的筆數；`contract_compliance` 為 (ACCEPTED+NO_ACTION+REJECTED) ÷ (前三者+CONTRACT_ERROR+TRUNCATED)，附分子與分母，分母為 0 時 rate 為 null。評測中按 Ctrl-C 會立即停止，報表標 `run_status: "INCOMPLETE"` 且只含已完成的筆數，此時 `--evaluate` 的 exit code 為 1；正常跑完為 `COMPLETE`、exit code 0。
+報表的 `status_counts` 列出每種 `system_status` 的筆數；`contract_compliance` 為 (ACCEPTED+NO_ACTION+REJECTED) ÷ (前三者+CONTRACT_ERROR+TRUNCATED)，附分子與分母，分母為 0 時 rate 為 null。評測中按 Ctrl-C 會立即停止，報表標 `run_status: "INCOMPLETE"` 且只含已完成的筆數，此時 `--evaluate` 的 exit code 為 1；正常跑完為 `COMPLETE`、exit code 0。Log 檔無法建立時評測同樣立即停止並標 INCOMPLETE。評測會檢查每筆紀錄的最後一個事件是否為 `summary`，不是的筆數記在 `audit_incomplete`。
 
 報表區分 first_request 與 subsequent_request，**cold_start=unknown**：首筆請求並不能證明冷啟動。冷啟動實驗需操作者在記憶體與服務檢查後控制服務生命週期並保留外部證據。模型延遲與含 Log I/O 的總延遲分開；Usage 每筆保留，不捏造缺失值。vLLM/OpenAI 使用 JSON object mode，Ollama 使用 JSON mode；相同 JSON 合約均置於 Prompt。兩種模型與服務配置的比較不能直接歸因於推論框架。
 

@@ -6,6 +6,7 @@ from pathlib import Path
 import time
 import uuid
 from .contracts import DECISIONS, PROPOSAL_SCHEMA, ContractError, check_contract, strict_json
+from .display import AUDIT_ERROR_TEXT, render
 from .providers import ProviderError, ProviderTimeout
 from .validation import validate
 
@@ -23,17 +24,37 @@ class AuditLog:
     def __init__(self, directory):
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-        self.path = directory / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "_" + uuid.uuid4().hex + ".jsonl")
-        self.file = self.path.open("x", encoding="utf-8")
-        os.chmod(self.path, 0o600)
+        self.path = directory / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex + ".jsonl")
+        # LOG-1, LOG-2: exclusive create with 0600 from the start (no window at umask permissions).
+        fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        try:
+            self.file = os.fdopen(fd, "w", encoding="utf-8")
+        except BaseException:
+            os.close(fd)
+            raise
+        self.failed = False
+        self.stages = []  # events written and synced, for summary.stages_completed
 
     def event(self, stage, data):
-        self.file.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "stage": stage, "data": data}, ensure_ascii=False, allow_nan=False) + "\n")
-        self.file.flush()
-        os.fsync(self.file.fileno())
+        """Append, flush, fsync (LOG-5). Returns False instead of raising; after one failure, writes nothing more."""
+        if self.failed:
+            return False
+        try:
+            line = json.dumps({"at": datetime.now(timezone.utc).isoformat(), "stage": stage, "data": data}, ensure_ascii=False, allow_nan=False)
+            self.file.write(line + "\n")
+            self.file.flush()
+            os.fsync(self.file.fileno())
+        except (OSError, ValueError):
+            self.failed = True
+            return False
+        self.stages.append(stage)
+        return True
 
     def close(self):
-        self.file.close()
+        try:
+            self.file.close()
+        except OSError:
+            pass  # every event was already fsynced; completeness is decided by self.failed
 
 
 class OutputTruncated(Exception):
@@ -63,9 +84,16 @@ def classify(exc):
         return "TIMEOUT"
     if isinstance(exc, ProviderError):
         return "PROVIDER_ERROR"
-    if isinstance(exc, OSError):  # providers wrap their OSErrors, so only audit I/O remains
-        return "AUDIT_ERROR"
-    return "INTERNAL_ERROR"
+    return "INTERNAL_ERROR"  # audit write failures never raise; they set AuditLog.failed (HAR-1)
+
+
+class _AuditFailure(Exception):
+    """An audit event could not be written; stop processing (LOG-3, LOG-11) and report AUDIT_ERROR."""
+
+
+def _write(log, stage, data):
+    if not log.event(stage, data):
+        raise _AuditFailure()
 
 
 class Harness:
@@ -73,20 +101,60 @@ class Harness:
         self.registry, self.environment, self.provider, self.log_dir = registry, environment, provider, log_dir
 
     def run(self, user_input):
+        """Process one request end to end. Never raises (HAR-1); the result carries display_text to print."""
         start = time.perf_counter()
-        messages = build_messages(user_input, self.registry, self.environment)
-        log = AuditLog(self.log_dir)  # Fail closed before calling the model if audit storage fails.
-        result = {"system_status": "INTERNAL_ERROR", "model_decision": None, "reason_codes": [], "proposal": None,
-                  "validation": None, "usage": "unknown", "error": None, "log_path": str(log.path)}
+        result = {"system_status": None, "underlying_status": None, "model_decision": None, "reason_codes": [],
+                  "proposal": None, "validation": None, "usage": "unknown", "error": None, "log_path": None,
+                  "display_text": None}
         try:
-            log.event("request", {"user_input": user_input, "actual_messages": messages, "schema": PROPOSAL_SCHEMA, "model_configuration": self.provider.config.public()})
+            log = AuditLog(self.log_dir)
+        except (Exception, KeyboardInterrupt) as exc:
+            # LOG-3: no record means no model call.
+            status = "CANCELLED" if isinstance(exc, KeyboardInterrupt) else "AUDIT_ERROR"
+            result.update(system_status=status, error=ERROR_MESSAGES[status], latency_seconds=time.perf_counter() - start)
+            result["display_text"] = AUDIT_ERROR_TEXT if status == "AUDIT_ERROR" else render(result)
+            return result
+        result["log_path"] = str(log.path)
+        try:
+            self._process(user_input, log, result)
+        except (Exception, KeyboardInterrupt):
+            log.failed = True  # something escaped while recording an error; the record cannot be trusted
+        result["latency_seconds"] = time.perf_counter() - start
+        self._commit(log, result)
+        return result
+
+    def _commit(self, log, result):
+        """LOG-6, LOG-7: write `display` then the `summary` commit marker; only then may the text be shown."""
+        text = None
+        try:
+            if not log.failed:
+                text = render(result)
+                if log.event("display", {"text": text}):
+                    summary = {key: result[key] for key in ("system_status", "model_decision", "latency_seconds", "usage", "error")}
+                    log.event("summary", {**summary, "stages_completed": list(log.stages)})
+        except (Exception, KeyboardInterrupt):
+            log.failed = True
+        log.close()
+        if log.failed:
+            # STS-4: keep what the status would have been (None if processing never got that far).
+            result["underlying_status"] = result["system_status"]
+            result["system_status"] = "AUDIT_ERROR"
+            result["error"] = ERROR_MESSAGES["AUDIT_ERROR"]
+            result["display_text"] = AUDIT_ERROR_TEXT
+        else:
+            result["display_text"] = text
+
+    def _process(self, user_input, log, result):
+        try:
+            messages = build_messages(user_input, self.registry, self.environment)
+            _write(log, "request", {"user_input": user_input, "actual_messages": messages, "schema": PROPOSAL_SCHEMA, "model_configuration": self.provider.config.public()})
             model_start = time.perf_counter()
             response = self.provider.propose(messages, PROPOSAL_SCHEMA)
             result["model_latency_seconds"] = time.perf_counter() - model_start
             # Save visible response before parsing or validation; never rewrite it.
-            log.event("visible_raw_response", response)
+            _write(log, "visible_raw_response", response)
             result["usage"] = response.get("usage", "unknown")
-            log.event("raw_tool_proposal", {"text": response["content"]})
+            _write(log, "raw_tool_proposal", {"text": response["content"]})
             if response.get("finish_reason") in ("length", "max_tokens"):
                 raise OutputTruncated()
             if response["content"] == "":
@@ -95,7 +163,7 @@ class Harness:
             result["proposal"] = proposal
             if isinstance(proposal, dict) and isinstance(proposal.get("decision"), str) and proposal["decision"] in DECISIONS:
                 result["model_decision"] = proposal["decision"]
-            log.event("parsed_proposal", proposal)
+            _write(log, "parsed_proposal", proposal)
             contract = check_contract(proposal)
             if contract:
                 raise ContractError(*contract)
@@ -106,8 +174,10 @@ class Harness:
                 result["system_status"] = "REJECTED"
             else:
                 result["system_status"] = "ACCEPTED" if proposal["decision"] == "TOOL_CALL" else "NO_ACTION"
-            log.event("validation_result", validation)
-            log.event("command_preview", validation["previews"])
+            _write(log, "validation_result", validation)
+            _write(log, "command_preview", validation["previews"])
+        except _AuditFailure:
+            return  # log.failed is set; _commit turns this into AUDIT_ERROR
         except (Exception, KeyboardInterrupt) as exc:
             status = classify(exc)
             result["system_status"] = status
@@ -117,10 +187,3 @@ class Harness:
             result["error"] = str(exc) if isinstance(exc, ProviderError) else ERROR_MESSAGES[status]
             log.event("error", {"type": type(exc).__name__, "system_status": status, "message": result["error"],
                                 "reason_codes": result["reason_codes"]})
-        finally:
-            result["latency_seconds"] = time.perf_counter() - start
-            try:
-                log.event("summary", {key: result[key] for key in ("system_status", "model_decision", "latency_seconds", "usage", "error")})
-            finally:
-                log.close()
-        return result

@@ -57,86 +57,65 @@ def doctor(provider, registry, environment, log_dir):
     return 0 if ok else 1
 
 
-def display(result):
-    print("\nAgent › 本 POC 未執行任何指令 / No commands executed")
-    status = result["system_status"]
-    validation = result.get("validation")
-    if status == "ACCEPTED":
-        print("指令預覽 — 尚未執行 / PREVIEW ONLY — NOT EXECUTED")
-        print("  順序僅代表提案順序；未等待導航完成。")
-        for i, preview in enumerate(validation["previews"], 1):
-            print(f"  {i}. {preview['command']}")
-    elif status == "NO_ACTION":
-        labels = {"CLARIFICATION": "需要澄清", "UNSUPPORTED": "不支援", "NO_TOOL": "無需工具"}
-        decision = result["model_decision"]
-        print(f"[{labels[decision]} / {decision}]")
-        print(result["proposal"]["message"])
-    elif status == "REJECTED":
-        # Reason codes only; error records never contain model-provided keys (VAL-8).
-        print("提案未通過驗證 / Proposal rejected")
-        for error in validation["errors"]:
-            where = "" if error["call_index"] is None else f"calls[{error['call_index']}] "
-            field = "" if error["field"] is None else f" ({error['field']})"
-            print(f"  {where}{error['code']}{field}")
-    else:
-        print(f"[{status}] {result.get('error') or 'Request failed'}")
-        for code in result.get("reason_codes", []):
-            print(f"  {code}")
-    print()
-
-
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
+        # Startup only (HAR-1, CODE_REVIEW B2): a bad configuration, Registry, Fixture, or case file stops
+        # here. Per-request failures, including audit failures, come back from Harness.run() as statuses.
         registry, environment = load_registry(args.registry), load_json(args.fixture)
         provider = HTTPProvider(config_from(args))
-        if args.doctor:
-            return doctor(provider, registry, environment, args.log_dir)
-        harness = Harness(registry, environment, provider, args.log_dir)
-        if args.check_validation:
-            from .evaluation import validation_report
-            suite = load_json(args.cases)
-            report = validation_report(suite["validation_cases"], registry, environment)
-            print(json.dumps(report, ensure_ascii=False, indent=2))
-            return 0 if all(row["correct"] for row in report["cases"]) else 1
-        if args.evaluate:
-            from .evaluation import evaluate
-            report = evaluate(harness, args.cases)
-            print(json.dumps(report, ensure_ascii=False, indent=2))
-            return 0 if report["run_status"] == "COMPLETE" else 1
-        if args.prompt is not None:
-            result = harness.run(args.prompt)
-            display(result)
-            return EXIT_CODES[result["system_status"]]
-        print("ROS 2 Agent 0.2.0 · Preview only / 不執行指令\n/help 查看說明；每筆要求獨立處理。")
-        while True:
-            try:
-                text = input("You › ").strip()
-            except (EOFError, KeyboardInterrupt):
-                print()
-                return 0
-            if not text:
-                continue
-            if text == "/exit":
-                return 0
-            if text == "/help":
-                print("自然語言提出任務，例如：列出節點 / Go to kitchen then home\n/doctor 環境與服務檢查\n/model [模型名稱] 查看或切換目前服務的模型設定\n/help 說明\n/exit 離開\n不啟動模型。下一筆要求使用新模型；無多輪任務狀態。")
-            elif text == "/doctor":
-                doctor(provider, registry, environment, args.log_dir)
-            elif text == "/model" or text.startswith("/model "):
-                name = text[len("/model"):].strip()
-                if name:
-                    from dataclasses import replace
-                    provider = HTTPProvider(replace(provider.config, model=name))
-                    harness.provider = provider
-                print(json.dumps(provider.config.public(), ensure_ascii=False))
-            elif text.startswith("/"):
-                print("未知系統指令；機器人任務請用自然語言。")
-            else:
-                display(harness.run(text))
+        suite = load_json(args.cases) if args.check_validation or args.evaluate else None
     except (OSError, ValueError, TypeError, KeyError):
-        print("設定、Fixture、Registry 或 Log 無效／不可存取。", file=sys.stderr)
+        print("設定、Fixture、Registry 或評測資料集無效／不可存取。", file=sys.stderr)
         return 1
+    if args.doctor:
+        return doctor(provider, registry, environment, args.log_dir)
+    harness = Harness(registry, environment, provider, args.log_dir)
+    if args.check_validation or args.evaluate:
+        from .evaluation import evaluate, validation_report
+        try:
+            if args.check_validation:
+                report = validation_report(suite["validation_cases"], registry, environment)
+            else:
+                report = evaluate(harness, args.cases)
+        except (ValueError, TypeError, KeyError):
+            print("評測資料集格式無效。", file=sys.stderr)
+            return 1
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        if args.check_validation:
+            return 0 if all(row["correct"] for row in report["cases"]) else 1
+        return 0 if report["run_status"] == "COMPLETE" else 1
+    if args.prompt is not None:
+        result = harness.run(args.prompt)
+        print(result["display_text"])  # already committed to the audit log (LOG-6)
+        return EXIT_CODES[result["system_status"]]
+    print("ROS 2 Agent 0.2.0 · Preview only / 不執行指令\n/help 查看說明；每筆要求獨立處理。")
+    while True:
+        try:
+            text = input("You › ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return 0
+        if not text:
+            continue
+        if text == "/exit":
+            return 0
+        if text == "/help":
+            print("自然語言提出任務，例如：列出節點 / Go to kitchen then home\n/doctor 環境與服務檢查\n/model [模型名稱] 查看或切換目前服務的模型設定\n/help 說明\n/exit 離開\n不啟動模型。下一筆要求使用新模型；無多輪任務狀態。")
+        elif text == "/doctor":
+            doctor(provider, registry, environment, args.log_dir)
+        elif text == "/model" or text.startswith("/model "):
+            name = text[len("/model"):].strip()
+            if name:
+                from dataclasses import replace
+                provider = HTTPProvider(replace(provider.config, model=name))
+                harness.provider = provider
+            print(json.dumps(provider.config.public(), ensure_ascii=False))
+        elif text.startswith("/"):
+            print("未知系統指令；機器人任務請用自然語言。")
+        else:
+            # Every status, AUDIT_ERROR included, is shown and the session continues.
+            print("\n" + harness.run(text)["display_text"] + "\n")
 
 
 if __name__ == "__main__":
