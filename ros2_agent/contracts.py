@@ -15,6 +15,24 @@ PROPOSAL_SCHEMA = {
     },
     "required": ["decision", "calls", "message"], "additionalProperties": False,
 }
+DECISIONS = ("TOOL_CALL", "CLARIFICATION", "UNSUPPORTED", "NO_TOOL")
+MAX_CALLS = 32
+MAX_MESSAGE_LENGTH = 4000
+
+# STS-1: exactly one system_status per request, and the single-request exit code for each.
+EXIT_CODES = {
+    "ACCEPTED": 0, "NO_ACTION": 0, "REJECTED": 1, "CONTRACT_ERROR": 1, "TRUNCATED": 1,
+    "TIMEOUT": 2, "PROVIDER_ERROR": 2, "INTERNAL_ERROR": 3, "AUDIT_ERROR": 3, "CANCELLED": 130,
+}
+SYSTEM_STATUSES = tuple(EXIT_CODES)
+
+
+class ContractError(ValueError):
+    """L1 contract violation (VAL-1, VAL-2). The message is only the reason code, never model text."""
+    def __init__(self, code, *more_codes):
+        super().__init__(code)
+        self.code = code
+        self.codes = [code, *more_codes]
 
 
 def strict_json(text):
@@ -22,45 +40,109 @@ def strict_json(text):
         result = {}
         for key, value in items:
             if key in result:
-                raise ValueError(f"Duplicate JSON key: {key}")
+                raise ContractError("DUPLICATE_KEY")
             result[key] = value
         return result
-    def invalid(value):
-        raise ValueError(f"Invalid JSON constant: {value}")
-    return json.loads(text, object_pairs_hook=pairs, parse_constant=invalid)
+    def constant(_):
+        raise ContractError("NON_STANDARD_CONSTANT")
+    def finite(literal):
+        value = float(literal)
+        if not math.isfinite(value):  # e.g. 1e999 overflows to inf without hitting parse_constant
+            raise ContractError("NON_FINITE_NUMBER")
+        return value
+    try:
+        return json.loads(text, object_pairs_hook=pairs, parse_constant=constant, parse_float=finite)
+    except ContractError:
+        raise
+    except (ValueError, RecursionError):  # JSONDecodeError, integer digit limit, excessive nesting
+        raise ContractError("INVALID_JSON") from None
 
 
-def check_schema(value, schema, path="$"):
+def _call_shape_ok(call):
+    return (isinstance(call, dict) and set(call) == {"tool_id", "arguments"}
+            and isinstance(call["tool_id"], str) and bool(call["tool_id"]) and isinstance(call["arguments"], dict))
+
+
+def check_contract(proposal):
+    """L1 envelope checks (DEC-2..DEC-5), independent of the registry. Returns reason codes."""
+    if not isinstance(proposal, dict):
+        return ["NOT_AN_OBJECT"]
+    codes = []
+    fields = {"decision", "calls", "message"}
+    if fields - proposal.keys():
+        codes.append("MISSING_FIELD")
+    if proposal.keys() - fields:
+        codes.append("EXTRA_FIELD")
+    decision = proposal.get("decision")
+    valid_decision = isinstance(decision, str) and decision in DECISIONS
+    if "decision" in proposal and not valid_decision:
+        codes.append("INVALID_DECISION")
+    if "calls" in proposal:
+        calls = proposal["calls"]
+        if not isinstance(calls, list):
+            codes.append("INVALID_CALL_SHAPE")
+        else:
+            if decision == "TOOL_CALL" and not calls:
+                codes.append("CALLS_EMPTY")
+            if valid_decision and decision != "TOOL_CALL" and calls:
+                codes.append("CALLS_NOT_EMPTY")
+            if len(calls) > MAX_CALLS:
+                codes.append("TOO_MANY_CALLS")
+            if not all(_call_shape_ok(call) for call in calls):
+                codes.append("INVALID_CALL_SHAPE")
+    if "message" in proposal:
+        message = proposal["message"]
+        if not isinstance(message, str):
+            codes.append("INVALID_MESSAGE")
+        elif not message:
+            codes.append("EMPTY_MESSAGE")
+        elif len(message) > MAX_MESSAGE_LENGTH:
+            codes.append("MESSAGE_TOO_LONG")
+    return codes
+
+
+def _field(parent, name):
+    return name if parent is None else f"{parent}.{name}"
+
+
+def check_schema(value, schema, field=None):
+    """Closed JSON-schema subset for tool arguments. Returns (reason_code, field) pairs.
+
+    `field` is built only from names defined in the schema (VAL-8); a model-supplied
+    extra key is reported against its parent and never echoed.
+    """
     types = {"object": dict, "array": list, "string": str, "boolean": bool, "number": (int, float), "integer": int}
     kind = schema.get("type")
     if kind and (not isinstance(value, types[kind]) or (kind in ("number", "integer") and isinstance(value, bool))):
-        return [f"{path}: expected {kind}"]
+        return [("WRONG_TYPE", field)]
     errors = []
     if isinstance(value, float) and not math.isfinite(value):
-        errors.append(f"{path}: non-finite number")
+        errors.append(("WRONG_TYPE", field))
     if "enum" in schema and value not in schema["enum"]:
-        errors.append(f"{path}: value outside enum")
+        errors.append(("ENUM_VIOLATION", field))
     if isinstance(value, dict):
         properties = schema.get("properties", {})
         for key in schema.get("required", []):
             if key not in value:
-                errors.append(f"{path}.{key}: required")
+                errors.append(("MISSING_ARGUMENT", _field(field, key)))
         for key, item in value.items():
             if key in properties:
-                errors.extend(check_schema(item, properties[key], f"{path}.{key}"))
+                errors.extend(check_schema(item, properties[key], _field(field, key)))
             elif schema.get("additionalProperties") is False:
-                errors.append(f"{path}.{key}: unexpected property")
+                errors.append(("EXTRA_ARGUMENT", field))
     if isinstance(value, list):
         if len(value) > schema.get("maxItems", float("inf")):
-            errors.append(f"{path}: too many items")
+            errors.append(("TOO_LONG", field))
         for i, item in enumerate(value):
-            errors.extend(check_schema(item, schema.get("items", {}), f"{path}[{i}]"))
+            errors.extend(check_schema(item, schema.get("items", {}), f"{field or ''}[{i}]"))
     if isinstance(value, str):
-        if len(value) < schema.get("minLength", 0) or len(value) > schema.get("maxLength", float("inf")):
-            errors.append(f"{path}: invalid string length")
+        if len(value) < schema.get("minLength", 0):
+            errors.append(("TOO_SHORT", field))
+        if len(value) > schema.get("maxLength", float("inf")):
+            errors.append(("TOO_LONG", field))
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         if value < schema.get("minimum", -float("inf")) or value > schema.get("maximum", float("inf")):
-            errors.append(f"{path}: outside numeric bounds")
+            errors.append(("OUT_OF_RANGE", field))
     return errors
 
 

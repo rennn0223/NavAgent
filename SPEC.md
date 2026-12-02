@@ -263,13 +263,13 @@ User ─▶ CLI ─▶ Harness.run()
 ### 8.1 契約層（L1，與 Registry 無關）
 
 - **VAL-1** 解析 MUST 拒絕：非法 JSON、重複鍵、`NaN`／`Infinity` 字面值、溢位為非有限值的數字（例：`1e999`）、非物件頂層。
-- **VAL-2** 違反 DEC-1～5 時給出 reason code：`INVALID_JSON`、`DUPLICATE_KEY`、`NON_STANDARD_CONSTANT`、`NON_FINITE_NUMBER`、`NOT_AN_OBJECT`、`MISSING_FIELD`、`EXTRA_FIELD`、`INVALID_DECISION`、`CALLS_EMPTY`、`CALLS_NOT_EMPTY`、`TOO_MANY_CALLS`、`INVALID_CALL_SHAPE`、`EMPTY_CONTENT`、`EMPTY_MESSAGE`。
+- **VAL-2** 違反 DEC-1～5 時給出 reason code：`INVALID_JSON`、`DUPLICATE_KEY`、`NON_STANDARD_CONSTANT`、`NON_FINITE_NUMBER`、`NOT_AN_OBJECT`、`MISSING_FIELD`、`EXTRA_FIELD`、`INVALID_DECISION`、`CALLS_EMPTY`、`CALLS_NOT_EMPTY`、`TOO_MANY_CALLS`、`INVALID_CALL_SHAPE`（含 `calls` 不是陣列）、`EMPTY_CONTENT`、`EMPTY_MESSAGE`、`MESSAGE_TOO_LONG`（超過 4000 字元）、`INVALID_MESSAGE`（`message` 不是字串）。
 
 ### 8.2 驗證層（L3，對 Registry 與完整 Fixture）
 
-- **VAL-3** 每個 call 檢查並給出 reason code：`UNKNOWN_TOOL`、`MISSING_ARGUMENT`、`EXTRA_ARGUMENT`、`WRONG_TYPE`、`ENUM_VIOLATION`、`TOO_LONG`、`UNKNOWN_LOOKUP_KEY`（如 waypoint 不存在）、`PRECONDITION_FAILED:<state_key>`。
+- **VAL-3** 每個 call 檢查並給出 reason code：`UNKNOWN_TOOL`、`MISSING_ARGUMENT`、`EXTRA_ARGUMENT`、`WRONG_TYPE`、`ENUM_VIOLATION`、`TOO_LONG`、`TOO_SHORT`（短於 `minLength`）、`OUT_OF_RANGE`（超出 `minimum`／`maximum`）、`UNKNOWN_LOOKUP_KEY`（如 waypoint 不存在；此時不再嘗試映射）、`PRECONDITION_FAILED:<state_key>`、`MAPPING_FAILED`（Registry 或 Fixture 無法產生 argv）。
 - **VAL-4** 原子性：任一 call 失敗則整筆 `REJECTED`，不產生任何預覽。
-- **VAL-5** 驗證器 MUST 收集**所有** call 的所有錯誤（不在第一個錯誤停止），以 `(call_index, reason_code)` 列表記錄，供研究分析。
+- **VAL-5** 驗證器 MUST 收集**所有** call 的所有錯誤（不在第一個錯誤停止），以 `{call_index, code, field}` 列表記錄，供研究分析。外殼違規的 `call_index` 為 null；`field` 只填 schema 或 Registry 定義的欄位名稱，模型提供的多餘鍵不回顯（VAL-8）。
 - **VAL-6** 前置條件以同一個初始 Fixture 快照檢查每個 call，不模擬狀態轉移。
 - **VAL-7** 不做任何正規化或修補（大小寫、全形、空白、同義詞皆不處理）。
 - **VAL-8** 錯誤資料與錯誤訊息 MUST NOT 原樣包含模型提供的鍵或值；需要時以 OUT-1 過濾並截斷至 40 字元。
@@ -359,7 +359,7 @@ ROS 2 Agent ─ 僅預覽模式 ─ 合成環境 default ─ ollama:qwen3.6:35b 
 | `visible_raw_response` | content、finish_reason、usage（已實作）；HTTP status、服務端計時、模型識別（新增） |
 | `raw_tool_proposal` | 原始可見文字（已實作） |
 | `parsed_proposal` | 解析後的提案（已實作） |
-| `validation_result` | 錯誤列表與預覽（已實作）；改為 `(call_index, reason_code)`（新增） |
+| `validation_result` | 錯誤列表與預覽；錯誤為 `{call_index, code, field}`（已實作） |
 | `command_preview` | argv 與預覽字串（已實作） |
 | `display` | 使用者實際看到的完整文字（新增） |
 | `error` | 錯誤類型與安全摘要（已實作） |

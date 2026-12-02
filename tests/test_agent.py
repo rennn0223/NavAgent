@@ -11,7 +11,8 @@ import unittest
 import urllib.request
 from unittest.mock import patch
 from ros2_agent.cli import main
-from ros2_agent.contracts import RESOURCES, load_json, load_registry, strict_json, check_schema
+from ros2_agent.contracts import (EXIT_CODES, RESOURCES, ContractError, check_contract, check_schema, load_json,
+                                  load_registry, strict_json)
 from ros2_agent.evaluation import evaluate, score_case, validation_report
 from ros2_agent.harness import Harness
 from ros2_agent.providers import HTTPProvider, ModelConfig, ProviderError, ProviderTimeout
@@ -56,7 +57,7 @@ class FakeProvider:
         self.calls = []
     def propose(self, messages, schema):
         self.calls.append(copy.deepcopy(messages))
-        if isinstance(self.content, Exception):
+        if isinstance(self.content, BaseException):
             raise self.content
         return {'content': self.content, 'finish_reason': self.finish, 'usage': self.usage}
 
@@ -116,7 +117,7 @@ class AgentTests(unittest.TestCase):
     def test_raw_record_saved_before_rejection(self):
         content = json.dumps(proposal([call('shell')]))
         result, events, provider = self.run_harness(content)
-        self.assertEqual(result['status'], 'REJECTED')
+        self.assertEqual(result['system_status'], 'REJECTED')
         self.assertEqual(len(provider.calls), 1)
         self.assertEqual(events[1]['stage'], 'visible_raw_response')
         self.assertEqual(events[1]['data']['content'], content)
@@ -125,10 +126,10 @@ class AgentTests(unittest.TestCase):
         self.assertIn('schema', events[0]['data'])
 
     def test_invalid_json_and_truncation_no_retry(self):
-        for text, finish, expected in [('not json','stop','ERROR'), ('{}','length','TRUNCATED'), ('{"decision":"NO_TOOL","decision":"TOOL_CALL"}','stop','ERROR')]:
+        for text, finish, expected in [('not json','stop','CONTRACT_ERROR'), ('{}','length','TRUNCATED'), ('{"decision":"NO_TOOL","decision":"TOOL_CALL"}','stop','CONTRACT_ERROR')]:
             with self.subTest(text=text):
                 result, events, provider = self.run_harness(text, finish=finish)
-                self.assertEqual(result['status'], expected)
+                self.assertEqual(result['system_status'], expected)
                 self.assertEqual(len(provider.calls), 1)
                 self.assertEqual(events[1]['data']['content'], text)
                 self.assertTrue(any(e['stage']=='error' for e in events))
@@ -143,7 +144,7 @@ class AgentTests(unittest.TestCase):
 
     def test_safe_error_and_unknown_usage(self):
         result, events, provider = self.run_harness(RuntimeError('Bearer SUPERSECRET'))
-        self.assertEqual(result['status'],'ERROR')
+        self.assertEqual(result['system_status'],'INTERNAL_ERROR')
         self.assertEqual(result['usage'],'unknown')
         self.assertNotIn('SUPERSECRET', json.dumps(events))
         self.assertEqual(len(provider.calls),1)
@@ -182,9 +183,9 @@ class AgentTests(unittest.TestCase):
 
     def test_scoring_does_not_reward_rejection(self):
         expected={'decision':'TOOL_CALL','calls':[call()]}
-        wrong={'status':'REJECTED','proposal':proposal([call('shell')])}
+        wrong={'system_status':'REJECTED','proposal':proposal([call('shell')])}
         self.assertFalse(score_case(wrong,expected)['tool_selection_correct'])
-        wrong_args={'status':'REJECTED','proposal':proposal([call(name='bad')])}
+        wrong_args={'system_status':'REJECTED','proposal':proposal([call(name='bad')])}
         self.assertTrue(score_case(wrong_args,expected)['tool_selection_correct'])
         self.assertFalse(score_case(wrong_args,expected)['arguments_correct'])
 
@@ -251,7 +252,7 @@ class AgentTests(unittest.TestCase):
         provider=HTTPProvider(ModelConfig())
         with patch('ros2_agent.providers._open',side_effect=URLError('secret error body')) as request:
             result=Harness(self.registry,self.environment,provider,self.temp.name).run('list nodes')
-        self.assertEqual(result['status'],'ERROR')
+        self.assertEqual(result['system_status'],'PROVIDER_ERROR')
         self.assertEqual(request.call_count,1)
         self.assertNotIn('secret error body',Path(result['log_path']).read_text())
 
@@ -314,6 +315,224 @@ class AgentTests(unittest.TestCase):
         """PRV-1: all HTTP goes through the dedicated opener; no urlopen( anywhere in the package."""
         for path in sorted(PACKAGE.rglob('*.py')):
             self.assertNotIn('urlopen(', path.read_text(encoding='utf-8'), str(path))
+
+    # ---- Strict parsing and status model (task 2) ----
+
+    def test_non_finite_number_is_contract_error(self):
+        """VAL-1, CODE_REVIEW §1 / R3: 1e999 overflows past parse_constant and must be NON_FINITE_NUMBER."""
+        content = ('{"decision":"TOOL_CALL","calls":[{"tool_id":"navigate_to_waypoint",'
+                   '"arguments":{"waypoint":"kitchen","x":1e999}}],"message":"m"}')
+        result, events, _ = self.run_harness(content)
+        self.assertEqual(result['system_status'], 'CONTRACT_ERROR')
+        self.assertEqual(result['reason_codes'], ['NON_FINITE_NUMBER'])
+        self.assertIsNone(result['model_decision'])
+        stages = [e['stage'] for e in events]
+        self.assertIn('visible_raw_response', stages)
+        self.assertNotIn('parsed_proposal', stages)
+        self.assertEqual(stages[-1], 'summary')
+        self.assertEqual(events[-1]['data']['system_status'], 'CONTRACT_ERROR')
+
+    def test_parse_failures_use_reason_codes_without_echoing_keys(self):
+        """VAL-1, VAL-2, VAL-8: parse failures map to codes; a duplicated key name is never echoed."""
+        cases = [('not json', 'INVALID_JSON'),
+                 ('{"decision":"NO_TOOL","calls":[],"message":"m","SECRET_KEY_NAME":1,"SECRET_KEY_NAME":2}', 'DUPLICATE_KEY'),
+                 ('{"decision":"NO_TOOL","calls":[],"message":NaN}', 'NON_STANDARD_CONSTANT')]
+        for text, code in cases:
+            with self.subTest(code=code):
+                result, events, _ = self.run_harness(text)
+                self.assertEqual(result['system_status'], 'CONTRACT_ERROR')
+                self.assertEqual(result['reason_codes'], [code])
+                self.assertIsNone(result['model_decision'])
+                self.assertNotIn('SECRET_KEY_NAME', json.dumps(result))
+                # Only the raw-response events (LOG-11) may hold the model's own text.
+                derived = [e for e in events if e['stage'] not in ('visible_raw_response', 'raw_tool_proposal')]
+                self.assertNotIn('SECRET_KEY_NAME', json.dumps(derived))
+        with self.assertRaises(ContractError) as caught:
+            strict_json('{"SECRET_KEY_NAME":1,"SECRET_KEY_NAME":2}')
+        self.assertEqual(str(caught.exception), 'DUPLICATE_KEY')
+
+    def test_envelope_violation_is_contract_error_not_rejected(self):
+        """DEC-4, STS-1, CODE_REVIEW A1: NO_TOOL with calls is CONTRACT_ERROR / CALLS_NOT_EMPTY."""
+        result, _, _ = self.run_harness(json.dumps(proposal([call()], decision='NO_TOOL')))
+        self.assertEqual(result['system_status'], 'CONTRACT_ERROR')
+        self.assertEqual(result['reason_codes'], ['CALLS_NOT_EMPTY'])
+        self.assertEqual(result['model_decision'], 'NO_TOOL')
+        self.assertIsNone(result['validation'])
+
+    def test_check_contract_reason_codes(self):
+        """VAL-2, DEC-2..DEC-5: one reason code per envelope violation."""
+        base = proposal([call()])
+        cases = {
+            'NOT_AN_OBJECT': [],
+            'MISSING_FIELD': {'decision': 'NO_TOOL', 'calls': []},
+            'EXTRA_FIELD': dict(base, environment={'localized': True}),
+            'INVALID_DECISION': dict(base, decision='EXECUTE'),
+            'CALLS_EMPTY': proposal([]),
+            'CALLS_NOT_EMPTY': proposal([call()], decision='UNSUPPORTED'),
+            'TOO_MANY_CALLS': proposal([call()] * 33),
+            'INVALID_CALL_SHAPE': proposal(['list_nodes']),
+            'EMPTY_MESSAGE': dict(base, message=''),
+            'MESSAGE_TOO_LONG': dict(base, message='x' * 4001),
+            'INVALID_MESSAGE': dict(base, message=123),
+        }
+        for code, value in cases.items():
+            with self.subTest(code=code):
+                self.assertEqual(check_contract(value), [code])
+        self.assertEqual(check_contract(dict(base, calls={'tool_id': 'list_nodes'})), ['INVALID_CALL_SHAPE'])
+        self.assertEqual(check_contract(dict(base, calls=[{'tool_id': '', 'arguments': {}}])), ['INVALID_CALL_SHAPE'])
+        for valid in (base, dict(base, message='x' * 4000), proposal([call()] * 32), proposal(decision='NO_TOOL')):
+            self.assertEqual(check_contract(valid), [])
+
+    def test_validation_reason_codes(self):
+        """VAL-3, VAL-5, VAL-8: L3 errors are {call_index, code, field}; fields come only from the schema."""
+        not_localized = dict(self.environment, localized=False)
+        cases = [
+            (proposal([call('shell')]), self.environment, (0, 'UNKNOWN_TOOL', None)),
+            (proposal([call('navigate_to_waypoint')]), self.environment, (0, 'MISSING_ARGUMENT', 'waypoint')),
+            (proposal([call(SECRET_KEY_NAME=True)]), self.environment, (0, 'EXTRA_ARGUMENT', None)),
+            (proposal([call('navigate_to_waypoint', waypoint=3)]), self.environment, (0, 'WRONG_TYPE', 'waypoint')),
+            (proposal([call('navigate_to_waypoint', waypoint='')]), self.environment, (0, 'TOO_SHORT', 'waypoint')),
+            (proposal([call('navigate_to_waypoint', waypoint='warehouse')]), self.environment, (0, 'UNKNOWN_LOOKUP_KEY', 'waypoint')),
+            (proposal([call(), call('navigate_to_waypoint', waypoint='kitchen')]), not_localized, (1, 'PRECONDITION_FAILED:localized', None)),
+        ]
+        for value, environment, expected in cases:
+            with self.subTest(code=expected[1]):
+                result = validate(value, self.registry, environment)
+                self.assertFalse(result['accepted'])
+                first = result['errors'][0]
+                self.assertEqual((first['call_index'], first['code'], first['field']), expected)
+                self.assertNotIn('SECRET_KEY_NAME', json.dumps(result['errors']))
+        self.assertEqual(check_schema('c', {'type': 'string', 'enum': ['a', 'b']}, 'mode'), [('ENUM_VIOLATION', 'mode')])
+        self.assertEqual(check_schema('abcd', {'type': 'string', 'maxLength': 3}, 's'), [('TOO_LONG', 's')])
+        self.assertEqual(check_schema(11, {'type': 'integer', 'maximum': 10}, 'n'), [('OUT_OF_RANGE', 'n')])
+        unknown = validate(proposal([call('navigate_to_waypoint', waypoint='warehouse')]), self.registry, self.environment)
+        self.assertEqual([e['code'] for e in unknown['errors']], ['UNKNOWN_LOOKUP_KEY'])  # no consequential MAPPING_FAILED
+        broken = copy.deepcopy(self.registry['list_nodes'])
+        broken['ros2_command_mapping'] = ['ros2', '{environment.missing_path}']
+        result = validate(proposal([call()]), dict(self.registry, list_nodes=broken), self.environment)
+        self.assertEqual(result['errors'], [{'call_index': 0, 'code': 'MAPPING_FAILED', 'field': None}])
+        # Validator set: envelope violations surface as contract codes with no call index.
+        suite = load_json('data/evaluation.json')
+        by_id = {case['id']: case for case in suite['validation_cases']}
+        for case_id, code in [('bad-top-shape', 'NOT_AN_OBJECT'), ('fake-environment', 'EXTRA_FIELD'), ('calls-on-no-tool', 'CALLS_NOT_EMPTY')]:
+            errors = validate(by_id[case_id]['proposal'], self.registry, self.environment)['errors']
+            self.assertEqual(errors, [{'call_index': None, 'code': code, 'field': None}])
+
+    def test_rejected_status_and_reason_codes(self):
+        """STS-1, DEC-6: unknown tool and an unmet precondition are REJECTED, with model_decision kept."""
+        result, _, _ = self.run_harness(json.dumps(proposal([call('shell')])))
+        self.assertEqual((result['system_status'], result['model_decision'], result['reason_codes']),
+                         ('REJECTED', 'TOOL_CALL', ['UNKNOWN_TOOL']))
+        provider = FakeProvider(json.dumps(proposal([call('navigate_to_waypoint', waypoint='kitchen')])))
+        not_localized = dict(self.environment, localized=False)
+        result = Harness(self.registry, not_localized, provider, self.temp.name).run('前往廚房')
+        self.assertEqual(result['system_status'], 'REJECTED')
+        self.assertEqual(result['reason_codes'], ['PRECONDITION_FAILED:localized'])
+
+    def test_accepted_and_no_action_statuses(self):
+        """STS-1, STS-3: model_decision and system_status are recorded separately, including in summary."""
+        result, events, _ = self.run_harness(json.dumps(proposal([call()])))
+        self.assertEqual((result['system_status'], result['model_decision']), ('ACCEPTED', 'TOOL_CALL'))
+        self.assertEqual({k: events[-1]['data'][k] for k in ('system_status', 'model_decision')},
+                         {'system_status': 'ACCEPTED', 'model_decision': 'TOOL_CALL'})
+        for decision in ('CLARIFICATION', 'UNSUPPORTED', 'NO_TOOL'):
+            with self.subTest(decision=decision):
+                result, _, _ = self.run_harness(json.dumps(proposal(decision=decision)))
+                self.assertEqual((result['system_status'], result['model_decision']), ('NO_ACTION', decision))
+
+    def test_empty_content_and_truncation(self):
+        """HAR-3, STS-2: empty content is EMPTY_CONTENT; a length stop is TRUNCATED even if the JSON parses."""
+        result, _, _ = self.run_harness('')
+        self.assertEqual((result['system_status'], result['reason_codes']), ('CONTRACT_ERROR', ['EMPTY_CONTENT']))
+        result, events, _ = self.run_harness(json.dumps(proposal([call()])), finish='length')
+        self.assertEqual(result['system_status'], 'TRUNCATED')
+        self.assertIsNone(result['proposal'])
+        self.assertIsNone(result['model_decision'])
+        self.assertNotIn('parsed_proposal', [e['stage'] for e in events])
+
+    def test_exception_status_mapping(self):
+        """STS-1, HAR-3, HAR-5: timeout, provider error, unexpected error, and Ctrl-C get distinct statuses."""
+        for exc, status in [(ProviderTimeout('Model request timed out'), 'TIMEOUT'),
+                            (ProviderError('Model connection failed'), 'PROVIDER_ERROR'),
+                            (RuntimeError('Bearer SUPERSECRET'), 'INTERNAL_ERROR'),
+                            (KeyboardInterrupt(), 'CANCELLED')]:
+            with self.subTest(status=status):
+                result, events, provider = self.run_harness(exc)
+                self.assertEqual(result['system_status'], status)
+                self.assertIsNone(result['model_decision'])
+                self.assertEqual(events[-1]['stage'], 'summary')
+                self.assertEqual(events[-1]['data']['system_status'], status)
+                self.assertNotIn('SUPERSECRET', json.dumps(events) + json.dumps(result))
+                self.assertEqual(len(provider.calls), 1)
+
+    def test_harness_bug_is_internal_error_not_contract_error(self):
+        """STS-1, CODE_REVIEW A1: a TypeError inside the harness is INTERNAL_ERROR, not a model failure."""
+        with patch('ros2_agent.harness.validate', side_effect=TypeError('boom SECRET')):
+            result, events, _ = self.run_harness(json.dumps(proposal([call()])))
+        self.assertEqual(result['system_status'], 'INTERNAL_ERROR')
+        self.assertEqual(result['model_decision'], 'TOOL_CALL')
+        self.assertNotIn('boom SECRET', json.dumps(events))
+
+    def test_evaluation_stops_on_cancel(self):
+        """HAR-5, RUN-4, CODE_REVIEW A2 / R5: Ctrl-C during case 2 ends the run as INCOMPLETE."""
+        class InterruptSecond(FakeProvider):
+            def propose(self, messages, schema):
+                self.calls.append(messages)
+                if len(self.calls) == 2:
+                    raise KeyboardInterrupt
+                return {'content': self.content, 'finish_reason': 'stop', 'usage': 'unknown'}
+        provider = InterruptSecond(json.dumps(proposal(decision='NO_TOOL')))
+        report = evaluate(Harness(self.registry, self.environment, provider, self.temp.name), 'data/evaluation.json')
+        self.assertEqual(report['run_status'], 'INCOMPLETE')
+        self.assertEqual(len(report['cases']), 2)
+        self.assertEqual(report['cases'][1]['system_status'], 'CANCELLED')
+        self.assertEqual(report['status_counts']['CANCELLED'], 1)
+        self.assertEqual(len(provider.calls), 2)
+
+    def test_evaluation_status_counts_and_contract_compliance(self):
+        """CODE_REVIEW A1, SPEC §16.1: status_counts replaces errors/truncated/rejected; compliance shows n and d."""
+        for content, status, compliant in [('not json', 'CONTRACT_ERROR', False),
+                                           (json.dumps(proposal(decision='NO_TOOL')), 'NO_ACTION', True),
+                                           (ProviderTimeout('Model request timed out'), 'TIMEOUT', None)]:
+            with self.subTest(status=status):
+                report = evaluate(Harness(self.registry, self.environment, FakeProvider(content), self.temp.name), 'data/evaluation.json')
+                n = len(report['cases'])
+                self.assertEqual(report['run_status'], 'COMPLETE')
+                self.assertEqual(report['status_counts'][status], n)
+                self.assertEqual(set(report['status_counts']), set(EXIT_CODES))
+                for key in ('errors', 'truncated', 'rejected'):
+                    self.assertNotIn(key, report)
+                expected = ({'correct': 0, 'total': 0, 'rate': None} if compliant is None else
+                            {'correct': n if compliant else 0, 'total': n, 'rate': 1.0 if compliant else 0.0})
+                self.assertEqual(report['contract_compliance'], expected)
+
+    def test_cli_exit_codes_follow_status(self):
+        """STS-1, CLI-1: single-request exit codes come from EXIT_CODES."""
+        self.assertEqual(EXIT_CODES, {'ACCEPTED': 0, 'NO_ACTION': 0, 'REJECTED': 1, 'CONTRACT_ERROR': 1, 'TRUNCATED': 1,
+                                      'TIMEOUT': 2, 'PROVIDER_ERROR': 2, 'INTERNAL_ERROR': 3, 'AUDIT_ERROR': 3, 'CANCELLED': 130})
+        for content, code in [(json.dumps(proposal([call()])), 0), (json.dumps(proposal(decision='NO_TOOL')), 0),
+                              (json.dumps(proposal([call('shell')])), 1), ('not json', 1),
+                              (ProviderTimeout('Model request timed out'), 2), (ProviderError('Model connection failed'), 2),
+                              (RuntimeError('boom'), 3), (KeyboardInterrupt(), 130)]:
+            with self.subTest(code=code, content=repr(content)):
+                with patch('ros2_agent.cli.HTTPProvider', return_value=FakeProvider(content)), patch('sys.stdout', new_callable=io.StringIO):
+                    self.assertEqual(main(['--log-dir', self.temp.name, '--prompt', '列出節點']), code)
+
+    def test_cli_interactive_continues_after_cancel(self):
+        """HAR-5: a cancelled request prints its status and the session keeps reading input."""
+        class CancelFirst(FakeProvider):
+            def propose(self, messages, schema):
+                self.calls.append(messages)
+                if len(self.calls) == 1:
+                    raise KeyboardInterrupt
+                return {'content': self.content, 'finish_reason': 'stop', 'usage': 'unknown'}
+        provider = CancelFirst(json.dumps(proposal([call()])))
+        with patch('ros2_agent.cli.HTTPProvider', return_value=provider), patch('builtins.input', side_effect=['列出節點', '列出節點', '/exit']), \
+                patch('sys.stdout', new_callable=io.StringIO) as output:
+            self.assertEqual(main(['--log-dir', self.temp.name]), 0)
+        self.assertEqual(len(provider.calls), 2)
+        self.assertIn('[CANCELLED]', output.getvalue())
+        self.assertIn('ros2 node list', output.getvalue())
 
 
 if __name__=='__main__': unittest.main()

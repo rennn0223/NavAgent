@@ -2,7 +2,7 @@
 import json
 import re
 import shlex
-from .contracts import check_schema, PROPOSAL_SCHEMA
+from .contracts import check_contract, check_schema
 
 
 def lookup(root, path, arguments=None):
@@ -27,24 +27,27 @@ def render(value, environment, arguments):
     return value
 
 
+def _error(code, call_index=None, field=None):
+    # VAL-5, VAL-8: structured errors; `field` only ever holds schema/registry-defined names.
+    return {"call_index": call_index, "code": code, "field": field}
+
+
 def validate(proposal, registry, environment):
-    errors = check_schema(proposal, PROPOSAL_SCHEMA)
-    if errors:
-        return {"accepted": False, "errors": errors, "previews": []}
-    calls = proposal["calls"]
-    if (proposal["decision"] == "TOOL_CALL") != bool(calls):
-        errors.append("TOOL_CALL requires calls; all other decisions require an empty calls array")
-    previews = []
-    for i, call in enumerate(calls):
+    contract = check_contract(proposal)
+    if contract:
+        return {"accepted": False, "errors": [_error(code) for code in contract], "previews": []}
+    errors, previews = [], []
+    for i, call in enumerate(proposal["calls"]):
         tool = registry.get(call["tool_id"])
         if tool is None:
-            errors.append(f"calls[{i}]: unknown tool")
+            errors.append(_error("UNKNOWN_TOOL", i))
             continue
         arguments = call["arguments"]
-        issues = check_schema(arguments, tool["input_schema"], f"calls[{i}].arguments")
+        issues = check_schema(arguments, tool["input_schema"])
         if issues:
-            errors.extend(issues)
+            errors.extend(_error(code, i, field) for code, field in issues)
             continue
+        lookup_failed = False
         for condition in tool["preconditions"]:
             try:
                 actual = lookup(environment, condition["path"])
@@ -57,7 +60,13 @@ def validate(proposal, registry, environment):
             except (KeyError, TypeError):
                 passed = False
             if not passed:
-                errors.append(f"calls[{i}]: precondition failed: {condition['path']}")
+                if "equals" in condition:
+                    errors.append(_error(f"PRECONDITION_FAILED:{condition['path']}", i))
+                else:
+                    errors.append(_error("UNKNOWN_LOOKUP_KEY", i, condition["contains_argument"]))
+                    lookup_failed = True
+        if lookup_failed:
+            continue  # the mapping would fail only as a consequence; MAPPING_FAILED is kept for registry/fixture faults
         try:
             argv = render(tool["ros2_command_mapping"], environment, arguments)
             tokens = [json.dumps(v, ensure_ascii=False, separators=(",", ":")) if isinstance(v, (dict, list)) else str(v) for v in argv]
@@ -65,5 +74,5 @@ def validate(proposal, registry, environment):
                 raise ValueError("Invalid command token")
             previews.append({"tool_id": call["tool_id"], "arguments": arguments, "argv": tokens, "command": shlex.join(tokens), "executed": False})
         except (KeyError, TypeError, ValueError):
-            errors.append(f"calls[{i}]: command mapping could not be rendered")
+            errors.append(_error("MAPPING_FAILED", i))
     return {"accepted": not errors, "errors": errors, "previews": [] if errors else previews}

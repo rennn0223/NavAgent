@@ -2,7 +2,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from .contracts import RESOURCES, load_json, load_registry
+from .contracts import EXIT_CODES, RESOURCES, load_json, load_registry
 from .harness import Harness
 from .providers import HTTPProvider, ModelConfig
 
@@ -59,22 +59,29 @@ def doctor(provider, registry, environment, log_dir):
 
 def display(result):
     print("\nAgent › 本 POC 未執行任何指令 / No commands executed")
+    status = result["system_status"]
     validation = result.get("validation")
-    if result["status"] == "REJECTED":
-        print("提案未通過驗證 / Proposal rejected")
-        for error in validation["errors"]:
-            print("  " + error)
-    elif result["status"] in ("ERROR", "TRUNCATED"):
-        print(result.get("error") or "Request failed")
-    elif result["status"] == "TOOL_CALL":
+    if status == "ACCEPTED":
         print("指令預覽 — 尚未執行 / PREVIEW ONLY — NOT EXECUTED")
         print("  順序僅代表提案順序；未等待導航完成。")
         for i, preview in enumerate(validation["previews"], 1):
             print(f"  {i}. {preview['command']}")
-    else:
+    elif status == "NO_ACTION":
         labels = {"CLARIFICATION": "需要澄清", "UNSUPPORTED": "不支援", "NO_TOOL": "無需工具"}
-        print(f"[{labels[result['status']]} / {result['status']}]")
+        decision = result["model_decision"]
+        print(f"[{labels[decision]} / {decision}]")
         print(result["proposal"]["message"])
+    elif status == "REJECTED":
+        # Reason codes only; error records never contain model-provided keys (VAL-8).
+        print("提案未通過驗證 / Proposal rejected")
+        for error in validation["errors"]:
+            where = "" if error["call_index"] is None else f"calls[{error['call_index']}] "
+            field = "" if error["field"] is None else f" ({error['field']})"
+            print(f"  {where}{error['code']}{field}")
+    else:
+        print(f"[{status}] {result.get('error') or 'Request failed'}")
+        for code in result.get("reason_codes", []):
+            print(f"  {code}")
     print()
 
 
@@ -96,11 +103,11 @@ def main(argv=None):
             from .evaluation import evaluate
             report = evaluate(harness, args.cases)
             print(json.dumps(report, ensure_ascii=False, indent=2))
-            return 1 if report["errors"] or report["truncated"] else 0
+            return 0 if report["run_status"] == "COMPLETE" else 1
         if args.prompt is not None:
             result = harness.run(args.prompt)
             display(result)
-            return 1 if result["status"] in ("ERROR", "TRUNCATED", "REJECTED") else 0
+            return EXIT_CODES[result["system_status"]]
         print("ROS 2 Agent 0.2.0 · Preview only / 不執行指令\n/help 查看說明；每筆要求獨立處理。")
         while True:
             try:

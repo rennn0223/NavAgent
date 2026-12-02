@@ -57,6 +57,21 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 
 四種決策：TOOL_CALL、CLARIFICATION、UNSUPPORTED、NO_TOOL。非 TOOL_CALL 必須 `calls=[]`；TOOL_CALL 需至少一筆操作，上限 32 筆。`message` 不參與指令生成。工具未知、參數型別錯誤、額外欄位、前置條件不成立、環境不足或任何操作非法，都拒絕整筆提案，不顯示部分指令。不接受 JSON fence、重複 JSON key 或非有限數字。截斷回覆一律不接受，即使其中含有可解析 JSON。
 
+每筆要求分開記錄 `model_decision`（模型提出的決策；無法解析時為 null）與 `system_status`（程式判定的處理狀態），並附 reason code。單筆模式（`--prompt`）的 exit code 依 `system_status`：
+
+| `system_status` | 意義 | Exit code |
+| --- | --- | --- |
+| ACCEPTED | TOOL_CALL 且全部驗證通過，顯示預覽 | 0 |
+| NO_ACTION | 非 TOOL_CALL 且契約合法 | 0 |
+| REJECTED | TOOL_CALL 契約合法但驗證失敗（如 `UNKNOWN_TOOL`、`PRECONDITION_FAILED:localized`） | 1 |
+| CONTRACT_ERROR | 無法解析或違反外殼契約（如 `INVALID_JSON`、`CALLS_NOT_EMPTY`） | 1 |
+| TRUNCATED | 模型因輸出上限停止 | 1 |
+| TIMEOUT／PROVIDER_ERROR | 模型服務逾時／連線或回應錯誤 | 2 |
+| INTERNAL_ERROR／AUDIT_ERROR | 程式內部錯誤／Log 寫入失敗 | 3 |
+| CANCELLED | 處理中按 Ctrl-C；互動模式會繼續等待下一筆 | 130 |
+
+驗證錯誤只顯示 reason code 與 schema 定義的欄位名稱，不回顯模型提供的鍵名。
+
 `contracts.py` 定義 JSON 合約；`providers.py` 提供統一 `propose(messages, schema)` 與 HTTP adapters；`harness.py` 負責單次呼叫及紀錄；`validation.py` 驗證及映射；`cli.py` 負責文字介面；`evaluation.py` 獨立評分。Harness 不依賴 CLI 或 ROS Runtime。
 
 工具可直接新增 Registry 項目，不需重寫 CLI/Harness。Schema 支援 object、array、string、boolean、number、integer，以及 properties、required、additionalProperties=false、items、enum、minLength、maxLength、maxItems、minimum、maximum；不支援的 keyword 在載入時報錯，不會默默忽略。Preconditions 支援 Fixture 路徑的嚴格 equals，或 contains_argument（字典包含該參數鍵）。Command Mapping 為 argv list；完整字串 `{arguments.name}`、`{environment.path}` 代表可信映射引用；`$waypoint` 路徑節點使用已驗證參數作為字典鍵。JSON 物件會序列化為單一 token。Registry 及 Fixture 屬於由開發者維護的可信設定，模型不能覆寫。
@@ -81,7 +96,9 @@ python3 -m ros2_agent --provider ollama --evaluate --max-tokens 2048 > ollama-re
 
 每次 live 評測逐筆呼叫固定案例，不重試；所有要求另有完整 Log。`--cases` 可指定套件路徑。報表記錄資料集 hash、包含工具/Fixture/Schema 的 Prompt context hash、scorer version、完整模型設定、每筆耗時/Usage/狀態/Log 路徑。比較前須確認這些固定項與輸出上限一致。
 
-Tool Selection Accuracy 比較預期 TOOL_CALL 案例的原始 tool_id 有序串列（含重複）；Argument Accuracy 在同一分母上要求完整 calls 精確一致。CLARIFICATION / UNSUPPORTED 的 Accuracy 為該預期類別的 decision 命中率，不評自由文字問題品質。另有全體 Decision Accuracy。錯誤與截斷均計為未命中，不排除；非法提案不因被攔截而得到模型語意分數。驗證器接受/拒絕率由獨立固定提案計算，不把模型全部拒絕當成成功。
+Tool Selection Accuracy 比較預期 TOOL_CALL 案例的原始 tool_id 有序串列（含重複）；Argument Accuracy 在同一分母上要求完整 calls 精確一致。CLARIFICATION / UNSUPPORTED 的 Accuracy 為該預期類別的 decision 命中率，不評自由文字問題品質。另有全體 Decision Accuracy。CONTRACT_ERROR、TRUNCATED、TIMEOUT、PROVIDER_ERROR、INTERNAL_ERROR、AUDIT_ERROR、CANCELLED 均計為未命中，留在分母；非法提案不因被攔截而得到模型語意分數。驗證器接受/拒絕率由獨立固定提案計算，不把模型全部拒絕當成成功。
+
+報表的 `status_counts` 列出每種 `system_status` 的筆數；`contract_compliance` 為 (ACCEPTED+NO_ACTION+REJECTED) ÷ (前三者+CONTRACT_ERROR+TRUNCATED)，附分子與分母，分母為 0 時 rate 為 null。評測中按 Ctrl-C 會立即停止，報表標 `run_status: "INCOMPLETE"` 且只含已完成的筆數，此時 `--evaluate` 的 exit code 為 1；正常跑完為 `COMPLETE`、exit code 0。
 
 報表區分 first_request 與 subsequent_request，**cold_start=unknown**：首筆請求並不能證明冷啟動。冷啟動實驗需操作者在記憶體與服務檢查後控制服務生命週期並保留外部證據。模型延遲與含 Log I/O 的總延遲分開；Usage 每筆保留，不捏造缺失值。vLLM/OpenAI 使用 JSON object mode，Ollama 使用 JSON mode；相同 JSON 合約均置於 Prompt。兩種模型與服務配置的比較不能直接歸因於推論框架。
 
