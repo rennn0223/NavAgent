@@ -94,7 +94,7 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 
 ## 固定評測
 
-`data/evaluation.json` 與 Prompt 分開維護：27 筆中英文語意案例，21 筆合法/非法驗證案例。單元測試使用可控模型替身，不把替身結果當作真實模型準確率。
+`data/evaluation.json`（v0.3.0）與 Prompt 分開維護，是 Expected 的唯一來源：45 筆語意案例（中文 25、英文 20；TOOL_CALL 27、CLARIFICATION 7、UNSUPPORTED 8、NO_TOOL 3，其中 3 筆以 `environment_patch` 設定未定位而預期 REJECTED），以及 22 筆合法/非法驗證案例。每筆語意案例含 `split`、`lang`、`category`、`scored`、`environment_patch`、`acceptable_alternatives` 與含 `system_status` 的 `expected`。資料集須在使用它的 run 之前 commit，看到模型輸出後不得修改該 run 的 Expected。單元測試使用可控模型替身，不把替身結果當作真實模型準確率。
 
 ```bash
 python3 -m ros2_agent --check-validation

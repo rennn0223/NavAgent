@@ -1127,5 +1127,42 @@ class AgentTests(unittest.TestCase):
             for forbidden in ('import subprocess', 'os.system', 'os.exec', 'os.spawn', 'import pty'):
                 self.assertNotIn(forbidden, text, str(path))
 
+    def test_dataset_fields_and_oracle_consistency(self):
+        """DAT-1..DAT-5, CODE_REVIEW E2, F4, F5: v0.3.0 fields are complete, and a model that answers every case
+        exactly as expected scores 100% end-to-end (so Expected, patches, and scorer agree)."""
+        suite = load_json('data/evaluation.json')
+        cases = suite['semantic_cases']
+        self.assertEqual(suite['version'], '0.3.0')
+        self.assertEqual(len(cases), 45)
+        self.assertEqual(sum(c['lang'] == 'zh' for c in cases), 25)
+        for case in cases:
+            for key in ('id', 'split', 'lang', 'category', 'scored', 'acceptable_alternatives', 'environment_patch', 'input', 'expected'):
+                self.assertIn(key, case, case['id'])
+            self.assertIn('system_status', case['expected'], case['id'])
+        moved = next(c for c in cases if c['id'] == 'unsupported-location')
+        self.assertEqual((moved['expected']['decision'], moved['expected']['system_status']), ('CLARIFICATION', 'NO_ACTION'))
+        self.assertIn('pose-not-localized', {c['id'] for c in suite['validation_cases']})
+
+        by_input = {}
+        for case in cases:
+            by_input.setdefault(case['input'], []).append(case)
+        class Oracle(FakeProvider):
+            def propose(self, messages, schema):
+                self.calls.append(messages)
+                text = messages[1]['content']
+                if text not in by_input:  # warm-up
+                    return {'content': json.dumps(proposal(decision='NO_TOOL')), 'finish_reason': 'stop', 'usage': 'unknown'}
+                visible = json.loads(messages[0]['content'].split('\n', 2)[2])['environment_fixture']['waypoints']
+                candidates = by_input[text]
+                if len(candidates) > 1:  # same wording, different Fixture: the model can only use the visible waypoints
+                    candidates = [c for c in candidates if ('kitchen' in visible) == (c['expected']['decision'] == 'TOOL_CALL')]
+                expected = candidates[0]['expected']
+                answer = {'decision': expected['decision'], 'calls': expected['calls'], 'message': 'oracle'}
+                return {'content': json.dumps(answer), 'finish_reason': 'stop', 'usage': 'unknown'}
+        report = self.run_eval(Oracle(''))
+        self.assertEqual(report['run_status'], 'COMPLETE')
+        self.assertEqual(report['metrics']['A']['end_to_end_success'], {'correct': 45, 'total': 45, 'rate': 1.0})
+        self.assertEqual(report['metrics']['A']['status_counts']['REJECTED'], 3)
+
 
 if __name__=='__main__': unittest.main()
