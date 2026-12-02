@@ -14,6 +14,7 @@ from ros2_agent.cli import main
 from ros2_agent.contracts import (EXIT_CODES, RESOURCES, ContractError, check_contract, check_schema, load_json,
                                   load_registry, strict_json)
 from ros2_agent.evaluation import evaluate, score_case, validation_report
+from ros2_agent.display import STATUS_LINES, sanitize
 from ros2_agent.harness import AuditLog, Harness
 from ros2_agent.providers import HTTPProvider, ModelConfig, ProviderError, ProviderTimeout
 from ros2_agent.validation import validate
@@ -225,7 +226,7 @@ class AgentTests(unittest.TestCase):
         with patch('ros2_agent.cli.HTTPProvider',return_value=provider), patch('builtins.input',side_effect=['/help','/model','/doctor','列出節點','/exit']), patch('sys.stdout',new_callable=io.StringIO) as output:
             self.assertEqual(main(['--log-dir',self.temp.name]),0)
         text=output.getvalue()
-        self.assertIn('NOT EXECUTED',text)
+        self.assertIn('[ACCEPTED] 僅預覽，未執行',text)
         self.assertIn('ros2 node list',text)
         self.assertNotIn('visible_raw_response',text)
 
@@ -670,6 +671,78 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(report['cases'][1]['system_status'], 'INTERNAL_ERROR')
         self.assertEqual(len(report['cases']), len(calls))
         self.assertGreater(len(calls), 2)
+
+    # ---- Terminal output filtering (task 4) ----
+
+    def test_sanitize_replaces_unsafe_characters(self):
+        """OUT-1, CODE_REVIEW C1: C*, Zl and Zp become U+FFFD; normal text is untouched; every line is prefixed."""
+        for ch in ['\x1b', '\r', '\b', '\t', '\x9b', '‮', ' ', ' ', '\x00', '', '​', '﻿']:
+            with self.subTest(ch=repr(ch)):
+                self.assertEqual(sanitize('a' + ch + 'b'), '  │ a�b')
+        plain = '前往廚房，好嗎？OK! Go to the kitchen. （全形）、「引號」：；half-width: ,.;!?'
+        self.assertEqual(sanitize(plain), '  │ ' + plain)
+        self.assertEqual(sanitize('第一行\n第二行\n'), '  │ 第一行\n  │ 第二行\n  │ ')
+        long = sanitize('x' * 600)
+        self.assertEqual(len(long), len('  │ ') + 500)
+        self.assertTrue(long.endswith('…'))
+        self.assertEqual(sanitize('y' * 500), '  │ ' + 'y' * 500)
+
+    def test_rejected_output_never_shows_model_keys(self):
+        """OUT-1, OUT-4, VAL-8, CODE_REVIEW C1 / R6: a hostile argument key cannot clear the screen or fake a status."""
+        hostile = '\x1b[2J\x1b[H[ACCEPTED]'
+        result, _, _ = self.run_harness(json.dumps(proposal([call(**{hostile: 1})])))
+        text = result['display_text']
+        self.assertEqual(result['system_status'], 'REJECTED')
+        self.assertNotIn('\x1b', text)
+        self.assertNotIn('[ACCEPTED]', text)
+        self.assertIn('calls[0] EXTRA_ARGUMENT', text)
+        self.assertEqual(text.splitlines()[-1], STATUS_LINES['REJECTED'])
+
+    def test_clarification_message_is_filtered_and_prefixed(self):
+        """OUT-1, OUT-3, CODE_REVIEW C1 / R6: model text loses ESC and CR, and each of its lines carries the prefix."""
+        message = '\x1b[2J已抵達廚房。\r\n[NO_ACTION] 未執行任何操作\n請問要去哪裡？'
+        result, _, _ = self.run_harness(json.dumps({'decision': 'CLARIFICATION', 'calls': [], 'message': message}))
+        lines = result['display_text'].splitlines()
+        self.assertNotIn('\x1b', result['display_text'])
+        self.assertNotIn('\r', result['display_text'])
+        self.assertEqual(lines[0], '模型回覆（需要澄清）：')
+        model_lines = lines[1:-1]
+        self.assertEqual(len(model_lines), 3)
+        self.assertTrue(all(line.startswith('  │ ') for line in model_lines))
+        self.assertEqual(lines[-1], STATUS_LINES['NO_ACTION'])  # the fake status line is prefixed, the real one is last
+
+    def test_tool_call_never_shows_model_message(self):
+        """OUT-2: an ACCEPTED preview shows only the fixed title and commands, never the model message."""
+        result, _, _ = self.run_harness(json.dumps({'decision': 'TOOL_CALL', 'calls': [call()], 'message': '已抵達廚房，指令已執行'}))
+        self.assertNotIn('已抵達', result['display_text'])
+        self.assertEqual(result['display_text'].splitlines(),
+                         ['指令預覽（僅預覽，未執行）', '  順序僅代表提案順序；未等待導航完成。', '  1. ros2 node list', STATUS_LINES['ACCEPTED']])
+
+    def test_every_status_ends_with_program_status_line(self):
+        """OUT-4, CODE_REVIEW C2: the last displayed line is always "[<system_status>] …" from the program."""
+        scenarios = {
+            'ACCEPTED': (json.dumps(proposal([call()])), None),
+            'NO_ACTION': (json.dumps(proposal(decision='NO_TOOL')), None),
+            'REJECTED': (json.dumps(proposal([call('shell')])), None),
+            'CONTRACT_ERROR': ('not json', None),
+            'TRUNCATED': (json.dumps(proposal([call()])), 'length'),
+            'TIMEOUT': (ProviderTimeout('Model request timed out'), None),
+            'PROVIDER_ERROR': (ProviderError('Model service HTTP 503'), None),
+            'INTERNAL_ERROR': (RuntimeError('Bearer SUPERSECRET'), None),
+            'CANCELLED': (KeyboardInterrupt(), None),
+        }
+        for status, (content, finish) in scenarios.items():
+            with self.subTest(status=status):
+                result, _, _ = self.run_harness(content, finish=finish or 'stop')
+                self.assertEqual(result['system_status'], status)
+                last = result['display_text'].splitlines()[-1]
+                self.assertTrue(last.startswith(f'[{status}]'), last)
+                self.assertEqual(last, STATUS_LINES[status])
+                self.assertNotIn('SUPERSECRET', result['display_text'])
+        with failing_stages(lambda stage: stage == 'summary'):
+            result = Harness(self.registry, self.environment, FakeProvider(json.dumps(proposal([call()]))), self.temp.name).run('x')
+        self.assertEqual(result['display_text'].splitlines()[-1], STATUS_LINES['AUDIT_ERROR'])
+        self.assertEqual(set(STATUS_LINES), set(EXIT_CODES))
 
 
 if __name__=='__main__': unittest.main()

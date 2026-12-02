@@ -76,7 +76,7 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 
 工具可直接新增 Registry 項目，不需重寫 CLI/Harness。Schema 支援 object、array、string、boolean、number、integer，以及 properties、required、additionalProperties=false、items、enum、minLength、maxLength、maxItems、minimum、maximum；不支援的 keyword 在載入時報錯，不會默默忽略。Preconditions 支援 Fixture 路徑的嚴格 equals，或 contains_argument（字典包含該參數鍵）。Command Mapping 為 argv list；完整字串 `{arguments.name}`、`{environment.path}` 代表可信映射引用；`$waypoint` 路徑節點使用已驗證參數作為字典鍵。JSON 物件會序列化為單一 token。Registry 及 Fixture 屬於由開發者維護的可信設定，模型不能覆寫。
 
-驗證通過只代表滿足已定義的結構與前置條件；不保證模型理解正確、環境安全或任務已完成。CLI 工具預覽不顯示模型的自由文字解釋；其他決策的文字仍是模型輸出，需由語意測試評估。
+驗證通過只代表滿足已定義的結構與前置條件；不保證模型理解正確、環境安全或任務已完成。CLI 工具預覽不顯示模型的自由文字解釋；其他決策先顯示程式產生的標籤（如「模型回覆（需要澄清）：」），再顯示模型的 message，內容仍需由語意測試評估。模型文字顯示前一律過濾：Unicode 控制與格式字元（ESC、CR、Backspace、C1、bidi 覆寫等）及行／段落分隔符替換為 `�`，只保留換行；超過 500 字元截斷；每一行加上 `  │ ` 前綴，模型無法清屏、改寫游標所在行或偽裝成系統訊息。每筆回應的最後一行一律是程式產生的狀態行，例如 `[ACCEPTED] 僅預覽，未執行`、`[NO_ACTION] 未執行任何操作`、`[REJECTED] 提案未通過驗證 — 未執行`。
 
 ## Log
 
