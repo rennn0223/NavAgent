@@ -86,3 +86,7 @@ Tool Selection Accuracy 比較預期 TOOL_CALL 案例的原始 tool_id 有序串
 ## 驗證狀態
 
 離線測試覆蓋 CLI、工具擴充、Schema、前置條件、順序與重複目標、提案截斷、錯誤不重試、原始紀錄、無多輪狀態、Provider adapters 及獨立評分。提供的兩個本地 Endpoint 在本次環境檢查未連通，因此尚未取得真實模型推論或比較結果；不把離線測試視為語意 DoD 已完成。未執行任何 ROS 2 指令。
+
+## 授權
+
+本專案採用 [MIT License](LICENSE)。
