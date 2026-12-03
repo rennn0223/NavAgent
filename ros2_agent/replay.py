@@ -58,15 +58,21 @@ def replay_response(response, registry, environment):
 
 
 def _saved_response(log_path, run_dir):
-    """The visible_raw_response event of one request log, or None if the model never replied."""
+    """(visible_raw_response data or None, summary.replay_exact or None) for one request log.
+
+    replay_exact is False when LOG-9 masked part of the record, so the saved reply is not byte-exact;
+    None when the log predates LOG-9 or has no summary."""
     path = Path(log_path)
     if not path.exists():
         path = Path(run_dir) / "requests" / path.name  # the run directory may have been moved
+    response, exact = None, None
     for line in path.read_text(encoding="utf-8").splitlines():
         event = json.loads(line)
         if event.get("stage") == "visible_raw_response":
-            return event["data"]
-    return None
+            response = event["data"]
+        elif event.get("stage") == "summary":
+            exact = event["data"].get("replay_exact")
+    return response, exact
 
 
 def _matches(proposal, option):
@@ -88,7 +94,7 @@ def replay_run(run_dir, cases_path, git_commit=None):
         case = cases[row["case_id"]]
         environment = dict(manifest["environment"])
         environment.update(case.get("environment_patch", {}))  # ENV-4, same as evaluation
-        response = _saved_response(row["log_path"], run_dir) if row["log_path"] else None
+        response, exact = _saved_response(row["log_path"], run_dir) if row["log_path"] else (None, None)
         if response is None:  # provider failure, timeout, or cancel: nothing to replay
             replayed = {"system_status": row["system_status"], "model_decision": row["model_decision"],
                         "proposal": None, "reason_codes": row["reason_codes"]}
@@ -100,7 +106,8 @@ def replay_run(run_dir, cases_path, git_commit=None):
         correct_accept = any(expected_status(o) == "ACCEPTED" and _matches(proposal, o) for o in options)
         rows.append({
             "case_id": row["case_id"], "arm": row["arm"], "trial": row["trial"], "scored": row["scored"],
-            "replayed": response is not None, "logged_status": row["system_status"], "replay_status": status,
+            "replayed": response is not None, "replay_exact": exact,
+            "logged_status": row["system_status"], "replay_status": status,
             "matches_log": status == row["system_status"], "model_decision": replayed["model_decision"],
             "reason_codes": replayed["reason_codes"],
             "contract_valid_tool_call": tool_call,
@@ -125,6 +132,7 @@ def replay_run(run_dir, cases_path, git_commit=None):
             "blocked_by_validation": sum(r["replay_status"] == "REJECTED" for r in tool_calls),
             "end_to_end_success": rate(sum(r["end_to_end_success"] for r in scored), len(scored)),
             "status_differs_from_log": sum(not r["matches_log"] for r in scored),
+            "replayed_from_masked_record": sum(r["replay_exact"] is False for r in scored),  # LOG-9
         }
     report = {"replay_version": REPLAY_VERSION, "scorer_version": SCORER_VERSION, "validator_sha256": validator_version(),
               "git_commit": git_commit if git_commit is not None else "unknown",

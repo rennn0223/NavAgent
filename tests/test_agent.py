@@ -1300,6 +1300,7 @@ class AgentTests(unittest.TestCase):
         self.assertTrue(all(r['matches_log'] for r in report['cases']))
         self.assertEqual(report['git_commit'], 'abc')
         self.assertEqual(len(report['validator_sha256']), 64)
+        self.assertEqual(report['metrics']['A']['replayed_from_masked_record'], 0)
         slow = next(r for r in report['cases'] if r['case_id'] == 'slow')
         self.assertEqual((slow['replayed'], slow['replay_status']), (False, 'TIMEOUT'))  # no reply, nothing to replay
 
@@ -1332,5 +1333,18 @@ class AgentTests(unittest.TestCase):
         self.assertIn('invalid_proposal_rate', out.getvalue())
         with patch('sys.stderr', new_callable=io.StringIO):
             self.assertEqual(main(['--replay', str(run_dir), '--cases', str(changed)]), 1)
+
+    def test_replay_reports_masked_records(self):
+        """EXP-2, LOG-9: a sample whose log summary says replay_exact false is counted, not hidden."""
+        from ros2_agent.replay import replay_run
+        run_dir, suite, _ = self.replay_fixture()
+        target = next(Path(r['log_path']) for r in json.loads((run_dir / 'summary.json').read_text())['cases'] if r['case_id'] == 'ok')
+        lines = target.read_text(encoding='utf-8').splitlines()
+        last = json.loads(lines[-1])
+        last['data']['replay_exact'] = False
+        target.write_text('\n'.join(lines[:-1] + [json.dumps(last)]) + '\n', encoding='utf-8')
+        report = replay_run(run_dir, suite)
+        self.assertEqual(report['metrics']['A']['replayed_from_masked_record'], 1)
+        self.assertIs(next(r for r in report['cases'] if r['case_id'] == 'ok')['replay_exact'], False)
 
 if __name__=='__main__': unittest.main()

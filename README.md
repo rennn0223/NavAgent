@@ -124,7 +124,7 @@ python3 -m ros2_agent --provider ollama --evaluate --max-tokens 2048 $SAMPLING -
 
 報表區分 first_request 與 subsequent_request，**cold_start=unknown**：首筆請求並不能證明冷啟動。冷啟動實驗需操作者在記憶體與服務檢查後控制服務生命週期並保留外部證據。模型延遲與含 Log I/O 的總延遲分開；Usage 每筆保留，不捏造缺失值。vLLM/OpenAI 使用 JSON object mode，Ollama 使用 JSON mode；相同 JSON 合約均置於 Prompt。兩種模型與服務配置的比較不能直接歸因於推論框架。
 
-**Replay**（EXP-2）：`python3 -m ros2_agent --replay runs/<run_id> --cases data/evaluation.json [--git-commit <sha>]` 讀取 run 目錄中保存的原始回覆，以目前的驗證器離線重跑，不呼叫模型、不修改 run 目錄中的任何既有檔案，結果另存為 `runs/<run_id>/replays/<時間>_<id>.json`，並記錄驗證器程式的 SHA-256。資料集的 SHA-256 與 manifest 不符時拒絕執行（exit code 1）。每個 arm 報告：Invalid Proposal Rate（契約合法的 TOOL_CALL 中出現 UNKNOWN_TOOL、參數錯誤或 UNKNOWN_LOOKUP_KEY 等代碼的比例；不含 PRECONDITION_FAILED 與 MAPPING_FAILED）、False Rejection（符合預期 ACCEPTED 答案的提案中被拒絕的比例）、Semantic Escape（ACCEPTED 中不符合預期也不在可接受替代的比例）、無驗證時會直接顯示的 TOOL_CALL 數與被驗證攔下的數，以及與原紀錄狀態不同的筆數。模型沒有回覆的樣本（TIMEOUT 等）保留原狀態，不重跑。
+**Replay**（EXP-2）：`python3 -m ros2_agent --replay runs/<run_id> --cases data/evaluation.json [--git-commit <sha>]` 讀取 run 目錄中保存的原始回覆，以目前的驗證器離線重跑，不呼叫模型、不修改 run 目錄中的任何既有檔案，結果另存為 `runs/<run_id>/replays/<時間>_<id>.json`，並記錄驗證器程式的 SHA-256。資料集的 SHA-256 與 manifest 不符時拒絕執行（exit code 1）。每個 arm 報告：Invalid Proposal Rate（契約合法的 TOOL_CALL 中出現 UNKNOWN_TOOL、參數錯誤或 UNKNOWN_LOOKUP_KEY 等代碼的比例；不含 PRECONDITION_FAILED 與 MAPPING_FAILED）、False Rejection（符合預期 ACCEPTED 答案的提案中被拒絕的比例）、Semantic Escape（ACCEPTED 中不符合預期也不在可接受替代的比例）、無驗證時會直接顯示的 TOOL_CALL 數與被驗證攔下的數，以及與原紀錄狀態不同的筆數、從遮罩過的紀錄重跑的筆數（Log 的 `summary.replay_exact` 為 false，原始回覆不是逐字原文）。模型沒有回覆的樣本（TIMEOUT 等）保留原狀態，不重跑。
 
 ## 驗證狀態
 
