@@ -1261,4 +1261,38 @@ class AgentTests(unittest.TestCase):
         self.assertNotIn('verify arrival', description)
         self.assertNotIn('infer success', description)
 
+    # ---- LOG-9 redaction ----
+
+    def test_redaction_masks_key_and_credential_shapes(self):
+        """LOG-9: the configured key, Bearer tokens, and sk- keys are masked in every event and on screen;
+        summary records the counts and replay_exact false."""
+        key = 'k3y-VALUE-123456'
+        bearer, sk = 'Bearer abcdEFGH1234.xyz', 'sk-ABCDEFGHijklmnop1234'
+        reply = json.dumps(proposal(decision='CLARIFICATION') | {'message': f'Which one? {key}'})
+        provider = FakeProvider(reply)
+        with patch.dict(os.environ, {'ROS2_AGENT_API_KEY': key}):
+            result = Harness(self.registry, self.environment, provider, self.temp.name).run(f'去廚房 {bearer} {sk}')
+        raw = Path(result['log_path']).read_text(encoding='utf-8')
+        for secret in (key, 'abcdEFGH1234', sk):
+            self.assertNotIn(secret, raw)
+            self.assertNotIn(secret, result['display_text'])
+        self.assertIn('[REDACTED:api_key]', result['display_text'])
+        summary = json.loads(raw.splitlines()[-1])['data']
+        # counted per occurrence: the input appears in the request event as user_input and in actual_messages
+        self.assertEqual(summary['redactions']['bearer'], 2)
+        self.assertEqual(summary['redactions']['sk_key'], 2)
+        self.assertGreaterEqual(summary['redactions']['api_key'], 2)  # raw reply, parsed proposal, display
+        self.assertIs(summary['replay_exact'], False)
+        display = next(json.loads(l)['data']['text'] for l in raw.splitlines() if json.loads(l)['stage'] == 'display')
+        self.assertEqual(display, result['display_text'])  # LOG-6 still holds after masking
+
+    def test_redaction_clean_and_short_key(self):
+        """LOG-9: no match means empty redactions and replay_exact true; a key under 8 characters is not masked by value."""
+        with patch.dict(os.environ, {'ROS2_AGENT_API_KEY': 'abc'}):
+            result, events, _ = self.run_harness(json.dumps(proposal([call()])))
+        summary = events[-1]['data']
+        self.assertEqual(summary['redactions'], {})
+        self.assertIs(summary['replay_exact'], True)
+        self.assertIn('ros2 node list', result['display_text'])
+
 if __name__=='__main__': unittest.main()

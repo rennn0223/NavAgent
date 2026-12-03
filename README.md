@@ -88,6 +88,8 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 
 預設 `logs/`，每筆要求建立一個 `<UTC yyyymmddTHHMMSSZ>_<uuid4>.jsonl`；檔案以獨佔方式直接用權限 0600 建立，事件逐筆 append、flush、fsync，不覆寫原始紀錄。Log 檔無法建立時不呼叫模型，狀態為 AUDIT_ERROR。一般 CLI 隱藏原始回覆與 Trace。
 
+**遮罩**（LOG-9）：每個事件寫入前，所有字串值中的 `ROS2_AGENT_API_KEY` 值（8 字元以上才比對）、`Bearer …` 與 `sk-…` 憑證樣式會換成 `[REDACTED:<規則>]`；畫面顯示的文字也同樣遮罩，與 `display` 事件一致。`summary.redactions` 記錄每條規則的次數（同一段文字出現在多個欄位會分別計數），有任何遮罩時 `replay_exact` 為 false，表示保存的原始回覆不是逐字原文。遮罩只能降低、不能保證 Log 中沒有秘密，對外分享前仍須人工檢查。
+
 **先寫後顯示**：使用者看到的文字由 Harness 產生，先寫入 `display` 事件、再寫入 `summary`（提交標記，含 `system_status`、`model_decision`、`stages_completed`），兩者都同步成功後 CLI 才印出。任何事件寫入失敗都會停止處理，畫面只顯示 `[AUDIT_ERROR] 紀錄不完整，結果不予顯示`（單筆模式 exit code 3），原本的狀態保存在結果的 `underlying_status`；互動模式不會因此結束，可繼續輸入下一筆。缺少 `summary` 的紀錄一律視為不完整。
 
 事件包含 request（實際完整 messages 與其 SHA-256、schema、使用者輸入、模型設定，以及實際送出的 request body（去掉 messages、不含金鑰））、visible_raw_response、raw_tool_proposal（原始可見文字）、parsed_proposal（可解析時）、validation_result、command_preview、error（發生錯誤時）、display（使用者看到的完整文字）、summary（狀態、Latency/Usage、已寫入的事件）。回覆先記錄再解析；無回覆時不存在可保存的 raw response，保留 error 與 summary。未知 Usage 明記 `unknown`。不自動重試，不降級或修補模型提案。API 回覆僅取可見 content、finish reason、token usage（vLLM 保留全部數值欄位與 `prompt_tokens_details`）、Ollama 的 `*_count`／`*_duration` 計時欄位（含 `load_duration`，可事後判斷是否觸發載入）及回應中的模型名稱；排除 thinking、reasoning_content、HTTP headers、服務錯誤 body 及憑證。意外錯誤只記安全的類型及摘要。Log 含使用者輸入，請自行管理保留期限。
