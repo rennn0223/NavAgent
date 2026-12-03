@@ -17,8 +17,9 @@
 | `bundle-v0` tag | 待打在 `854be4a`（Smoke test prompt 第 3 步） | — |
 | Smoke test（關卡①權重來源、②thinking 關閉） | 待使用者在本地執行 | `experiments/smoke-<日期>/SMOKE_REPORT.md` |
 | 任務 9：`after_timeout`、互動標頭、2000 字元上限、用法錯誤 exit 64 | PR 已開，Smoke test 後合併 | PR #2 |
-| `ros2_knowledge.md`（arm B）草稿 | 草稿 PR，待審核 | PR #3 |
+| `ros2_knowledge.md`（arm B）草稿；檔頭註解載入時去除 | 草稿 PR，待審核內容 | PR #3 |
 | Replay（EXP-2）：`--replay RUN_DIR` | PR 已開，Smoke test 後合併 | PR #4 |
+| LOG-9 遮罩：金鑰與憑證樣式 | PR 已開，Smoke test 後合併 | PR #6 |
 
 ## 之後
 
