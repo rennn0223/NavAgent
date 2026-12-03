@@ -30,7 +30,7 @@
 ## 已知限制
 
 - `provider=openai` 會送出 vLLM 專用欄位，真正的 OpenAI API 會回 400（P2）。
-- 兩個預覽指令的語法尚未在 Jazzy 實機確認：`ros2 topic echo` 讀隱藏的 `_action/status`；`tf2_echo` 會持續輸出。
+- 兩個預覽指令已對照 Jazzy 原始碼查核，語法成立（`docs/COMMAND_CHECK.md`）。未來若要實際執行：`tf2_echo` 沒有次數限制、會持續輸出；`_action/status` 在無發布者時需明寫型別或加逾時。
 - 期望答案與人工判定由同一人做；主觀題建議抽樣請第二人複審。
 
 ## 審查紀錄
