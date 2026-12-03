@@ -25,7 +25,7 @@
   },
   {
     "id": "get_navigation_status",
-    "description": "Read one navigation action status message. Does not cancel navigation, infer success, or verify arrival.",
+    "description": "Read the current status of the navigation goal once (for example executing, succeeded, or aborted). Does not cancel navigation or independently confirm where the robot is.",
     "input_schema": {"type": "object", "properties": {}, "required": [], "additionalProperties": false},
     "output_description": "One GoalStatusArray message in a future runtime; preview only in POC.",
     "preconditions": [],

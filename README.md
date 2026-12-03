@@ -42,12 +42,12 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 | list_nodes | 列出節點 | ros2 node list |
 | list_topics | 列出話題與型別 | ros2 topic list -t |
 | get_robot_pose | 讀取機器人在 map 座標系的位姿（TF：map → base_link） | ros2 run tf2_ros tf2_echo map base_link |
-| get_navigation_status | 讀取一次導航狀態 | ros2 topic echo /navigate_to_pose/_action/status --once |
+| get_navigation_status | 讀取一次目前導航目標的狀態（執行中、成功、中止等） | ros2 topic echo /navigate_to_pose/_action/status --once |
 | navigate_to_waypoint | 單一命名地點導航提案 | ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose … |
 
-導航目標目前為 `home`、`kitchen`、`office`；座標與姿態由 Fixture 提供，模型唯一動作參數為 waypoint。導航要求 Fixture `localized=true`、`navigation_ready=true`，且目標存在。沒有電池、障礙物、速度、任意座標、相對移動、條件任務、取消導航或機械臂工具；任務若需要缺少的能力，模型應回 UNSUPPORTED，不能只做部分；指定的地點不在清單中時，模型應回 CLARIFICATION 並列出可選地點。
+導航目標目前為 `home`、`kitchen`、`office`，中文別名分別為「家」「廚房」「辦公室」（存在 Fixture 的 `aliases`，模型看得到；驗證器只接受英文鍵）；座標與姿態由 Fixture 提供，模型唯一動作參數為 waypoint。導航要求 Fixture `localized=true`、`navigation_ready=true`，且目標存在。沒有電池、障礙物、速度、任意座標、相對移動、條件任務、取消導航或機械臂工具；任務若需要缺少的能力，模型應回 UNSUPPORTED，不能只做部分；指定的地點不在清單中時，模型應回 CLARIFICATION 並列出可選地點。
 
-**模型看得到什麼**：每個工具只有 `id`、`description`、`input_schema`、`output_description`；環境只有 `fixture_id`、`source`、`robot` 與 waypoint 名稱清單。前置條件、指令映射、定位與導航狀態、frame／topic／action 名稱與座標都只給程式使用，由驗證器檢查，模型看不到。System prompt 以英文撰寫，並要求模型以使用者輸入的語言回覆 message。arm A 的完整 system prompt 存在 `tests/snapshots/system_prompt_A.txt`，測試會逐字比對。
+**模型看得到什麼**：每個工具只有 `id`、`description`、`input_schema`、`output_description`；環境只有 `fixture_id`、`source`、`robot`，以及每個 waypoint 的英文鍵與別名。前置條件、指令映射、定位與導航狀態、frame／topic／action 名稱與座標都只給程式使用，由驗證器檢查，模型看不到。System prompt 以英文撰寫，並要求模型以使用者輸入的語言回覆 message。arm A 的完整 system prompt 存在 `tests/snapshots/system_prompt_A.txt`，測試會逐字比對。
 
 `--knowledge 檔案路徑` 會把該檔內容以 `<ros2_knowledge>` 區塊附加在 system prompt 最後（arm B）；不加時沒有這個區塊（arm A）。每筆 Log 的 request 事件記錄 `arm` 與 `knowledge_sha256`。
 

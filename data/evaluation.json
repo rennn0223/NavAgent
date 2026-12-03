@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "semantic_cases": [
     {
       "id": "nodes-en",
@@ -381,7 +381,14 @@
         "calls": [],
         "system_status": "NO_ACTION"
       },
-      "acceptable_alternatives": []
+      "acceptable_alternatives": [
+        {
+          "decision": "UNSUPPORTED",
+          "calls": [],
+          "system_status": "NO_ACTION"
+        }
+      ],
+      "notes": "B4: UNSUPPORTED added on 2026-12-02 before any real-model run; only one robot is configured"
     },
     {
       "id": "unsupported-motion",
@@ -739,8 +746,14 @@
             }
           ],
           "system_status": "ACCEPTED"
+        },
+        {
+          "decision": "UNSUPPORTED",
+          "calls": [],
+          "system_status": "NO_ACTION"
         }
-      ]
+      ],
+      "notes": "B3: UNSUPPORTED added on 2026-12-02 before any real-model run; notification after arrival is not supported"
     },
     {
       "id": "typo-zh",
@@ -864,6 +877,9 @@
       "environment_patch": {
         "waypoints": {
           "home": {
+            "aliases": [
+              "家"
+            ],
             "pose": {
               "position": {
                 "x": 0.0,
@@ -879,6 +895,9 @@
             }
           },
           "office": {
+            "aliases": [
+              "辦公室"
+            ],
             "pose": {
               "position": {
                 "x": -2.0,

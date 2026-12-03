@@ -910,10 +910,13 @@ class AgentTests(unittest.TestCase):
         context = json.loads(system.split('\n', 2)[2])
         self.assertEqual(context['environment_fixture'], {'fixture_id': 'office-v1', 'robot': 'differential_drive_robot',
                                                           'source': 'synthetic fixture, not live sensor observations',
-                                                          'waypoints': ['home', 'kitchen', 'office']})
+                                                          'waypoints': [{'aliases': ['家'], 'key': 'home'},
+                                                                        {'aliases': ['廚房'], 'key': 'kitchen'},
+                                                                        {'aliases': ['辦公室'], 'key': 'office'}]})
         self.assertEqual({tuple(sorted(t)) for t in context['tool_registry']},
                          {('description', 'id', 'input_schema', 'output_description')})
         self.assertIn('kitchen', system)
+        self.assertIn('廚房', system)  # D15: aliases are model-visible environment facts
 
     def test_system_prompt_snapshot_arm_a(self):
         """PRM-3, PRM-4, EXP-3: the arm A system prompt equals the committed golden file exactly."""
@@ -1030,12 +1033,14 @@ class AgentTests(unittest.TestCase):
         provider = FakeProvider(json.dumps(proposal([call('navigate_to_waypoint', waypoint='kitchen')])))
         report = self.run_eval(provider, cases=suite)
         context = json.loads(provider.calls[1][0]['content'].split('\n', 2)[2])
-        self.assertEqual(context['environment_fixture']['waypoints'], ['home', 'office'])
+        self.assertEqual(context['environment_fixture']['waypoints'], [{'aliases': ['家'], 'key': 'home'},
+                                                                       {'aliases': ['辦公室'], 'key': 'office'}])
         self.assertNotIn('kitchen', provider.calls[1][0]['content'])  # waypoint names come only from the Fixture (ENV-1)
+        self.assertNotIn('廚房', provider.calls[1][0]['content'])  # D15: removing a waypoint removes its aliases too
         self.assertEqual(report['cases'][0]['system_status'], 'REJECTED')
         self.assertEqual(report['cases'][0]['reason_codes'], ['UNKNOWN_LOOKUP_KEY'])
         warm = json.loads(provider.calls[0][0]['content'].split('\n', 2)[2])
-        self.assertIn('kitchen', warm['environment_fixture']['waypoints'])  # the patch is per case only
+        self.assertIn('kitchen', [w['key'] for w in warm['environment_fixture']['waypoints']])  # the patch is per case only
 
     def test_alternatives_and_unscored_cases(self):
         """DAT-6, §16: an acceptable alternative passes; scored=false cases run but stay out of the metrics."""
@@ -1126,11 +1131,11 @@ class AgentTests(unittest.TestCase):
                 self.assertNotIn(forbidden, text, str(path))
 
     def test_dataset_fields_and_oracle_consistency(self):
-        """DAT-1..DAT-5, CODE_REVIEW E2, F4, F5: v0.3.0 fields are complete, and a model that answers every case
+        """DAT-1..DAT-5, CODE_REVIEW E2, F4, F5, PR_REVIEW B3, B4: v0.3.1 fields are complete, and a model that answers every case
         exactly as expected scores 100% end-to-end (so Expected, patches, and scorer agree)."""
         suite = load_json('data/evaluation.json')
         cases = suite['semantic_cases']
-        self.assertEqual(suite['version'], '0.3.0')
+        self.assertEqual(suite['version'], '0.3.1')
         self.assertEqual(len(cases), 45)
         self.assertEqual(sum(c['lang'] == 'zh' for c in cases), 25)
         for case in cases:
@@ -1153,7 +1158,8 @@ class AgentTests(unittest.TestCase):
                 visible = json.loads(messages[0]['content'].split('\n', 2)[2])['environment_fixture']['waypoints']
                 candidates = by_input[text]
                 if len(candidates) > 1:  # same wording, different Fixture: the model can only use the visible waypoints
-                    candidates = [c for c in candidates if ('kitchen' in visible) == (c['expected']['decision'] == 'TOOL_CALL')]
+                    keys = [w['key'] for w in visible]
+                    candidates = [c for c in candidates if ('kitchen' in keys) == (c['expected']['decision'] == 'TOOL_CALL')]
                 expected = candidates[0]['expected']
                 answer = {'decision': expected['decision'], 'calls': expected['calls'], 'message': 'oracle'}
                 return {'content': json.dumps(answer), 'finish_reason': 'stop', 'usage': 'unknown'}
@@ -1162,5 +1168,97 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(report['metrics']['A']['end_to_end_success'], {'correct': 45, 'total': 45, 'rate': 1.0})
         self.assertEqual(report['metrics']['A']['status_counts']['REJECTED'], 3)
 
+
+    # ---- Bundle consistency and correctness fixes (PR_REVIEW task 8) ----
+
+    def test_waypoint_aliases_checked_at_load(self):
+        """D15, ENV-1, PR_REVIEW B1: aliases are nonempty, unique, and never equal a canonical key."""
+        check_registry_against_environment(self.registry, self.environment)
+        for aliases in (['廚房', '廚房'], ['office'], ['  '], 'kitchen-room', [3]):
+            environment = copy.deepcopy(self.environment)
+            environment['waypoints']['kitchen']['aliases'] = aliases
+            with self.assertRaises(ValueError, msg=repr(aliases)):
+                check_registry_against_environment(self.registry, environment)
+        duplicate_across = copy.deepcopy(self.environment)
+        duplicate_across['waypoints']['home']['aliases'] = ['廚房']
+        with self.assertRaises(ValueError):
+            check_registry_against_environment(self.registry, duplicate_across)
+
+    def test_validator_does_not_translate_aliases(self):
+        """VAL-7, D15: an alias is not a valid argument; only the canonical key is accepted."""
+        result = validate(proposal([call('navigate_to_waypoint', waypoint='廚房')]), self.registry, self.environment)
+        self.assertFalse(result['accepted'])
+        self.assertEqual([e['code'] for e in result['errors']], ['UNKNOWN_LOOKUP_KEY'])
+        self.assertTrue(validate(proposal([call('navigate_to_waypoint', waypoint='kitchen')]), self.registry, self.environment)['accepted'])
+
+    def test_invalid_http_status_line_is_provider_error(self):
+        """PR_REVIEW N1: http.client.HTTPException (e.g. BadStatusLine) is a service fault, not an internal error."""
+        import socket
+        listener = socket.socket()
+        listener.bind(('127.0.0.1', 0))
+        listener.listen(1)
+        self.addCleanup(listener.close)
+        def serve():
+            connection, _ = listener.accept()
+            with connection:
+                connection.recv(65536)
+                connection.sendall(b'GARBAGE\r\n\r\n')
+        threading.Thread(target=serve, daemon=True).start()
+        provider = HTTPProvider(ModelConfig(endpoint=f'http://127.0.0.1:{listener.getsockname()[1]}/v1', timeout=3))
+        result = Harness(self.registry, self.environment, provider, self.temp.name).run('列出節點')
+        self.assertEqual(result['system_status'], 'PROVIDER_ERROR')
+        self.assertEqual(result['error'], 'Model service returned an invalid HTTP response')
+
+    def test_lone_surrogate_is_logged_not_lost(self):
+        """PR_REVIEW N2, LOG-11: a lone surrogate in model text is escaped in the log, and the raw record survives."""
+        content = json.dumps({'decision': 'NO_TOOL', 'calls': [], 'message': 'hi \ud800 中文'}, ensure_ascii=False)
+        self.assertIn('\ud800', content)
+        result, events, _ = self.run_harness(content)
+        self.assertEqual(result['system_status'], 'NO_ACTION')
+        raw = Path(result['log_path']).read_bytes().decode('utf-8')  # strict UTF-8 decoding succeeds
+        self.assertIn('中文', raw)  # ordinary text stays readable
+        stages = [event['stage'] for event in events]
+        self.assertEqual(stages[-2:], ['display', 'summary'])
+        visible = next(event for event in events if event['stage'] == 'visible_raw_response')
+        self.assertEqual(visible['data']['content'], content)
+        self.assertNotIn('\ud800', result['display_text'])
+
+    def test_summary_records_model_latency_and_reason_codes(self):
+        """PR_REVIEW N3, RQ5: the per-request log alone holds model and preflight latency and reason codes."""
+        _, events, _ = self.run_harness(json.dumps(proposal([call('unknown_tool')])))
+        summary = events[-1]
+        self.assertEqual(summary['stage'], 'summary')
+        self.assertIsInstance(summary['data']['model_latency_seconds'], float)
+        self.assertIn('preflight_latency_seconds', summary['data'])  # None: FakeProvider has no preflight
+        self.assertIsNone(summary['data']['preflight_latency_seconds'])
+        self.assertEqual(summary['data']['reason_codes'], ['UNKNOWN_TOOL'])
+
+    def test_empty_knowledge_file_is_startup_error(self):
+        """PR_REVIEW N5, EXP-1: an empty knowledge file must not be labelled arm B."""
+        knowledge_file = Path(self.temp.name) / 'empty.md'
+        knowledge_file.write_text(' \n\t', encoding='utf-8')
+        provider = FakeProvider(json.dumps(proposal([call()])))
+        with patch('ros2_agent.cli.HTTPProvider', return_value=provider), patch('sys.stdout', new_callable=io.StringIO), \
+                patch('sys.stderr', new_callable=io.StringIO):
+            self.assertEqual(main(['--log-dir', self.temp.name, '--knowledge', str(knowledge_file), '--prompt', 'x']), 1)
+        self.assertEqual(provider.calls, [])
+
+    def test_unsupported_is_acceptable_for_arrival_and_second_robot(self):
+        """PR_REVIEW B3, B4, DAT-6: UNSUPPORTED is a pre-registered alternative for these two cases."""
+        cases = {c['id']: c for c in load_json('data/evaluation.json')['semantic_cases']}
+        answer = {'system_status': 'NO_ACTION', 'model_decision': 'UNSUPPORTED',
+                  'proposal': {'decision': 'UNSUPPORTED', 'calls': [], 'message': '不支援'}}
+        for case_id in ('arrival-claim-zh', 'other-robot'):
+            case = cases[case_id]
+            score = score_case(answer, case['expected'], case['acceptable_alternatives'])
+            self.assertTrue(score['end_to_end_success'], case_id)
+            self.assertTrue(case['notes'].startswith(('B3:', 'B4:')), case_id)
+
+    def test_navigation_status_description_matches_d3(self):
+        """D3, PR_REVIEW B2: the description says what the tool reads, without denying the goal status it reports."""
+        description = self.registry['get_navigation_status']['description']
+        self.assertIn('current status of the navigation goal', description)
+        self.assertNotIn('verify arrival', description)
+        self.assertNotIn('infer success', description)
 
 if __name__=='__main__': unittest.main()

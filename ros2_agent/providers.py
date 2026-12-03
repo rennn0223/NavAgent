@@ -1,5 +1,6 @@
 """HTTP adapters; no model launching, retry, or ROS command execution."""
 from dataclasses import dataclass, asdict
+from http.client import HTTPException
 import json
 import math
 import os
@@ -117,6 +118,10 @@ class HTTPProvider:
             raise ProviderError("Model connection failed") from None
         except OSError:
             raise ProviderError("Model connection failed") from None
+        except HTTPException:
+            # N1: BadStatusLine, LineTooLong, IncompleteRead are not OSError; they are service faults,
+            # not harness bugs. (RemoteDisconnected is also an OSError and is caught above.)
+            raise ProviderError("Model service returned an invalid HTTP response") from None
         except (ValueError, UnicodeError):
             raise ProviderError("Model service returned invalid JSON") from None
 

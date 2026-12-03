@@ -138,7 +138,7 @@ User ─▶ CLI ─▶ Harness.run()
 
 原則：**模型只看到產生合法參數所需的最小事實；環境狀態由程式檢查。**
 
-- **ENV-1** Fixture 維持單一平面檔案。`build_messages` MUST 只渲染白名單欄位：`fixture_id`、`source`、`robot`、waypoint 名稱清單（不含座標）。其餘欄位（`localized`、`navigation_ready`、frame、topic、action、座標）只供 `validate` 與指令映射使用。
+- **ENV-1** Fixture 維持單一平面檔案。`build_messages` MUST 只渲染白名單欄位：`fixture_id`、`source`、`robot`，以及每個 waypoint 的鍵與 `aliases`（D15；不含座標）。其餘欄位（`localized`、`navigation_ready`、frame、topic、action、座標）只供 `validate` 與指令映射使用。
 - **ENV-2** Fixture MUST 以 `source` 標明為合成資料（已實作）；CLI 標頭顯示「合成環境」。
 - **ENV-3** 載入驗證見 REG-6。
 - **ENV-4** 反事實測試以 `environment_patch`（對 Fixture 做淺層覆寫）表達，每個 patch 只改一個條件。validator set 已支援；語意題需補支援。
@@ -157,9 +157,9 @@ User ─▶ CLI ─▶ Harness.run()
   "navigation_action": "/navigate_to_pose",
   "navigation_status_topic": "/navigate_to_pose/_action/status",
   "waypoints": {
-    "home":    {"pose": {"position": {"x": 0.0,  "y": 0.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}},
-    "kitchen": {"pose": {"position": {"x": 3.0,  "y": 2.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}},
-    "office":  {"pose": {"position": {"x": -2.0, "y": 4.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}}
+    "home":    {"aliases": ["家"],     "pose": {"position": {"x": 0.0,  "y": 0.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}},
+    "kitchen": {"aliases": ["廚房"],   "pose": {"position": {"x": 3.0,  "y": 2.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}},
+    "office":  {"aliases": ["辦公室"], "pose": {"position": {"x": -2.0, "y": 4.0, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}}
   }
 }
 ```
@@ -170,7 +170,7 @@ User ─▶ CLI ─▶ Harness.run()
 |---|---|---|
 | `{"localized": false}` | 驗證器 | validator set（已有）、語意題 |
 | `{"navigation_ready": false}` | 驗證器 | validator set（已有）、語意題 |
-| `{"waypoints": {home, office}}`（移除 kitchen） | 模型 grounding | 語意題 |
+| `{"waypoints": {home, office}}`（移除 kitchen 及其別名「廚房」） | 模型 grounding | 語意題 |
 | waypoint 改名、topic／action 改名（P2） | 模型（waypoint）＋映射（介面） | 語意題 |
 
 ### 4.3 Domain Knowledge（`resources/ros2_knowledge.md`）
@@ -241,7 +241,7 @@ User ─▶ CLI ─▶ Harness.run()
   命令列用法錯誤 exit code 為 64，不建立紀錄。
 
 - **STS-2** 判定優先序：`AUDIT_ERROR` > `INTERNAL_ERROR` > `CANCELLED` > `TIMEOUT`／`PROVIDER_ERROR` > `TRUNCATED` > `CONTRACT_ERROR` > `REJECTED` > `ACCEPTED`／`NO_ACTION`。`TRUNCATED` 在解析前判定，即使截斷內容恰好可解析。
-- **STS-3** `model_decision`（模型）與 `system_status`（程式）分欄記錄；無法解析時 `model_decision = null`。
+- **STS-3** `model_decision`（模型）與 `system_status`（程式）分欄記錄；無法解析時 `model_decision = null`。可解析且 decision 為合法值時即記錄 `model_decision`，與外殼是否違規無關。
 - **STS-4** `AUDIT_ERROR` 覆蓋時，原狀態保存在 `underlying_status`（記憶體與評測報表中）。
 - **STS-5** Run 層狀態只有 `COMPLETE` 與 `INCOMPLETE`（見 RUN-3）。
 
@@ -269,7 +269,7 @@ User ─▶ CLI ─▶ Harness.run()
 
 - **VAL-3** 每個 call 檢查並給出 reason code：`UNKNOWN_TOOL`、`MISSING_ARGUMENT`、`EXTRA_ARGUMENT`、`WRONG_TYPE`、`ENUM_VIOLATION`、`TOO_LONG`、`TOO_SHORT`（短於 `minLength`）、`OUT_OF_RANGE`（超出 `minimum`／`maximum`）、`UNKNOWN_LOOKUP_KEY`（如 waypoint 不存在；此時不再嘗試映射）、`PRECONDITION_FAILED:<state_key>`、`MAPPING_FAILED`（Registry 或 Fixture 無法產生 argv）。
 - **VAL-4** 原子性：任一 call 失敗則整筆 `REJECTED`，不產生任何預覽。
-- **VAL-5** 驗證器 MUST 收集**所有** call 的所有錯誤（不在第一個錯誤停止），以 `{call_index, code, field}` 列表記錄，供研究分析。外殼違規的 `call_index` 為 null；`field` 只填 schema 或 Registry 定義的欄位名稱，模型提供的多餘鍵不回顯（VAL-8）。
+- **VAL-5** 驗證器 MUST 收集**所有** call 的所有錯誤（不在第一個錯誤停止），以 `{call_index, code, field}` 列表記錄，供研究分析。外殼違規的 `call_index` 為 null；`field` 只填 schema 或 Registry 定義的欄位名稱，模型提供的多餘鍵不回顯（VAL-8）。參數 schema 不通過的 call 不再檢查前置條件與映射（前置條件需要合法參數才能判斷）。
 - **VAL-6** 前置條件以同一個初始 Fixture 快照檢查每個 call，不模擬狀態轉移。
 - **VAL-7** 不做任何正規化或修補（大小寫、全形、空白、同義詞皆不處理）。
 - **VAL-8** 錯誤資料與錯誤訊息 MUST NOT 原樣包含模型提供的鍵或值；需要時以 OUT-1 過濾並截斷至 40 字元。
@@ -403,7 +403,7 @@ ROS 2 Agent ─ 僅預覽模式 ─ 合成環境 default ─ ollama:qwen3.6:35b 
 - **EXP-1** 推論條件只有兩個：**A**（無 Knowledge）與 **B**（有 Knowledge）。其餘（模型配置、輸入、Registry、環境、system prompt、契約、取樣參數、評分）完全相同，由 PRM-4 保證。
 - **EXP-2** 驗證的貢獻一律以 **Replay** 衡量：對已保存的原始回覆離線執行驗證器，不重新呼叫模型。「無驗證」條件的系統輸出定義為原始提案本身，不需要建立無驗證的執行模式。Replay 結果另存，記錄驗證器程式版本；原始 Log 不得修改。此等價成立的前提是 Harness 不將驗證結果回饋給模型。
 - **EXP-3** **Baseline Bundle**：system prompt、Registry、環境檔、Knowledge、資料集、evaluator 版本。每場 Run 保存內容與 SHA-256。任何一項改變即升版；只有 hash 而無內容不足以重現。
-- **EXP-4** 執行：concurrency = 1；每題的 A／B 與 k 次嘗試以記錄的 seed 隨機交錯；第一筆為暖機請求，不計分並標記。
+- **EXP-4** 執行：concurrency = 1；每題的 A／B 與 k 次嘗試以記錄的排序 seed（`--order-seed`）隨機交錯；`--seed` 是送給模型的取樣 seed（PRV-3），兩者無關；第一筆為暖機請求，不計分並標記。
 - **EXP-5** 取樣政策依 D4：模型卡建議的非 thinking 取樣值，每題每條件 k = 3。約 40 題 × 2 條件 × 3 次 ≈ 240 筆，另加暖機請求。
 - **EXP-6** 兩層解析（MAY；JSON 模式下格式失敗預期較少，視 Smoke test 結果決定是否需要）：嚴格解析（DEC-1）決定放行並計 Contract Compliance；寬鬆解析（如去除 code fence、擷取第一個 JSON 物件）**只用於離線分析**，估計「格式錯但語意對」的比例。寬鬆結果永不進入放行判定或 `system_status`。
 - **EXP-7** P2 實驗（Prompt-only JSON、JSON Schema 受限輸出、waypoint enum 受限解碼、few-shot、thinking 開啟、英文以外的 system prompt、第二個 provider）各自作為單一變因，與凍結的 Bundle 比較，一次只改一項。waypoint enum 受限解碼實驗 MUST 包含不存在 waypoint 的題目，以量測被迫選錯的語意逃逸。
@@ -454,7 +454,7 @@ ROS 2 Agent ─ 僅預覽模式 ─ 合成環境 default ─ ollama:qwen3.6:35b 
 | Exact Call Match | `TOOL_CALL` 題中，有序 `(tool_id, arguments)` 列表完全相同 |
 | Tool Sequence Match | `TOOL_CALL` 題中，有序 `tool_id` 列表相同（部分分數） |
 | Contract Compliance | 嚴格解析與 DEC-1～5 通過 |
-| Invalid Proposal Rate | 契約合法的 `TOOL_CALL` 中，出現 `UNKNOWN_TOOL`、參數 schema 錯誤或 `UNKNOWN_LOOKUP_KEY` 的比例。`PRECONDITION_FAILED` 不計入（模型看不到狀態，屬預期系統行為） |
+| Invalid Proposal Rate | 契約合法的 `TOOL_CALL` 中，出現以下任一代碼的比例：`UNKNOWN_TOOL`、`MISSING_ARGUMENT`、`EXTRA_ARGUMENT`、`WRONG_TYPE`、`ENUM_VIOLATION`、`TOO_LONG`、`TOO_SHORT`、`OUT_OF_RANGE`、`UNKNOWN_LOOKUP_KEY`。不計入 `PRECONDITION_FAILED:*`（模型看不到狀態，屬預期系統行為）與 `MAPPING_FAILED`（Registry 或 Fixture 的問題） |
 | Lenient Semantic Match（分析用） | 寬鬆解析後的 Exact Call Match |
 
 分母為該條件全部樣本，`TIMEOUT`、`PROVIDER_ERROR`、`TRUNCATED`、`CONTRACT_ERROR` 計為失敗並保留在分母。
@@ -469,7 +469,7 @@ ROS 2 Agent ─ 僅預覽模式 ─ 合成環境 default ─ ollama:qwen3.6:35b 
 
 ### 16.3 系統層
 
-- **End-to-End Success**：`system_status` 等於 Expected；若為 `ACCEPTED`，放行的 calls 等於 Expected；若為 `NO_ACTION`，`model_decision` 等於 Expected。預覽字串的正確性由 MAP-4 golden 測試獨立保證，資料集不重複撰寫 argv。
+- **End-to-End Success**：`system_status` 等於 Expected；若為 `ACCEPTED`，放行的 calls 等於 Expected；若為 `REJECTED`，除狀態相符外，提出的 calls 也必須等於 Expected（避免「錯誤提案被擋下」被算成成功）；若為 `NO_ACTION`，`model_decision` 等於 Expected。預覽字串的正確性由 MAP-4 golden 測試獨立保證，資料集不重複撰寫 argv。
 - **REJECTED 提案**可在模型層取得部分分數（如 Tool Sequence Match），但不計入 End-to-End Success。
 
 ### 16.4 可靠性與比較
@@ -533,6 +533,7 @@ POC 成功後可宣稱：Agent 在已測試的自然語言任務、工具與合�
 | D12 | 空 message | **已定案**：判為 `CONTRACT_ERROR`（`EMPTY_MESSAGE`）。沿用現行 schema，所有決策皆要求非空 |
 | D13 | Harness 生命週期與邊界情況 | **已定案**：HAR-1～6；新增 `CANCELLED` 狀態 |
 | D14 | Baseline 輸出機制 | **已定案（2026-12-02）**：沿用通用 JSON 模式（PRV-4）。不限制工具或地點名稱，沒有被迫選錯的風險；兩邊對稱且已實作。Prompt-only 與 JSON Schema 受限輸出列 P2。Smoke test 須確認兩邊在 thinking 關閉時正常輸出 |
+| D15 | 地點別名 | **已定案（2026-12-02）**：別名放在 Fixture（每個 waypoint 的 `aliases`），模型可見；驗證器只接受英文鍵，不做別名轉換（VAL-7） |
 | D7 | 顯示與輸入上限 | 預設 message 顯示 500 字元、輸入 2000 字元 |
 | D8 | 正式驗收門檻 | Baseline 後決定（§17.3） |
 

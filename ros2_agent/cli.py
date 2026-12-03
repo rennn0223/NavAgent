@@ -83,6 +83,8 @@ def main(argv=None):
         registry, environment = load_registry(args.registry), load_json(args.fixture)
         check_registry_against_environment(registry, environment)
         knowledge = args.knowledge.read_text(encoding="utf-8") if args.knowledge else None
+        if knowledge is not None and not knowledge.strip():
+            raise ValueError("Knowledge file is empty")  # N5: an empty file must not be labelled arm B
         provider = HTTPProvider(config_from(args))
         suite = load_json(args.cases) if args.check_validation or args.evaluate else None
     except (OSError, ValueError, TypeError, KeyError):
