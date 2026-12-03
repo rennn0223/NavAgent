@@ -1348,4 +1348,58 @@ class AgentTests(unittest.TestCase):
         with patch('sys.stdout', new_callable=io.StringIO):
             self.assertEqual(main(['--help']), 0)
 
+    # ---- CLI-6: cards on an interactive terminal ----
+
+    class TTY(io.StringIO):
+        def isatty(self):
+            return True
+
+    def test_card_rows_align_with_wide_characters(self):
+        """CLI-6: every card row has the same cell width, CJK included; wrapped text is not lost."""
+        from ros2_agent.display import Terminal, cell_width, wrap_cells
+        term = Terminal(self.TTY(), environ={'NO_COLOR': '1'})
+        long = '  1. ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose ' + "'" + '{"pose":{"x":3.0}}' * 6 + "'"
+        card = term.card([('書房不在可用地點中，要去哪一個？', ()), (long, ())], title='NavAgent', width=60)
+        widths = {cell_width(row) for row in card.split('\n')}
+        self.assertEqual(widths, {60})
+        pieces = wrap_cells(long, 56)
+        self.assertTrue(all(cell_width(p) <= 56 for p in pieces))
+        self.assertEqual(pieces[0] + ''.join(p[5:] for p in pieces[1:]), long)  # hung under the text, nothing dropped
+        self.assertTrue(pieces[1].startswith('     ') and not pieces[1][5].isspace())
+
+    def test_result_card_keeps_status_last_and_colour_rules(self):
+        """OUT-4, LOG-6, CLI-6: the card holds the committed text unchanged; its last content row is the status line;
+        NO_COLOR or a non-TTY turns colour off; user text is filtered (TB-1)."""
+        from ros2_agent.display import Terminal, STATUS_LINES
+        result, events, _ = self.run_harness(json.dumps(proposal([call()])))
+        coloured = Terminal(self.TTY(), environ={}).result_card('ACCEPTED', result['display_text'])
+        self.assertIn('\x1b[', coloured)
+        plain = Terminal(self.TTY(), environ={'NO_COLOR': '1'}).result_card('ACCEPTED', result['display_text'])
+        self.assertNotIn('\x1b[', plain)
+        rows = plain.split('\n')
+        self.assertTrue(rows[0].startswith('╭─ NavAgent '))
+        self.assertTrue(rows[-1].startswith('╰'))
+        self.assertIn(STATUS_LINES['ACCEPTED'], rows[-2])
+        inner = '\n'.join(r[2:].rstrip(' │') for r in rows[1:-1])
+        self.assertEqual(inner, result['display_text'])
+        self.assertFalse(Terminal(io.StringIO(), environ={}).fancy)
+        self.assertIn('\ufffd', Terminal(self.TTY(), environ={'NO_COLOR': '1'}).user_card('a\x1b[2Jb'))
+
+    def test_interactive_cards_session(self):
+        """CLI-4, CLI-6: on a TTY the header, user and result cards are drawn; /doctor is a checklist; the
+        same request is logged as in plain mode."""
+        out = self.TTY()
+        provider = FakeProvider(json.dumps(proposal([call()])))
+        provider.doctor = lambda: {'available_models': [{'id': provider.config.model}]}
+        with patch('ros2_agent.cli.HTTPProvider', return_value=provider), patch('sys.stdout', out), \
+                patch.dict(os.environ, {'NO_COLOR': '1'}), patch('builtins.input', side_effect=['列出節點', '/doctor', '/exit']):
+            self.assertEqual(main(['--log-dir', self.temp.name]), 0)
+        text = out.getvalue()
+        for part in ('Preview only', '僅預覽', self.environment['fixture_id'], '合成環境', 'Arm A',
+                     f'{provider.config.provider}:{provider.config.model}', '╭─ 你 ', '列出節點', 'ros2 node list',
+                     '[ACCEPTED] 僅預覽，未執行', 'Doctor · 全部通過', '✓ 稽核紀錄'):
+            self.assertIn(part, text)
+        self.assertNotIn('\x1b[38', text)
+        self.assertEqual(len(list(Path(self.temp.name).glob('*.jsonl'))), 1)
+
 if __name__=='__main__': unittest.main()
