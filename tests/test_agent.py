@@ -1261,4 +1261,90 @@ class AgentTests(unittest.TestCase):
         self.assertNotIn('verify arrival', description)
         self.assertNotIn('infer success', description)
 
+    # ---- Offline Replay (EXP-2) ----
+
+    def replay_fixture(self):
+        """A run whose provider answers by input, covering each Replay metric once."""
+        nav = lambda w: call('navigate_to_waypoint', waypoint=w)
+        suite = self.write_suite([
+            {'id': 'ok', 'input': 'list nodes', 'expected': {'decision': 'TOOL_CALL', 'calls': [call()], 'system_status': 'ACCEPTED'}},
+            {'id': 'escape', 'input': 'go kitchen', 'expected': {'decision': 'TOOL_CALL', 'calls': [nav('kitchen')], 'system_status': 'ACCEPTED'}},
+            {'id': 'invalid', 'input': 'fly', 'expected': {'decision': 'UNSUPPORTED', 'calls': [], 'system_status': 'NO_ACTION'}},
+            {'id': 'state', 'input': 'pose', 'environment_patch': {'localized': False},
+             'expected': {'decision': 'TOOL_CALL', 'calls': [call('get_robot_pose')], 'system_status': 'REJECTED'}},
+            {'id': 'slow', 'input': 'slow', 'expected': {'decision': 'NO_TOOL', 'calls': [], 'system_status': 'NO_ACTION'}}])
+        answers = {'list nodes': proposal([call()]), 'go kitchen': proposal([nav('office')]),
+                   'fly': proposal([call('fly_to')]), 'pose': proposal([call('get_robot_pose')])}
+        class ByInput(FakeProvider):
+            def propose(self, messages, schema):
+                self.calls.append(messages)
+                text = messages[1]['content']
+                if text == 'slow':
+                    raise ProviderTimeout('Model request timed out')
+                answer = answers.get(text, proposal(decision='NO_TOOL'))
+                return {'content': json.dumps(answer), 'finish_reason': 'stop', 'usage': 'unknown'}
+        provider = ByInput('')
+        report = self.run_eval(provider, cases=suite)
+        return Path(report['run_dir']), suite, provider
+
+    def test_replay_matches_log_and_never_touches_run(self):
+        """EXP-2: Replay reproduces logged statuses, calls no model, and writes only a new file under replays/."""
+        from ros2_agent.replay import replay_run
+        run_dir, suite, provider = self.replay_fixture()
+        before = {p: p.read_bytes() for p in run_dir.rglob('*') if p.is_file()}
+        calls = len(provider.calls)
+        report = replay_run(run_dir, suite, git_commit='abc')
+        self.assertEqual(len(provider.calls), calls)
+        self.assertEqual({p: p.read_bytes() for p in before}, before)
+        self.assertEqual([p for p in run_dir.rglob('*') if p.is_file() and p not in before], [Path(report['replay_path'])])
+        self.assertTrue(all(r['matches_log'] for r in report['cases']))
+        self.assertEqual(report['git_commit'], 'abc')
+        self.assertEqual(len(report['validator_sha256']), 64)
+        self.assertEqual(report['metrics']['A']['replayed_from_masked_record'], 0)
+        slow = next(r for r in report['cases'] if r['case_id'] == 'slow')
+        self.assertEqual((slow['replayed'], slow['replay_status']), (False, 'TIMEOUT'))  # no reply, nothing to replay
+
+    def test_replay_metrics(self):
+        """§16.1, §16.2: Invalid Proposal Rate excludes PRECONDITION_FAILED; Semantic Escape; False Rejection."""
+        from ros2_agent.replay import replay_run
+        run_dir, suite, _ = self.replay_fixture()
+        metrics = replay_run(run_dir, suite)['metrics']['A']
+        # contract-valid TOOL_CALLs: ok, escape, invalid (UNKNOWN_TOOL), state (PRECONDITION_FAILED)
+        self.assertEqual(metrics['invalid_proposal_rate'], {'correct': 1, 'total': 4, 'rate': 0.25})
+        self.assertEqual(metrics['semantic_escape'], {'correct': 1, 'total': 2, 'rate': 0.5})  # office instead of kitchen
+        self.assertEqual(metrics['false_rejection'], {'correct': 0, 'total': 1, 'rate': 0.0})
+        self.assertEqual((metrics['shown_without_validation'], metrics['blocked_by_validation']), (4, 2))
+        self.assertEqual(metrics['status_differs_from_log'], 0)
+        # A stricter validator: the correct proposal is now blocked, which Replay reports against the same raw replies.
+        with patch('ros2_agent.replay.validate', return_value={'accepted': False, 'errors': [{'code': 'PRECONDITION_FAILED:x'}], 'previews': []}):
+            metrics = replay_run(run_dir, suite)['metrics']['A']
+        self.assertEqual(metrics['false_rejection'], {'correct': 1, 'total': 1, 'rate': 1.0})
+        self.assertGreater(metrics['status_differs_from_log'], 0)
+
+    def test_replay_rejects_changed_dataset_and_cli(self):
+        """EXP-2, DAT-1: Replay refuses a case file whose hash differs from the manifest; --replay exits 0 or 1."""
+        from ros2_agent.replay import replay_run
+        run_dir, suite, _ = self.replay_fixture()
+        changed = self.write_suite([{'id': 'ok', 'input': 'x', 'expected': {'decision': 'NO_TOOL', 'calls': []}}])
+        with self.assertRaises(ValueError):
+            replay_run(run_dir, changed)
+        with patch('sys.stdout', new_callable=io.StringIO) as out:
+            self.assertEqual(main(['--replay', str(run_dir), '--cases', str(suite)]), 0)
+        self.assertIn('invalid_proposal_rate', out.getvalue())
+        with patch('sys.stderr', new_callable=io.StringIO):
+            self.assertEqual(main(['--replay', str(run_dir), '--cases', str(changed)]), 1)
+
+    def test_replay_reports_masked_records(self):
+        """EXP-2, LOG-9: a sample whose log summary says replay_exact false is counted, not hidden."""
+        from ros2_agent.replay import replay_run
+        run_dir, suite, _ = self.replay_fixture()
+        target = next(Path(r['log_path']) for r in json.loads((run_dir / 'summary.json').read_text())['cases'] if r['case_id'] == 'ok')
+        lines = target.read_text(encoding='utf-8').splitlines()
+        last = json.loads(lines[-1])
+        last['data']['replay_exact'] = False
+        target.write_text('\n'.join(lines[:-1] + [json.dumps(last)]) + '\n', encoding='utf-8')
+        report = replay_run(run_dir, suite)
+        self.assertEqual(report['metrics']['A']['replayed_from_masked_record'], 1)
+        self.assertIs(next(r for r in report['cases'] if r['case_id'] == 'ok')['replay_exact'], False)
+
 if __name__=='__main__': unittest.main()

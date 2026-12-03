@@ -31,6 +31,7 @@ def parser():
     p.add_argument("--doctor", action="store_true")
     p.add_argument("--evaluate", action="store_true")
     p.add_argument("--check-validation", action="store_true", help="Run fixed validator cases without a model API")
+    p.add_argument("--replay", type=Path, metavar="RUN_DIR", help="Re-run validation offline on a run's saved replies (EXP-2); no model call")
     p.add_argument("--cases", type=Path, default=Path("data/evaluation.json"))
     # Evaluation runs (RUN, EXP). --seed above is the sampling seed sent to the model; ordering uses --order-seed.
     p.add_argument("--trials", type=int, default=3, help="Attempts per case and arm (k)")
@@ -90,6 +91,15 @@ def main(argv=None):
     except (OSError, ValueError, TypeError, KeyError):
         print("設定、Fixture、Registry、Knowledge 或評測資料集無效／不可存取。", file=sys.stderr)
         return 1
+    if args.replay is not None:
+        from .replay import replay_run
+        try:
+            report = replay_run(args.replay, args.cases, git_commit=args.git_commit)
+        except (OSError, ValueError, TypeError, KeyError):
+            print("無法讀取 run 目錄或評測資料集，或資料集與 manifest 不符；也可能無法寫入 replays/。", file=sys.stderr)
+            return 1
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
     if args.doctor:
         return doctor(provider, registry, environment, args.log_dir)
     if args.evaluate and provider.config.missing_for_evaluation():
