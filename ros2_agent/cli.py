@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 from .contracts import EXIT_CODES, RESOURCES, check_registry_against_environment, load_json, load_registry
+from .display import ANSI, Spinner, Terminal, cell_width
 from .harness import Harness
 from .providers import HTTPProvider, ModelConfig
 
@@ -70,6 +71,13 @@ def config_from(args):
 
 
 def doctor(provider, registry, environment, log_dir):
+    report, ok = doctor_report(provider, registry, environment, log_dir)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if ok else 1
+
+
+def doctor_report(provider, registry, environment, log_dir):
+    """Read-only checks; never starts, stops or loads a model (TB-7)."""
     report = {"model_configuration": provider.config.public(), "tools": list(registry), "fixture_id": environment.get("fixture_id"),
               "execution": "disabled", "model_launch": "never performed", "gpu_memory": "unknown (inspect externally before loading models)"}
     try:
@@ -90,8 +98,26 @@ def doctor(provider, registry, environment, log_dir):
     except Exception:
         report["error"] = "Audit storage or model metadata check failed"
         ok = False
-    print(json.dumps(report, ensure_ascii=False, indent=2))
-    return 0 if ok else 1
+    return report, ok
+
+
+def doctor_lines(report):
+    """CLI-6: the interactive /doctor as a short checklist; --doctor keeps the JSON report."""
+    mark = lambda good: ("✓", ("green",)) if good else ("✗", ("yellow",))
+    service = report.get("model_service") or {}
+    rows = [
+        (report.get("audit_storage") == "writable", "稽核紀錄", "可寫入" if report.get("audit_storage") == "writable" else "無法寫入"),
+        (bool(service), "模型服務", report["model_configuration"]["endpoint"] if service else "無法連線"),
+        (bool(report.get("configured_model_available")), "設定的模型", report["model_configuration"]["model"]
+         + ("　可用" if report.get("configured_model_available") else "　服務中找不到")),
+    ]
+    lines = [("Doctor · " + ("全部通過" if all(r[0] for r in rows) else "有項目未通過"), ("bold",)), ("", ())]
+    for good, label, detail in rows:
+        symbol, styles = mark(good)
+        lines.append((f"{symbol} {label}　{detail}", styles))
+    lines += [(f"· 工具　{len(report['tools'])} 個", ("muted",)), (f"· 環境　{report['fixture_id']}（合成）", ("muted",)),
+              ("· 執行　停用（僅預覽）；不會啟動、停止或載入模型", ("muted",))]
+    return lines, all(r[0] for r in rows)
 
 
 def main(argv=None):
@@ -145,6 +171,9 @@ def main(argv=None):
         result = harness.run(args.prompt)
         print(result["display_text"])  # already committed to the audit log (LOG-6)
         return EXIT_CODES[result["system_status"]]
+    term = Terminal()
+    if term.fancy:
+        return interactive_cards(term, harness, provider, registry, environment, knowledge, args.log_dir)
     print(header(environment, provider.config, knowledge))
     while True:
         try:
@@ -160,21 +189,92 @@ def main(argv=None):
         if text == "/exit":
             return 0
         if text == "/help":
-            print("自然語言提出任務，例如：列出節點 / Go to kitchen then home\n/doctor 環境與服務檢查\n/model [模型名稱] 查看或切換目前服務的模型設定\n/help 說明\n/exit 離開\n不啟動模型。下一筆要求使用新模型；無多輪任務狀態。")
+            print(HELP_TEXT)
         elif text == "/doctor":
             doctor(provider, registry, environment, args.log_dir)
         elif text == "/model" or text.startswith("/model "):
-            name = text[len("/model"):].strip()
-            if name:
-                from dataclasses import replace
-                provider = HTTPProvider(replace(provider.config, model=name))
-                harness.provider = provider
+            provider = switch_model(harness, provider, text)
             print(json.dumps(provider.config.public(), ensure_ascii=False))
         elif text.startswith("/"):
-            print("未知系統指令；機器人任務請用自然語言。")
+            print(UNKNOWN_COMMAND)
         else:
             # Every status, AUDIT_ERROR included, is shown and the session continues.
             print("\n" + harness.run(text)["display_text"] + "\n")
+
+
+HELP_TEXT = ("自然語言提出任務，例如：列出節點 / Go to kitchen then home\n/doctor 環境與服務檢查\n"
+             "/model [模型名稱] 查看或切換目前服務的模型設定\n/help 說明\n/exit 離開\n不啟動模型。下一筆要求使用新模型；無多輪任務狀態。")
+UNKNOWN_COMMAND = "未知系統指令；機器人任務請用自然語言。"
+
+
+def switch_model(harness, provider, text):
+    name = text[len("/model"):].strip()
+    if name:
+        from dataclasses import replace
+        provider = HTTPProvider(replace(provider.config, model=name))
+        harness.provider = provider
+    return provider
+
+
+def header_card(term, environment, config, knowledge):
+    """CLI-4, CLI-6: the same facts as header(), as one card plus two hint lines."""
+    arm = "Arm B（knowledge on）" if knowledge is not None else "Arm A（knowledge off）"
+    waypoints = " · ".join(w["key"] for w in environment.get("waypoints", []) if isinstance(w, dict) and "key" in w)
+    rows = [("NavAgent　ROS 2 指令預覽", ("bold",)), ("", ()),
+            (f"模型　{config.provider}:{config.model}", ()),
+            (f"環境　{environment.get('fixture_id')}（合成環境 / synthetic）" + (f" · {waypoints}" if waypoints else ""), ()),
+            (f"組別　{arm}", ()),
+            ("模式　Preview only · 僅預覽，不執行任何指令", ("yellow",))]
+    card = term.card(rows, fit=True)
+    hints = [term.paint("  輸入自然語言描述任務；只產生並記錄指令預覽。每筆獨立處理。", "muted"),
+             "  " + term.paint("  ·  ", "grey").join(term.paint(k, "muted") + " " + term.paint(v, "grey") for k, v in
+                                                     (("/doctor", "檢查"), ("/model", "模型"), ("/help", "說明"), ("Ctrl-C", "離開")))]
+    return card + "\n" + "\n".join(hints)
+
+
+def interactive_cards(term, harness, provider, registry, environment, knowledge, log_dir):
+    """CLI-6: the interactive mode on a terminal. Same commands and statuses as the plain mode."""
+    try:
+        import readline  # noqa: F401  (stdlib line editing: arrow keys and history; absent on some platforms)
+        wrap = lambda s: "\001" + s + "\002"
+    except ImportError:
+        wrap = lambda s: s
+    prompt = (wrap(ANSI["bold"] + ANSI["cyan"]) + "› " + wrap(ANSI["reset"])) if term.color else "› "
+    print("\n" + header_card(term, environment, provider.config, knowledge) + "\n")
+    while True:
+        try:
+            text = input(prompt).strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return 0
+        if not text:
+            continue
+        # Replace the raw input line(s) with the user card.
+        lines_used = max(1, -(-(2 + cell_width(text)) // term.columns()))
+        term.stream.write("\x1b[1A\r\x1b[2K" * lines_used)
+        print(term.user_card(text))
+        if len(text) > MAX_INPUT_CHARS:
+            print(term.note_card([(INPUT_TOO_LONG, ("yellow",))], color="yellow") + "\n")
+            continue
+        if text == "/exit":
+            return 0
+        if text == "/help":
+            print(term.note_card([(line, ()) for line in HELP_TEXT.split("\n")]) + "\n")
+        elif text == "/doctor":
+            report, ok = doctor_report(provider, registry, environment, log_dir)
+            lines, ok = doctor_lines(report)
+            print(term.note_card(lines, color="green" if ok else "yellow") + "\n")
+        elif text == "/model" or text.startswith("/model "):
+            provider = switch_model(harness, provider, text)
+            c = provider.config
+            print(term.note_card([(f"provider　{c.provider}", ()), (f"model　　 {c.model}", ()),
+                                  ("下一筆開始使用；不會啟動、停止或載入模型。", ("muted",))]) + "\n")
+        elif text.startswith("/"):
+            print(term.note_card([(UNKNOWN_COMMAND, ())]) + "\n")
+        else:
+            with Spinner(term):
+                result = harness.run(text)
+            print(term.result_card(result["system_status"], result["display_text"]) + "\n")
 
 
 if __name__ == "__main__":

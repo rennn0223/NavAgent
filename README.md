@@ -16,7 +16,7 @@ python3 -m ros2_agent --doctor
 python3 -m ros2_agent
 ```
 
-互動指令：`/doctor`、`/model`、`/model 模型名稱`、`/help`、`/exit`。`/model` 只切換目前服務的請求設定；服務類型及 Endpoint 用啟動參數切換。不會執行 pull、serve 或模型啟動。每筆輸入為獨立要求，例如「去廚房，再回家，再去廚房」；後續的「再去那裡」不會繼承上一筆任務。互動模式開頭的標頭顯示：僅預覽、`fixture_id` 與「合成環境」、`provider:model`、knowledge 組別（A／B）；單筆模式不印標頭。輸入超過 2000 字元時不呼叫模型、不建立 Log，只印出提示：互動模式繼續等待輸入，單筆模式 exit code 64。
+互動指令：`/doctor`、`/model`、`/model 模型名稱`、`/help`、`/exit`。`/model` 只切換目前服務的請求設定；服務類型及 Endpoint 用啟動參數切換。不會執行 pull、serve 或模型啟動。每筆輸入為獨立要求，例如「去廚房，再回家，再去廚房」；後續的「再去那裡」不會繼承上一筆任務。互動模式開頭的標頭顯示：僅預覽、`fixture_id` 與「合成環境」、`provider:model`、knowledge 組別（A／B）；單筆模式不印標頭。在終端機裡，互動模式以卡片呈現：標頭卡、你的輸入（「你」卡）、結果（「NavAgent」卡，框線綠色為通過、紅色為未通過驗證或錯誤、黃色為逾時或服務錯誤、灰色為未執行任何操作），等待模型時顯示轉圈，`/doctor` 顯示檢查清單；卡內文字與 Log 的 `display` 事件相同，最後一行仍是狀態行。可用上下鍵叫回先前的輸入（平台提供 `readline` 時）。輸出被導到檔案或管線時維持純文字；設定 `NO_COLOR` 時不輸出顏色。輸入超過 2000 字元時不呼叫模型、不建立 Log，只印出提示：互動模式繼續等待輸入，單筆模式 exit code 64。
 
 ```bash
 python3 -m ros2_agent --prompt '列出 ROS 2 節點'
