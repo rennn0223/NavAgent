@@ -151,6 +151,21 @@ def load_json(path):
     return strict_json(Path(path).read_text(encoding="utf-8"))
 
 
+def load_knowledge(path):
+    """KNO-1: the file may open with an HTML comment holding its sources; that header is not knowledge
+    and is never sent to the model. Returns the remaining text; empty text is rejected (N5)."""
+    text = path.read_text(encoding="utf-8")
+    stripped = text.lstrip()
+    if stripped.startswith("<!--"):
+        end = stripped.find("-->")
+        if end == -1:
+            raise ValueError("Knowledge header comment is not closed")
+        text = stripped[end + 3:].lstrip("\r\n")
+    if not text.strip():
+        raise ValueError("Knowledge file is empty")  # N5: an empty file must not be labelled arm B
+    return text
+
+
 def load_registry(path=None):
     tools = load_json(path or RESOURCES / "tools.json")
     registry = {}

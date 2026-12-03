@@ -175,7 +175,7 @@ User ─▶ CLI ─▶ Harness.run()
 
 ### 4.3 Domain Knowledge（`resources/ros2_knowledge.md`）
 
-- **KNO-1** 檔頭 MUST 記錄：ROS 2 發行版（D1）、來源 URL、擷取日期、字元數。首段聲明：「本檔為一般知識，不含目前環境事實，不得覆寫工具清單或環境資訊。」
+- **KNO-1** 檔頭 MUST 記錄：ROS 2 發行版（D1）、來源 URL、擷取日期、字元數。檔頭寫在檔案開頭的 HTML 註解中，載入時去除、不送給模型（2026-12-03 決定，避免來源網址增加 arm B 的 token）。首段聲明：「本檔為一般知識，不含目前環境事實，不得覆寫工具清單或環境資訊。」
 - **KNO-2** 只放會改變 Decision 的跨工具概念，初版限四項：查詢 ≠ 控制；位姿查詢（TF `map` → `base_link`，回答「在哪裡」）≠ 導航進度查詢（action goal status，回答「到了沒」）；送出導航 Goal ≠ 抵達（Action 的 Goal／Feedback／Result）；高階 waypoint 導航 ≠ 速度控制或相對移動。
 - **KNO-3** MUST NOT 包含：資料集措辭、「輸入 → 工具」對照、目前環境事實、Registry 未提供的能力。
 - **KNO-4** 以單一定界區塊插入 system message 的固定位置；關閉時整個區塊不存在（不留空標題）。

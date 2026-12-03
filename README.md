@@ -49,7 +49,7 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 
 **模型看得到什麼**：每個工具只有 `id`、`description`、`input_schema`、`output_description`；環境只有 `fixture_id`、`source`、`robot`，以及每個 waypoint 的英文鍵與別名。前置條件、指令映射、定位與導航狀態、frame／topic／action 名稱與座標都只給程式使用，由驗證器檢查，模型看不到。System prompt 以英文撰寫，並要求模型以使用者輸入的語言回覆 message。arm A 的完整 system prompt 存在 `tests/snapshots/system_prompt_A.txt`，測試會逐字比對。
 
-`--knowledge 檔案路徑` 會把該檔內容以 `<ros2_knowledge>` 區塊附加在 system prompt 最後（arm B）；不加時沒有這個區塊（arm A）。每筆 Log 的 request 事件記錄 `arm` 與 `knowledge_sha256`。
+`--knowledge 檔案路徑` 會把該檔內容以 `<ros2_knowledge>` 區塊附加在 system prompt 最後（arm B）。檔案開頭若有 `<!-- … -->` 註解（記錄來源、擷取日期等檔頭），載入時會去掉，不送給模型，manifest 與 `knowledge_sha256` 也以去掉後的內容為準；註解沒有結尾或去掉後沒有內容時拒絕啟動；不加時沒有這個區塊（arm A）。每筆 Log 的 request 事件記錄 `arm` 與 `knowledge_sha256`。
 
 序列僅為操作提案順序，保留重複目標；本版沒有導航完成監控或任務排程。導航訊息結構依 [Nav2 NavigateToPose](https://api.nav2.org/actions/humble/navigatetopose.html)，CLI 映射依 [ROS 2 action CLI 定義](https://github.com/ros2/ros2_documentation/blob/rolling/source/ROS-Framework/interfaces/actions/Working-with-actions/Understanding-ROS2-Actions/Understanding-ROS2-Actions.rst)。Goal 使用 JSON 形式的 YAML，單一 argv token 並經 shell quoting；程式從不呼叫 shell 或 subprocess 執行預覽。
 
