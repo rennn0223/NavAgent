@@ -1261,4 +1261,91 @@ class AgentTests(unittest.TestCase):
         self.assertNotIn('verify arrival', description)
         self.assertNotIn('infer success', description)
 
+    # ---- Run quality: after_timeout, header, input limit, usage exit code (task 9) ----
+
+    class TimeoutFirst(FakeProvider):
+        """Times out on the first call only."""
+        def propose(self, messages, schema):
+            self.calls.append(messages)
+            if len(self.calls) == 1:
+                raise ProviderTimeout('Model request timed out')
+            return {'content': self.content, 'finish_reason': 'stop', 'usage': 'unknown'}
+
+    def request_event(self, log_path):
+        events = [json.loads(line) for line in Path(log_path).read_text().splitlines()]
+        return next(e for e in events if e['stage'] == 'request')
+
+    def test_after_timeout_interactive(self):
+        """PRV-7: in one session the request after a TIMEOUT is marked after_timeout; the one after that is not."""
+        provider = self.TimeoutFirst(json.dumps(proposal([call()])))
+        harness = Harness(self.registry, self.environment, provider, self.temp.name)
+        first, second, third = (harness.run('列出節點') for _ in range(3))
+        self.assertEqual(first['system_status'], 'TIMEOUT')
+        self.assertEqual([r['after_timeout'] for r in (first, second, third)], [False, True, False])
+        self.assertIs(self.request_event(second['log_path'])['data']['after_timeout'], True)
+        self.assertIs(self.request_event(third['log_path'])['data']['after_timeout'], False)
+        with patch('ros2_agent.cli.HTTPProvider', return_value=self.TimeoutFirst(json.dumps(proposal([call()])))), \
+                patch('builtins.input', side_effect=['列出節點', '列出節點', '/exit']), patch('sys.stdout', new_callable=io.StringIO):
+            self.assertEqual(main(['--log-dir', self.temp.name]), 0)
+        flags = sorted(self.request_event(path)['data']['after_timeout'] for path in Path(self.temp.name).glob('*.jsonl'))
+        self.assertEqual(flags.count(True), 2)  # one from the direct harness, one from the CLI session
+
+    def test_after_timeout_evaluation(self):
+        """PRV-7: evaluation carries the previous sample's status (warmup included) into each new Harness."""
+        provider = self.TimeoutFirst(json.dumps(proposal(decision='NO_TOOL')))
+        suite = self.write_suite([{'id': 'hello', 'input': 'hello', 'expected': {'decision': 'NO_TOOL', 'calls': [], 'system_status': 'NO_ACTION'}}])
+        report = self.run_eval(provider, trials=2, cases=suite)
+        self.assertEqual(report['warmup']['system_status'], 'TIMEOUT')
+        self.assertIs(report['warmup']['after_timeout'], False)
+        self.assertEqual([r['after_timeout'] for r in report['cases']], [True, False])
+        self.assertIs(self.request_event(report['cases'][0]['log_path'])['data']['after_timeout'], True)
+
+    def test_interactive_header(self):
+        """CLI-4, ENV-2: the interactive header shows preview-only, fixture_id, synthetic, provider:model, and the arm."""
+        knowledge = Path(self.temp.name) / 'k.md'
+        knowledge.write_text('K', encoding='utf-8')
+        for extra, arm in (([], 'Arm A'), (['--knowledge', str(knowledge)], 'Arm B')):
+            provider = FakeProvider(json.dumps(proposal([call()])))
+            with patch('ros2_agent.cli.HTTPProvider', return_value=provider), patch('builtins.input', side_effect=['/exit']), \
+                    patch('sys.stdout', new_callable=io.StringIO) as output:
+                self.assertEqual(main(['--log-dir', self.temp.name, *extra]), 0)
+            head = output.getvalue()
+            for part in ('Preview only', '僅預覽', self.environment['fixture_id'], '合成環境',
+                         f'{provider.config.provider}:{provider.config.model}', arm):
+                self.assertIn(part, head)
+        with patch('ros2_agent.cli.HTTPProvider', return_value=FakeProvider(json.dumps(proposal([call()])))), \
+                patch('sys.stdout', new_callable=io.StringIO) as output:
+            main(['--log-dir', self.temp.name, '--prompt', '列出節點'])
+        self.assertNotIn('合成環境', output.getvalue())  # CLI-4: no header in single-request mode
+
+    def test_input_over_limit_rejected_before_model(self):
+        """CLI-5, D7: 2001 characters calls no model and creates no log; single mode exits 64, interactive continues."""
+        long_input = '列' * 2001
+        provider = FakeProvider(json.dumps(proposal([call()])))
+        with patch('ros2_agent.cli.HTTPProvider', return_value=provider), patch('sys.stdout', new_callable=io.StringIO), \
+                patch('sys.stderr', new_callable=io.StringIO) as err:
+            self.assertEqual(main(['--log-dir', self.temp.name, '--prompt', long_input]), 64)
+        self.assertEqual(provider.calls, [])
+        self.assertEqual(list(Path(self.temp.name).glob('*.jsonl')), [])
+        self.assertIn('2000', err.getvalue())
+        with patch('ros2_agent.cli.HTTPProvider', return_value=provider), \
+                patch('builtins.input', side_effect=[long_input, '列出節點', '/exit']), patch('sys.stdout', new_callable=io.StringIO) as output:
+            self.assertEqual(main(['--log-dir', self.temp.name]), 0)
+        self.assertEqual(len(provider.calls), 1)  # only the second, in-limit input reached the model
+        self.assertEqual(len(list(Path(self.temp.name).glob('*.jsonl'))), 1)
+        self.assertIn('2000', output.getvalue())
+        with patch('ros2_agent.cli.HTTPProvider', return_value=FakeProvider(json.dumps(proposal([call()])))), \
+                patch('sys.stdout', new_callable=io.StringIO):
+            self.assertEqual(main(['--log-dir', self.temp.name, '--prompt', '列' * 2000]), 0)  # the limit itself is allowed
+
+    def test_usage_error_exits_64(self):
+        """STS-1: an unknown or malformed argument exits 64 and creates no record; --help still exits 0."""
+        for argv in (['--no-such-flag'], ['--timeout', 'abc'], ['--provider', 'other']):
+            with patch('ros2_agent.cli.HTTPProvider') as factory, patch('sys.stderr', new_callable=io.StringIO):
+                self.assertEqual(main(['--log-dir', self.temp.name, *argv]), 64, argv)
+            factory.assert_not_called()
+        self.assertEqual(list(Path(self.temp.name).glob('*.jsonl')), [])
+        with patch('sys.stdout', new_callable=io.StringIO):
+            self.assertEqual(main(['--help']), 0)
+
 if __name__=='__main__': unittest.main()

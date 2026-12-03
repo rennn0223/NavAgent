@@ -118,13 +118,19 @@ class Harness:
     def __init__(self, registry, environment, provider, log_dir="logs", knowledge=None):
         self.registry, self.environment, self.provider, self.log_dir = registry, environment, provider, log_dir
         self.knowledge = knowledge  # EXP-1: None = arm A, text = arm B
+        self.previous_status = None  # PRV-7: system_status of the previous request through this harness
 
     def run(self, user_input):
         """Process one request end to end. Never raises (HAR-1); the result carries display_text to print."""
+        result = self._run(user_input)
+        self.previous_status = result["system_status"]  # PRV-7
+        return result
+
+    def _run(self, user_input):
         start = time.perf_counter()
         result = {"system_status": None, "underlying_status": None, "model_decision": None, "reason_codes": [],
                   "proposal": None, "validation": None, "usage": "unknown", "error": None, "log_path": None,
-                  "display_text": None}
+                  "display_text": None, "after_timeout": self.previous_status == "TIMEOUT"}
         try:
             log = AuditLog(self.log_dir)
         except (Exception, KeyboardInterrupt) as exc:
@@ -180,6 +186,7 @@ class Harness:
             _write(log, "request", {"user_input": user_input, "actual_messages": messages, "messages_sha256": messages_sha256,
                                     "schema": PROPOSAL_SCHEMA, "model_configuration": self.provider.config.public(),
                                     "request_body": request_body, "arm": "A" if self.knowledge is None else "B",
+                                    "after_timeout": result["after_timeout"],
                                     "knowledge_sha256": None if self.knowledge is None else hashlib.sha256(self.knowledge.encode()).hexdigest()})
             preflight = getattr(self.provider, "preflight", None)
             if preflight is not None:  # D3/PRV-8: metadata checks are timed separately from inference

@@ -112,7 +112,8 @@ def _row(result, **fields):
             "reason_codes": result["reason_codes"], "latency_seconds": result.get("latency_seconds"),
             "model_latency_seconds": result.get("model_latency_seconds"),
             "preflight_latency_seconds": result.get("preflight_latency_seconds"), "usage": result["usage"],
-            "log_path": result["log_path"], "audit_incomplete": not audit_complete(result["log_path"])}
+            "log_path": result["log_path"], "audit_incomplete": not audit_complete(result["log_path"]),
+            "after_timeout": result.get("after_timeout", False)}
 
 
 def _stops_run(result):
@@ -190,20 +191,29 @@ def evaluate(harness, path, trials=3, order_seed=0, runs_dir="runs", git_commit=
     }
     _write_json(run_dir / "manifest.json", manifest)  # RUN-1: written before any request
 
+    previous = {"status": None}
+
     def harness_for(arm, patch):
         environment = dict(harness.environment)
         environment.update(patch)  # ENV-4: shallow override, same as the validator set
-        return Harness(harness.registry, environment, harness.provider, requests_dir, knowledge if arm == "B" else None)
+        fresh = Harness(harness.registry, environment, harness.provider, requests_dir, knowledge if arm == "B" else None)
+        fresh.previous_status = previous["status"]  # PRV-7: the previous sample, warmup included
+        return fresh
+
+    def run_sample(arm, patch, text):
+        result = _run_one(harness_for(arm, patch), text)
+        previous["status"] = result["system_status"]
+        return result
 
     run_status, rows, warmup = "INCOMPLETE", [], None
     try:
-        result = _run_one(harness_for("A", {}), WARMUP_INPUT)
+        result = run_sample("A", {}, WARMUP_INPUT)
         warmup = _row(result, warmup=True)
         if not _stops_run(result):
             for index, sample in enumerate(order):
                 case = cases[sample["case_id"]]
                 expected = case["expected"]
-                result = _run_one(harness_for(sample["arm"], case.get("environment_patch", {})), case["input"])
+                result = run_sample(sample["arm"], case.get("environment_patch", {}), case["input"])
                 rows.append(_row(result, sample=index, case_id=case["id"], arm=sample["arm"], trial=sample["trial"],
                                  scored=case.get("scored", True), expected_decision=expected["decision"],
                                  expected_system_status=expected_status(expected),

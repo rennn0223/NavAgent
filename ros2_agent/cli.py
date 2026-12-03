@@ -6,9 +6,28 @@ from .contracts import EXIT_CODES, RESOURCES, check_registry_against_environment
 from .harness import Harness
 from .providers import HTTPProvider, ModelConfig
 
+MAX_INPUT_CHARS = 2000  # CLI-5, D7
+INPUT_TOO_LONG = f"輸入超過 {MAX_INPUT_CHARS} 字元上限，未送出、未記錄。/ Input exceeds {MAX_INPUT_CHARS} characters; not sent or logged."
+USAGE_EXIT_CODE = 64  # STS-1: command-line usage error
+
+
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        # STS-1: usage errors exit 64 (argparse default is 2); no record is created.
+        self.print_usage(sys.stderr)
+        self.exit(USAGE_EXIT_CODE, f"{self.prog}: error: {message}\n")
+
+
+def header(environment, config, knowledge):
+    """CLI-4, ENV-2: preview-only mode, fixture and synthetic marker, provider:model, knowledge arm."""
+    arm = "B（knowledge on）" if knowledge is not None else "A（knowledge off）"
+    return (f"ROS 2 Agent 0.2.0 · Preview only / 僅預覽，不執行指令\n"
+            f"Fixture: {environment.get('fixture_id')}（合成環境 / synthetic）· {config.provider}:{config.model} · Arm {arm}\n"
+            "/help 查看說明；每筆要求獨立處理。")
+
 
 def parser():
-    p = argparse.ArgumentParser(description="ROS 2 Agent 0.2.0 — preview only / 僅預覽，不執行")
+    p = _Parser(description="ROS 2 Agent 0.2.0 — preview only / 僅預覽，不執行")
     p.add_argument("--provider", choices=["vllm", "ollama", "openai"], default="vllm")
     p.add_argument("--endpoint")
     p.add_argument("--model")
@@ -76,7 +95,10 @@ def doctor(provider, registry, environment, log_dir):
 
 
 def main(argv=None):
-    args = parser().parse_args(argv)
+    try:
+        args = parser().parse_args(argv)
+    except SystemExit as exc:  # STS-1: usage error -> 64; --help -> 0
+        return exc.code
     try:
         # Startup only (HAR-1, CODE_REVIEW B2): a bad configuration, Registry, Fixture, or case file stops
         # here. Per-request failures, including audit failures, come back from Harness.run() as statuses.
@@ -117,10 +139,13 @@ def main(argv=None):
             return 0 if all(row["correct"] for row in report["cases"]) else 1
         return 0 if report["run_status"] == "COMPLETE" else 1
     if args.prompt is not None:
+        if len(args.prompt) > MAX_INPUT_CHARS:
+            print(INPUT_TOO_LONG, file=sys.stderr)  # CLI-5: no model call, no log
+            return USAGE_EXIT_CODE
         result = harness.run(args.prompt)
         print(result["display_text"])  # already committed to the audit log (LOG-6)
         return EXIT_CODES[result["system_status"]]
-    print("ROS 2 Agent 0.2.0 · Preview only / 不執行指令\n/help 查看說明；每筆要求獨立處理。")
+    print(header(environment, provider.config, knowledge))
     while True:
         try:
             text = input("You › ").strip()
@@ -128,6 +153,9 @@ def main(argv=None):
             print()
             return 0
         if not text:
+            continue
+        if len(text) > MAX_INPUT_CHARS:
+            print(INPUT_TOO_LONG)  # CLI-5: rejected before the model; not a research sample
             continue
         if text == "/exit":
             return 0
