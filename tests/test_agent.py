@@ -1261,4 +1261,38 @@ class AgentTests(unittest.TestCase):
         self.assertNotIn('verify arrival', description)
         self.assertNotIn('infer success', description)
 
+    # ---- Knowledge header (KNO-1, decision 2026-12-03) ----
+
+    def test_knowledge_header_comment_not_sent(self):
+        """KNO-1: the leading <!-- --> header (sources) is removed on load; the model sees only the body."""
+        from ros2_agent.contracts import load_knowledge
+        path = Path(self.temp.name) / 'k.md'
+        path.write_text('\n<!--\nSource: https://example.invalid/doc\n-->\nBODY LINE\n<!-- kept -->\n', encoding='utf-8')
+        self.assertEqual(load_knowledge(path), 'BODY LINE\n<!-- kept -->\n')  # only the leading comment goes
+        path.write_text('NO HEADER\n', encoding='utf-8')
+        self.assertEqual(load_knowledge(path), 'NO HEADER\n')
+        for bad in ('<!-- never closed\nBODY', '<!-- only a header -->\n \n'):
+            path.write_text(bad, encoding='utf-8')
+            with self.assertRaises(ValueError):
+                load_knowledge(path)
+        provider = FakeProvider(json.dumps(proposal([call()])))
+        path.write_text('<!--\nSource: https://example.invalid/doc\n-->\nBODY LINE\n', encoding='utf-8')
+        with patch('ros2_agent.cli.HTTPProvider', return_value=provider), patch('sys.stdout', new_callable=io.StringIO):
+            self.assertEqual(main(['--log-dir', self.temp.name, '--knowledge', str(path), '--prompt', '列出節點']), 0)
+        system = provider.calls[0][0]['content']
+        self.assertIn('<ros2_knowledge>\nBODY LINE\n\n</ros2_knowledge>', system)
+        self.assertNotIn('example.invalid', system)
+        event = next(json.loads(line) for line in next(Path(self.temp.name).glob('*.jsonl')).read_text().splitlines()
+                     if json.loads(line)['stage'] == 'request')
+        self.assertEqual(event['data']['knowledge_sha256'], hashlib.sha256('BODY LINE\n'.encode()).hexdigest())
+
+    def test_shipped_knowledge_file_sends_no_sources(self):
+        """KNO-1, KNO-3: the shipped knowledge file loads, keeps the KNO-1 statement, and sends no URLs or dataset words."""
+        from ros2_agent.contracts import load_knowledge
+        text = load_knowledge(RESOURCES / 'ros2_knowledge.md')
+        self.assertTrue(text.startswith('This file is general ROS 2 (Jazzy) and Nav2 background knowledge.'))
+        self.assertNotIn('http', text)
+        for word in ('kitchen', 'office', 'home', '廚房', '辦公室', *self.registry):
+            self.assertNotIn(word, text)
+
 if __name__=='__main__': unittest.main()
