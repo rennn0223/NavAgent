@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import time
 import uuid
 from .contracts import DECISIONS, PROPOSAL_SCHEMA, ContractError, check_contract, strict_json
@@ -36,6 +37,12 @@ def build_messages(user_input, registry, environment, knowledge=None):
     return [{"role": "system", "content": system}, {"role": "user", "content": user_input}]
 
 
+# LOG-9: high-confidence credential shapes. Kept narrow on purpose: a false match alters a raw record.
+REDACTION_PATTERNS = (("bearer", re.compile(r"Bearer\s+[A-Za-z0-9._~+/=-]{8,}")),
+                      ("sk_key", re.compile(r"\bsk-[A-Za-z0-9_-]{16,}")))
+MIN_SECRET_LENGTH = 8  # a shorter configured key would match ordinary text and is not masked by value
+
+
 class AuditLog:
     def __init__(self, directory):
         directory = Path(directory)
@@ -52,12 +59,34 @@ class AuditLog:
             raise
         self.failed = False
         self.stages = []  # events written and synced, for summary.stages_completed
+        # LOG-9: the configured key comes from the same variable the provider reads (providers.py).
+        key = os.environ.get("ROS2_AGENT_API_KEY") or ""
+        self.secret = key if len(key) >= MIN_SECRET_LENGTH else None
+        self.redactions = {}  # rule -> count, for summary.redactions
+
+    def _redact(self, value):
+        """LOG-9: replace the configured key and credential shapes in every string value before writing."""
+        if isinstance(value, str):
+            if self.secret and self.secret in value:
+                self.redactions["api_key"] = self.redactions.get("api_key", 0) + value.count(self.secret)
+                value = value.replace(self.secret, "[REDACTED:api_key]")
+            for rule, pattern in REDACTION_PATTERNS:
+                value, count = pattern.subn(f"[REDACTED:{rule}]", value)
+                if count:
+                    self.redactions[rule] = self.redactions.get(rule, 0) + count
+            return value
+        if isinstance(value, dict):
+            return {key: self._redact(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [self._redact(item) for item in value]
+        return value
 
     def event(self, stage, data):
         """Append, flush, fsync (LOG-5). Returns False instead of raising; after one failure, writes nothing more."""
         if self.failed:
             return False
         try:
+            data = self._redact(data)
             line = json.dumps({"at": datetime.now(timezone.utc).isoformat(), "stage": stage, "data": data}, ensure_ascii=False, allow_nan=False)
             self.file.write(line + "\n")
             self.file.flush()
@@ -147,12 +176,15 @@ class Harness:
         text = None
         try:
             if not log.failed:
-                text = render(result)
+                text = log._redact(render(result))  # LOG-6, LOG-9: what is shown equals what is logged
                 if log.event("display", {"text": text}):
                     summary = {key: result[key] for key in ("system_status", "model_decision", "latency_seconds", "usage", "error")}
                     # N3: the per-request log is self-contained for latency analysis (RQ5).
                     summary.update({key: result.get(key) for key in ("model_latency_seconds", "preflight_latency_seconds")})
                     summary["reason_codes"] = result["reason_codes"]
+                    # LOG-9: any masking means the saved raw reply is not byte-exact, so Replay may differ.
+                    summary["redactions"] = dict(log.redactions)
+                    summary["replay_exact"] = not log.redactions
                     log.event("summary", {**summary, "stages_completed": list(log.stages)})
         except (Exception, KeyboardInterrupt):
             log.failed = True
