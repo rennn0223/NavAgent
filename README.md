@@ -16,7 +16,7 @@ python3 -m ros2_agent --doctor
 python3 -m ros2_agent
 ```
 
-互動指令：`/doctor`、`/model`、`/model 模型名稱`、`/help`、`/exit`。`/model` 只切換目前服務的請求設定；服務類型及 Endpoint 用啟動參數切換。不會執行 pull、serve 或模型啟動。每筆輸入為獨立要求，例如「去廚房，再回家，再去廚房」；後續的「再去那裡」不會繼承上一筆任務。
+互動指令：`/doctor`、`/model`、`/model 模型名稱`、`/help`、`/exit`。`/model` 只切換目前服務的請求設定；服務類型及 Endpoint 用啟動參數切換。不會執行 pull、serve 或模型啟動。每筆輸入為獨立要求，例如「去廚房，再回家，再去廚房」；後續的「再去那裡」不會繼承上一筆任務。互動模式開頭的標頭顯示：僅預覽、`fixture_id` 與「合成環境」、`provider:model`、knowledge 組別（A／B）；單筆模式不印標頭。輸入超過 2000 字元時不呼叫模型、不建立 Log，只印出提示：互動模式繼續等待輸入，單筆模式 exit code 64。
 
 ```bash
 python3 -m ros2_agent --prompt '列出 ROS 2 節點'
@@ -75,6 +75,8 @@ python3 -m ros2_agent --provider openai --endpoint https://your-compatible-servi
 | TIMEOUT／PROVIDER_ERROR | 模型服務逾時／連線或回應錯誤 | 2 |
 | INTERNAL_ERROR／AUDIT_ERROR | 程式內部錯誤／Log 寫入失敗 | 3 |
 | CANCELLED | 處理中按 Ctrl-C；互動模式會繼續等待下一筆 | 130 |
+
+命令列用法錯誤（未知參數、參數值格式錯誤）與輸入超過上限都是 exit code 64，不建立紀錄。上一筆為 TIMEOUT 時，下一筆的 `request` 事件與結果會標記 `after_timeout: true`（互動模式與評測都適用；評測含暖機那筆）。
 
 驗證錯誤只顯示 reason code 與 schema 定義的欄位名稱，不回顯模型提供的鍵名。
 
