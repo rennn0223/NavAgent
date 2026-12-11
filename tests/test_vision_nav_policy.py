@@ -1,0 +1,87 @@
+"""experiments/vision_nav/policy.py: strict action contract and prompt construction (stdlib only)."""
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+_PATH = Path(__file__).resolve().parent.parent / 'experiments' / 'vision_nav' / 'policy.py'
+_spec = importlib.util.spec_from_file_location('vision_nav_policy', _PATH)
+policy = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = policy  # dataclasses resolve annotations through sys.modules
+_spec.loader.exec_module(policy)
+
+
+def _det(label='sofa', score=0.5, bearing=10.0, area=0.1, bottom=0.8):
+    return {'label': label, 'score': score, 'bearing_deg': bearing, 'area_frac': area, 'bottom': bottom, 'box': [0, 0, 1, 1]}
+
+
+def _reply(content, finish='stop'):
+    return {'choices': [{'message': {'content': content}, 'finish_reason': finish}], 'usage': {'completion_tokens': 5}}
+
+
+class ParseActionTests(unittest.TestCase):
+    def test_valid(self):
+        self.assertEqual(policy.parse_action('{"action":"STOP","reason":"here"}')['action'], 'STOP')
+
+    def test_rejections(self):
+        cases = {
+            'not json': 'INVALID_JSON',
+            '```json\n{"action":"STOP","reason":""}\n```': 'INVALID_JSON',
+            '[1]': 'NOT_OBJECT',
+            '{"action":"STOP"}': 'BAD_KEYS',
+            '{"action":"STOP","reason":"","speed":1}': 'BAD_KEYS',
+            '{"action":"JUMP","reason":""}': 'UNKNOWN_ACTION',
+            '{"action":"stop","reason":""}': 'UNKNOWN_ACTION',
+            '{"action":"STOP","reason":1}': 'BAD_REASON',
+            '{"action":"STOP","action":"FORWARD","reason":""}': 'DUPLICATE_KEY',
+            '{"action":"STOP","reason":NaN}': 'NON_FINITE',
+        }
+        for text, code in cases.items():
+            with self.subTest(text=text):
+                with self.assertRaises(policy.PolicyError) as cm:
+                    policy.parse_action(text)
+                self.assertEqual(cm.exception.code, code)
+
+
+class PolicyTests(unittest.TestCase):
+    def test_bearing_sign_and_edges(self):
+        self.assertAlmostEqual(policy.bearing_deg(0.5, 90), 0.0)
+        self.assertAlmostEqual(policy.bearing_deg(0.0, 90), 45.0)   # left edge = +hfov/2
+        self.assertAlmostEqual(policy.bearing_deg(1.0, 90), -45.0)
+
+    def test_summarize_rounds_sorts_and_caps(self):
+        dets = [_det(score=s / 100) for s in range(20)]
+        out = policy.summarize(dets, limit=5)
+        self.assertEqual(len(out), 5)
+        self.assertEqual(out[0]['confidence'], 0.19)
+        self.assertEqual(set(out[0]), {'label', 'confidence', 'bearing_deg', 'size', 'bottom'})
+
+    def test_request_disables_thinking_and_uses_json_mode(self):
+        p = policy.LLMPolicy()
+        body = p.request_body(p.build_messages('sofa', [_det()]))
+        self.assertEqual(body['chat_template_kwargs'], {'enable_thinking': False})
+        self.assertEqual(body['response_format'], {'type': 'json_object'})
+        user = json.loads(body['messages'][1]['content'])
+        self.assertEqual(user['goal'], 'sofa')
+        self.assertNotIn('box', user['detections'][0])  # policy sees summaries, never raw boxes or pixels
+
+    def test_decide_records_history(self):
+        p = policy.LLMPolicy()
+        with patch.object(policy.LLMPolicy, '_post', return_value=_reply('{"action":"TURN_LEFT","reason":"search"}')):
+            rec = p.decide('sofa', [_det()])
+        self.assertEqual(rec['action']['action'], 'TURN_LEFT')
+        self.assertEqual(p.history, [{'action': 'TURN_LEFT', 'saw': ['sofa']}])
+
+    def test_truncated_reply_is_rejected_even_if_parseable(self):
+        p = policy.LLMPolicy()
+        with patch.object(policy.LLMPolicy, '_post', return_value=_reply('{"action":"STOP","reason":""}', 'length')):
+            with self.assertRaises(policy.PolicyError) as cm:
+                p.decide('sofa', [])
+        self.assertEqual(cm.exception.code, 'TRUNCATED')
+        self.assertEqual(p.history, [])
+
+
+if __name__ == '__main__':
+    unittest.main()

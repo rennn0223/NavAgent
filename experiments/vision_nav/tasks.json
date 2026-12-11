@@ -1,0 +1,41 @@
+{
+ "version": "0.2.0",
+ "scene": "USD/NavAgent.usd",
+ "note": "World frame == Nav2 map frame (SPEC 4.2.1). Targets = every environment prim whose oracle class (detector.ORACLE_CLASSES) equals target_class; success = STOP within success_radius_m of any target's XY bounding box.",
+ "defaults": {
+  "max_steps": 40,
+  "success_radius_m": 1.0
+ },
+ "tasks": [
+  {
+   "id": "sofa-behind",
+   "goal": "sofa",
+   "start": {
+    "x": -3.0,
+    "y": -6.0,
+    "yaw_deg": 180.0
+   },
+   "target_class": "sofa"
+  },
+  {
+   "id": "reception",
+   "goal": "reception desk",
+   "start": {
+    "x": -3.0,
+    "y": -6.0,
+    "yaw_deg": 180.0
+   },
+   "target_class": "reception desk"
+  },
+  {
+   "id": "info-desk",
+   "goal": "information desk",
+   "start": {
+    "x": -3.0,
+    "y": -6.0,
+    "yaw_deg": 180.0
+   },
+   "target_class": "information desk"
+  }
+ ]
+}
