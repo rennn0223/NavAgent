@@ -75,7 +75,7 @@ class GoalViewTests(unittest.TestCase):
             p.decide('sofa', [])
         p.note_blocked()
         user = json.loads(p.build_messages('sofa', [])[1]['content'])
-        self.assertEqual(user['history'], [{'action': 'FORWARD', 'goal_bearing': None, 'blocked': True}])
+        self.assertEqual(user['history'], [{'action': 'FORWARD', 'goal_bearing': None, 'goal_near': False, 'obstacle': False, 'blocked': True}])
 
     def test_near_needs_bottom_and_size(self):
         # v0.4 regression: STOP at 1.08 m on bottom 0.90 / size 0.28.
@@ -83,11 +83,55 @@ class GoalViewTests(unittest.TestCase):
         self.assertFalse(policy.goal_view('sofa', [_det(bearing=0, area=0.05, bottom=1.0)])['near'])
         self.assertTrue(policy.goal_view('sofa', [_det(bearing=0, area=0.35, bottom=0.98)])['near'])
 
+    def test_history_records_goal_near(self):
+        # v0.5 regression: STOP at 1.10 m on the first near frame; v0.6 needs one more FORWARD, so history must say near.
+        p = policy.LLMPolicy()
+        with patch.object(policy.LLMPolicy, '_post', return_value=_reply('{"action":"FORWARD","reason":"final"}')):
+            p.decide('sofa', [_det(bearing=3, area=0.5, bottom=1.0)])
+        self.assertTrue(p.history[-1]['goal_near'])
+
+    def test_goal_under_another_label_is_not_an_obstacle(self):
+        # v0.7: multi-label OWLv2 reports the reception counter as both "reception desk" and "barrier".
+        goal = dict(_det('reception desk', bearing=0, area=0.4, bottom=1.0), box=[0.2, 0.3, 0.8, 1.0])
+        same = dict(_det('barrier', bearing=0, area=0.4, bottom=1.0), box=[0.21, 0.3, 0.8, 1.0])
+        other = dict(_det('chair', bearing=-5, area=0.2, bottom=1.0), box=[0.0, 0.6, 0.3, 1.0])
+        self.assertEqual(policy.obstacles_ahead('reception desk', [goal, same, other]), ['chair'])
+
+    def test_turns_in_a_row_counts_beyond_visible_history(self):
+        # v0.6 regression: 30 TURN_LEFTs in a row; the prompt showed 8 history entries so "after 12 turns" never fired.
+        p = policy.LLMPolicy()
+        p.history = [{'action': 'FORWARD'}] + [{'action': 'TURN_LEFT'}] * 13
+        user = json.loads(p.build_messages('sofa', [])[1]['content'])
+        self.assertEqual(user['turns_in_a_row'], 13)
+        self.assertEqual(len(user['history']), p.history_len)
+
+    def test_history_records_obstacle(self):
+        # v0.5/v0.6 regression: turned away from a barrier, then straight back into it (detour rule needs this flag).
+        p = policy.LLMPolicy()
+        with patch.object(policy.LLMPolicy, '_post', return_value=_reply('{"action":"TURN_LEFT","reason":"avoid"}')):
+            p.decide('sofa', [_det('barrier', bearing=0, area=0.4, bottom=1.0)])
+        self.assertTrue(p.history[-1]['obstacle'])
+
+    def test_contract_failure_keeps_raw_reply(self):
+        # v0.6 regression: a BAD_REASON episode logged no reply text, so the failure could not be inspected.
+        p = policy.LLMPolicy()
+        long = '{"action":"STOP","reason":"' + 'x' * 600 + '"}'
+        with patch.object(policy.LLMPolicy, '_post', return_value=_reply(long)):
+            with self.assertRaises(policy.PolicyError) as cm:
+                p.decide('sofa', [])
+        self.assertEqual((cm.exception.code, cm.exception.raw), ('BAD_REASON', long))
+
+    def test_near_goal_beats_far_goal_ahead(self):
+        # v0.6 OWLv2 regression: steered at a far sofa ahead while a near one was 27 deg to the side.
+        dets = [_det(bearing=-12, area=0.02, bottom=0.58), _det(bearing=27, area=0.34, bottom=1.0)]
+        gv = policy.goal_view('sofa', dets)
+        self.assertEqual((gv['bearing_deg'], gv['side'], gv['near']), (27, 'left', True))
+
     def test_obstacles_ahead(self):
-        dets = [_det('sofa', bearing=-8, area=0.34, bottom=1.0),      # v0.4: drove into this twice
+        dets = [dict(_det('sofa', bearing=-8, area=0.34, bottom=1.0), box=[0.3, 0.5, 0.6, 1.0]),  # v0.4: drove into it 2x
                 _det('door', bearing=40, area=0.3, bottom=1.0),        # off to the side
                 _det('table', bearing=0, area=0.3, bottom=0.6),        # not close
-                _det('information desk', bearing=0, area=0.5, bottom=1.0)]  # the goal is never an obstacle
+                dict(_det('information desk', bearing=0, area=0.5, bottom=1.0), box=[0.7, 0.4, 0.9, 1.0])]  # never an obstacle
         self.assertEqual(policy.obstacles_ahead('information desk', dets), ['sofa'])
         self.assertEqual(policy.obstacles_ahead('sofa', dets[:1]), [])
 
@@ -124,7 +168,7 @@ class PolicyTests(unittest.TestCase):
         with patch.object(policy.LLMPolicy, '_post', return_value=_reply('{"action":"TURN_LEFT","reason":"search"}')):
             rec = p.decide('sofa', [_det()])
         self.assertEqual(rec['action']['action'], 'TURN_LEFT')
-        self.assertEqual(p.history, [{'action': 'TURN_LEFT', 'goal_bearing': 10.0}])
+        self.assertEqual(p.history, [{'action': 'TURN_LEFT', 'goal_bearing': 10.0, 'goal_near': False, 'obstacle': False}])
 
     def test_truncated_reply_is_rejected_even_if_parseable(self):
         p = policy.LLMPolicy()

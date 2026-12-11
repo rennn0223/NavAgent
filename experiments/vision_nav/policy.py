@@ -19,7 +19,7 @@ ACTIONS = ("FORWARD", "TURN_LEFT", "TURN_RIGHT", "STOP")
 FORWARD_M = 0.5
 TURN_DEG = 30.0
 
-POLICY_VERSION = "0.5.0"
+POLICY_VERSION = "0.7.0"
 AHEAD_DEG = 20.0  # |bearing| within this counts as "ahead". Must exceed TURN_DEG/2 with margin, or a target near the
 # boundary flips side on every turn (v0.3 used 15 and oscillated at +-15.x deg: turns are 29.5 deg and the camera
 # sits 0.3 m ahead of the rotation axis, so bearings shift by slightly less than the turn).
@@ -34,7 +34,9 @@ You have no map, no position, no depth sensor. Each turn you receive:
 - obstacles_ahead: labels of non-goal objects that are close and in the robot's path (they reach the bottom of the
   image near the centre); driving FORWARD into them will be blocked,
 - detections: all objects in the current camera image (label, confidence, bearing_deg, size, bottom),
-- history: your previous actions, the goal bearing you saw before each (null = goal not seen), and
+- turns_in_a_row: how many TURN actions you have taken since your last FORWARD (counted by the program),
+- history: your previous actions, the goal bearing and goal_near you saw before each (null = goal not seen),
+  "obstacle": true when obstacles_ahead was not empty at that step, and
   "blocked": true when a FORWARD did not move the robot (something is in the way).
 Choose exactly one action:
 - FORWARD: drive {FORWARD_M} m straight ahead,
@@ -43,25 +45,32 @@ Choose exactly one action:
 Rules:
 1. Only goal_view counts as the goal. Objects with a different label are NOT the goal, even if they look similar
    (e.g. a reception desk is not an information desk). Never STOP unless goal_view is not null.
-2. If goal_view.side is "ahead", choose FORWARD (or STOP if goal_view.near). Do not turn to fine-tune: a {TURN_DEG:g}-degree
+2. If goal_view.side is "ahead", choose FORWARD (or STOP per rule 4). Do not turn to fine-tune: a {TURN_DEG:g}-degree
    turn is larger than the "ahead" window and will overshoot.
 3. If goal_view.side is "left", TURN_LEFT; if "right", TURN_RIGHT.
-4. STOP only when goal_view.side is "ahead" and goal_view.near is true. If near but not ahead, turn toward it.
-5. If goal_view is null, explore: keep turning in ONE direction to scan; after a full scan (12 turns) without the goal,
-   move FORWARD toward open space (avoid objects that fill the view) and scan again. Do not alternate left/right.
+4. Final approach: the camera cannot see the last metre in front of the robot, so "near" first appears about 1 m
+   away. When goal_view.near is true and ahead, FORWARD once more. STOP when goal_view.near is true and ahead AND
+   your previous action was a FORWARD whose history entry has goal_near true (or was blocked).
+   If near but not ahead, turn toward it.
+5. If goal_view is null, explore: keep turning in ONE direction to scan. When turns_in_a_row reaches 12 (a full
+   circle) without the goal, FORWARD toward open space (obstacles_ahead empty), then scan again. Do not alternate.
 6. If obstacles_ahead is not empty, do not FORWARD: turn toward the goal side (or away from the obstacle if the goal
    is not visible) and go around it.
 7. If your last FORWARD was blocked, do not FORWARD again: turn once (toward the goal side if known, else either way),
    then FORWARD to go around the obstacle.
-Reply with strict JSON only: {{"action": "<one of {', '.join(ACTIONS)}>", "reason": "<short reason>"}}"""
+8. Detour: if your previous action was a turn made because of an obstacle (that history entry has "obstacle": true,
+   or the FORWARD before it was blocked) and obstacles_ahead is now empty, choose FORWARD once even if the goal is to
+   the side; only then steer back toward the goal. Turning straight back puts the obstacle in front again.
+Reply with strict JSON only: {{"action": "<one of {', '.join(ACTIONS)}>", "reason": "<one sentence, at most 200 characters>"}}"""
 
 
 class PolicyError(Exception):
     """Contract violation or transport failure; ends the episode."""
 
-    def __init__(self, code: str, detail: str = ""):
+    def __init__(self, code: str, detail: str = "", raw: str | None = None):
         super().__init__(f"{code}: {detail}" if detail else code)
         self.code = code
+        self.raw = raw  # visible reply text when the contract failed (v0.6 lost a BAD_REASON reply from the log)
 
 
 def _reject_duplicates(pairs):
@@ -105,7 +114,7 @@ NEAR_SIZE = 0.15
 def goal_view(goal: str, detections: list[dict]) -> dict | None:
     """The goal detection to steer by: label equals the goal (case-insensitive).
 
-    Among goal detections inside the AHEAD_DEG window take the largest; otherwise the one nearest the image
+    Priority: the largest near goal; else the largest inside the AHEAD_DEG window; else the one nearest the image
     centre. v0.2 always took the largest, and with several sofas in view each turn made a different sofa the
     largest, so the robot alternated left/right forever. Nearest-centre converges: one TURN_DEG turn brings a
     target at AHEAD_DEG < |b| <= 45 inside the window.
@@ -114,8 +123,14 @@ def goal_view(goal: str, detections: list[dict]) -> dict | None:
     hits = [d for d in detections if d["label"].strip().lower() == want]
     if not hits:
         return None
+    near = [d for d in hits if d["bottom"] >= NEAR_BOTTOM and d["area_frac"] >= NEAR_SIZE]
     ahead = [d for d in hits if abs(d["bearing_deg"]) <= AHEAD_DEG]
-    d = max(ahead, key=lambda d: d["area_frac"]) if ahead else min(hits, key=lambda d: abs(d["bearing_deg"]))
+    if near:  # v0.7: a near goal beside the robot beats a far one straight ahead (OWLv2 run drove past a sofa)
+        d = max(near, key=lambda d: d["area_frac"])
+    elif ahead:
+        d = max(ahead, key=lambda d: d["area_frac"])
+    else:
+        d = min(hits, key=lambda d: abs(d["bearing_deg"]))
     b = d["bearing_deg"]
     side = "ahead" if abs(b) <= AHEAD_DEG else ("left" if b > 0 else "right")
     near = d["bottom"] >= NEAR_BOTTOM and d["area_frac"] >= NEAR_SIZE
@@ -128,11 +143,25 @@ OBSTACLE_BEARING = 25.0  # roughly the robot's width at that range for a 90 deg 
 OBSTACLE_SIZE = 0.1
 
 
+def _iou(a: list[float], b: list[float]) -> float:
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    inter = ix * iy
+    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    return inter / union if union > 0 else 0.0
+
+
 def obstacles_ahead(goal: str, detections: list[dict]) -> list[str]:
-    """Non-goal objects close in front, from the same detections (vision only; v0.4 drove into a sofa 2x)."""
+    """Non-goal objects close in front, from the same detections (vision only; v0.4 drove into a sofa 2x).
+
+    A box that overlaps a goal box (IoU >= 0.5) is the goal seen under another label, not an obstacle: with
+    multi-label decoding the reception counter is both "reception desk" and "barrier".
+    """
     want = goal.strip().lower()
+    goal_boxes = [d["box"] for d in detections if d["label"].strip().lower() == want and "box" in d]
     out = [d["label"] for d in detections if d["label"].strip().lower() != want and d["bottom"] >= OBSTACLE_BOTTOM
-           and abs(d["bearing_deg"]) <= OBSTACLE_BEARING and d["area_frac"] >= OBSTACLE_SIZE]
+           and abs(d["bearing_deg"]) <= OBSTACLE_BEARING and d["area_frac"] >= OBSTACLE_SIZE
+           and not any(_iou(d["box"], g) >= 0.5 for g in goal_boxes if "box" in d)]
     return sorted(set(out))
 
 
@@ -149,7 +178,8 @@ class LLMPolicy:
 
     def build_messages(self, goal: str, detections: list[dict]) -> list[dict]:
         user = {"goal": goal, "goal_view": goal_view(goal, detections),
-                "obstacles_ahead": obstacles_ahead(goal, detections), "detections": summarize(detections),
+                "obstacles_ahead": obstacles_ahead(goal, detections), "turns_in_a_row": self.turns_in_a_row(),
+                "detections": summarize(detections),
                 "history": self.history[-self.history_len:]}
         return [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": json.dumps(user, ensure_ascii=False)}]
@@ -170,6 +200,16 @@ class LLMPolicy:
             raise PolicyError("TIMEOUT") from None
         except (urllib.error.URLError, OSError, json.JSONDecodeError) as exc:
             raise PolicyError("PROVIDER_ERROR", type(exc).__name__) from None
+
+    def turns_in_a_row(self) -> int:
+        """Counted over the full history; v0.6 showed only 8 entries, so the 12-turn scan rule could never fire
+        (30 consecutive TURN_LEFTs with OWLv2)."""
+        n = 0
+        for h in reversed(self.history):
+            if not h["action"].startswith("TURN"):
+                break
+            n += 1
+        return n
 
     def note_blocked(self) -> None:
         """Called by the runner when the last FORWARD did not move the robot (motion feedback, not pose)."""
@@ -192,11 +232,16 @@ class LLMPolicy:
         record = {"user": messages[1]["content"], "raw": text, "finish_reason": finish,
                   "usage": reply.get("usage", "unknown"), "latency_s": round(latency, 3)}
         if finish == "length":
-            raise PolicyError("TRUNCATED")
-        action = parse_action(text)
+            raise PolicyError("TRUNCATED", raw=text)
+        try:
+            action = parse_action(text)
+        except PolicyError as exc:
+            exc.raw = text
+            raise
         record["action"] = action
         gv = goal_view(goal, detections)
-        self.history.append({"action": action["action"], "goal_bearing": gv["bearing_deg"] if gv else None})
+        self.history.append({"action": action["action"], "goal_bearing": gv["bearing_deg"] if gv else None,
+                             "goal_near": bool(gv and gv["near"]), "obstacle": bool(obstacles_ahead(goal, detections))})
         return record
 
 

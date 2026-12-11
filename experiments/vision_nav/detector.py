@@ -18,9 +18,10 @@ BASE_VOCAB = ["sofa", "chair", "table", "desk", "door", "doorway", "wall", "plan
 
 class Detector:
     kind = "owlv2"
+    decoding = "multi-label"
 
     def __init__(self, model_id: str = MODEL_ID, device: str | None = None, threshold: float = 0.25,
-                 max_area_frac: float = 0.6):
+                 max_area_frac: float = 1.0):
         import torch
         from transformers import Owlv2ForObjectDetection, Owlv2Processor
         self.torch = torch
@@ -28,7 +29,10 @@ class Detector:
         self.processor = Owlv2Processor.from_pretrained(model_id)
         self.model = Owlv2ForObjectDetection.from_pretrained(model_id).to(self.device).eval()
         self.threshold = threshold
-        self.max_area_frac = max_area_frac  # v0.1: a 0.70-area "information desk" false positive ended an episode
+        # Area cap disabled in v0.7 (was 0.6 since v0.2): it removed the goal once the robot was close (a sofa at
+        # 0.6+ of the frame vanished, the policy never saw it near). The v0.1 false positive it targeted (0.70
+        # area) scored 0.19 and is already removed by threshold 0.25.
+        self.max_area_frac = max_area_frac
         self.model_id = model_id
 
     def __call__(self, rgb: np.ndarray, queries: list[str], hfov_deg: float, **_) -> list[dict]:
@@ -42,10 +46,17 @@ class Detector:
         out = self.model(**inputs)
         # OWLv2 pads images to a square; boxes are relative to the padded square of side max(h, w).
         side = max(h, w)
-        res = self.processor.post_process_object_detection(
-            out, threshold=self.threshold, target_sizes=torch.tensor([[side, side]], device=self.device))[0]
+        # Multi-label decoding (v0.7): every (box, query) pair above threshold is a detection. The stock
+        # post-processing keeps only the argmax query per box, so a weaker goal label lost to a stronger
+        # generic one (reception counter: "reception desk" 0.26 vs "barrier" 0.36 -> goal never reported).
+        scores = out.logits[0].sigmoid()                      # [boxes, queries]
+        cx, cy, bw, bh = out.pred_boxes[0].unbind(-1)         # normalised to the padded square
+        corners = torch.stack([cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2], -1) * side
+        idx = (scores >= self.threshold).nonzero().tolist()
         dets = []
-        for score, label, box in zip(res["scores"].tolist(), res["labels"].tolist(), res["boxes"].tolist()):
+        for bi, qi in idx:
+            box = corners[bi].tolist()
+            score, label = scores[bi, qi].item(), qi
             x0, y0, x1, y1 = (max(0.0, box[0]), max(0.0, box[1]), min(float(w), box[2]), min(float(h), box[3]))
             if x1 <= x0 or y1 <= y0 or (x1 - x0) * (y1 - y0) / (w * h) > self.max_area_frac:
                 continue

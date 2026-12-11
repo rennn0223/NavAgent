@@ -70,13 +70,30 @@ def class_instances(label: str) -> list[str]:
     return out
 
 
+def git_head() -> str | None:
+    """Commit the code was run from (read from .git, no subprocess); None if unavailable."""
+    try:
+        head = (REPO / ".git" / "HEAD").read_text().strip()
+        if head.startswith("ref: "):
+            ref = REPO / ".git" / head[5:]
+            if ref.exists():
+                return ref.read_text().strip()
+            packed = (REPO / ".git" / "packed-refs").read_text().splitlines()
+            return next((ln.split()[0] for ln in packed if ln.endswith(" " + head[5:])), None)
+        return head
+    except OSError:
+        return None
+
+
 manifest = {
+    "git_head": git_head(),
     "run_id": run_id, "started_at": datetime.now(timezone.utc).isoformat(), "boot_seconds": round(boot_s, 1),
     "tasks_file": str(args.tasks), "trials": args.trials, "tasks_sha256": hashlib.sha256(args.tasks.read_bytes()).hexdigest(),
     "scene": spec["scene"], "pruned": env.pruned, "drive": {"wheel_radius": env.wheel_radius, "wheel_base": env.wheel_base},
     "camera": {"hfov_deg": env.hfov_deg, "resolution_hw": list(env.sensor.resolution)},
     "lighting": {"added_dome_light_intensity": env.dome_intensity},
-    "detector": {"kind": detector.kind, "model": detector.model_id, "threshold": detector.threshold,
+    "detector": {"kind": detector.kind, "decoding": getattr(detector, "decoding", None),
+                 "model": detector.model_id, "threshold": detector.threshold,
                  "max_area_frac": getattr(detector, "max_area_frac", None),
                  "base_vocab": BASE_VOCAB, "oracle_labeled_prims": env.labeled},
     "policy": {"version": POLICY_VERSION, "ahead_deg": AHEAD_DEG,
@@ -130,7 +147,8 @@ for task, trial in [(t, k) for t in tasks for k in range(args.trials)]:
             try:
                 rec = policy.decide(task["goal"], dets)
             except PolicyError as e:
-                emit("step", step=steps, gt=gt, detections=dets, detect_s=round(det_s, 3), frame=frame, policy_error=e.code)
+                emit("step", step=steps, gt=gt, detections=dets, detect_s=round(det_s, 3), frame=frame, policy_error=e.code,
+                     policy_raw=(e.raw or "")[:4000] if e.raw is not None else None)
                 status = e.code
                 break
             action = rec["action"]["action"]
