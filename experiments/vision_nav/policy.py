@@ -19,7 +19,7 @@ ACTIONS = ("FORWARD", "TURN_LEFT", "TURN_RIGHT", "STOP")
 FORWARD_M = 0.5
 TURN_DEG = 30.0
 
-POLICY_VERSION = "0.7.0"
+POLICY_VERSION = "0.8.0"
 AHEAD_DEG = 20.0  # |bearing| within this counts as "ahead". Must exceed TURN_DEG/2 with margin, or a target near the
 # boundary flips side on every turn (v0.3 used 15 and oscillated at +-15.x deg: turns are 29.5 deg and the camera
 # sits 0.3 m ahead of the rotation axis, so bearings shift by slightly less than the turn).
@@ -34,6 +34,8 @@ You have no map, no position, no depth sensor. Each turn you receive:
 - obstacles_ahead: labels of non-goal objects that are close and in the robot's path (they reach the bottom of the
   image near the centre); driving FORWARD into them will be blocked,
 - detections: all objects in the current camera image (label, confidence, bearing_deg, size, bottom),
+- goal_memory: when goal_view is null but the goal was seen within the last 3 steps, where it was last seen
+  ({"steps_ago", "side", "bearing_deg"} as observed then; your actions since are in history), else null,
 - turns_in_a_row: how many TURN actions you have taken since your last FORWARD (counted by the program),
 - history: your previous actions, the goal bearing and goal_near you saw before each (null = goal not seen),
   "obstacle": true when obstacles_ahead was not empty at that step, and
@@ -52,7 +54,9 @@ Rules:
    away. When goal_view.near is true and ahead, FORWARD once more. STOP when goal_view.near is true and ahead AND
    your previous action was a FORWARD whose history entry has goal_near true (or was blocked).
    If near but not ahead, turn toward it.
-5. If goal_view is null, explore: keep turning in ONE direction to scan. When turns_in_a_row reaches 12 (a full
+5a. Detector flicker: if goal_view is null but goal_memory is not null, the goal is probably still there. If it
+   was ahead and you have not turned since, FORWARD; otherwise turn toward goal_memory.side. Do not start a scan.
+5. If goal_view is null and goal_memory is null, explore: keep turning in ONE direction to scan. When turns_in_a_row reaches 12 (a full
    circle) without the goal, FORWARD toward open space (obstacles_ahead empty), then scan again. Do not alternate.
 6. If obstacles_ahead is not empty, do not FORWARD: turn toward the goal side (or away from the obstacle if the goal
    is not visible) and go around it.
@@ -177,7 +181,8 @@ class LLMPolicy:
     history: list = field(default_factory=list)
 
     def build_messages(self, goal: str, detections: list[dict]) -> list[dict]:
-        user = {"goal": goal, "goal_view": goal_view(goal, detections),
+        gv = goal_view(goal, detections)
+        user = {"goal": goal, "goal_view": gv, "goal_memory": self.goal_memory(gv),
                 "obstacles_ahead": obstacles_ahead(goal, detections), "turns_in_a_row": self.turns_in_a_row(),
                 "detections": summarize(detections),
                 "history": self.history[-self.history_len:]}
@@ -200,6 +205,18 @@ class LLMPolicy:
             raise PolicyError("TIMEOUT") from None
         except (urllib.error.URLError, OSError, json.JSONDecodeError) as exc:
             raise PolicyError("PROVIDER_ERROR", type(exc).__name__) from None
+
+    def goal_memory(self, current: dict | None, window: int = 3) -> dict | None:
+        """Last sighting within ``window`` steps when the goal is not in view now (v0.7 OWLv2: the reception counter
+        flickered around threshold 0.25 and every miss restarted a full 360 deg scan)."""
+        if current is not None:
+            return None
+        for k, h in enumerate(reversed(self.history[-window:]), start=1):
+            b = h.get("goal_bearing")
+            if b is not None:
+                side = "ahead" if abs(b) <= AHEAD_DEG else ("left" if b > 0 else "right")
+                return {"steps_ago": k, "side": side, "bearing_deg": b}
+        return None
 
     def turns_in_a_row(self) -> int:
         """Counted over the full history; v0.6 showed only 8 entries, so the 12-turn scan rule could never fire

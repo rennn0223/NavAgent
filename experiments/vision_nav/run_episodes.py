@@ -28,6 +28,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--tasks", type=Path, default=HERE / "tasks.json")
 ap.add_argument("--only", nargs="*", help="task ids to run")
 ap.add_argument("--max-steps", type=int)
+ap.add_argument("--dome-intensity", type=float, default=1000.0, help="added dome light (0 = stock lighting only)")
 ap.add_argument("--trials", type=int, default=1, help="episodes per task (sampling temperature > 0)")
 ap.add_argument("--endpoint", default="http://127.0.0.1:8001/v1")
 ap.add_argument("--model", default="Qwen/Qwen4-35B-A3B-FP8")
@@ -54,7 +55,8 @@ run_dir = args.runs_dir / run_id
 (run_dir / "frames").mkdir(parents=True, exist_ok=True)
 
 t_boot = time.time()
-env = SimEnv(app, str(REPO / spec["scene"]), label_fn=oracle_label if args.detector == "oracle" else None)
+env = SimEnv(app, str(REPO / spec["scene"]), dome_intensity=args.dome_intensity,
+             label_fn=oracle_label if args.detector == "oracle" else None)
 detector = OracleDetector() if args.detector == "oracle" else Detector()
 boot_s = time.time() - t_boot
 

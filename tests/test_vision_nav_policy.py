@@ -105,6 +105,16 @@ class GoalViewTests(unittest.TestCase):
         self.assertEqual(user['turns_in_a_row'], 13)
         self.assertEqual(len(user['history']), p.history_len)
 
+    def test_goal_memory_bridges_detector_flicker(self):
+        # v0.7 OWLv2 regression: goal lost for one frame right after FORWARD toward it -> full 360 deg scan.
+        p = policy.LLMPolicy()
+        p.history = [{'action': 'FORWARD', 'goal_bearing': 0.5}, {'action': 'TURN_RIGHT', 'goal_bearing': None}]
+        user = json.loads(p.build_messages('reception desk', [])[1]['content'])
+        self.assertEqual(user['goal_memory'], {'steps_ago': 2, 'side': 'ahead', 'bearing_deg': 0.5})
+        p.history += [{'action': 'TURN_RIGHT', 'goal_bearing': None}] * 2
+        self.assertIsNone(json.loads(p.build_messages('reception desk', [])[1]['content'])['goal_memory'])
+        self.assertIsNone(p.goal_memory({'side': 'ahead'}))  # goal in view: no memory needed
+
     def test_history_records_obstacle(self):
         # v0.5/v0.6 regression: turned away from a barrier, then straight back into it (detour rule needs this flag).
         p = policy.LLMPolicy()
