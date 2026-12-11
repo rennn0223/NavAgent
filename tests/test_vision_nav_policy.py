@@ -45,6 +45,58 @@ class ParseActionTests(unittest.TestCase):
                 self.assertEqual(cm.exception.code, code)
 
 
+class GoalViewTests(unittest.TestCase):
+    def test_only_exact_label_counts(self):
+        # v0.1 regression: the model accepted "reception desk" as the goal "information desk".
+        self.assertIsNone(policy.goal_view('information desk', [_det('reception desk')]))
+        self.assertIsNotNone(policy.goal_view('Information Desk', [_det('information desk')]))
+
+    def test_picks_centred_target_and_sides(self):
+        # v0.2 regression: steering by the largest of several sofas oscillated (+40 small vs -33 large).
+        dets = [_det(bearing=13, area=0.03), _det(bearing=-33, area=0.06)]
+        self.assertEqual(policy.goal_view('sofa', dets)['bearing_deg'], 13)
+        dets = [_det(bearing=40, area=0.05), _det(bearing=-25, area=0.2)]
+        self.assertEqual(policy.goal_view('sofa', dets)['side'], 'right')
+        dets = [_det(bearing=10, area=0.02), _det(bearing=-30, area=0.5), _det(bearing=1, area=0.3)]
+        gv = policy.goal_view('sofa', dets)
+        self.assertEqual((gv['bearing_deg'], gv['count']), (1, 3))
+        self.assertEqual(policy.goal_view('sofa', [_det(bearing=20.0)])['side'], 'ahead')
+        self.assertEqual(policy.goal_view('sofa', [_det(bearing=20.1)])['side'], 'left')
+
+    def test_ahead_window_is_wider_than_a_turn(self):
+        # v0.3 regression (window 15, turn 30): a target at +15.5 became -15.2 after one turn and flipped forever.
+        # Any target just outside the window must land inside it after one turn, with margin for parallax.
+        self.assertGreaterEqual(2 * policy.AHEAD_DEG, policy.TURN_DEG + 5)
+        self.assertEqual(policy.goal_view('sofa', [_det(bearing=15.5)])['side'], 'ahead')
+
+    def test_blocked_forward_is_reported_in_history(self):
+        p = policy.LLMPolicy()
+        with patch.object(policy.LLMPolicy, '_post', return_value=_reply('{"action":"FORWARD","reason":"go"}')):
+            p.decide('sofa', [])
+        p.note_blocked()
+        user = json.loads(p.build_messages('sofa', [])[1]['content'])
+        self.assertEqual(user['history'], [{'action': 'FORWARD', 'goal_bearing': None, 'blocked': True}])
+
+    def test_near_needs_bottom_and_size(self):
+        # v0.4 regression: STOP at 1.08 m on bottom 0.90 / size 0.28.
+        self.assertFalse(policy.goal_view('sofa', [_det(bearing=0, area=0.28, bottom=0.90)])['near'])
+        self.assertFalse(policy.goal_view('sofa', [_det(bearing=0, area=0.05, bottom=1.0)])['near'])
+        self.assertTrue(policy.goal_view('sofa', [_det(bearing=0, area=0.35, bottom=0.98)])['near'])
+
+    def test_obstacles_ahead(self):
+        dets = [_det('sofa', bearing=-8, area=0.34, bottom=1.0),      # v0.4: drove into this twice
+                _det('door', bearing=40, area=0.3, bottom=1.0),        # off to the side
+                _det('table', bearing=0, area=0.3, bottom=0.6),        # not close
+                _det('information desk', bearing=0, area=0.5, bottom=1.0)]  # the goal is never an obstacle
+        self.assertEqual(policy.obstacles_ahead('information desk', dets), ['sofa'])
+        self.assertEqual(policy.obstacles_ahead('sofa', dets[:1]), [])
+
+    def test_prompt_carries_goal_view(self):
+        p = policy.LLMPolicy()
+        user = json.loads(p.build_messages('sofa', [_det('chair')])[1]['content'])
+        self.assertIsNone(user['goal_view'])
+
+
 class PolicyTests(unittest.TestCase):
     def test_bearing_sign_and_edges(self):
         self.assertAlmostEqual(policy.bearing_deg(0.5, 90), 0.0)
@@ -72,7 +124,7 @@ class PolicyTests(unittest.TestCase):
         with patch.object(policy.LLMPolicy, '_post', return_value=_reply('{"action":"TURN_LEFT","reason":"search"}')):
             rec = p.decide('sofa', [_det()])
         self.assertEqual(rec['action']['action'], 'TURN_LEFT')
-        self.assertEqual(p.history, [{'action': 'TURN_LEFT', 'saw': ['sofa']}])
+        self.assertEqual(p.history, [{'action': 'TURN_LEFT', 'goal_bearing': 10.0}])
 
     def test_truncated_reply_is_rejected_even_if_parseable(self):
         p = policy.LLMPolicy()

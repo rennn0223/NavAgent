@@ -19,18 +19,40 @@ ACTIONS = ("FORWARD", "TURN_LEFT", "TURN_RIGHT", "STOP")
 FORWARD_M = 0.5
 TURN_DEG = 30.0
 
+POLICY_VERSION = "0.5.0"
+AHEAD_DEG = 20.0  # |bearing| within this counts as "ahead". Must exceed TURN_DEG/2 with margin, or a target near the
+# boundary flips side on every turn (v0.3 used 15 and oscillated at +-15.x deg: turns are 29.5 deg and the camera
+# sits 0.3 m ahead of the rotation axis, so bearings shift by slightly less than the turn).
+
 SYSTEM = f"""You control a wheeled robot indoors using ONLY what an object detector reports from its front camera.
 You have no map, no position, no depth sensor. Each turn you receive:
 - goal: the object the robot must reach,
-- detections: objects in the current camera image, each with label, confidence (0-1),
-  bearing_deg (horizontal angle from image centre; positive = left, negative = right),
-  size (fraction of image area), bottom (0 = top edge, 1 = bottom edge of the image; near objects reach the bottom),
-- history: your previous actions and what you saw.
+- goal_view: the goal detection to steer by (label exactly the goal; if several, the one ahead or nearest the
+  centre; count = how many goal detections), or null if the goal is not detected.
+  It has side ("ahead", "left" or "right"), near (true when the goal is right in front of the robot), bearing_deg (positive = left, negative = right), size (fraction of
+  image area) and bottom (0 = top edge, 1 = bottom edge; near objects reach the bottom),
+- obstacles_ahead: labels of non-goal objects that are close and in the robot's path (they reach the bottom of the
+  image near the centre); driving FORWARD into them will be blocked,
+- detections: all objects in the current camera image (label, confidence, bearing_deg, size, bottom),
+- history: your previous actions, the goal bearing you saw before each (null = goal not seen), and
+  "blocked": true when a FORWARD did not move the robot (something is in the way).
 Choose exactly one action:
 - FORWARD: drive {FORWARD_M} m straight ahead,
 - TURN_LEFT / TURN_RIGHT: rotate {TURN_DEG:g} degrees in place,
-- STOP: you believe the robot is next to the goal (goal is large in view, roughly centred, and reaching the bottom of the image).
-If the goal is not visible, turn to search, or move forward to explore open space. Avoid driving into objects that fill the view.
+- STOP: the robot is next to the goal.
+Rules:
+1. Only goal_view counts as the goal. Objects with a different label are NOT the goal, even if they look similar
+   (e.g. a reception desk is not an information desk). Never STOP unless goal_view is not null.
+2. If goal_view.side is "ahead", choose FORWARD (or STOP if goal_view.near). Do not turn to fine-tune: a {TURN_DEG:g}-degree
+   turn is larger than the "ahead" window and will overshoot.
+3. If goal_view.side is "left", TURN_LEFT; if "right", TURN_RIGHT.
+4. STOP only when goal_view.side is "ahead" and goal_view.near is true. If near but not ahead, turn toward it.
+5. If goal_view is null, explore: keep turning in ONE direction to scan; after a full scan (12 turns) without the goal,
+   move FORWARD toward open space (avoid objects that fill the view) and scan again. Do not alternate left/right.
+6. If obstacles_ahead is not empty, do not FORWARD: turn toward the goal side (or away from the obstacle if the goal
+   is not visible) and go around it.
+7. If your last FORWARD was blocked, do not FORWARD again: turn once (toward the goal side if known, else either way),
+   then FORWARD to go around the obstacle.
 Reply with strict JSON only: {{"action": "<one of {', '.join(ACTIONS)}>", "reason": "<short reason>"}}"""
 
 
@@ -76,6 +98,44 @@ def summarize(detections: list[dict], limit: int = 12) -> list[dict]:
              "size": round(d["area_frac"], 3), "bottom": round(d["bottom"], 2)} for d in rows]
 
 
+NEAR_BOTTOM = 0.95  # v0.4 stopped at 1.08 m with bottom 0.90 / size 0.28 (success radius 1.0 m)
+NEAR_SIZE = 0.15
+
+
+def goal_view(goal: str, detections: list[dict]) -> dict | None:
+    """The goal detection to steer by: label equals the goal (case-insensitive).
+
+    Among goal detections inside the AHEAD_DEG window take the largest; otherwise the one nearest the image
+    centre. v0.2 always took the largest, and with several sofas in view each turn made a different sofa the
+    largest, so the robot alternated left/right forever. Nearest-centre converges: one TURN_DEG turn brings a
+    target at AHEAD_DEG < |b| <= 45 inside the window.
+    """
+    want = goal.strip().lower()
+    hits = [d for d in detections if d["label"].strip().lower() == want]
+    if not hits:
+        return None
+    ahead = [d for d in hits if abs(d["bearing_deg"]) <= AHEAD_DEG]
+    d = max(ahead, key=lambda d: d["area_frac"]) if ahead else min(hits, key=lambda d: abs(d["bearing_deg"]))
+    b = d["bearing_deg"]
+    side = "ahead" if abs(b) <= AHEAD_DEG else ("left" if b > 0 else "right")
+    near = d["bottom"] >= NEAR_BOTTOM and d["area_frac"] >= NEAR_SIZE
+    return {"side": side, "near": near, "bearing_deg": round(b, 1), "size": round(d["area_frac"], 3),
+            "bottom": round(d["bottom"], 2), "count": len(hits)}
+
+
+OBSTACLE_BOTTOM = 0.9   # box reaches the bottom 10 % of the image: the object is at the robot's feet
+OBSTACLE_BEARING = 25.0  # roughly the robot's width at that range for a 90 deg camera
+OBSTACLE_SIZE = 0.1
+
+
+def obstacles_ahead(goal: str, detections: list[dict]) -> list[str]:
+    """Non-goal objects close in front, from the same detections (vision only; v0.4 drove into a sofa 2x)."""
+    want = goal.strip().lower()
+    out = [d["label"] for d in detections if d["label"].strip().lower() != want and d["bottom"] >= OBSTACLE_BOTTOM
+           and abs(d["bearing_deg"]) <= OBSTACLE_BEARING and d["area_frac"] >= OBSTACLE_SIZE]
+    return sorted(set(out))
+
+
 @dataclass
 class LLMPolicy:
     endpoint: str = "http://127.0.0.1:8001/v1"
@@ -84,11 +144,13 @@ class LLMPolicy:
                                                     "presence_penalty": 1.5, "repetition_penalty": 1.0})
     max_tokens: int = 256
     timeout: float = 60.0
-    history_len: int = 6
+    history_len: int = 8
     history: list = field(default_factory=list)
 
     def build_messages(self, goal: str, detections: list[dict]) -> list[dict]:
-        user = {"goal": goal, "detections": summarize(detections), "history": self.history[-self.history_len:]}
+        user = {"goal": goal, "goal_view": goal_view(goal, detections),
+                "obstacles_ahead": obstacles_ahead(goal, detections), "detections": summarize(detections),
+                "history": self.history[-self.history_len:]}
         return [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": json.dumps(user, ensure_ascii=False)}]
 
@@ -109,6 +171,11 @@ class LLMPolicy:
         except (urllib.error.URLError, OSError, json.JSONDecodeError) as exc:
             raise PolicyError("PROVIDER_ERROR", type(exc).__name__) from None
 
+    def note_blocked(self) -> None:
+        """Called by the runner when the last FORWARD did not move the robot (motion feedback, not pose)."""
+        if self.history and self.history[-1]["action"] == "FORWARD":
+            self.history[-1]["blocked"] = True
+
     def decide(self, goal: str, detections: list[dict]) -> dict:
         """Returns a record with the request, raw visible reply, parsed action and usage. Raises PolicyError."""
         messages = self.build_messages(goal, detections)
@@ -128,8 +195,8 @@ class LLMPolicy:
             raise PolicyError("TRUNCATED")
         action = parse_action(text)
         record["action"] = action
-        seen = [d["label"] for d in summarize(detections, 4)]
-        self.history.append({"action": action["action"], "saw": seen})
+        gv = goal_view(goal, detections)
+        self.history.append({"action": action["action"], "goal_bearing": gv["bearing_deg"] if gv else None})
         return record
 
 

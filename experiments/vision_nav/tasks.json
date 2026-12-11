@@ -1,10 +1,11 @@
 {
- "version": "0.2.0",
+ "version": "0.5.0",
  "scene": "USD/NavAgent.usd",
- "note": "World frame == Nav2 map frame (SPEC 4.2.1). Targets = every environment prim whose oracle class (detector.ORACLE_CLASSES) equals target_class; success = STOP within success_radius_m of any target's XY bounding box.",
+ "note": "World frame == Nav2 map frame (SPEC 4.2.1). Targets = every environment prim whose oracle class (detector.ORACLE_CLASSES) equals target_class; success = STOP within success_radius_m of any target's XY bounding box. Tasks starting closer than min_start_dist_m to any target are rejected (CONFIG_ERROR).",
  "defaults": {
-  "max_steps": 40,
-  "success_radius_m": 1.0
+  "max_steps": 60,
+  "success_radius_m": 1.0,
+  "min_start_dist_m": 2.0
  },
  "tasks": [
   {
@@ -18,14 +19,15 @@
    "target_class": "sofa"
   },
   {
-   "id": "reception",
+   "id": "reception-from-c2",
    "goal": "reception desk",
    "start": {
-    "x": -3.0,
-    "y": -6.0,
-    "yaw_deg": 180.0
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 0.0
    },
-   "target_class": "reception desk"
+   "target_class": "reception desk",
+   "note": "carter2 start cell facing away (+x); nearest reception-class prim ~4.3 m west"
   },
   {
    "id": "info-desk",
@@ -36,6 +38,32 @@
     "yaw_deg": 180.0
    },
    "target_class": "information desk"
+  },
+  {
+   "id": "sofa-from-c2",
+   "goal": "sofa",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 90.0
+   },
+   "target_class": "sofa",
+   "note": "carter2 start cell; sofas ~6 m behind (-y)"
+  },
+  {
+   "id": "sofa-from-c3",
+   "goal": "sofa",
+   "start": {
+    "x": -2.0,
+    "y": 5.0,
+    "yaw_deg": 180.0
+   },
+   "target_class": "sofa",
+   "note": "carter3 start cell; nearest sofas ~6 m north-east (y~10.9)"
   }
- ]
+ ],
+ "removed": {
+  "reception": "start only 1.66 m from SM_ReceptionTableCornerOutside5 (trivial)",
+  "reception-from-c3": "start 0.66 m from a reception table (invalid)"
+ }
 }

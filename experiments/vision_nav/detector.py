@@ -13,13 +13,14 @@ from policy import bearing_deg
 
 MODEL_ID = "google/owlv2-base-patch16-ensemble"
 BASE_VOCAB = ["sofa", "chair", "table", "desk", "door", "doorway", "wall", "plant", "cabinet", "shelf",
-              "reception desk", "water cooler", "box", "person"]
+              "reception desk", "water cooler", "box", "person", "barrier", "glass wall", "pillar"]
 
 
 class Detector:
     kind = "owlv2"
 
-    def __init__(self, model_id: str = MODEL_ID, device: str | None = None, threshold: float = 0.15):
+    def __init__(self, model_id: str = MODEL_ID, device: str | None = None, threshold: float = 0.25,
+                 max_area_frac: float = 0.6):
         import torch
         from transformers import Owlv2ForObjectDetection, Owlv2Processor
         self.torch = torch
@@ -27,6 +28,7 @@ class Detector:
         self.processor = Owlv2Processor.from_pretrained(model_id)
         self.model = Owlv2ForObjectDetection.from_pretrained(model_id).to(self.device).eval()
         self.threshold = threshold
+        self.max_area_frac = max_area_frac  # v0.1: a 0.70-area "information desk" false positive ended an episode
         self.model_id = model_id
 
     def __call__(self, rgb: np.ndarray, queries: list[str], hfov_deg: float, **_) -> list[dict]:
@@ -45,7 +47,7 @@ class Detector:
         dets = []
         for score, label, box in zip(res["scores"].tolist(), res["labels"].tolist(), res["boxes"].tolist()):
             x0, y0, x1, y1 = (max(0.0, box[0]), max(0.0, box[1]), min(float(w), box[2]), min(float(h), box[3]))
-            if x1 <= x0 or y1 <= y0:
+            if x1 <= x0 or y1 <= y0 or (x1 - x0) * (y1 - y0) / (w * h) > self.max_area_frac:
                 continue
             dets.append({"label": queries[label], "score": float(score),
                          "box": [round(x0 / w, 4), round(y0 / h, 4), round(x1 / w, 4), round(y1 / h, 4)],
@@ -68,6 +70,12 @@ ORACLE_CLASSES = [
     (r"^SM_Rack", "shelf"),
     (r"(Door|door)", "door"),
     (r"^SM_Box", "box"),
+    # Structure (v0.5): unlabeled obstacles were invisible to the oracle, e.g. a stanchion barrier
+    # (SM_Personenleitsystem) at (2.98, 5.99) blocked sofa-from-c2 for 24 steps.
+    (r"^SM_Personenleitsystem", "barrier"),
+    (r"^SM_(Glass|Window)", "glass wall"),
+    (r"^SM_(Wall|Partition)", "wall"),
+    (r"^SM_Column", "pillar"),
 ]
 
 
@@ -102,7 +110,8 @@ class OracleDetector:
             if x1 <= x0 or y1 <= y0 or area < self.min_area_frac:
                 continue
             occ = float(b["occlusionRatio"]) if "occlusionRatio" in b.dtype.names else 0.0
-            dets.append({"label": label, "score": round(max(0.0, 1.0 - occ), 3),
+            # occlusionRatio is -1 when the renderer did not compute it (v0.2 logged score 2.0).
+            dets.append({"label": label, "score": 1.0 if occ < 0 else round(max(0.0, 1.0 - occ), 3),
                          "box": [round(x0 / w, 4), round(y0 / h, 4), round(x1 / w, 4), round(y1 / h, 4)],
                          "bearing_deg": bearing_deg((x0 + x1) / 2 / w, hfov_deg), "area_frac": area, "bottom": y1 / h})
         return dets
