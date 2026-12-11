@@ -1261,4 +1261,96 @@ class AgentTests(unittest.TestCase):
         self.assertNotIn('verify arrival', description)
         self.assertNotIn('infer success', description)
 
+
+def _load_landmarks_script():
+    import importlib.util
+    path = Path(__file__).resolve().parent.parent / 'scripts' / 'usd_landmarks.py'
+    spec = importlib.util.spec_from_file_location('usd_landmarks', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _write_png(path, rows, channels):
+    import struct, zlib
+    def chunk(kind, data):
+        return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data) & 0xffffffff)
+    height, width = len(rows), len(rows[0]) // channels
+    ctype = {1: 0, 2: 4, 3: 2, 4: 6}[channels]
+    # alternate filter types so every decoder branch (None/Sub/Up/Average/Paeth) is exercised
+    raw, prev = b'', bytes(width * channels)
+    for i, row in enumerate(rows):
+        ftype = i % 5
+        out = bytearray()
+        for x, value in enumerate(row):
+            a = row[x - channels] if x >= channels else 0
+            b = prev[x]
+            c = prev[x - channels] if x >= channels else 0
+            if ftype == 0: pred = 0
+            elif ftype == 1: pred = a
+            elif ftype == 2: pred = b
+            elif ftype == 3: pred = (a + b) // 2
+            else:
+                p = a + b - c; pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                pred = a if pa <= pb and pa <= pc else b if pb <= pc else c
+            out.append((value - pred) & 0xff)
+        raw += bytes([ftype]) + bytes(out)
+        prev = row
+    data = (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, ctype, 0, 0, 0))
+            + chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b''))
+    Path(path).write_bytes(data)
+
+
+class UsdLandmarksMapTests(unittest.TestCase):
+    """SPEC 4.2.1: offline map occupancy helper of scripts/usd_landmarks.py (stdlib only, no pxr)."""
+
+    def setUp(self):
+        self.mod = _load_landmarks_script()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    def _map(self, rows, channels):
+        d = Path(self.tmp.name)
+        _write_png(d / 'm.png', rows, channels)
+        (d / 'm.yaml').write_text('image: m.png\nresolution: 1.0\norigin: [-1.0, -2.0, 0.0]\n'
+                                  'negate: 0\noccupied_thresh: 0.65\nfree_thresh: 0.196\n')
+        return self.mod.OccupancyMap(d / 'm.yaml')
+
+    def test_png_decoder_all_filters_roundtrip(self):
+        # SPEC 4.2.1
+        rows = [bytes((r * 37 + x * 11) % 256 for x in range(12)) for r in range(10)]
+        _write_png(Path(self.tmp.name) / 'p.png', rows, 4)
+        w, h, ch, out = self.mod.read_png(Path(self.tmp.name) / 'p.png')
+        self.assertEqual((w, h, ch), (3, 10, 4))
+        self.assertEqual(out, rows)
+
+    def test_occupancy_states_and_world_to_cell(self):
+        # SPEC 4.2.1: image row 0 is the top (max y); white=free, black=occupied, grey=unknown, alpha 0=unknown
+        W, K, G, T = (255, 255, 255, 255), (0, 0, 0, 255), (205, 205, 205, 255), (255, 255, 255, 0)
+        img = [[W, K, G], [T, W, W]]  # 3 x 2 cells, origin (-1, -2), resolution 1
+        m = self._map([bytes(sum(row, ())) for row in img], 4)
+        self.assertEqual(m.state(-0.5, -0.5), 'free')      # top-left
+        self.assertEqual(m.state(0.5, -0.5), 'occupied')
+        self.assertEqual(m.state(1.5, -0.5), 'unknown')
+        self.assertEqual(m.state(-0.5, -1.5), 'unknown')   # transparent
+        self.assertEqual(m.state(0.5, -1.5), 'free')
+        self.assertEqual(m.state(5.0, 5.0), 'outside')
+
+    def test_nearest_free(self):
+        # SPEC 4.2.1
+        K, W = (0,), (255,)
+        img = [[K, K, K], [K, K, W]]
+        m = self._map([bytes(sum(row, ())) for row in img], 1)
+        x, y, dist = m.nearest_free(-0.5, -0.5, max_r=3.0)
+        self.assertEqual((x, y), (1.5, -1.5))
+        self.assertAlmostEqual(dist, 5 ** 0.5, places=2)
+        # Euclidean nearest, not first hit in scan order: within the same ring the edge cell (2.0) beats the corner (2.83).
+        img2 = [[K] * 5 for _ in range(5)]
+        img2[0][4] = W  # top-right corner: Chebyshev ring 2, Euclidean 2.83 from centre
+        img2[2][4] = W  # right edge: also ring 2, Euclidean 2.0
+        m2 = self._map([bytes(sum(row, ())) for row in img2], 1)
+        cx, cy = -1 + 2.5, -2 + 2.5
+        self.assertEqual(m2.nearest_free(cx, cy, max_r=4.0)[2], 2.0)
+        self.assertIsNone(self._map([bytes(sum(row, ())) for row in [[K, K]]], 1).nearest_free(-0.5, -1.5, max_r=0.5))
+
 if __name__=='__main__': unittest.main()

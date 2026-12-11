@@ -173,6 +173,43 @@ User ─▶ CLI ─▶ Harness.run()
 | `{"waypoints": {home, office}}`（移除 kitchen 及其別名「廚房」） | 模型 grounding | 語意題 |
 | waypoint 改名、topic／action 改名（P2） | 模型（waypoint）＋映射（介面） | 語意題 |
 
+#### 4.2.1 參考：Isaac Sim Office 多機器人場景量測（2026-12-12，非規範）
+
+本節是量測紀錄，供日後把 Fixture 換成實際場景時選點參考；不構成 MUST／SHOULD，也未改動 `environment.json`。
+
+**來源與方法**：場景 `USD/NavAgent.usd`（Isaac Sim 6.2.0，ROS2 > Navigation > Multiple Robots > Office Scene），環境 payload 為 `Assets/Isaac/6.2/Isaac/Environments/Office/office.usd`（下載至本機後讀取）。以 `scripts/usd_landmarks.py` 用 `pxr` headless 讀取（不啟動 Kit／GUI），並以 `carter_navigation/maps/carter_office_navigation.yaml`（resolution 0.05、origin [-29.975, -39.975]）查佔據格。`pxr` 不是專案相依，取自 Isaac Sim 的 packman 快取。
+
+**座標對齊**：USD 世界座標（Z-up，1 unit = 1 m）與 Nav2 `map` 座標一致，無需轉換。驗證：carter1 在 USD 為 (-3.00, -6.00, yaw 180°)，`tf2_echo map base_link` 實測為 (-3.018, -6.000, yaw π)。
+
+**carter1 實際介面**（`ros2 action list`／`topic list` 實測；只控制 carter1）：
+
+| 項目 | 值 |
+|---|---|
+| 導航 action | `/carter1/navigate_to_pose`（`nav2_msgs/action/NavigateToPose`） |
+| 導航狀態 topic | `/carter1/navigate_to_pose/_action/status` |
+| TF | 只發布於 `/carter1/tf`、`/carter1/tf_static`（全域 `/tf` 無 publisher）；frame 名稱不加前綴：`map`、`odom`、`base_link` |
+| 時間 | 模擬時間（`/clock`）；`tf2_echo` 需 `-p use_sim_time:=true` 並 remap `/tf`、`/tf_static` |
+
+**機器人起始位姿**（USD）：carter1 (-3.0, -6.0, 180°)、carter2 (2.5, 0.0, 180°)、carter3 (-2.0, 5.0, 180°)；三點在地圖上皆為 free。
+
+**候選地標**（world = map 座標；「最近 free」為地圖上距物件最近的 free 格及距離）：
+
+| 地標（prim） | 物件位置 (x, y) | 地圖格 | 最近 free (x, y)／距離 |
+|---|---|---|---|
+| 大廳櫃台 `SM_Reception_148` | (-4.77, 0.00) | occupied | (-4.87, 0.00)／0.10 m |
+| 櫃台招牌 `SM_ReceptionInscription_178` | (-7.43, -0.03) | free | 同位置 |
+| 服務台 A `SM_InformationDesk_A_232` | (-8.36, -11.63) | free | 同位置 |
+| 服務台 B `SM_InformationDesk_B_235` | (-14.66, 4.48) | free | 同位置 |
+| 休息區沙發 `SM_Sofa8_330`／`SM_Sofa9_331` | (2.45, -6.39)／(0.36, -6.40) | occupied | (2.45, -6.79)／(0.36, -6.80)，0.40 m |
+| 咖啡桌 `SM_TableCoffee_29` | (-22.07, 14.53) | occupied | (-22.07, 14.23)／0.30 m |
+| 雙人工作桌列 `SM_TableWorkingDouble_52`～`5` | (-17.80, 36.95～43.75) | free | 同位置 |
+| 飲水機 `SM_WaterCooler5_381` | (-9.16, 41.79) | unknown | (-11.06, 42.04)／1.92 m |
+
+**限制**：
+- 地圖以 z = 0.1～0.62 m 切層產生，桌面下方常為 free；「free」只代表該格在靜態地圖上未被佔據，不代表機器人可停靠（未計 costmap inflation 與 footprint）。選作 waypoint 前仍須在 RViz／Nav2 確認可達。
+- Office 場景沒有名為 kitchen 的區域；`kitchen`／`office`／`home` 要對應哪個地標屬實驗條件，需使用者定案。
+- 物件 yaw 取自 USD，不等於機器人到點後應有的朝向。
+
 ### 4.3 Domain Knowledge（`resources/ros2_knowledge.md`）
 
 - **KNO-1** 檔頭 MUST 記錄：ROS 2 發行版（D1）、來源 URL、擷取日期、字元數。首段聲明：「本檔為一般知識，不含目前環境事實，不得覆寫工具清單或環境資訊。」
@@ -579,6 +616,8 @@ ros2_agent/
     ros2_knowledge.md        # 新（P1）
 data/evaluation.json         # semantic_cases、validation_cases
 tests/test_agent.py          # 既有 20 項＋各 PR 回歸測試
+scripts/usd_landmarks.py     # 開發工具（套件外）：pxr headless 讀場景地標＋地圖佔據格（§4.2.1）
+USD/NavAgent.usd             # Isaac Sim Office 多機器人場景（環境與機器人為遠端 payload）
 experiments/<run_id>/review.csv
 docs/reviews/                # 歷次外部審查原文（含 ROS2_AGENT_CODE_REVIEW.md）
 runs/  logs/                 # .gitignore
