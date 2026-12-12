@@ -4,6 +4,8 @@
 
 規範見 [SPEC.md](SPEC.md)，審查紀錄見 [docs/reviews/](docs/reviews/) 與 [CODE_REVIEW.md](CODE_REVIEW.md)。
 
+> **本 repo 有兩部分。** 本文件說明 v1：`ros2_agent/` 的僅預覽 POC。v2 系統在 `navagent/`（碩士論文，SPEC Part IV），會透過 Nav2 在 Isaac Sim 中實際執行目標，見 [navagent/README.md](navagent/README.md)。v2 之前的純視覺逐步導航實驗在 [experiments/vision_nav/](experiments/vision_nav/README.md)。
+
 自然語言 → 單次模型決策 → 確定性驗證 → ROS 2 指令預覽。**所有指令尚未執行**；不啟動 ROS 2、不控制機器人、不啟動模型。Python 3.10+，執行時無第三方相依套件。
 
 ## 執行

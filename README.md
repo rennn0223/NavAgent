@@ -4,6 +4,8 @@ English | [繁體中文](README.zh-TW.md)
 
 The specification is in [SPEC.md](SPEC.md); review records are in [docs/reviews/](docs/reviews/) and [CODE_REVIEW.md](CODE_REVIEW.md) (written in Traditional Chinese).
 
+> **Two parts.** This README describes v1, the preview-only POC in `ros2_agent/`. The v2 system in `navagent/` (thesis, SPEC Part IV) executes goals through Nav2 in Isaac Sim; see [navagent/README.md](navagent/README.md). The vision-only step-by-step experiment that preceded it is in [experiments/vision_nav/](experiments/vision_nav/README.md).
+
 Natural language → a single model decision → deterministic validation → ROS 2 command preview. **No command is ever executed**: it does not start ROS 2, control a robot, or start a model. Python 3.10+, with no third-party runtime dependencies.
 
 ## Running

@@ -1,0 +1,56 @@
+"""Semantic memory: what the robot knows is where (SPEC Part IV).
+
+An entry is an object with a class label and an XY box in the map frame. In M1 the memory is the
+*oracle* condition, loaded from the simulator's object dump (NTB-6: labelled as oracle in every
+manifest); from M2 it is filled by the detector and depth.
+"""
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class MemoryObject:
+    id: str
+    label: str
+    box: tuple[float, float, float, float]  # xmin, ymin, xmax, ymax (map frame, m)
+    source: str = "oracle"
+
+    @property
+    def center(self) -> tuple[float, float]:
+        return (self.box[0] + self.box[2]) / 2, (self.box[1] + self.box[3]) / 2
+
+    def dist(self, x: float, y: float) -> float:
+        """Distance from (x, y) to the box (0 inside)."""
+        dx = max(self.box[0] - x, 0.0, x - self.box[2])
+        dy = max(self.box[1] - y, 0.0, y - self.box[3])
+        return math.hypot(dx, dy)
+
+
+class SemanticMemory:
+    def __init__(self, objects: list[MemoryObject], source: str):
+        self.source = source
+        self.objects = {o.id: o for o in objects}
+
+    @classmethod
+    def from_sim_dump(cls, path: Path, exclude_labels=frozenset()) -> "SemanticMemory":
+        dump = json.loads(Path(path).read_text())
+        objs = [MemoryObject(o["id"], o["label"], tuple(o["box"]), "oracle")
+                for o in dump["objects"] if o["label"] not in exclude_labels]
+        return cls(objs, "oracle")
+
+    def labels(self) -> list[str]:
+        return sorted({o.label for o in self.objects.values()})
+
+    def get(self, obj_id: str) -> MemoryObject | None:
+        return self.objects.get(obj_id)
+
+    def find(self, label: str, near: tuple[float, float], limit: int = 5) -> list[MemoryObject]:
+        """Objects whose label equals ``label`` (case-insensitive), nearest to ``near`` first."""
+        want = label.strip().lower()
+        hits = [o for o in self.objects.values() if o.label.lower() == want]
+        hits.sort(key=lambda o: (o.dist(*near), o.id))
+        return hits[:limit]

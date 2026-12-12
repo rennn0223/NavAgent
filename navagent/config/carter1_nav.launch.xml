@@ -1,0 +1,23 @@
+<!-- NavAgent v2: Nav2 for carter1 only (Office map), no RViz. Uses the stock carter_navigation robot launch
+     with navagent/config/nav2_carter1.yaml (stock params with AMCL map_topic fixed to /carter1/map). -->
+<launch>
+  <arg name="params_file" default="$(dirname)/nav2_carter1.yaml"/>
+  <arg name="use_rviz" default="False"/>
+  <include file="$(find-pkg-share carter_navigation)/launch/carter_navigation_robot.launch.xml">
+    <arg name="robot_name" value="carter1"/>
+    <arg name="params_file" value="$(var params_file)"/>
+    <arg name="map" value="$(find-pkg-share carter_navigation)/maps/carter_office_navigation.yaml"/>
+    <arg name="default_bt_xml_filename" value="$(find-pkg-share nav2_bt_navigator)/behavior_trees/navigate_w_replanning_and_recovery.xml"/>
+    <arg name="autostart" value="True"/>
+    <arg name="rviz_config" value="$(find-pkg-share carter_navigation)/rviz2/carter_navigation_namespaced.rviz"/>
+    <arg name="use_rviz" value="$(var use_rviz)"/>
+    <arg name="use_sim_time" value="True"/>
+    <arg name="log_settings" value="False"/>
+    <arg name="transform_tolerance" value="0.01"/>
+    <arg name="min_height" value="-0.4"/>
+    <arg name="max_height" value="1.5"/>
+    <arg name="use_range_limits" value="True"/>
+    <arg name="range_min" value="0.05"/>
+    <arg name="range_max" value="100.0"/>
+  </include>
+</launch>

@@ -1,0 +1,182 @@
+"""ROS 2 adapter for the fast layer (SPEC §23): Nav2 action client, map, pose, odometry.
+
+The only v2 module that imports rclpy (NTB-8). Run with the host's Jazzy sourced. Carter1's TF is
+published on ``/<ns>/tf`` with unprefixed frames, so the node remaps ``/tf`` and ``/tf_static``.
+A background executor thread keeps callbacks running while the agent thread blocks on the LLM.
+"""
+from __future__ import annotations
+
+import math
+import threading
+import time
+
+import rclpy
+from geometry_msgs.msg import PoseWithCovarianceStamped
+from nav2_msgs.action import NavigateToPose
+from nav2_msgs.srv import ClearEntireCostmap
+from nav_msgs.msg import OccupancyGrid, Odometry
+from rclpy.action import ActionClient
+from rclpy.executors import MultiThreadedExecutor
+from rclpy.node import Node
+from rclpy.parameter import Parameter
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from rclpy.time import Time
+from tf2_ros import Buffer, TransformException, TransformListener
+
+from .goals import Pose
+from .occupancy import Grid
+
+# action_msgs/GoalStatus codes
+_STATUS = {4: "succeeded", 5: "canceled", 6: "failed"}
+
+
+def _yaw(q) -> float:
+    return math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+
+
+class RosNav:
+    def __init__(self, ns: str = "carter1"):
+        if not rclpy.ok():
+            rclpy.init(args=["--ros-args", "-r", f"/tf:=/{ns}/tf", "-r", f"/tf_static:=/{ns}/tf_static"])
+        self.ns = ns
+        self.node = Node("navagent", parameter_overrides=[Parameter("use_sim_time", value=True)])
+        self.tf = Buffer()
+        self._tf_listener = TransformListener(self.tf, self.node)
+        self.action = ActionClient(self.node, NavigateToPose, f"/{ns}/navigate_to_pose")
+        latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
+                             reliability=ReliabilityPolicy.RELIABLE)
+        self.grid: Grid | None = None
+        self.node.create_subscription(OccupancyGrid, f"/{ns}/map", self._on_map, latched)
+        self.speed = (0.0, 0.0)  # (|v| m/s, |w| rad/s) from wheel odometry
+        self.node.create_subscription(Odometry, f"/{ns}/chassis/odom", self._on_odom, 10)
+        self.initialpose = self.node.create_publisher(PoseWithCovarianceStamped, f"/{ns}/initialpose", 10)
+        self._lock = threading.Lock()
+        self._done = threading.Event()
+        self._state, self._handle, self._seq = "idle", None, 0
+        self.executor = MultiThreadedExecutor(num_threads=2)
+        self.executor.add_node(self.node)
+        self._spin = threading.Thread(target=self.executor.spin, daemon=True)
+        self._spin.start()
+
+    # ---- subscriptions ------------------------------------------------------------------------------------
+    def _on_map(self, msg: OccupancyGrid):
+        info = msg.info
+        self.grid = Grid(info.width, info.height, info.resolution,
+                         (info.origin.position.x, info.origin.position.y), list(msg.data))
+
+    def _on_odom(self, msg: Odometry):
+        t = msg.twist.twist
+        self.speed = (math.hypot(t.linear.x, t.linear.y), abs(t.angular.z))
+
+    # ---- readiness ----------------------------------------------------------------------------------------
+    def wait_ready(self, timeout_s: float = 60.0) -> None:
+        t0 = time.monotonic()
+        while time.monotonic() - t0 < timeout_s:
+            if self.grid is not None and self.action.server_is_ready() and self._try_pose() is not None:
+                return
+            time.sleep(0.2)
+        raise TimeoutError(f"not ready: map={self.grid is not None} action={self.action.server_is_ready()} "
+                           f"tf={self._try_pose() is not None}")
+
+    # ---- pose ---------------------------------------------------------------------------------------------
+    def _try_pose(self):
+        try:
+            t = self.tf.lookup_transform("map", "base_link", Time())
+        except TransformException:
+            return None
+        tr = t.transform.translation
+        return tr.x, tr.y, _yaw(t.transform.rotation)
+
+    def pose(self) -> tuple[float, float, float]:
+        p = self._try_pose()
+        if p is None:
+            raise RuntimeError("no map->base_link transform")
+        return p
+
+    def set_initial_pose(self, x: float, y: float, yaw: float) -> None:
+        msg = PoseWithCovarianceStamped()
+        msg.header.frame_id = "map"
+        msg.header.stamp = self.node.get_clock().now().to_msg()
+        msg.pose.pose.position.x, msg.pose.pose.position.y = x, y
+        msg.pose.pose.orientation.z, msg.pose.pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
+        cov = [0.0] * 36
+        cov[0] = cov[7] = 0.05 ** 2
+        cov[35] = math.radians(3) ** 2
+        msg.pose.covariance = cov
+        self.initialpose.publish(msg)
+
+    # ---- navigation ---------------------------------------------------------------------------------------
+    def navigate(self, pose: Pose) -> None:
+        goal = NavigateToPose.Goal()
+        goal.pose.header.frame_id = "map"
+        goal.pose.pose.position.x, goal.pose.pose.position.y = pose.x, pose.y
+        goal.pose.pose.orientation.z, goal.pose.pose.orientation.w = math.sin(pose.yaw / 2), math.cos(pose.yaw / 2)
+        with self._lock:
+            self._seq += 1
+            seq = self._seq
+            self._state = "active"
+            self._done.clear()
+        fut = self.action.send_goal_async(goal)
+        fut.add_done_callback(lambda f: self._on_accepted(f, seq))
+
+    def _on_accepted(self, fut, seq: int):
+        handle = fut.result()
+        with self._lock:
+            if seq != self._seq:
+                return  # superseded by a newer goal (Nav2 preempts the old one)
+            if not handle.accepted:
+                self._state = "failed"
+                self._done.set()
+                return
+            self._handle = handle
+        handle.get_result_async().add_done_callback(lambda f: self._on_result(f, seq))
+
+    def _on_result(self, fut, seq: int):
+        with self._lock:
+            if seq != self._seq:
+                return
+            self._state = _STATUS.get(fut.result().status, "failed")
+            self._done.set()
+
+    def nav_state(self) -> str:
+        with self._lock:
+            return self._state
+
+    def wait_result(self, timeout_s: float) -> str:
+        self._done.wait(timeout_s)
+        return self.nav_state()
+
+    def cancel(self) -> None:
+        with self._lock:
+            handle, active = self._handle, self._state == "active"
+            self._seq += 1
+            self._state = "canceled" if active else self._state
+            self._done.set()
+        if handle is not None and active:
+            handle.cancel_goal_async()
+
+    def clear_costmaps(self, timeout_s: float = 5.0) -> bool:
+        ok = True
+        for name in ("global_costmap/clear_entirely_global_costmap", "local_costmap/clear_entirely_local_costmap"):
+            cli = self.node.create_client(ClearEntireCostmap, f"/{self.ns}/{name}")
+            if not cli.wait_for_service(timeout_sec=timeout_s):
+                ok = False
+                continue
+            fut = cli.call_async(ClearEntireCostmap.Request())
+            t0 = time.monotonic()
+            while not fut.done() and time.monotonic() - t0 < timeout_s:
+                time.sleep(0.05)
+            ok = ok and fut.done()
+            self.node.destroy_client(cli)
+        return ok
+
+    def reset_state(self) -> None:
+        with self._lock:
+            self._seq += 1
+            self._state, self._handle = "idle", None
+            self._done.clear()
+
+    def close(self) -> None:
+        self.executor.shutdown()
+        self.node.destroy_node()
+        rclpy.shutdown()
