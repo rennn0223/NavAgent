@@ -7,6 +7,7 @@ The LLM never sees or emits coordinates or velocities (NTB-1); stopping poses co
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from typing import Callable, Protocol
@@ -41,7 +42,34 @@ Rules:
 4. If a drive failed, go_to the same id once more (a different stopping point is used), then try another object of the same class.
 5. Use only ids returned by find."""
 
+SYSTEM_M3 = """You control a mobile robot at a high level. You never drive it yourself: a navigation stack drives to the goal you choose and avoids obstacles on the way.
+
+The robot's memory was built from its camera: objects can be missing (not seen yet) or wrong (misdetections). Each object has "sightings": how many camera frames saw it. Few sightings means less certain.
+
+Reply to every message with exactly ONE JSON object:
+{"tool": "<name>", "args": {...}, "note": "<one short sentence, at most 200 characters>"}
+
+Tools:
+- find {"label": "<one of known_labels>", "near": "<optional object id or class>"}: known objects of that class, nearest to the robot; with "near", nearest to that object or to any object of that class (for requests like "the plant next to the sofa").
+- go_to {"id": "<object id>"}: start driving to a stopping point next to that object. Returns at once; the robot keeps moving while you think.
+- wait {}: wait until the current drive succeeds or fails (or a timeout), then get the result.
+- verify {"id": "<object id>"}: the robot must be within 3 m of the object. It turns to the object and looks with the camera. If the object is not confirmed it is removed from memory.
+- explore {}: drive to the nearest area the camera has not seen yet and look around (takes a while). Returns the objects newly added to memory.
+- done {"id": "<object id>"}: finish; the robot is next to the object the user asked for. The object must have been verified.
+- ask_user {"question": "<question in the user's language>"}: finish; the request is ambiguous or names nothing in known_labels.
+- give_up {"reason": "<short reason>"}: finish; the task cannot be completed.
+
+Rules:
+1. Map the user's request (any language) to one class in known_labels; for an implicit need ("I am thirsty") pick the class that serves it. If none fits, use ask_user.
+2. For several steps ("first A, then B"), go to A, wait until it succeeded, then go to B. Call done only at the final object.
+3. Call verify after arriving next to the final object, and before done. If verification fails, try the next object of that class.
+4. If find returns no suitable object, call explore, then find again. "Next to" means within about 2 m: if even the closest match is farther, it is not the one asked for; explore. Give up after 3 explores without success.
+5. If a drive failed, go_to the same id once more (a different stopping point is used), then try another object.
+6. Use only ids returned by find."""
+
 TOOLS = {"find", "go_to", "wait", "done", "ask_user", "give_up"}
+TOOLS_M3 = TOOLS | {"verify", "explore"}
+VERIFY_RANGE = 3.0  # m
 TERMINAL = {"done": "DONE", "ask_user": "ASKED", "give_up": "GAVE_UP"}
 
 
@@ -57,7 +85,7 @@ class ContractError(Exception):
     pass
 
 
-def parse_reply(text: str) -> dict:
+def parse_reply(text: str, tools=TOOLS) -> dict:
     try:
         obj = json.loads(text, parse_constant=lambda c: (_ for _ in ()).throw(ContractError(f"constant {c}")))
     except ValueError:
@@ -65,13 +93,14 @@ def parse_reply(text: str) -> dict:
     if not isinstance(obj, dict):
         raise ContractError("not an object")
     tool, args, note = obj.get("tool"), obj.get("args", {}), obj.get("note", "")
-    if tool not in TOOLS:
+    if tool not in tools:
         raise ContractError(f"unknown tool {str(tool)[:40]!r}")
     if not isinstance(args, dict):
         raise ContractError("args must be an object")
     if not isinstance(note, str) or len(note) > MAX_NOTE:
         raise ContractError("note must be a string of at most 500 characters")
-    need = {"find": "label", "go_to": "id", "done": "id", "ask_user": "question", "give_up": "reason"}.get(tool)
+    need = {"find": "label", "go_to": "id", "done": "id", "verify": "id", "ask_user": "question",
+            "give_up": "reason"}.get(tool)
     if need and not (isinstance(args.get(need), str) and args[need].strip()):
         raise ContractError(f"{tool} needs a non-empty string args.{need}")
     return {"tool": tool, "args": args, "note": note}
@@ -79,9 +108,21 @@ def parse_reply(text: str) -> dict:
 
 class Agent:
     def __init__(self, llm: ChatClient, memory: SemanticMemory, validator: GoalValidator, nav: NavBackend,
-                 log: Callable[..., None] = lambda event, **data: None, max_turns: int = 20):
+                 log: Callable[..., None] = lambda event, **data: None, max_turns: int = 20,
+                 toolset: str = "m1", looker: Callable | None = None, explorer: Callable | None = None):
+        """toolset "m1": the M1/M2 tools (version 0.1.0). "m3": adds find.near, verify and explore
+        (version 0.2.0); ``looker(obj) -> bool`` confirms an object with the camera, ``explorer() -> dict``
+        drives to an unexplored viewpoint and looks around; the memory must support ``reject``."""
+        if toolset not in ("m1", "m3"):
+            raise ValueError(toolset)
+        if toolset == "m3" and (looker is None or explorer is None):
+            raise ValueError("m3 needs looker and explorer")
         self.llm, self.memory, self.validator, self.nav = llm, memory, validator, nav
         self.log, self.max_turns = log, max_turns
+        self.toolset, self.looker, self.explorer = toolset, looker, explorer
+        self.tools = TOOLS_M3 if toolset == "m3" else TOOLS
+        self.system = SYSTEM_M3 if toolset == "m3" else SYSTEM
+        self.verified: set[str] = set()
         self.thinking = False  # read by the runner's sampler (stop-while-thinking metric)
         self._failed: dict[str, list[Pose]] = {}
         self._target: str | None = None
@@ -89,7 +130,8 @@ class Agent:
         self._last_result: str | None = None
 
     def manifest(self) -> dict:
-        return {"version": AGENT_VERSION, "done_radius_m": DONE_RADIUS, "wait_timeout_s": WAIT_TIMEOUT_S,
+        return {"version": AGENT_VERSION if self.toolset == "m1" else "0.2.0", "toolset": self.toolset,
+                "system_sha256": hashlib.sha256(self.system.encode()).hexdigest(), "done_radius_m": DONE_RADIUS, "wait_timeout_s": WAIT_TIMEOUT_S,
                 "max_turns": self.max_turns, "memory": self.memory.source, "llm": self.llm.manifest()}
 
     def observation(self, instruction: str) -> dict:
@@ -98,7 +140,7 @@ class Agent:
                 "robot": {"x": round(x, 2), "y": round(y, 2)}}
 
     def run(self, instruction: str) -> dict:
-        messages = [{"role": "system", "content": SYSTEM},
+        messages = [{"role": "system", "content": self.system},
                     {"role": "user", "content": json.dumps(self.observation(instruction), ensure_ascii=False)}]
         errors = 0
         for turn in range(1, self.max_turns + 1):
@@ -111,7 +153,7 @@ class Agent:
             finally:
                 self.thinking = False
             try:
-                call = parse_reply(content)
+                call = parse_reply(content, self.tools)
             except ContractError as exc:
                 errors += 1
                 self.log("contract_error", turn=turn, detail=str(exc), raw=content[:2000], **meta)
@@ -138,8 +180,34 @@ class Agent:
             label = args["label"].strip().lower()
             if label not in self.memory.labels():
                 return {"error": "UNKNOWN_LABEL", "known_labels": self.memory.labels()}
-            return {"objects": [{"id": o.id, "label": o.label, "distance_m": round(o.dist(x, y), 1)}
-                                for o in self.memory.find(label, (x, y))]}
+            near = args.get("near") if self.toolset == "m3" else None
+            refs, ref_name = [], None
+            if isinstance(near, str) and near.strip():
+                ref_name = near.strip()
+                one = self.memory.get(ref_name)
+                if one is not None:
+                    refs = [one]
+                elif ref_name.lower() in self.memory.labels():
+                    refs = self.memory.find(ref_name.lower(), (x, y), limit=10_000)
+                    if not refs:
+                        return {"objects": [], "error": "NO_REFERENCE_OBJECTS", "near": ref_name}
+                else:
+                    return {"error": "UNKNOWN_ID_OR_LABEL", "near": ref_name}
+            cands = self.memory.find(label, (x, y), limit=10_000)
+            if refs:
+                rd = {o.id: min(min(o.dist(*r.center), r.dist(*o.center)) for r in refs if r.id != o.id)
+                      for o in cands if any(r.id != o.id for r in refs)}
+                cands = sorted((o for o in cands if o.id in rd), key=lambda o: (rd[o.id], o.id))
+            out = []
+            for o in cands[:5]:
+                item = {"id": o.id, "label": o.label, "distance_m": round(o.dist(x, y), 1)}
+                if refs:
+                    item["distance_from_" + ref_name.replace(" ", "_") + "_m"] = round(rd[o.id], 1)
+                if self.toolset == "m3":
+                    item["sightings"] = o.sightings
+                    item["verified"] = o.id in self.verified
+                out.append(item)
+            return {"objects": out}
         if tool == "go_to":
             obj = self.memory.get(args["id"])
             if obj is None:
@@ -158,10 +226,31 @@ class Agent:
             state = self.nav_state_after_wait()
             self._last_result = state
             out = {"drive": state}
-            if self._target:
+            target = self.memory.get(self._target) if self._target else None
+            if target is not None:
                 nx, ny, _ = self.nav.pose()
                 out["target"] = self._target
-                out["distance_to_target_m"] = round(self.memory.get(self._target).dist(nx, ny), 1)
+                out["distance_to_target_m"] = round(target.dist(nx, ny), 1)
+            return out
+        if tool == "verify":
+            obj = self.memory.get(args["id"])
+            if obj is None:
+                return {"error": "UNKNOWN_ID"}
+            d = obj.dist(x, y)
+            if d > VERIFY_RANGE:
+                return {"error": "TOO_FAR", "distance_m": round(d, 1)}
+            self.nav.cancel()
+            ok = bool(self.looker(obj))
+            self.log("verify", id=obj.id, confirmed=ok)
+            if ok:
+                self.verified.add(obj.id)
+                return {"id": obj.id, "verified": True}
+            self.memory.reject(obj.id)
+            return {"id": obj.id, "verified": False, "removed_from_memory": True}
+        if tool == "explore":
+            self.nav.cancel()
+            out = self.explorer()
+            self.log("explore", **out)
             return out
         if tool == "done":
             obj = self.memory.get(args["id"])
@@ -170,6 +259,8 @@ class Agent:
             d = obj.dist(x, y)
             if d > DONE_RADIUS:
                 return {"error": "NOT_THERE", "distance_m": round(d, 1)}
+            if self.toolset == "m3" and obj.id not in self.verified:
+                return {"error": "NOT_VERIFIED"}
             self.nav.cancel()
             return {"terminal": "DONE", "id": obj.id}
         self.nav.cancel()

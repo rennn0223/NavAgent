@@ -76,3 +76,38 @@ class VlmDetector:
             return parse_boxes(text, self.vocab), meta
         except ValueError as e:
             return [], {**meta, "error": "PARSE:" + str(e)}
+
+
+VERIFY_PROMPT = ("The robot is facing straight ahead. Is there a {label} in this image? Answer only with JSON: "
+                 "a list of {{\"label\": \"{label}\", \"bbox_2d\": [x1, y1, x2, y2]}} for each {label} you see, or [] "
+                 "if there is none.")
+CENTER_BAND = (0.2, 0.8)  # a confirmed box's centre must lie in this horizontal band (robot faces the object)
+
+
+def confirms(dets: list[dict], band=CENTER_BAND) -> bool:
+    return any(band[0] <= (d["box"][0] + d["box"][2]) / 2 <= band[1] for d in dets)
+
+
+class VlmVerifier:
+    """``verify`` for M3: one grounding question for a single class on the current frame."""
+
+    def __init__(self, endpoint: str, model: str, timeout_s: float = 60.0):
+        self.client = ChatClient(endpoint, model, sampling=GREEDY, max_tokens=300, timeout_s=timeout_s,
+                                 json_mode=False)
+
+    def manifest(self) -> dict:
+        return {"kind": "vlm-verify", "model": self.client.model, "prompt": VERIFY_PROMPT, "center_band": CENTER_BAND}
+
+    def verify(self, image_bytes: bytes, label: str, mime: str = "image/jpeg") -> tuple[bool, dict]:
+        url = f"data:{mime};base64," + base64.b64encode(image_bytes).decode()
+        messages = [{"role": "user", "content": [{"type": "image_url", "image_url": {"url": url}},
+                                                 {"type": "text", "text": VERIFY_PROMPT.format(label=label)}]}]
+        try:
+            text, meta = self.client.chat(messages)
+        except LLMError as e:
+            return False, {"error": e.code}
+        try:
+            dets = [d for d in parse_boxes(text, [label]) if d["label"] == label]
+        except ValueError as e:
+            return False, {**meta, "error": "PARSE:" + str(e)}
+        return confirms(dets), {**meta, "boxes": [d["box"] for d in dets]}

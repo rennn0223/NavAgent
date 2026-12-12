@@ -12,13 +12,14 @@ import zlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from navagent.agent import Agent, ContractError, parse_reply
+from navagent.agent import TOOLS_M3, Agent, ContractError, parse_reply
 from navagent.goals import BODY_OFFSET, STANDOFF, GoalError, GoalValidator, Pose
 from navagent.llm import ChatClient, LLMError
-from navagent.mapping import ObjectMap, score_memory
+from navagent.mapping import LiveMemory, ObjectMap, score_memory
+from navagent.explore import Coverage
 from navagent.memory import MemoryObject, SemanticMemory
 from navagent.occupancy import FREE, OCCUPIED, Grid
-from navagent.vlm_detector import parse_boxes
+from navagent.vlm_detector import confirms, parse_boxes
 from navagent import seq_baseline as sb
 
 PKG = Path(__file__).resolve().parents[1] / "navagent"
@@ -318,6 +319,11 @@ class VlmParseTests(unittest.TestCase):
                           '{"label": "sofa", "bbox_2d": [0,0,"x",1]}, {"label": "plant", "bbox_2d": [0,0,2000,10]}]')
         self.assertEqual([(d["label"], d["box"][2]) for d in out], [("plant", 1.0)])
 
+    def test_verify_needs_a_box_near_the_centre(self):
+        self.assertTrue(confirms([{"box": [0.3, 0.2, 0.6, 0.9]}]))
+        self.assertFalse(confirms([{"box": [0.0, 0.2, 0.15, 0.9]}]))  # at the image edge: not what we face
+        self.assertFalse(confirms([]))
+
     def test_no_list_raises(self):
         with self.assertRaises(ValueError):
             parse_boxes("I see a sofa.")
@@ -379,6 +385,115 @@ class SeqBaselineTests(unittest.TestCase):
         ex.submit([sb.Segment(0.4, 0, 2)])
         ex.tick()
         self.assertEqual((ex.blocked_ticks, ex.last_cmd), (1, (0.0, 0)))
+
+
+def make_m3(replies, looks=(), explores=(), objects=(SOFA, SOFA_FAR, DESK), live=None, nav=None):
+    nav = nav or FakeNav()
+    llm = FakeLLM(replies, nav)
+    looks, explores, events = list(looks), list(explores), []
+    memory = LiveMemory(SemanticMemory(list(objects), "camera"), live, vocab=["sofa", "desk", "plant"])
+    agent = Agent(llm, memory, GoalValidator(open_room()), nav, log=lambda e, **d: events.append((e, d)),
+                  toolset="m3", looker=lambda obj: looks.pop(0), explorer=lambda: explores.pop(0))
+    return agent, nav, llm, events, memory
+
+
+def last_result(llm):
+    return json.loads(llm.calls[-1][-1]["content"])
+
+
+class M3AgentTests(unittest.TestCase):
+    """SPEC M3: verify / explore / find.near; M1 tools unchanged."""
+
+    def test_m1_toolset_has_no_verify(self):
+        with self.assertRaises(ContractError):
+            parse_reply(json.dumps(call("verify", id="sofa_1")))
+        self.assertEqual(parse_reply(json.dumps(call("verify", id="sofa_1")), TOOLS_M3)["tool"], "verify")
+
+    def test_done_needs_verification(self):
+        agent, nav, llm, _, _ = make_m3([call("go_to", id="sofa_1"), call("wait"), call("done", id="sofa_1"),
+                                         call("verify", id="sofa_1"), call("done", id="sofa_1")], looks=[True])
+        out = agent.run("go to the sofa")
+        self.assertEqual(out["status"], "DONE")
+        msgs = [json.loads(m["content"]) for m in llm.calls[-1] if m["role"] == "user"]
+        self.assertIn({"error": "NOT_VERIFIED"}, msgs)
+
+    def test_failed_verification_removes_object(self):
+        agent, nav, llm, events, memory = make_m3(
+            [call("go_to", id="sofa_1"), call("wait"), call("verify", id="sofa_1"), call("find", label="sofa"),
+             call("give_up", reason="x")], looks=[False])
+        agent.run("go to the sofa")
+        self.assertIsNone(memory.get("sofa_1"))
+        found = json.loads(llm.calls[-1][-1]["content"])["objects"]
+        self.assertEqual([o["id"] for o in found], ["sofa_2"])
+        self.assertIn(("verify", {"id": "sofa_1", "confirmed": False}), events)
+
+    def test_verify_too_far(self):
+        agent, nav, llm, _, _ = make_m3([call("verify", id="sofa_2"), call("give_up", reason="x")],
+                                        nav=FakeNav(pose=(9.0, 1.0, 0.0)))
+        agent.run("x")
+        self.assertEqual(last_result(llm)["error"], "TOO_FAR")
+
+    def test_find_near_sorts_by_reference_object(self):
+        plant = MemoryObject("plant_1", "plant", (1.0, 7.0, 1.4, 7.4))
+        agent, nav, llm, _, _ = make_m3([call("find", label="sofa", near="plant_1"), call("give_up", reason="x")],
+                                        objects=(SOFA, SOFA_FAR, DESK, plant))
+        agent.run("the sofa near the plant")
+        objs = last_result(llm)["objects"]
+        self.assertEqual(objs[0]["id"], "sofa_2")  # robot at (5,5) is nearer sofa_1; the plant is next to sofa_2
+        self.assertIn("distance_from_plant_1_m", objs[0])
+        self.assertIn("sightings", objs[0])
+
+    def test_find_near_a_class(self):
+        plant = MemoryObject("plant_1", "plant", (1.0, 7.0, 1.4, 7.4))
+        agent, nav, llm, _, _ = make_m3([call("find", label="sofa", near="plant"), call("find", label="sofa", near="lamp"),
+                                         call("give_up", reason="x")], objects=(SOFA, SOFA_FAR, DESK, plant))
+        agent.run("the sofa near a plant")
+        first = json.loads(llm.calls[-1][-3]["content"])["objects"]
+        self.assertEqual(first[0]["id"], "sofa_2")
+        self.assertIn("distance_from_plant_m", first[0])
+        self.assertEqual(last_result(llm)["error"], "UNKNOWN_ID_OR_LABEL")
+
+    def test_explore_returns_program_result(self):
+        agent, nav, llm, events, _ = make_m3([call("explore"), call("give_up", reason="x")],
+                                             explores=[{"new_objects": {"plant": 1}, "explored_frac": 0.4}])
+        agent.run("find a plant")
+        self.assertEqual(last_result(llm)["new_objects"], {"plant": 1})
+
+    def test_m3_needs_backends(self):
+        with self.assertRaises(ValueError):
+            Agent(FakeLLM([]), SemanticMemory([], "t"), GoalValidator(open_room()), FakeNav(), toolset="m3")
+
+
+class LiveMemoryTests(unittest.TestCase):
+    def test_live_objects_merge_and_dedup(self):
+        live = ObjectMap(min_hits=1)
+        live.add(obs(1.0, ("sofa", 0.5, 1.0, 0.0, 0.5), ("plant", 0.5, 4.0, 0.0, 0.3)), (5.6, 6.2, 0.0))
+        mem = LiveMemory(SemanticMemory([SOFA], "camera"), live)
+        labels = sorted((o.id, o.label) for o in mem.objects())
+        self.assertEqual(labels, [("live_plant_1", "plant"), ("sofa_1", "sofa")])  # live sofa = prior sofa_1
+        mem.reject("live_plant_1")
+        self.assertIsNone(mem.get("live_plant_1"))
+        self.assertEqual(mem.source, "camera+live")
+
+
+class CoverageTests(unittest.TestCase):
+    def test_walls_block_the_view(self):
+        g = open_room(walls=[(4.9, 0.0, 5.1, 10.0)])  # wall splits the room at x = 5
+        cov = Coverage(g, max_range=4.0)
+        new = cov.observe((2.5, 5.0, 0.0))  # looking +x toward the wall
+        self.assertGreater(new, 0)
+        self.assertFalse(cov.seen[cov.index(6.0, 5.0)])
+        self.assertTrue(cov.seen[cov.index(4.0, 5.0)])
+
+    def test_viewpoint_goes_to_unseen_side(self):
+        g = open_room(walls=[(4.9, 0.0, 5.1, 7.0)])  # opening at the top
+        cov = Coverage(g, max_range=4.0)
+        for yaw in (0, 1.57, 3.14, 4.71):
+            cov.observe((2.5, 3.0, yaw))
+        vps = cov.viewpoints((2.5, 3.0), GoalValidator(g), limit=1)
+        self.assertTrue(vps)
+        self.assertGreater(vps[0]["pose"].x, 4.0)
+        self.assertGreater(cov.explored_frac(), 0.0)
 
 
 class LLMClientTests(unittest.TestCase):

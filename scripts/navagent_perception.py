@@ -25,6 +25,9 @@ from navagent.owl_detector import OwlDetector, auto_exposure, lift  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--io-dir", required=True, type=Path)
+ap.add_argument("--detector", choices=("owl", "vlm"), default="owl")
+ap.add_argument("--endpoint", default="http://127.0.0.1:8001/v1")
+ap.add_argument("--model", default="Qwen/Qwen4-35B-A3B-FP8")
 ap.add_argument("--threshold", type=float, default=0.2,
                 help="0.2 (vision-nav used 0.25): darker scene; mapping needs >= 2 sightings anyway")
 args = ap.parse_args()
@@ -42,18 +45,30 @@ signal.signal(signal.SIGTERM, _stop)
 
 frames = args.io_dir / "frames"
 cam = json.loads((args.io_dir / "camera.json").read_text())
-det = OwlDetector(threshold=args.threshold)
-(args.io_dir / "perception.json").write_text(json.dumps({"detector": det.manifest(), "camera": cam}))
-print(f"[perception] ready on {det.device}", flush=True)
+if args.detector == "owl":
+    det = OwlDetector(threshold=args.threshold)
+    detect = lambda rgb: det.detect(rgb)  # noqa: E731
+else:
+    import io as _io
+    from PIL import Image
+    from navagent.vlm_detector import VlmDetector
+    det = VlmDetector(args.endpoint, args.model)
+
+    def detect(rgb):
+        buf = _io.BytesIO()
+        Image.fromarray(rgb).save(buf, format="PNG")
+        return det.detect(buf.getvalue())[0]
+(args.io_dir / "perception.json").write_text(json.dumps({"detector": det.manifest(), "camera": cam,
+                                                          "preprocess": "auto_exposure(p99, gamma 0.6)"}))
+print(f"[perception] ready ({args.detector})", flush=True)
+last_t = -1.0
 n, t_last = 0, time.time()
 with (args.io_dir / "obs.jsonl").open("a") as out:
     while not stop:
-        pending = sorted(frames.glob("*[0-9].npz"))
-        if not pending:
+        pending = sorted(frames.glob("*[0-9].npz"))  # the simulator keeps the newest 3; others read them too
+        if not pending or float(pending[-1].stem) <= last_t:
             time.sleep(0.05)
             continue
-        for old in pending[:-1]:
-            old.unlink(missing_ok=True)
         f = pending[-1]
         try:
             data = np.load(f)
@@ -61,10 +76,9 @@ with (args.io_dir / "obs.jsonl").open("a") as out:
         except (OSError, ValueError, KeyError, EOFError):
             time.sleep(0.05)
             continue
-        finally:
-            f.unlink(missing_ok=True)
+        last_t = sim_time
         t0 = time.time()
-        dets = lift(det.detect(auto_exposure(rgb)), depth, cam)
+        dets = lift(detect(auto_exposure(rgb)), depth.astype(np.float32), cam)
         out.write(json.dumps({"sim_time": round(sim_time, 3), "detect_s": round(time.time() - t0, 3),
                               "dets": dets}) + "\n")
         out.flush()

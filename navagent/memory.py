@@ -18,6 +18,7 @@ class MemoryObject:
     label: str
     box: tuple[float, float, float, float]  # xmin, ymin, xmax, ymax (map frame, m)
     source: str = "oracle"
+    sightings: int = 0  # camera memory: frames the object was detected in (0 = not applicable, e.g. oracle)
 
     @property
     def center(self) -> tuple[float, float]:
@@ -41,7 +42,7 @@ class SemanticMemory:
         """Simulator object dump (oracle) or a saved camera-memory snapshot (its ``source`` is kept)."""
         dump = json.loads(Path(path).read_text())
         source = dump.get("source", "oracle")
-        objs = [MemoryObject(o["id"], o["label"], tuple(o["box"]), source)
+        objs = [MemoryObject(o["id"], o["label"], tuple(o["box"]), source, int(o.get("sightings", 0)))
                 for o in dump["objects"] if o["label"] not in exclude_labels]
         return cls(objs, source, vocab)
 

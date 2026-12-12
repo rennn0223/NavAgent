@@ -1,0 +1,27 @@
+{
+ "version": "0.1.0",
+ "note": "M3 development set (SPEC §25 L2-L5), drafted by Claude (user delegated the draft, 2026-12-12); to be reviewed before the formal runs. Steps are scored on simulator truth (NTB-6): a step is reached if the robot came within success_radius_m of one of its targets; the last step also needs the agent's done. Targets: 'classes' (any object of the class) or 'relation' (objects of 'label' within 'within_m' of any object of 'of'), computed from objects.json at run time. L5 targets are outside the toured lobby, so the prior memory does not hold them.",
+ "defaults": {"success_radius_m": 1.0, "max_turns": 30},
+ "tasks": [
+  {"id": "l2-plant-by-reception", "level": "L2", "instruction": "去接待櫃台旁邊的盆栽",
+   "steps": [{"relation": {"label": "plant", "of": "reception desk", "within_m": 2.5}}], "start": {"x": 2.5, "y": 0.0, "yaw_deg": 90}},
+  {"id": "l2-sofa-by-barrier", "level": "L2", "instruction": "Go to a sofa next to the red rope barrier.",
+   "steps": [{"relation": {"label": "sofa", "of": "barrier", "within_m": 1.5}}], "start": {"x": -2.0, "y": 5.0, "yaw_deg": 180}},
+  {"id": "l2-plant-by-sofa", "level": "L2", "instruction": "帶我去沙發旁邊的植物",
+   "steps": [{"relation": {"label": "plant", "of": "sofa", "within_m": 2.0}}], "start": {"x": -3.0, "y": -6.0, "yaw_deg": 180}},
+  {"id": "l3-tired", "level": "L3", "instruction": "我走好累，想找個地方坐一下",
+   "steps": [{"classes": ["sofa", "chair"]}], "start": {"x": 2.5, "y": 0.0, "yaw_deg": 0}},
+  {"id": "l3-visitor", "level": "L3", "instruction": "我是訪客，要去哪裡登記？帶我過去",
+   "steps": [{"classes": ["reception desk"]}], "start": {"x": -2.0, "y": 5.0, "yaw_deg": 180}},
+  {"id": "l3-thirsty", "level": "L3", "instruction": "我口渴了",
+   "steps": [{"classes": ["water cooler"]}], "start": {"x": -3.0, "y": -6.0, "yaw_deg": 180}},
+  {"id": "l4-reception-then-sofa", "level": "L4", "instruction": "先去接待櫃台，再去沙發",
+   "steps": [{"classes": ["reception desk"]}, {"classes": ["sofa"]}], "start": {"x": 2.5, "y": 0.0, "yaw_deg": 90}},
+  {"id": "l4-plant-then-reception", "level": "L4", "instruction": "Go to a plant first, then to the reception desk.",
+   "steps": [{"classes": ["plant"]}, {"classes": ["reception desk"]}], "start": {"x": -3.0, "y": -6.0, "yaw_deg": 180}},
+  {"id": "l5-shelf", "level": "L5", "instruction": "幫我找一個書架",
+   "steps": [{"classes": ["shelf"]}], "start": {"x": -2.0, "y": 5.0, "yaw_deg": 180}},
+  {"id": "l5-desk", "level": "L5", "instruction": "我要找一張辦公桌",
+   "steps": [{"classes": ["desk"]}], "start": {"x": -2.0, "y": 5.0, "yaw_deg": 90}}
+ ]
+}

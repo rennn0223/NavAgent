@@ -107,7 +107,8 @@ class ObjectMap:
                 if len(t.frames) >= self.min_hits:
                     x, y = t.xy
                     out.append(MemoryObject(t.id, t.label, (round(x - HALF_BOX, 3), round(y - HALF_BOX, 3),
-                                                            round(x + HALF_BOX, 3), round(y + HALF_BOX, 3)), "camera"))
+                                                            round(x + HALF_BOX, 3), round(y + HALF_BOX, 3)), "camera",
+                                            len(t.frames)))
             return out
 
     def labels(self) -> list[str]:
@@ -127,7 +128,8 @@ class ObjectMap:
             tracks = [{"id": t.id, "label": t.label, "xy": [round(v, 3) for v in t.xy], "hits": len(t.frames),
                        "score_max": round(t.score_max, 3), "width_m": round(t.width, 2)} for t in self.tracks]
         return {"source": "camera", "frames_used": self.frames_used, "params": self.manifest(), "tracks": tracks,
-                "objects": [{"id": o.id, "label": o.label, "box": list(o.box)} for o in self.objects()]}
+                "objects": [{"id": o.id, "label": o.label, "box": list(o.box), "sightings": o.sightings}
+                            for o in self.objects()]}
 
 
 def score_memory(objects: list[MemoryObject], truth: list[MemoryObject], radius: float = 1.0) -> dict:
@@ -143,3 +145,52 @@ def score_memory(objects: list[MemoryObject], truth: list[MemoryObject], radius:
     n = sum(p["objects"] for p in per.values())
     c = sum(p["correct"] for p in per.values())
     return {"objects": n, "correct": c, "precision": round(c / n, 3) if n else None, "per_class": per}
+
+
+class LiveMemory:
+    """M3 memory: a prior map (e.g. a tour's camera memory) plus objects mapped during the task.
+    A live object within ``DEDUP_M`` of a prior object of the same class is the same object. Objects that
+    failed verification are removed for the rest of the episode."""
+
+    DEDUP_M = 1.0
+
+    def __init__(self, prior, live: ObjectMap | None, vocab=LABELS):
+        self.prior, self.live, self.vocab = prior, live, sorted(vocab)
+        self.rejected: set[str] = set()
+        self.verified: set[str] = set()
+        self.source = f"{prior.source}+live" if live is not None else prior.source
+
+    def objects(self) -> list[MemoryObject]:
+        base = [o for o in self.prior.objects.values() if o.id not in self.rejected]
+        out = list(base)
+        if self.live is not None:
+            for o in self.live.objects():
+                if "live_" + o.id in self.rejected:
+                    continue
+                cx, cy = o.center
+                if any(b.label == o.label and b.dist(cx, cy) <= self.DEDUP_M for b in base):
+                    continue
+                out.append(MemoryObject("live_" + o.id, o.label, o.box, o.source, o.sightings))
+        return out
+
+    def labels(self) -> list[str]:
+        return list(self.vocab)
+
+    def get(self, obj_id: str) -> MemoryObject | None:
+        return next((o for o in self.objects() if o.id == obj_id), None)
+
+    def find(self, label: str, near: tuple[float, float], limit: int = 5) -> list[MemoryObject]:
+        want = label.strip().lower()
+        hits = [o for o in self.objects() if o.label.lower() == want]
+        hits.sort(key=lambda o: (o.dist(*near), o.id))
+        return hits[:limit]
+
+    def reject(self, obj_id: str) -> None:
+        self.rejected.add(obj_id)
+        self.verified.discard(obj_id)
+
+    def label_counts(self) -> dict[str, int]:
+        out: dict[str, int] = {}
+        for o in self.objects():
+            out[o.label] = out.get(o.label, 0) + 1
+        return out
