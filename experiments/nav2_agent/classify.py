@@ -171,7 +171,15 @@ def classify_run(run: Path, truth_path: Path) -> dict:
         if "summary" in ev:
             eps.append(classify_episode(ev, cond, memory, truth))
     return {"run": run.name, "condition": cond, "memory_file_matches_manifest": mem_sha_ok,
-            "environment": (man.get("environment") or {}).get("version", "1.0"), "episodes": eps}
+            "environment": condition_version(man), "episodes": eps}
+
+
+def condition_version(man: dict) -> str:
+    """Condition version of a run: recorded since v1.2; runs with the arrival rule but no record are v1.2."""
+    env = man.get("environment") or {}
+    if env.get("condition_version"):
+        return env["condition_version"]
+    return "1.2" if "arrival" in (man.get("agent") or {}) else env.get("version", "1.0")
 
 
 def summarise(r: dict) -> dict:
@@ -195,7 +203,7 @@ def summarise(r: dict) -> dict:
 def markdown(r: dict) -> str:
     s = summarise(r)
     n = s["n"]
-    lines = [f"### {r['run']} ({r['condition']} memory, environment v{r['environment']})", "",
+    lines = [f"### {r['run']} ({r['condition']} memory, condition v{r['environment']})", "",
              f"- Success (DONE and within 1 m): {fmt_rate(s['success'], n)}",
              f"- Semantic choice correct: {fmt_rate(s['semantic_correct'], n)}",
              f"- Arrived (truth within 1 m at the end): {fmt_rate(s['arrived'], n)}",

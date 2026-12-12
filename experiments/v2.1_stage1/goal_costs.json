@@ -1,0 +1,782 @@
+[
+ {
+  "run": "v1.0 oracle",
+  "ep": "info-desk_t0",
+  "status": "DONE",
+  "final": 0.64,
+  "goal": [
+   -8.0,
+   -11.2,
+   -2.3
+  ],
+  "c_base": 99,
+  "c_body": 97
+ },
+ {
+  "run": "v1.0 oracle",
+  "ep": "info-desk_t1",
+  "status": "DONE",
+  "final": 0.487,
+  "goal": [
+   -8.0,
+   -11.2,
+   -2.3
+  ],
+  "c_base": 99,
+  "c_body": 97
+ },
+ {
+  "run": "v1.0 oracle",
+  "ep": "reception-from-c2_t0",
+  "status": "DONE",
+  "final": 0.523,
+  "goal": [
+   -1.45,
+   0.0,
+   3.14
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.0 oracle",
+  "ep": "reception-from-c2_t1",
+  "status": "DONE",
+  "final": 0.539,
+  "goal": [
+   -1.45,
+   0.0,
+   3.14
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.0 oracle",
+  "ep": "sofa-behind_t0",
+  "status": "DONE",
+  "final": 0.544,
+  "goal": [
+   -1.0,
+   -6.0,
+   0.0
+  ],
+  "c_base": 99,
+  "c_body": 91
+ },
+ {
+  "run": "v1.0 oracle",
+  "ep": "sofa-behind_t1",
+  "status": "DONE",
+  "final": 0.572,
+  "goal": [
+   -1.0,
+   -6.0,
+   0.0
+  ],
+  "c_base": 99,
+  "c_body": 91
+ },
+ {
+  "run": "v1.0 oracle",
+  "ep": "sofa-from-c2_t0",
+  "status": "DONE",
+  "final": 0.781,
+  "goal": [
+   2.05,
+   -5.65,
+   -1.57
+  ],
+  "c_base": 99,
+  "c_body": 94
+ },
+ {
+  "run": "v1.0 oracle",
+  "ep": "sofa-from-c2_t1",
+  "status": "DONE",
+  "final": 0.792,
+  "goal": [
+   2.05,
+   -5.65,
+   -1.57
+  ],
+  "c_base": 99,
+  "c_body": 94
+ },
+ {
+  "run": "v1.0 oracle",
+  "ep": "sofa-from-c3_t0",
+  "status": "DONE",
+  "final": 0.956,
+  "goal": [
+   -0.15,
+   10.6,
+   1.02
+  ],
+  "c_base": 99,
+  "c_body": 90
+ },
+ {
+  "run": "v1.0 oracle",
+  "ep": "sofa-from-c3_t1",
+  "status": "DONE",
+  "final": 0.905,
+  "goal": [
+   -0.15,
+   10.6,
+   1.02
+  ],
+  "c_base": 99,
+  "c_body": 90
+ },
+ {
+  "run": "v1.0 oracle",
+  "ep": "water-cooler-far_t0",
+  "status": "DONE",
+  "final": 0.623,
+  "goal": [
+   -6.25,
+   6.95,
+   1.8
+  ],
+  "c_base": 0,
+  "c_body": 0
+ },
+ {
+  "run": "v1.0 oracle",
+  "ep": "water-cooler-far_t1",
+  "status": "DONE",
+  "final": 0.61,
+  "goal": [
+   -6.25,
+   6.95,
+   1.8
+  ],
+  "c_base": 0,
+  "c_body": 0
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "info-desk_t0",
+  "status": "DONE",
+  "final": 1.01,
+  "goal": [
+   -8.05,
+   -11.05,
+   -1.98
+  ],
+  "c_base": 96,
+  "c_body": 91
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "info-desk_t1",
+  "status": "DONE",
+  "final": 1.06,
+  "goal": [
+   -8.05,
+   -11.05,
+   -1.98
+  ],
+  "c_base": 96,
+  "c_body": 91
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "info-desk_t2",
+  "status": "DONE",
+  "final": 0.936,
+  "goal": [
+   -8.05,
+   -11.05,
+   -1.98
+  ],
+  "c_base": 96,
+  "c_body": 91
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "reception-from-c2_t0",
+  "status": "STUCK",
+  "final": 0.538,
+  "goal": [
+   -1.45,
+   -0.8,
+   2.84
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "reception-from-c2_t1",
+  "status": "DONE",
+  "final": 0.514,
+  "goal": [
+   -1.45,
+   -0.8,
+   2.84
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "reception-from-c2_t2",
+  "status": "DONE",
+  "final": 0.545,
+  "goal": [
+   -1.45,
+   -0.8,
+   2.84
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "sofa-behind_t0",
+  "status": "DONE",
+  "final": 0.395,
+  "goal": [
+   -0.35,
+   -7.15,
+   1.57
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "sofa-behind_t1",
+  "status": "DONE",
+  "final": 0.386,
+  "goal": [
+   -0.35,
+   -7.15,
+   1.57
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "sofa-behind_t2",
+  "status": "DONE",
+  "final": 0.413,
+  "goal": [
+   -0.35,
+   -7.15,
+   1.57
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "sofa-from-c2_t0",
+  "status": "DONE",
+  "final": 0.737,
+  "goal": [
+   1.75,
+   -7.15,
+   1.57
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "sofa-from-c2_t1",
+  "status": "STUCK",
+  "final": 0.726,
+  "goal": [
+   1.75,
+   -7.15,
+   1.57
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "sofa-from-c2_t2",
+  "status": "DONE",
+  "final": 0.702,
+  "goal": [
+   1.75,
+   -7.15,
+   1.57
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "sofa-from-c3_t0",
+  "status": "DONE",
+  "final": 0.868,
+  "goal": [
+   0.35,
+   10.55,
+   1.57
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "sofa-from-c3_t1",
+  "status": "STUCK",
+  "final": 0.887,
+  "goal": [
+   0.35,
+   10.55,
+   1.57
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "sofa-from-c3_t2",
+  "status": "STUCK",
+  "final": 0.898,
+  "goal": [
+   0.35,
+   10.55,
+   1.57
+  ],
+  "c_base": 97,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "water-cooler-far_t0",
+  "status": "DONE",
+  "final": 0.573,
+  "goal": [
+   -6.0,
+   7.2,
+   2.89
+  ],
+  "c_base": 0,
+  "c_body": 0
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "water-cooler-far_t1",
+  "status": "DONE",
+  "final": 0.585,
+  "goal": [
+   -6.0,
+   7.2,
+   2.89
+  ],
+  "c_base": 0,
+  "c_body": 0
+ },
+ {
+  "run": "v1.1 oracle",
+  "ep": "water-cooler-far_t2",
+  "status": "DONE",
+  "final": 0.561,
+  "goal": [
+   -6.0,
+   7.2,
+   2.89
+  ],
+  "c_base": 0,
+  "c_body": 0
+ },
+ {
+  "run": "v1.0 camera",
+  "ep": "info-desk_t0",
+  "status": "DONE",
+  "final": 8.261,
+  "goal": [
+   -3.0,
+   -4.95,
+   1.69
+  ],
+  "c_base": 86,
+  "c_body": 0
+ },
+ {
+  "run": "v1.0 camera",
+  "ep": "info-desk_t1",
+  "status": "DONE",
+  "final": 8.315,
+  "goal": [
+   -3.0,
+   -4.95,
+   1.69
+  ],
+  "c_base": 86,
+  "c_body": 0
+ },
+ {
+  "run": "v1.0 camera",
+  "ep": "reception-from-c2_t0",
+  "status": "DONE",
+  "final": 0.848,
+  "goal": [
+   -1.15,
+   0.0,
+   3.14
+  ],
+  "c_base": 89,
+  "c_body": 81
+ },
+ {
+  "run": "v1.0 camera",
+  "ep": "reception-from-c2_t1",
+  "status": "DONE",
+  "final": 0.849,
+  "goal": [
+   -1.15,
+   0.0,
+   3.14
+  ],
+  "c_base": 89,
+  "c_body": 81
+ },
+ {
+  "run": "v1.0 camera",
+  "ep": "sofa-behind_t0",
+  "status": "DONE",
+  "final": 0.49,
+  "goal": [
+   -0.7,
+   -7.1,
+   0.86
+  ],
+  "c_base": 99,
+  "c_body": 93
+ },
+ {
+  "run": "v1.0 camera",
+  "ep": "sofa-behind_t1",
+  "status": "DONE",
+  "final": 0.463,
+  "goal": [
+   -0.7,
+   -7.1,
+   0.86
+  ],
+  "c_base": 99,
+  "c_body": 93
+ },
+ {
+  "run": "v1.0 camera",
+  "ep": "sofa-from-c2_t0",
+  "status": "DONE",
+  "final": 0.716,
+  "goal": [
+   1.25,
+   -7.1,
+   2.34
+  ],
+  "c_base": 99,
+  "c_body": 94
+ },
+ {
+  "run": "v1.0 camera",
+  "ep": "sofa-from-c2_t1",
+  "status": "DONE",
+  "final": 0.704,
+  "goal": [
+   1.25,
+   -7.1,
+   2.34
+  ],
+  "c_base": 99,
+  "c_body": 94
+ },
+ {
+  "run": "v1.0 camera",
+  "ep": "sofa-from-c3_t0",
+  "status": "DONE",
+  "final": 0.825,
+  "goal": [
+   0.15,
+   10.45,
+   0.97
+  ],
+  "c_base": 96,
+  "c_body": 89
+ },
+ {
+  "run": "v1.0 camera",
+  "ep": "sofa-from-c3_t1",
+  "status": "DONE",
+  "final": 0.95,
+  "goal": [
+   0.15,
+   10.45,
+   0.97
+  ],
+  "c_base": 96,
+  "c_body": 89
+ },
+ {
+  "run": "v1.0 camera",
+  "ep": "water-cooler-far_t0",
+  "status": "DONE",
+  "final": 17.917,
+  "goal": [
+   -7.75,
+   -11.05,
+   -2.16
+  ],
+  "c_base": 99,
+  "c_body": 96
+ },
+ {
+  "run": "v1.0 camera",
+  "ep": "water-cooler-far_t1",
+  "status": "DONE",
+  "final": 18.072,
+  "goal": [
+   -7.75,
+   -11.05,
+   -2.16
+  ],
+  "c_base": 99,
+  "c_body": 96
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "info-desk_t0",
+  "status": "STUCK",
+  "final": 8.605,
+  "goal": [
+   -2.65,
+   -4.75,
+   1.57
+  ],
+  "c_base": 88,
+  "c_body": 81
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "info-desk_t1",
+  "status": "STUCK",
+  "final": 8.584,
+  "goal": [
+   -2.65,
+   -4.75,
+   1.57
+  ],
+  "c_base": 88,
+  "c_body": 81
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "info-desk_t2",
+  "status": "STUCK",
+  "final": 8.616,
+  "goal": [
+   -2.65,
+   -4.75,
+   1.57
+  ],
+  "c_base": 88,
+  "c_body": 81
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "reception-from-c2_t0",
+  "status": "DONE",
+  "final": 0.643,
+  "goal": [
+   -1.35,
+   -1.65,
+   2.88
+  ],
+  "c_base": 94,
+  "c_body": 88
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "reception-from-c2_t1",
+  "status": "DONE",
+  "final": 0.621,
+  "goal": [
+   -1.35,
+   -1.65,
+   2.88
+  ],
+  "c_base": 94,
+  "c_body": 88
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "reception-from-c2_t2",
+  "status": "DONE",
+  "final": 0.628,
+  "goal": [
+   -1.35,
+   -1.65,
+   2.88
+  ],
+  "c_base": 94,
+  "c_body": 88
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "sofa-behind_t0",
+  "status": "STUCK",
+  "final": 0.346,
+  "goal": [
+   -0.6,
+   -7.2,
+   0.38
+  ],
+  "c_base": 99,
+  "c_body": 94
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "sofa-behind_t1",
+  "status": "DONE",
+  "final": 0.394,
+  "goal": [
+   -0.6,
+   -7.2,
+   0.38
+  ],
+  "c_base": 99,
+  "c_body": 94
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "sofa-behind_t2",
+  "status": "DONE",
+  "final": 0.421,
+  "goal": [
+   -0.6,
+   -7.2,
+   0.38
+  ],
+  "c_base": 99,
+  "c_body": 94
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "sofa-from-c2_t0",
+  "status": "STUCK",
+  "final": 0.127,
+  "goal": [
+   1.25,
+   -7.4,
+   0.48
+  ],
+  "c_base": 93,
+  "c_body": 87
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "sofa-from-c2_t1",
+  "status": "STUCK",
+  "final": 0.116,
+  "goal": [
+   1.25,
+   -7.4,
+   0.48
+  ],
+  "c_base": 93,
+  "c_body": 87
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "sofa-from-c2_t2",
+  "status": "STUCK",
+  "final": 0.108,
+  "goal": [
+   1.25,
+   -7.4,
+   0.48
+  ],
+  "c_base": 93,
+  "c_body": 87
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "sofa-from-c3_t0",
+  "status": "DONE",
+  "final": 0.968,
+  "goal": [
+   -0.3,
+   10.6,
+   1.5
+  ],
+  "c_base": 96,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "sofa-from-c3_t1",
+  "status": "DONE",
+  "final": 0.964,
+  "goal": [
+   -0.3,
+   10.6,
+   1.5
+  ],
+  "c_base": 96,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "sofa-from-c3_t2",
+  "status": "DONE",
+  "final": 0.941,
+  "goal": [
+   -0.3,
+   10.6,
+   1.5
+  ],
+  "c_base": 96,
+  "c_body": 89
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "water-cooler-far_t0",
+  "status": "DONE",
+  "final": 18.139,
+  "goal": [
+   -7.9,
+   -11.2,
+   -1.69
+  ],
+  "c_base": 97,
+  "c_body": 94
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "water-cooler-far_t1",
+  "status": "DONE",
+  "final": 18.065,
+  "goal": [
+   -7.9,
+   -11.2,
+   -1.69
+  ],
+  "c_base": 97,
+  "c_body": 94
+ },
+ {
+  "run": "v1.1 camera",
+  "ep": "water-cooler-far_t2",
+  "status": "DONE",
+  "final": 18.227,
+  "goal": [
+   -7.9,
+   -11.2,
+   -1.69
+  ],
+  "c_base": 97,
+  "c_body": 94
+ }
+]

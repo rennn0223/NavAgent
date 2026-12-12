@@ -41,7 +41,8 @@ from navagent.occupancy import Grid  # noqa: E402
 from navagent.ros_backend import RosNav  # noqa: E402
 
 STOP_V, STOP_W = 0.05, 0.05  # m/s, rad/s: below both counts as stationary
-ENV_VERSION = "1.1"
+ENV_VERSION = "1.1"        # map, keepout, approach (CONDITIONS.md)
+CONDITION_VERSION = "1.2"  # environment v1.1 + agent-side arrival rule (CONDITIONS.md)
 KEEPOUT = ROOT / "navagent" / "config" / "maps" / "keepout_v1.1.yaml"
 KEEPOUT_PROBE = (-6.05, -10.5)  # a keepout cell (sealed door): the live costmap must be lethal there
 
@@ -61,7 +62,7 @@ def make_validator(nav: RosNav, keepout: Path = KEEPOUT) -> tuple[GoalValidator,
     if probe != 100:
         raise SystemExit(f"keepout filter not active in Nav2 (cost {probe} at {KEEPOUT_PROBE})")
     return GoalValidator(grid, costmap_fn=nav.costmap), {
-        "version": ENV_VERSION, "keepout": str(Path(keepout).relative_to(ROOT)), "keepout_sha256": sha(keepout),
+        "version": ENV_VERSION, "condition_version": CONDITION_VERSION, "keepout": str(Path(keepout).relative_to(ROOT)), "keepout_sha256": sha(keepout),
         "keepout_png_sha256": sha(Path(keepout).with_suffix(".png")), "costmap_probe": {"xy": KEEPOUT_PROBE, "value": probe},
         "launch_sha256": sha(ROOT / "navagent" / "config" / "carter1_nav.launch.xml")}
 
