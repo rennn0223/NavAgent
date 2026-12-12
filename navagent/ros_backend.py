@@ -11,15 +11,16 @@ import threading
 import time
 
 import rclpy
-from geometry_msgs.msg import PoseWithCovarianceStamped
+from geometry_msgs.msg import PoseWithCovarianceStamped, Twist
 from nav2_msgs.action import NavigateToPose
 from nav2_msgs.srv import ClearEntireCostmap
 from nav_msgs.msg import OccupancyGrid, Odometry
+from sensor_msgs.msg import LaserScan
 from rclpy.action import ActionClient
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
 from rclpy.parameter import Parameter
-from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from rclpy.time import Time
 from tf2_ros import Buffer, TransformException, TransformListener
 
@@ -50,6 +51,10 @@ class RosNav:
         self.speed = (0.0, 0.0)  # (|v| m/s, |w| rad/s) from wheel odometry
         self.node.create_subscription(Odometry, f"/{ns}/chassis/odom", self._on_odom, 10)
         self.initialpose = self.node.create_publisher(PoseWithCovarianceStamped, f"/{ns}/initialpose", 10)
+        # Baseline B2 only: velocity into Nav2's smoother -> collision monitor chain (same safety layer as Nav2).
+        self.cmd_vel = self.node.create_publisher(Twist, f"/{ns}/cmd_vel_nav", 10)
+        self.scan = None  # (stamp_monotonic, ranges, angle_min, angle_increment, range_min, range_max)
+        self.node.create_subscription(LaserScan, f"/{ns}/scan", self._on_scan, qos_profile_sensor_data)  # best effort
         self._lock = threading.Lock()
         self._done = threading.Event()
         self._state, self._handle, self._seq = "idle", None, 0
@@ -68,6 +73,15 @@ class RosNav:
         t = msg.twist.twist
         self.speed = (math.hypot(t.linear.x, t.linear.y), abs(t.angular.z))
 
+    def _on_scan(self, msg: LaserScan):
+        self.scan = (time.monotonic(), list(msg.ranges), msg.angle_min, msg.angle_increment,
+                     msg.range_min, msg.range_max)
+
+    def send_velocity(self, vx: float, wz: float) -> None:
+        t = Twist()
+        t.linear.x, t.angular.z = float(vx), float(wz)
+        self.cmd_vel.publish(t)
+
     # ---- readiness ----------------------------------------------------------------------------------------
     def wait_ready(self, timeout_s: float = 60.0) -> None:
         t0 = time.monotonic()
@@ -82,6 +96,15 @@ class RosNav:
     def _try_pose(self):
         try:
             t = self.tf.lookup_transform("map", "base_link", Time())
+        except TransformException:
+            return None
+        tr = t.transform.translation
+        return tr.x, tr.y, _yaw(t.transform.rotation)
+
+    def pose_at(self, sim_time: float):
+        """Estimated map pose at a past simulation time (TF buffer, ~10 s deep), or None."""
+        try:
+            t = self.tf.lookup_transform("map", "base_link", Time(nanoseconds=int(sim_time * 1e9)))
         except TransformException:
             return None
         tr = t.transform.translation

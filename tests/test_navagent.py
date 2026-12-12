@@ -15,8 +15,11 @@ from pathlib import Path
 from navagent.agent import Agent, ContractError, parse_reply
 from navagent.goals import BODY_OFFSET, STANDOFF, GoalError, GoalValidator, Pose
 from navagent.llm import ChatClient, LLMError
+from navagent.mapping import ObjectMap, score_memory
 from navagent.memory import MemoryObject, SemanticMemory
 from navagent.occupancy import FREE, OCCUPIED, Grid
+from navagent.vlm_detector import parse_boxes
+from navagent import seq_baseline as sb
 
 PKG = Path(__file__).resolve().parents[1] / "navagent"
 
@@ -241,6 +244,143 @@ class MemoryAndGridTests(unittest.TestCase):
         self.assertEqual(g.state(5, 5), "outside")
 
 
+def obs(t, *dets):
+    return {"sim_time": t, "dets": [{"label": l, "score": s, "p_base": [x, y, 0.5], "width_m": w}
+                                    for l, s, x, y, w in dets]}
+
+
+class MappingTests(unittest.TestCase):
+    """SPEC M2: camera detections + estimated pose -> object memory."""
+
+    def test_detection_is_placed_with_the_pose(self):
+        m = ObjectMap(min_hits=1)
+        m.add(obs(1.0, ("sofa", 0.5, 2.0, 0.0, 1.0)), (1.0, 1.0, math.pi / 2))  # 2 m ahead, facing +y
+        (o,) = m.objects()
+        self.assertAlmostEqual(o.center[0], 1.0, places=3)
+        self.assertAlmostEqual(o.center[1], 3.0, places=3)
+        self.assertEqual(o.source, "camera")
+
+    def test_needs_two_frames_before_it_is_memory(self):
+        """One-frame false positives never reach the agent."""
+        m = ObjectMap()
+        m.add(obs(1.0, ("sofa", 0.5, 2.0, 0.0, 1.0), ("sofa", 0.5, 2.1, 0.0, 1.0)), (0, 0, 0))
+        self.assertEqual(m.objects(), [])  # two boxes in the same frame are still one sighting
+        m.add(obs(2.0, ("sofa", 0.5, 2.2, 0.1, 1.0)), (0, 0, 0))
+        self.assertEqual(len(m.objects()), 1)
+
+    def test_far_or_different_class_makes_new_tracks(self):
+        m = ObjectMap(min_hits=1)
+        m.add(obs(1.0, ("sofa", 0.5, 2.0, 0.0, 0.5), ("sofa", 0.5, 2.0, 4.0, 0.5),
+                  ("water cooler", 0.5, 2.0, 0.0, 0.3)), (0, 0, 0))
+        self.assertEqual(sorted(o.label for o in m.objects()), ["sofa", "sofa", "water cooler"])
+
+    def test_structure_classes_are_not_mapped(self):
+        m = ObjectMap(min_hits=1)
+        m.add(obs(1.0, ("wall", 0.9, 2.0, 0.0, 3.0)), (0, 0, 0))
+        self.assertEqual(m.objects(), [])
+        self.assertNotIn("wall", m.labels())
+
+    def test_find_by_label_and_distance(self):
+        m = ObjectMap(min_hits=1)
+        m.add(obs(1.0, ("sofa", 0.5, 5.0, 0.0, 0.5), ("sofa", 0.5, 1.0, 0.0, 0.5)), (0, 0, 0))
+        near = m.find("Sofa", (0, 0))
+        self.assertLess(near[0].dist(0, 0), near[1].dist(0, 0))
+        self.assertEqual(m.get(near[0].id), near[0])
+
+    def test_score_memory_uses_class_and_radius(self):
+        truth = [MemoryObject("t1", "sofa", (0, 0, 1, 1), "truth")]
+        objs = [MemoryObject("a", "sofa", (1.2, 0.3, 1.6, 0.7), "camera"),     # 0.4 m from the box
+                MemoryObject("b", "sofa", (3.0, 3.0, 3.4, 3.4), "camera"),     # far
+                MemoryObject("c", "plant", (0.3, 0.3, 0.7, 0.7), "camera")]    # wrong class
+        s = score_memory(objs, truth)
+        self.assertEqual((s["objects"], s["correct"]), (3, 1))
+
+    def test_snapshot_loads_as_memory_with_vocab(self):
+        m = ObjectMap(min_hits=1)
+        m.add(obs(1.0, ("sofa", 0.5, 2.0, 0.0, 0.5)), (0, 0, 0))
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "mem.json"
+            p.write_text(json.dumps(m.snapshot()))
+            mem = SemanticMemory.from_sim_dump(p, vocab=m.labels())
+        self.assertEqual(mem.source, "camera")
+        self.assertIn("water cooler", mem.labels())  # askable even though not seen yet
+        self.assertEqual(len(mem.find("sofa", (0, 0))), 1)
+
+
+class VlmParseTests(unittest.TestCase):
+    def test_fenced_json_is_converted_from_1000_scale(self):
+        (d,) = parse_boxes('```json\n[{"bbox_2d": [500, 250, 1000, 750], "label": "Sofa"}]\n```')
+        self.assertEqual(d["label"], "sofa")
+        self.assertEqual(d["box"], [0.5, 0.25, 1.0, 0.75])
+
+    def test_unknown_labels_and_bad_boxes_are_dropped(self):
+        out = parse_boxes('[{"label": "wall", "bbox_2d": [0,0,10,10]}, {"label": "sofa", "bbox_2d": [9,9,1,1]},'
+                          '{"label": "sofa", "bbox_2d": [0,0,"x",1]}, {"label": "plant", "bbox_2d": [0,0,2000,10]}]')
+        self.assertEqual([(d["label"], d["box"][2]) for d in out], [("plant", 1.0)])
+
+    def test_no_list_raises(self):
+        with self.assertRaises(ValueError):
+            parse_boxes("I see a sofa.")
+
+
+class SeqBaselineTests(unittest.TestCase):
+    """Baseline B2 (SPEC §25): guards, plan timing and the reflex layer are enforced by the program."""
+
+    def test_guard_rejects_unsafe_plans(self):
+        ok = sb.guard_segments([{"vx": 0.5, "vyaw": 0.1, "duration": 3}])
+        self.assertEqual(ok, [sb.Segment(0.5, 0.1, 3.0)])
+        for bad, code in (([], "EMPTY_PLAN"), ([{"vx": 0.9, "duration": 1}], "VX_LIMIT"),
+                          ([{"vx": -0.5, "duration": 1}], "VX_LIMIT"), ([{"vyaw": 1.0, "duration": 1}], "VYAW_LIMIT"),
+                          ([{"vx": 0.1}], "BAD_SEGMENT"), ([{"vx": float("nan"), "duration": 1}], "NOT_FINITE"),
+                          ([{"vx": 0.1, "duration": 9}] * 3, "PLAN_TOO_LONG"),
+                          ([{"vx": 0.6, "duration": 9}], "BLIND_DISTANCE"), ("go", "EMPTY_PLAN")):
+            with self.assertRaises(sb.SeqError) as cm:
+                sb.guard_segments(bad)
+            self.assertEqual(cm.exception.code, code)
+
+    def test_plan_timeline(self):
+        p = sb.Plan([sb.Segment(0.5, 0, 2), sb.Segment(0, 0.3, 1)], t0=10.0)
+        self.assertEqual(p.command_at(11.0), (0.5, 0))
+        self.assertEqual(p.command_at(12.5), (0, 0.3))
+        self.assertIsNone(p.command_at(13.1))
+        self.assertAlmostEqual(p.remaining(12.0), 1.0)
+
+    def test_reflex_clamps_forward_only(self):
+        self.assertEqual(sb.reflex_clamp(0.5, 0.3), 0.0)
+        self.assertEqual(sb.reflex_clamp(0.5, None), 0.0)  # no lidar -> no forward motion
+        self.assertEqual(sb.reflex_clamp(0.5, 5.0), 0.5)
+        self.assertAlmostEqual(sb.reflex_clamp(0.6, (sb.STOP_M + sb.SLOW_M) / 2), 0.3)
+        self.assertEqual(sb.reflex_clamp(-0.2, 0.1), -0.2)
+
+    def test_front_clearance_uses_body_corridor(self):
+        # lidar 0.232 m behind base_link; a point straight ahead at 1.0 m range, one far to the side
+        ranges = [100.0] * 181
+        ranges[90] = 1.0          # angle 0
+        ranges[0] = 0.5           # angle -90 deg: beside the robot, outside the corridor
+        c = sb.front_clearance(ranges, -math.pi / 2, math.pi / 180, -0.232)
+        self.assertAlmostEqual(c, 1.0 - 0.232 - sb.FRONT_X, places=3)
+        self.assertIsNone(sb.front_clearance([float("inf")] * 10, -0.5, 0.1, 0.0))
+
+    def test_executor_replaces_plan_and_stops_at_the_end(self):
+        now = [0.0]
+        sent = []
+        ex = sb.Executor(lambda v, w: sent.append((v, w)), lambda: 5.0, clock=lambda: now[0])
+        self.assertEqual(ex.submit([sb.Segment(0.4, 0, 2)]), "fresh")
+        ex.tick()
+        now[0] = 1.0
+        self.assertEqual(ex.submit([sb.Segment(0, 0.2, 1)]), "replace")
+        ex.tick()
+        now[0] = 2.5
+        ex.tick()
+        self.assertEqual(sent, [(0.4, 0), (0, 0.2), (0.0, 0.0)])
+
+    def test_executor_counts_reflex_blocks(self):
+        ex = sb.Executor(lambda v, w: None, lambda: 0.2, clock=lambda: 0.0)
+        ex.submit([sb.Segment(0.4, 0, 2)])
+        ex.tick()
+        self.assertEqual((ex.blocked_ticks, ex.last_cmd), (1, (0.0, 0)))
+
+
 class LLMClientTests(unittest.TestCase):
     def test_only_content_is_returned_and_thinking_is_off(self):
         """NTB-7: reasoning fields are never returned; thinking is explicitly disabled."""
@@ -272,14 +412,27 @@ class LLMClientTests(unittest.TestCase):
         self.assertFalse(seen["body"]["chat_template_kwargs"]["enable_thinking"])
         self.assertEqual(seen["body"]["response_format"], {"type": "json_object"})
 
+    def test_text_mode_omits_response_format(self):
+        """The VLM detector needs a JSON list, which json_object mode cannot express."""
+        body = ChatClient("http://x/v1", "m", json_mode=False).body([{"role": "user", "content": "x"}])
+        self.assertNotIn("response_format", body)
+        self.assertFalse(body["chat_template_kwargs"]["enable_thinking"])
+
 
 class StaticTests(unittest.TestCase):
     def test_only_the_adapter_imports_ros(self):
         """NTB-8: core modules are stdlib-only; rclpy and ROS messages live in ros_backend.py."""
-        ros = re.compile(r"^\s*(import|from)\s+(rclpy|tf2_ros|nav2_msgs|nav_msgs|geometry_msgs)\b", re.M)
+        ros = re.compile(r"^\s*(import|from)\s+(rclpy|tf2_ros|nav2_msgs|nav_msgs|geometry_msgs|sensor_msgs)\b", re.M)
         for f in PKG.glob("*.py"):
             if f.name != "ros_backend.py":
                 self.assertIsNone(ros.search(f.read_text()), f.name)
+
+    def test_heavy_dependencies_stay_in_the_detector(self):
+        """NTB-8: numpy/torch/transformers only in owl_detector.py (runs in Isaac Sim's python)."""
+        heavy = re.compile(r"^\s*(import|from)\s+(numpy|torch|transformers|PIL|cv2)\b", re.M)
+        for f in PKG.glob("*.py"):
+            if f.name != "owl_detector.py":
+                self.assertIsNone(heavy.search(f.read_text()), f.name)
 
     def test_no_shell_execution_in_package(self):
         for f in PKG.glob("*.py"):

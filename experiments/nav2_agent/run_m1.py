@@ -133,6 +133,8 @@ def main(argv=None) -> int:
     ap.add_argument("--endpoint", default="http://127.0.0.1:8001/v1")
     ap.add_argument("--model", default="Qwen/Qwen4-35B-A3B-FP8")
     ap.add_argument("--out", type=Path, default=Path(__file__).with_name("runs"))
+    ap.add_argument("--memory", type=Path, default=None,
+                    help="camera memory snapshot (build_memory.py); default: oracle memory from the simulator")
     args = ap.parse_args(argv)
 
     spec = json.loads(args.tasks.read_text())
@@ -141,7 +143,17 @@ def main(argv=None) -> int:
     sim = SimIO(args.io_dir)
     dump = json.loads((args.io_dir / "objects.json").read_text())
     truth = [MemoryObject(o["id"], o["label"], tuple(o["box"]), "truth") for o in dump["objects"]]
-    memory = SemanticMemory.from_sim_dump(args.io_dir / "objects.json", exclude_labels=STRUCTURE)
+    if args.memory:
+        snap = json.loads(args.memory.read_text())
+        memory = SemanticMemory.from_sim_dump(args.memory, vocab=snap["params"]["labels"])
+        mem_manifest = {"condition": "camera", "file": str(args.memory), "sha256": sha(args.memory),
+                        "objects": len(memory.objects), "tour": snap.get("tour"), "detector": snap.get("detector"),
+                        "threshold": snap.get("threshold"), "pose": snap.get("pose"), "params": snap["params"]}
+        if snap.get("pose") != "est":
+            raise SystemExit("task runs may only use memory built from estimated poses (NTB-6)")
+    else:
+        memory = SemanticMemory.from_sim_dump(args.io_dir / "objects.json", exclude_labels=STRUCTURE)
+        mem_manifest = {"condition": "oracle", "objects": len(memory.objects), "excluded_labels": sorted(STRUCTURE)}
 
     nav = RosNav("carter1")
     nav.wait_ready(120)
@@ -155,8 +167,7 @@ def main(argv=None) -> int:
     manifest = {"run_id": run_id, "git_head": git_head(), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),
                 "tasks_version": spec["version"], "trials": args.trials, "success_radius_m": radius,
-                "agent": probe.manifest(), "memory": {"condition": "oracle", "objects": len(memory.objects),
-                                                    "excluded_labels": sorted(STRUCTURE)},
+                "agent": probe.manifest(), "memory": mem_manifest,
                 "nav2_params": str(params.relative_to(ROOT)), "nav2_params_sha256": sha(params),
                 "scene": dump.get("scene"), "stop_thresholds": {"v": STOP_V, "w": STOP_W}}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))

@@ -31,19 +31,23 @@ class MemoryObject:
 
 
 class SemanticMemory:
-    def __init__(self, objects: list[MemoryObject], source: str):
+    def __init__(self, objects: list[MemoryObject], source: str, vocab=None):
         self.source = source
         self.objects = {o.id: o for o in objects}
+        self.vocab = sorted(vocab) if vocab is not None else None
 
     @classmethod
-    def from_sim_dump(cls, path: Path, exclude_labels=frozenset()) -> "SemanticMemory":
+    def from_sim_dump(cls, path: Path, exclude_labels=frozenset(), vocab=None) -> "SemanticMemory":
+        """Simulator object dump (oracle) or a saved camera-memory snapshot (its ``source`` is kept)."""
         dump = json.loads(Path(path).read_text())
-        objs = [MemoryObject(o["id"], o["label"], tuple(o["box"]), "oracle")
+        source = dump.get("source", "oracle")
+        objs = [MemoryObject(o["id"], o["label"], tuple(o["box"]), source)
                 for o in dump["objects"] if o["label"] not in exclude_labels]
-        return cls(objs, "oracle")
+        return cls(objs, source, vocab)
 
     def labels(self) -> list[str]:
-        return sorted({o.label for o in self.objects.values()})
+        """Classes the agent may ask for: the detector vocabulary if given, else the classes present."""
+        return self.vocab if self.vocab is not None else sorted({o.label for o in self.objects.values()})
 
     def get(self, obj_id: str) -> MemoryObject | None:
         return self.objects.get(obj_id)

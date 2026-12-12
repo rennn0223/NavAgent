@@ -29,6 +29,12 @@ ap.add_argument("--cameras", action="store_true",
                 help="keep the stock hawk/owl camera graphs (off by default: M1 needs lidar only, cameras cost render time)")
 ap.add_argument("--io-dir", default=None,
                 help="dir for the runner protocol: writes objects.json and gt_pose.json, serves reset.json")
+ap.add_argument("--camera", default=None, metavar="HxW",
+                help="add a front RGB-D camera (e.g. 480x640) and write frames to <io-dir>/frames (M2)")
+ap.add_argument("--hfov-deg", type=float, default=90.0)
+ap.add_argument("--frame-period", type=float, default=0.5, help="sim seconds between written frames")
+ap.add_argument("--dome-intensity", type=float, default=1000.0,
+                help="extra dome light when --camera (vision-nav default; the stock office is too dark)")
 ap.add_argument("--list-graphs", action="store_true", help="print every OmniGraph path and exit")
 args = ap.parse_args()
 
@@ -122,6 +128,36 @@ def dump_objects(path: Path) -> int:
     return len(objs)
 
 
+CAMERA = ROBOT + "/chassis_link/navagent_cam"
+CAM_XYZ = (0.30, 0.0, 0.55)  # on chassis_link, same mount as vision-nav
+cam_sensor = None
+if args.camera:
+    from pxr import Gf, UsdGeom, UsdLux
+    ch, cw = (int(v) for v in args.camera.lower().split("x"))
+    cam = UsdGeom.Camera.Define(stage, CAMERA)
+    h_ap = 20.955
+    cam.CreateHorizontalApertureAttr(h_ap)
+    cam.CreateVerticalApertureAttr(h_ap * ch / cw)
+    cam.CreateFocalLengthAttr(h_ap / (2 * math.tan(math.radians(args.hfov_deg) / 2)))
+    cam.CreateClippingRangeAttr(Gf.Vec2f(0.05, 100.0))
+    # USD cameras look down -Z with +Y up; robot frame is +X forward, +Z up.
+    m = Gf.Matrix4d((0, -1, 0, 0), (0, 0, 1, 0), (-1, 0, 0, 0), (CAM_XYZ[0], CAM_XYZ[1], CAM_XYZ[2], 1))
+    xf = UsdGeom.Xformable(cam.GetPrim())
+    xf.ClearXformOpOrder()
+    xf.AddTransformOp().Set(m)
+    if args.dome_intensity > 0:
+        UsdLux.DomeLight.Define(stage, "/World/navagent_dome").CreateIntensityAttr(args.dome_intensity)
+    # Extrinsics in the robot root frame (= base_link): a one-off calibration, not a per-frame pose.
+    xc = UsdGeom.XformCache()
+    rel = xc.GetLocalToWorldTransform(stage.GetPrimAtPath(CAMERA)) * \
+        xc.GetLocalToWorldTransform(stage.GetPrimAtPath(ROBOT)).GetInverse()
+    t = rel.ExtractTranslation()
+    fx = (cw / 2) / math.tan(math.radians(args.hfov_deg) / 2)
+    cam_info = {"height": ch, "width": cw, "fx": fx, "fy": fx, "cx": cw / 2, "cy": ch / 2,
+                "hfov_deg": args.hfov_deg, "mount_xyz_base_link": [round(t[0], 4), round(t[1], 4), round(t[2], 4)],
+                "optical_axes": "x right, y down, z forward (depth = distance to image plane)",
+                "dome_intensity": args.dome_intensity}
+
 timeline = omni.timeline.get_timeline_interface()
 timeline.play()
 for _ in range(10):
@@ -135,6 +171,37 @@ if io:
     print(f"[navagent_sim] objects: {dump_objects(io / 'objects.json')}", flush=True)
     from isaacsim.core.experimental.prims import Articulation
     robot = Articulation(ROBOT)
+    if args.camera:
+        import numpy as np
+        from isaacsim.sensors.experimental.rtx import CameraSensor
+        cam_sensor = CameraSensor(CAMERA, resolution=(ch, cw), annotators=["rgb", "distance_to_image_plane"])
+        (io / "frames").mkdir(exist_ok=True)
+        for old in (io / "frames").glob("*"):
+            old.unlink()
+        write_json(io / "camera.json", cam_info)
+        for _ in range(10):
+            app.update()
+last_frame_t = -1e9
+
+
+def write_frame() -> None:
+    """RGB + depth for the perception worker; keeps at most 3 unconsumed frames (drops the oldest)."""
+    global last_frame_t
+    t = timeline.get_current_time()
+    if t - last_frame_t < args.frame_period:
+        return
+    last_frame_t = t
+    rgb, _ = cam_sensor.get_data("rgb")
+    depth, _ = cam_sensor.get_data("distance_to_image_plane")
+    rgb = np.ascontiguousarray(rgb.numpy()[..., :3])
+    depth = np.ascontiguousarray(depth.numpy()).reshape(rgb.shape[:2]).astype(np.float16)
+    fdir = io / "frames"
+    tmp = fdir / f"{t:012.3f}.tmp.npz"
+    np.savez(tmp, rgb=rgb, depth=depth, sim_time=np.float64(t))
+    os.replace(tmp, fdir / f"{t:012.3f}.npz")
+    pending = sorted(fdir.glob("*[0-9].npz"))
+    for old in pending[:-3]:
+        old.unlink(missing_ok=True)
 
 
 def gt_pose():
@@ -177,6 +244,8 @@ while not stop and app.is_running():
     n += 1
     if io and n % 3 == 0:
         serve_io(n)
+    if cam_sensor is not None:
+        write_frame()
     if time.time() - last >= 10:
         print(f"[navagent_sim] sim_time={timeline.get_current_time():.1f}s fps={frames / (time.time() - last):.1f}",
               flush=True)

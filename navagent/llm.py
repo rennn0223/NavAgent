@@ -21,20 +21,24 @@ class LLMError(Exception):
 
 class ChatClient:
     def __init__(self, endpoint: str, model: str, sampling: dict | None = None, max_tokens: int = 512,
-                 timeout_s: float = 60.0):
+                 timeout_s: float = 60.0, json_mode: bool = True):
         self.endpoint, self.model = endpoint.rstrip("/"), model
+        self.json_mode = json_mode  # False: free text (e.g. a JSON list, which json_object mode cannot give)
         self.sampling = dict(DEFAULT_SAMPLING if sampling is None else sampling)
         self.max_tokens, self.timeout_s = max_tokens, timeout_s
         self._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
     def manifest(self) -> dict:
         return {"endpoint": self.endpoint, "model": self.model, "sampling": self.sampling,
-                "max_tokens": self.max_tokens, "thinking": False, "response_format": "json_object"}
+                "max_tokens": self.max_tokens, "thinking": False,
+                "response_format": "json_object" if self.json_mode else "text"}
 
     def body(self, messages: list[dict]) -> dict:
-        return {"model": self.model, "messages": messages, "max_tokens": self.max_tokens,
-                "response_format": {"type": "json_object"},
+        body = {"model": self.model, "messages": messages, "max_tokens": self.max_tokens,
                 "chat_template_kwargs": {"enable_thinking": False}, **self.sampling}
+        if self.json_mode:
+            body["response_format"] = {"type": "json_object"}
+        return body
 
     def chat(self, messages: list[dict]) -> tuple[str, dict]:
         """Returns (content, meta) where meta has latency_s, finish_reason and usage."""
