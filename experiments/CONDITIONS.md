@@ -41,7 +41,9 @@ Run manifests record the versions and file hashes they used. "Approved" means th
      - static checks (map + keepout);
      - global-costmap cost < 253 (OccupancyGrid value ≤ 98) at base_link and at the body centre;
      - connected to the robot through such cells.
-   - **Choice:** lowest cost, then nearest the box, then nearest the robot.
+   - **Choice:** nearest 0.1 m ring to the box, then shortest path from the robot (8-connected search distance), then lowest cost.
+     - The user first chose lowest-cost-first. In smoke run `20261212T145853Z_cc1b4184` that picked pockets on the far side of the object: the robot had to turn in place, its 0.6 m rear overhang hit the object, and both tasks went STUCK.
+     - The ordering was changed with the user's approval.
    - **When nothing qualifies:** NO_APPROACH (no candidate) or NOT_REACHABLE. Limits are never loosened.
    - **Why these limits:** the user first chose cost < 128 and at most 0.9 m. Both were changed after measurement.
      - < 128 → < 253: with this costmap's inflation (radius 1.0 m, scaling 0.3) every cell within 1 m of an obstacle costs ≥ ~205.

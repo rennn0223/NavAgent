@@ -694,13 +694,22 @@ def costmap_of(grid: Grid, costs=()):
 
 class ApproachV11Tests(unittest.TestCase):
     """Env v1.1 approach (user decisions 2026-12-12): STANDOFF 0.3-0.5 m from the box, costmap cost < 253
-    (OccupancyGrid value <= 98) at base and body, reachable from the robot; lowest cost, then nearest the object."""
+    (OccupancyGrid value <= 98) at base and body, reachable from the robot; nearest ring, then shortest path from
+    the robot, then lowest cost."""
 
-    def test_lowest_cost_wins(self):
+    def test_robot_side_wins_over_lower_cost(self):
+        """Regression, smoke run 20261212T145853Z_cc1b4184: lowest-cost-first chose the far side of the object
+        (turn in place, rear overhang hit it, STUCK). A cheaper far side no longer wins."""
         g = open_room()
         cm = costmap_of(g, [(0, 0, 10, 10, 90), (6.0, 6.8, 7.0, 7.2, 10)])  # cheap strip north of the sofa
-        p = GoalValidator(g, costmap_fn=lambda: cm).approach(SOFA, (5.0, 2.0))
-        self.assertGreater(p.y, 6.5)   # north side, although the robot comes from the south
+        p = GoalValidator(g, costmap_fn=lambda: cm).approach(SOFA, (6.5, 2.0))
+        self.assertLess(p.y, 6.0)   # south side, where the robot comes from
+
+    def test_cost_breaks_ties(self):
+        g = open_room()
+        cm = costmap_of(g, [(0, 0, 10, 10, 90), (5.0, 5.6, 6.6, 5.75, 10)])  # cheap cells in the 0.3 ring, south-west
+        p = GoalValidator(g, costmap_fn=lambda: cm).approach(SOFA, (6.5, 2.0))
+        self.assertLess(p.y, 6.0)
 
     def test_ties_go_to_the_nearest_ring(self):
         g = open_room()
@@ -739,6 +748,9 @@ class ApproachV11Tests(unittest.TestCase):
         self.assertEqual(GoalValidator(g).check_point(4.2, 5.0, 0.0).x, 4.2)
         with self.assertRaises(ValueError):
             g.with_keepout(Grid(10, 10, 0.1, (0.0, 0.0), [FREE] * 100))
+        # the live /map has float32 resolution (0.1 -> 0.10000000149): must still match (smoke run 2026-12-12)
+        live = Grid(g.w, g.h, 0.10000000149011612, (0.0, 0.0), list(g.data))
+        self.assertEqual(len(live.with_keepout(mask).data), g.w * g.h)
 
 
 class TruthAccessTests(unittest.TestCase):

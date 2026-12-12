@@ -68,9 +68,11 @@ class Grid:
     def with_keepout(self, mask: "Grid") -> "Grid":
         """Copy of this grid where every occupied cell of ``mask`` (same size, resolution and origin) is occupied:
         keepout zones (environment v1.1) become obstacles for the static checks of the goal validator."""
-        if (mask.w, mask.h, mask.res) != (self.w, self.h, self.res) or \
-                abs(mask.ox - self.ox) > 1e-6 or abs(mask.oy - self.oy) > 1e-6:
-            raise ValueError("keepout mask does not match the map")
+        # tolerances: the live /map carries float32 resolution/origin (0.05 -> 0.0500000007)
+        if (mask.w, mask.h) != (self.w, self.h) or abs(mask.res - self.res) > 1e-6 or \
+                abs(mask.ox - self.ox) > 1e-4 or abs(mask.oy - self.oy) > 1e-4:
+            raise ValueError(f"keepout mask does not match the map: mask {(mask.w, mask.h, mask.res, mask.ox, mask.oy)} "
+                             f"map {(self.w, self.h, self.res, self.ox, self.oy)}")
         return Grid(self.w, self.h, self.res, (self.ox, self.oy),
                     [OCCUPIED if m >= 50 else v for v, m in zip(self.data, mask.data)])
 

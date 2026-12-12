@@ -39,7 +39,10 @@ class GoalError(Exception):
 
 # Costmap rule for approach poses (environment v1.1, experiments/CONDITIONS.md). Values are nav_msgs/OccupancyGrid
 # costs as Nav2 publishes them: raw 253 (inscribed) -> 99, 254 (lethal) -> 100, 255 (unknown) -> -1. "raw cost < 253"
-# is therefore "0 <= value <= 98". Among valid cells the lowest cost wins, then the one nearest the object.
+# is therefore "0 <= value <= 98". Order among valid cells (user decision 2026-12-12, after the smoke run
+# 20261212T145853Z_cc1b4184: lowest-cost-first picked pockets on the far side where the robot had to turn in place
+# and its 0.6 m rear overhang hit the object): nearest 0.1 m ring to the box, then shortest path from the robot,
+# then lowest cost.
 MAX_COST = 98
 SEARCH_M = 2.0           # m: candidates also lie within this distance of the box centre
 SEED_M = 1.0             # m: the reachability search starts from the passable cells this close to the robot
@@ -70,9 +73,9 @@ class GoalValidator:
 
         Candidates: cells STANDOFF from the box and within SEARCH_M of its centre that pass the static checks.
         With a costmap they must also have cost <= MAX_COST at base_link and body centre and be reachable from
-        the robot through such cells; the lowest cost wins, then the smallest distance to the box, then the
-        shortest distance to the robot. No candidate: GoalError NO_APPROACH; candidates but none reachable:
-        NOT_REACHABLE. Never retried with looser limits (user decision 2026-12-12).
+        the robot through such cells. Order: nearest 0.1 m ring to the box, then shortest path from the robot
+        (straight-line distance without a costmap), then lowest cost. No candidate: GoalError NO_APPROACH;
+        candidates but none reachable: NOT_REACHABLE. Never retried with looser limits (user decision 2026-12-12).
         ``exclude``: poses that already failed; candidates within 0.5 m of them are skipped.
         """
         g = self.grid
@@ -101,15 +104,15 @@ class GoalValidator:
                     cost = max(cost_at(cm, x, y), cost_at(cm, bx, by))
                     if not 0 <= cost <= MAX_COST:
                         continue
-                cands.append((cost, round(d, 2), math.hypot(x - robot_xy[0], y - robot_xy[1]), x, y, yaw))
+                cands.append([round(d, 1), math.hypot(x - robot_xy[0], y - robot_xy[1]), cost, x, y, yaw])
         if not cands:
             raise GoalError("NO_APPROACH")
         if cm is not None:
-            reach = reachable(cm, robot_xy, [(x, y) for *_, x, y, _ in cands])
-            cands = [cd for cd, ok in zip(cands, reach) if ok]
+            paths = path_lengths(cm, robot_xy, [(cd[3], cd[4]) for cd in cands])
+            cands = [[cd[0], ln, *cd[2:]] for cd, ln in zip(cands, paths) if ln is not None]
             if not cands:
                 raise GoalError("NOT_REACHABLE")
-        cost, _, _, x, y, yaw = min(cands)
+        _, _, _, x, y, yaw = min(cands)
         return Pose(round(x, 3), round(y, 3), round(yaw, 4))
 
 
@@ -122,16 +125,17 @@ def passable(v: int) -> bool:
     return 0 <= v <= MAX_COST
 
 
-def reachable(cm: Grid, start_xy, targets) -> list[bool]:
-    """Which target points connect to the robot through passable costmap cells (8-connected). The search starts
-    from every passable cell within SEED_M of the robot, because the robot itself often stands in the inscribed
-    zone next to an object; it stops once every target cell has been reached."""
+def path_lengths(cm: Grid, start_xy, targets) -> list[float | None]:
+    """Path length (m, 8-connected steps, diagonal counted as one step x res) from the robot to each target
+    through passable costmap cells, None if unreachable. The search starts from every passable cell within
+    SEED_M of the robot (the robot often stands in the inscribed zone next to an object); it stops once every
+    target cell has been reached."""
     want = {}
     for i, (x, y) in enumerate(targets):
         cr = cm.cell(x, y)
         if cr is not None:
             want.setdefault(cr[1] * cm.w + cr[0], []).append(i)
-    out = [False] * len(targets)
+    out: list[float | None] = [None] * len(targets)
     s = cm.cell(*start_xy)
     if s is None or not want:
         return out
@@ -143,14 +147,14 @@ def reachable(cm: Grid, start_xy, targets) -> list[bool]:
             c, r = s[0] + dc, s[1] + dr
             if dc * dc + dr * dr <= k * k and 0 <= c < cm.w and 0 <= r < cm.h and passable(cm.value(c, r)):
                 seen[r * cm.w + c] = 1
-                q.append(r * cm.w + c)
+                q.append((r * cm.w + c, math.hypot(dc, dr)))
     left = len(want)
     w, h, data = cm.w, cm.h, cm.data
     while q and left:
-        i = q.popleft()
+        i, steps = q.popleft()
         if i in want:
             for t in want.pop(i):
-                out[t] = True
+                out[t] = round(steps * cm.res, 2)
             left = len(want)
         r, c = divmod(i, w)
         for dr in (-1, 0, 1):
@@ -163,5 +167,5 @@ def reachable(cm: Grid, start_xy, targets) -> list[bool]:
                     j = rr * w + cc
                     if not seen[j] and 0 <= data[j] <= MAX_COST:
                         seen[j] = 1
-                        q.append(j)
+                        q.append((j, steps + 1))
     return out
