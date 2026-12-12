@@ -19,8 +19,12 @@ instruction ─▶ Agent (slow, LLM, one tool per turn) ─▶ GoalValidator ─
 | `memory.py` | Semantic memory (objects with label and XY box). M1 loads the simulator's object dump as the **oracle** condition. |
 | `occupancy.py` | Occupancy grid with ROS semantics; reads Nav2 map YAML+PNG (stdlib PNG reader). |
 | `llm.py` | OpenAI-compatible client: JSON mode, thinking off, returns `content` only. |
-| `ros_backend.py` | The only rclpy module: NavigateToPose client, `/carter1/map`, TF pose, odometry, initial pose, costmap clearing. |
+| `ros_backend.py` | The only rclpy module: NavigateToPose client, `/carter1/map`, TF pose (now and at a past sim time), odometry, initial pose, costmap clearing; for B2, `/carter1/scan` and velocity into `cmd_vel_nav` (Nav2's smoother + collision monitor). |
 | `labels.py` | Prim-name → class table for the Office scene (oracle memory and scoring). |
+| `mapping.py` | M2 camera memory: robot-relative detections + AMCL pose at the frame time → object tracks; a track becomes memory after N sightings in different frames. Also scores a memory against truth. |
+| `owl_detector.py` | OWLv2 detector, software auto-exposure, depth lifting to `base_link`. Needs torch: runs in Isaac Sim's python only. |
+| `vlm_detector.py` | Qwen4 (local VLM) as a detector: grounding prompt, 0–1000 boxes → 0–1. Stdlib. |
+| `seq_baseline.py` | Baseline **B2** (velocity sequences, after Unitree RobotSkills): plan guards, plan timeline, lidar reflex, executor. Breaks NTB-1 on purpose; simulation only. |
 | `config/carter1_nav.launch.xml` | Nav2 for carter1 only, no RViz. |
 | `config/nav2_carter1.yaml` | Stock carter1 office params with three fixes, each commented `navagent:`: AMCL `map_topic` was `/carter2/map`; the local costmap 3D-lidar layer read `/scan`, which has no publisher; `xy_goal_tolerance` 0.25 → 0.10. |
 
@@ -80,3 +84,53 @@ Known issues:
 - AMCL error reached 0.75 m in one episode. The local costmap's 2D lidars (`front_2d_lidar`, `back_2d_lidar`) have no publisher in this scene.
 - With a 0.10 m tolerance, Nav2 sometimes hunts near the goal. One episode took 145 s of driving, though it was already within 0.4 m.
 - The first-move delay could be halved by a `go_to` that takes a class name. Not done yet: it changes the tool set.
+
+## M2: camera memory (OWLv2 / Qwen4 VLM)
+
+Procedure (all headless):
+
+```bash
+scripts/navagent_stack.sh <io> --camera 480x640                 # sim + Nav2 in tmux (no perception worker)
+/usr/bin/python3 experiments/nav2_agent/tour_m2.py --io-dir <io> # fixed lobby route, 12 stops x 4 headings
+~/isaacsim-5.1.0/python.sh scripts/navagent_detect_offline.py --tour runs/<tour> --detector owl   # or vlm
+python3 experiments/nav2_agent/build_memory.py --tour runs/<tour> --detector owl --threshold 0.25 --min-hits 5
+/usr/bin/python3 experiments/nav2_agent/run_m1.py --io-dir <io> --trials 2 --memory runs/<tour>/memory_owl_t0.25_h5_est.json
+```
+
+The tour records a frame every simulated second with the AMCL pose at that frame's time, so detectors are compared on identical frames. Memory is built from the **estimated** pose only; a ground-truth-pose build exists for analysis and the task runner refuses it (NTB-6). Both detectors see the same software auto-exposure (the scene renders at a mean brightness of ~17/255; scene lighting is unchanged).
+
+Tour `tour_20261212T072354Z_a37a6d`: 646 frames, AMCL error median 0.20 m (p90 0.41 m), yaw p90 7.7°.
+
+Memory quality (precision = memory objects with a same-class truth box within 1 m; recall over the lobby's task-class objects):
+
+| Detector, threshold, sightings | Objects | Precision | Sofa recall | Reception desk recall | Info desk | Water cooler |
+|---|---|---|---|---|---|---|
+| OWLv2 ≥0.25, ≥2 | 108 | 0.51 | 10/10 | 16/20 | 0/2 | 0/1 |
+| OWLv2 ≥0.25, ≥5 | 74 | 0.58 | 10/10 | 14/20 | 0/2 | 0/1 |
+| OWLv2 ≥0.25, ≥2, true pose (analysis) | 92 | 0.48 | 10/10 | 14/20 | 0/2 | 0/1 |
+| Qwen4 VLM, ≥2 | 163 | 0.39 | 10/10 | 17/20 | 0/2 | 0/1 |
+| Qwen4 VLM, ≥5 | 82 | 0.60 | 10/10 | 14/20 | 0/2 | 0/1 |
+
+The VLM detector (`vlm_detector.py`, 3 parallel requests, ~4 s per frame with the simulator stopped) failed to give parseable JSON on 49 of 646 frames (a missing comma); those frames count as empty. It gives no confidence, so only the sighting count filters it.
+
+The true-pose build is not better, so localisation is not what limits the memory: detection and the near-surface depth point are. OWLv2 calls the reception desk "information desk" (0/20 information-desk objects correct) and never finds the water cooler. Thresholds were chosen on the tour's memory score, not on task results.
+
+## Three paradigms on the same tasks (M1 task set, 2 trials each)
+
+| Condition | Run | Success | Median wall s | Median LLM turns | Stopped (episode) | Stopped while LLM thinks |
+|---|---|---|---|---|---|---|
+| v2 + oracle memory | `20261212T053406Z_21a68f49` | 12/12 | 32 | 4.5 | 44% | 23% |
+| v2 + camera memory, OWLv2 ≥2 sightings | `20261212T074748Z_a93bf2bd` | 4/12 | 38 | 5 | 68% | 20% |
+| v2 + camera memory, OWLv2 ≥5 sightings | `20261212T080002Z_41143f9a` | 7/12 | 34 | 4.5 | 63% | 21% |
+| v2 + camera memory, Qwen4 VLM ≥5 sightings | `20261212T095905Z_d8268284` | 8/12 | 34 | 5 | 47% | 20% |
+| B2 velocity sequences (Qwen4 VLM, Unitree-style) | `b2_20261212T082308Z_945e81` | 3/12 | 280 | 31.5 | 52% | 44% |
+
+Metrics come from `experiments/nav2_agent/compare.py`, computed the same way for every condition from the 10 Hz samples. Simulated time runs slower than wall time; LLM latency is wall time.
+
+- **v2 + camera, failures**: two `info-desk` episodes go to the reception desk because of OWLv2's label; two `water-cooler-far` episodes correctly end with `ask_user` (no water cooler in memory); with ≥2 sightings, four more went to one-off false sofas near the start (the agent picks the nearest).
+- **v2 + camera (VLM), failures**: `info-desk` ×2 go to the reception desk (the VLM makes the same label confusion); `water-cooler-far` ×2 drive to a false "water cooler" 18 m from the real one. A wrong memory entry is worse than a missing one: with OWLv2 memory the agent asked the user instead.
+- **B2, failures**: six episodes hit the 40-turn limit, five of them after being within 1 m of the target; two said `done` 7 m and 18 m from the target. The robot stood still while the model was generating for 44% of the episode: the model set `observe_after_s` to the plan length almost every time, so plans ended before the next decision. The reflex layer blocked forward motion in most episodes (up to 1,325 control ticks).
+
+Open questions for the next step (need a decision before changing experiment conditions):
+- "information desk" vs "reception desk" are near-synonyms in this scene; every detector confuses them. Options: merge the classes in scoring, or keep them separate as a test of fine-grained grounding.
+- A memory entry seen few times should perhaps be verified (look again) before the agent commits to it; this changes the tool set (M3).
