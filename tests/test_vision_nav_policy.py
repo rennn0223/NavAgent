@@ -110,10 +110,17 @@ class GoalViewTests(unittest.TestCase):
         p = policy.LLMPolicy()
         p.history = [{'action': 'FORWARD', 'goal_bearing': 0.5}, {'action': 'TURN_RIGHT', 'goal_bearing': None}]
         user = json.loads(p.build_messages('reception desk', [])[1]['content'])
-        self.assertEqual(user['goal_memory'], {'steps_ago': 2, 'side': 'ahead', 'bearing_deg': 0.5})
+        # FORWARD at 0.5 deg, then TURN_RIGHT (-30): the goal is now expected at +30.5, i.e. left.
+        self.assertEqual(user['goal_memory'], {'steps_ago': 2, 'side': 'left', 'expected_bearing_deg': 30.5})
         p.history += [{'action': 'TURN_RIGHT', 'goal_bearing': None}] * 2
         self.assertIsNone(json.loads(p.build_messages('reception desk', [])[1]['content'])['goal_memory'])
         self.assertIsNone(p.goal_memory({'side': 'ahead'}))  # goal in view: no memory needed
+
+    def test_goal_memory_corrects_for_turns_since(self):
+        # v0.8 regression: seen at +36, turned left, memory still said "left" -> overshoot back and forth.
+        p = policy.LLMPolicy()
+        p.history = [{'action': 'TURN_LEFT', 'goal_bearing': 36.0}]
+        self.assertEqual(p.goal_memory(None), {'steps_ago': 1, 'side': 'ahead', 'expected_bearing_deg': 6.0})
 
     def test_history_records_obstacle(self):
         # v0.5/v0.6 regression: turned away from a barrier, then straight back into it (detour rule needs this flag).

@@ -19,7 +19,7 @@ ACTIONS = ("FORWARD", "TURN_LEFT", "TURN_RIGHT", "STOP")
 FORWARD_M = 0.5
 TURN_DEG = 30.0
 
-POLICY_VERSION = "0.8.0"
+POLICY_VERSION = "0.9.0"
 AHEAD_DEG = 20.0  # |bearing| within this counts as "ahead". Must exceed TURN_DEG/2 with margin, or a target near the
 # boundary flips side on every turn (v0.3 used 15 and oscillated at +-15.x deg: turns are 29.5 deg and the camera
 # sits 0.3 m ahead of the rotation axis, so bearings shift by slightly less than the turn).
@@ -34,8 +34,8 @@ You have no map, no position, no depth sensor. Each turn you receive:
 - obstacles_ahead: labels of non-goal objects that are close and in the robot's path (they reach the bottom of the
   image near the centre); driving FORWARD into them will be blocked,
 - detections: all objects in the current camera image (label, confidence, bearing_deg, size, bottom),
-- goal_memory: when goal_view is null but the goal was seen within the last 3 steps, where it was last seen
-  ({"steps_ago", "side", "bearing_deg"} as observed then; your actions since are in history), else null,
+- goal_memory: when goal_view is null but the goal was seen within the last 3 steps, where it should be now
+  ({"steps_ago", "side", "expected_bearing_deg"}, already corrected for your turns since), else null,
 - turns_in_a_row: how many TURN actions you have taken since your last FORWARD (counted by the program),
 - history: your previous actions, the goal bearing and goal_near you saw before each (null = goal not seen),
   "obstacle": true when obstacles_ahead was not empty at that step, and
@@ -54,8 +54,8 @@ Rules:
    away. When goal_view.near is true and ahead, FORWARD once more. STOP when goal_view.near is true and ahead AND
    your previous action was a FORWARD whose history entry has goal_near true (or was blocked).
    If near but not ahead, turn toward it.
-5a. Detector flicker: if goal_view is null but goal_memory is not null, the goal is probably still there. If it
-   was ahead and you have not turned since, FORWARD; otherwise turn toward goal_memory.side. Do not start a scan.
+5a. Detector flicker: if goal_view is null but goal_memory is not null, the goal is probably still there:
+   FORWARD if goal_memory.side is "ahead", otherwise turn toward goal_memory.side. Do not start a scan.
 5. If goal_view is null and goal_memory is null, explore: keep turning in ONE direction to scan. When turns_in_a_row reaches 12 (a full
    circle) without the goal, FORWARD toward open space (obstacles_ahead empty), then scan again. Do not alternate.
 6. If obstacles_ahead is not empty, do not FORWARD: turn toward the goal side (or away from the obstacle if the goal
@@ -208,14 +208,24 @@ class LLMPolicy:
 
     def goal_memory(self, current: dict | None, window: int = 3) -> dict | None:
         """Last sighting within ``window`` steps when the goal is not in view now (v0.7 OWLv2: the reception counter
-        flickered around threshold 0.25 and every miss restarted a full 360 deg scan)."""
+        flickered around threshold 0.25 and every miss restarted a full 360 deg scan).
+
+        The bearing is corrected for the turns commanded since the sighting (v0.8 reported the side as observed,
+        so after turning toward a goal at +36 deg it still said "left" and the robot overshot back and forth).
+        Uses only the policy's own action history; no pose.
+        """
         if current is not None:
             return None
-        for k, h in enumerate(reversed(self.history[-window:]), start=1):
-            b = h.get("goal_bearing")
-            if b is not None:
-                side = "ahead" if abs(b) <= AHEAD_DEG else ("left" if b > 0 else "right")
-                return {"steps_ago": k, "side": side, "bearing_deg": b}
+        recent = self.history[-window:]
+        for k in range(len(recent) - 1, -1, -1):
+            b = recent[k].get("goal_bearing")
+            if b is None:
+                continue
+            turned = sum(TURN_DEG if h["action"] == "TURN_LEFT" else -TURN_DEG if h["action"] == "TURN_RIGHT" else 0.0
+                         for h in recent[k:])
+            est = b - turned
+            side = "ahead" if abs(est) <= AHEAD_DEG else ("left" if est > 0 else "right")
+            return {"steps_ago": len(recent) - k, "side": side, "expected_bearing_deg": round(est, 1)}
         return None
 
     def turns_in_a_row(self) -> int:

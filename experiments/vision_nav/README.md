@@ -28,7 +28,8 @@ primitive exactly (a perfect wheel-odometry stand-in) and to score.
 | `sim_env.py` | Scene pruning (other robots, 112 OmniGraphs, stock sensors off), camera, motion primitives, scoring geometry |
 | `detector.py` | `Detector` (OWLv2, `google/owlv2-base-patch16-ensemble`) and `OracleDetector` (renderer 2D boxes from USD semantics) |
 | `policy.py` | Prompt, strict action contract, OpenAI-compatible client (stdlib only; unit-tested in `tests/test_vision_nav_policy.py`) |
-| `tasks.json` | Start poses, goal phrase, `target_class`, limits |
+| `tasks.json` | Start poses, goal phrase, `target_class`, limits (`min_start_dist_m` rejects trivial starts) |
+| `analyze.py` | Per-episode table from run directories (start/final distance, actions, goal-seen ratio, blocked count) |
 
 ## Running
 
@@ -37,7 +38,8 @@ Isaac Sim's own Python (it bundles torch + transformers); keep conda out of the 
 ```bash
 cd ~/NavAgent
 env -i HOME=$HOME PATH=/usr/bin:/bin ~/isaacsim-5.1.0/python.sh experiments/vision_nav/run_episodes.py \
-    [--detector owlv2|oracle] [--only sofa-behind] [--max-steps 10] [--no-frames]
+    [--detector owlv2|oracle] [--trials 2] [--only sofa-behind] [--max-steps 10] [--no-frames] [--dome-intensity 1000]
+python3 experiments/vision_nav/analyze.py experiments/vision_nav/runs/<run_id>
 ```
 
 Needs the LLM at `--endpoint` (default `http://127.0.0.1:8001/v1`, `Qwen/Qwen4-35B-A3B-FP8`).
@@ -55,5 +57,11 @@ Each run writes `experiments/vision_nav/runs/<UTC>_<id>/` (git-ignored):
 - **Oracle detector**: prim names are mapped to classes (`detector.ORACLE_CLASSES`) and applied as USD
   semantics; the same mapping defines task targets. Running both detectors on the same tasks separates
   perception errors from decision errors.
-- **Cost**: boot ≈ 15–20 s with a warm shader cache (first ever boot ≈ 2.5 min); peak process RSS ≈ 7.6 GB;
-  ≈ 4–6 s per step (render + detector + ≈1.5 s LLM).
+- **Cost**: boot ≈ 10–20 s with a warm shader cache (first ever boot ≈ 2.5 min); peak process RSS ≈ 7–7.6 GB;
+  ≈ 3.5 s per step (render + OWLv2 ≈ 0.45 s + LLM ≈ 1.3 s + motion settle).
+- **What the policy gets beyond detections**: whether its last FORWARD actually moved (a bump/odometry signal,
+  `blocked`), and counters derived from its own action history (`turns_in_a_row`, `goal_memory`). It never gets
+  pose, distance, map or depth. `goal_view`, `near` and `obstacles_ahead` are deterministic functions of the
+  current detections, computed by the program so the LLM does not do geometry.
+- **Success radius** is 1.0 m from the robot base centre to the target's XY bounding box. The camera cannot
+  see the floor closer than ≈1.03 m ahead of the base, which is why v0.6 adds a final-approach FORWARD.

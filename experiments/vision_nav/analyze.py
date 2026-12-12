@@ -32,6 +32,8 @@ def episode(path: Path) -> dict:
     return {"episode": path.stem, "status": summary and summary["status"], "success": bool(summary and summary["success"]),
             "start_d": steps[0]["gt"]["dist_to_target_m"] if steps else None,
             "final_d": summary and summary["final_dist_m"], "steps": len(steps),
+            # closest approach: separates "never got there" from "got there but did not recognise it"
+            "min_d": min([s["gt"]["dist_to_target_m"] for s in steps] + ([summary["final_dist_m"]] if summary else [])),
             "path_m": summary and summary["path_len_m"],
             "goal_seen": f"{sum(seen)}/{len(seen)}", "first_seen": next((i + 1 for i, v in enumerate(seen) if v), None),
             "actions": dict(acts),
@@ -45,10 +47,13 @@ def main(argv: list[str]) -> None:
         print(f"== {run.name}  policy={pol.get('version', '0.1.0')} detector={det['kind']}")
         rows = [episode(p) for p in sorted(run.glob("*.jsonl"))]
         for r in rows:
-            print("  {episode:24s} {status:10s} {ok} start={start_d:.2f} final={final_d:.2f} steps={steps:2d} "
+            print("  {episode:24s} {status:10s} {ok} start={start_d:.2f} final={final_d:.2f} min={min_d:.2f} steps={steps:2d} "
                   "path={path_m:.1f} seen={goal_seen:6s} first={first_seen} blocked={blocked} {actions}".format(
                       ok="OK " if r["success"] else "-- ", **r))
-        print(f"  success {sum(r['success'] for r in rows)}/{len(rows)}")
+        radius = man.get("radius_m", 1.0)
+        reached = sum(1 for r in rows if r["min_d"] is not None and r["min_d"] <= radius)
+        print(f"  success {sum(r['success'] for r in rows)}/{len(rows)}  reached<= {radius} m at some step "
+              f"{reached}/{len(rows)}")
 
 
 if __name__ == "__main__":
