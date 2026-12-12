@@ -7,6 +7,7 @@ import re
 import struct
 import tempfile
 import threading
+import time
 import unittest
 import zlib
 from unittest import mock
@@ -1076,3 +1077,60 @@ class DualTimeTests(unittest.TestCase):
         sp = c.span(1005.0, 1009.0)
         self.assertEqual((sp["wall"], sp["sim"], sp["flag"]), (4.0, 0.8, True))
         self.assertFalse(c.span(1005.0, 1005.5)["flag"])          # too short to judge (MIN_FLAG_S)
+
+
+from navagent.latency import DelayedLLM  # noqa: E402
+
+
+class InjectedLatencyTests(unittest.TestCase):
+    """Latency sweep tool (planned stage 5 / axis B): an artificial delay the agent experiences as LLM time."""
+
+    class Inner:
+        model = "m"
+
+        def chat(self, messages):
+            return "{}", {"latency_s": 0.1, "ttft_s": 0.05, "t_send": 10.0, "t_first_token": 10.05, "t_done": 10.1}
+
+        def manifest(self):
+            return {"model": "m"}
+
+    def test_reply_is_held_back_and_recorded(self):
+        llm = DelayedLLM(self.Inner(), delay_s=0.05)
+        t0 = time.monotonic()
+        content, meta = llm.chat([])
+        self.assertGreaterEqual(time.monotonic() - t0, 0.05)
+        self.assertEqual((content, meta["injected_delay_s"], meta["latency_s"], meta["t_done"], meta["ttft_s"]),
+                         ("{}", 0.05, 0.15, 10.15, 0.1))
+        self.assertEqual(llm.manifest()["injected_delay"]["delay_s"], 0.05)
+        self.assertEqual(llm.model, "m")
+
+    def test_jitter_is_seeded_and_never_negative(self):
+        a = DelayedLLM(self.Inner(), delay_s=0.0, jitter_s=0.01, seed=3)
+        b = DelayedLLM(self.Inner(), delay_s=0.0, jitter_s=0.01, seed=3)
+        da = [a.chat([])[1]["injected_delay_s"] for _ in range(5)]
+        self.assertEqual(da, [b.chat([])[1]["injected_delay_s"] for _ in range(5)])
+        self.assertTrue(all(d >= 0 for d in da))
+        with self.assertRaises(ValueError):
+            DelayedLLM(self.Inner(), delay_s=-1)
+
+    def test_agent_counts_the_delay_as_thinking(self):
+        """The 10 Hz sampler sees thinking=True for the whole delayed call."""
+        seen = []
+
+        class Probe(self.Inner):
+            pass
+        llm = DelayedLLM(Probe(), delay_s=0.2)
+        agent = type("A", (), {"thinking": False})()
+
+        def call():
+            agent.thinking = True
+            try:
+                llm.chat([])
+            finally:
+                agent.thinking = False
+        th = threading.Thread(target=call)
+        th.start()
+        time.sleep(0.1)
+        seen.append(agent.thinking)
+        th.join()
+        self.assertEqual(seen, [True])

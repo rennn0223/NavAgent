@@ -230,16 +230,22 @@ class RosNav:
         return ok
 
     # ---- health check (navagent/health.py) -------------------------------------------------------------
-    def _call(self, srv_type, name: str, req, timeout_s: float):
+    def _call(self, srv_type, name: str, req, timeout_s: float, discover_s: float = 10.0, tries: int = 2):
+        """One service call: up to discover_s to find the service (a new client needs discovery), then timeout_s
+        for the answer; one retry. Returns (response or None, seconds spent)."""
+        t_start = time.monotonic()
         cli = self.node.create_client(srv_type, f"/{self.ns}/{name}")
         try:
-            if not cli.wait_for_service(timeout_sec=timeout_s):
-                return None
-            fut = cli.call_async(req)
-            t0 = time.monotonic()
-            while not fut.done() and time.monotonic() - t0 < timeout_s:
-                time.sleep(0.02)
-            return fut.result() if fut.done() else None
+            if not cli.wait_for_service(timeout_sec=discover_s):
+                return None, round(time.monotonic() - t_start, 3)
+            for _ in range(tries):
+                fut = cli.call_async(req)
+                t0 = time.monotonic()
+                while not fut.done() and time.monotonic() - t0 < timeout_s:
+                    time.sleep(0.02)
+                if fut.done():
+                    return fut.result(), round(time.monotonic() - t_start, 3)
+            return None, round(time.monotonic() - t_start, 3)
         finally:
             self.node.destroy_client(cli)
 
@@ -249,13 +255,12 @@ class RosNav:
         The test goal is the current estimated pose; it goes through its own action call, outside the agent's
         goal bookkeeping (no _seq / _state change)."""
         from .health import MANAGERS, NODES
-        managers = {}
+        managers, nodes, call_s = {}, {}, {}
         for m in MANAGERS:
-            r = self._call(Trigger, f"{m}/is_active", Trigger.Request(), srv_timeout_s)
+            r, call_s[m] = self._call(Trigger, f"{m}/is_active", Trigger.Request(), srv_timeout_s)
             managers[m] = None if r is None else bool(r.success)
-        nodes = {}
         for n in NODES:
-            r = self._call(GetState, f"{n}/get_state", GetState.Request(), srv_timeout_s)
+            r, call_s[n] = self._call(GetState, f"{n}/get_state", GetState.Request(), srv_timeout_s)
             nodes[n] = None if r is None else r.current_state.label
         goal = {"accepted": None, "accept_s": None, "ended": None, "end_s": None}
         p = self._try_pose()
@@ -284,7 +289,7 @@ class RosNav:
                         goal["ended"] = False
             else:
                 goal["accepted"] = False
-        return {"managers": managers, "nodes": nodes, "goal": goal}
+        return {"managers": managers, "nodes": nodes, "goal": goal, "service_s": call_s}
 
     def reset_state(self) -> None:
         with self._lock:

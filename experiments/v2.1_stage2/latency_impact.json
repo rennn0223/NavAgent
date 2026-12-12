@@ -1,0 +1,110 @@
+{
+ "20261212T180114Z_3d70ad97": {
+  "episodes": 18,
+  "calls": 87,
+  "logged_call_s_median": {
+   "done": 2.073,
+   "find": 1.711,
+   "go_to": 2.022,
+   "wait": 1.557
+  },
+  "still_share_of_call_time": 0.715,
+  "as_run": {
+   "stopped_frac": 0.341,
+   "llm_wait_frac": 0.216,
+   "episode_s": 32.8
+  },
+  "projected": {
+   "q35_4b_pc_on": {
+    "stopped_frac": 0.241,
+    "llm_wait_frac": 0.108,
+    "episode_s": 27.2,
+    "call_s": {
+     "done": 0.86,
+     "find": 0.711,
+     "go_to": 0.967,
+     "wait": 0.755,
+     "_all": 0.818
+    }
+   },
+   "qwen4_pc_on": {
+    "stopped_frac": 0.279,
+    "llm_wait_frac": 0.151,
+    "episode_s": 28.8,
+    "call_s": {
+     "done": 1.324,
+     "find": 1.113,
+     "go_to": 1.407,
+     "wait": 0.993,
+     "_all": 1.201
+    }
+   },
+   "q35_27b_pc_on": {
+    "stopped_frac": 0.454,
+    "llm_wait_frac": 0.384,
+    "episode_s": 41.4,
+    "call_s": {
+     "done": 4.72,
+     "find": 3.716,
+     "go_to": 4.872,
+     "wait": 3.716,
+     "_all": 4.102
+    }
+   }
+  }
+ },
+ "20261212T181443Z_f75bff51": {
+  "episodes": 18,
+  "calls": 100,
+  "logged_call_s_median": {
+   "done": 1.787,
+   "find": 1.597,
+   "go_to": 1.856,
+   "wait": 1.507
+  },
+  "still_share_of_call_time": 0.833,
+  "as_run": {
+   "stopped_frac": 0.394,
+   "llm_wait_frac": 0.23,
+   "episode_s": 29.5
+  },
+  "projected": {
+   "q35_4b_pc_on": {
+    "stopped_frac": 0.311,
+    "llm_wait_frac": 0.12,
+    "episode_s": 26.0,
+    "call_s": {
+     "done": 0.86,
+     "find": 0.711,
+     "go_to": 0.967,
+     "wait": 0.755,
+     "_all": 0.818
+    }
+   },
+   "qwen4_pc_on": {
+    "stopped_frac": 0.35,
+    "llm_wait_frac": 0.168,
+    "episode_s": 27.6,
+    "call_s": {
+     "done": 1.324,
+     "find": 1.113,
+     "go_to": 1.407,
+     "wait": 0.993,
+     "_all": 1.201
+    }
+   },
+   "q35_27b_pc_on": {
+    "stopped_frac": 0.559,
+    "llm_wait_frac": 0.415,
+    "episode_s": 41.1,
+    "call_s": {
+     "done": 4.72,
+     "find": 3.716,
+     "go_to": 4.872,
+     "wait": 3.716,
+     "_all": 4.102
+    }
+   }
+  }
+ }
+}

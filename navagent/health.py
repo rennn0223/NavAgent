@@ -1,7 +1,8 @@
 """Nav2 pre-episode health check (2026-12-13; after Nav2 hung for ~2 h between runs, stage-1b report).
 
 Before every episode the runner checks that
-  1. every Nav2 lifecycle manager reports is_active, and every core lifecycle node is in state "active";
+  1. every Nav2 lifecycle manager reports is_active, and every core lifecycle node is in state "active"
+     (each service: up to 10 s to be discovered, then 3 s to answer, one retry; the times are logged);
   2. Nav2 accepts a test goal (the robot's current estimated pose) and acknowledges its cancel, each
      within a time limit.
 If any check fails the whole run stops and the failure is logged; no further episodes run.

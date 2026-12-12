@@ -37,6 +37,7 @@ from navagent.agent import Agent  # noqa: E402
 from navagent.goals import GoalValidator  # noqa: E402
 from navagent.health import HealthFailed, health_gate  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
+from navagent.latency import DelayedLLM  # noqa: E402
 from navagent.llm import DEFAULT_ENDPOINT, ChatClient  # noqa: E402
 from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition  # noqa: E402
 from navagent.occupancy import Grid  # noqa: E402
@@ -241,6 +242,8 @@ def main(argv=None) -> int:
     ap.add_argument("--endpoint", default=DEFAULT_ENDPOINT, help="env NAVAGENT_LLM_ENDPOINT")
     ap.add_argument("--model", default="Qwen/Qwen4-35B-A3B-FP8")
     ap.add_argument("--out", type=Path, default=Path(__file__).with_name("runs"))
+    ap.add_argument("--inject-delay", type=float, default=0.0,
+                    help="extra seconds added to every LLM reply (latency sweep; 0 = off, recorded in the manifest)")
     ap.add_argument("--memory", type=Path, default=None,
                     help="camera memory snapshot (build_memory.py); default: oracle memory from the simulator")
     args = ap.parse_args(argv)
@@ -267,6 +270,8 @@ def main(argv=None) -> int:
     nav = RosNav("carter1")
     nav.wait_ready(120)
     llm = ChatClient(args.endpoint, args.model, stream=True)   # stream: B-2 time to first token
+    if args.inject_delay > 0:
+        llm = DelayedLLM(llm, delay_s=args.inject_delay)
 
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:8]
     out = args.out / run_id

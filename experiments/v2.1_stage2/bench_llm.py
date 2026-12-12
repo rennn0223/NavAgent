@@ -85,6 +85,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--endpoint", default=DEFAULT_ENDPOINT)
     ap.add_argument("--rounds", type=int, default=3)
+    ap.add_argument("--warmup-passes", type=int, default=0,
+                    help="full replay passes run first and not recorded (Qwen4 needs ~2 after a restart; see REPORT)")
     ap.add_argument("--probe-n", type=int, default=5)
     ap.add_argument("--probe-tokens", type=int, default=256)
     a = ap.parse_args(argv)
@@ -95,10 +97,15 @@ def main(argv=None) -> int:
                        max_tokens=a.probe_tokens, json_mode=False, timeout_s=300)
     meta = {"tag": a.tag, "model": a.model, "endpoint": a.endpoint, "started": time.time(), "gpu_apps_start": gpu_apps(),
             "client": client.manifest(), "probe_client": probe.manifest(), "requests": len(reqs), "rounds": a.rounds}
-    meta["metrics_start"] = metrics(a.endpoint)
     rows = []
     for _ in range(2):
         run_one(client, WARMUP)
+    for _ in range(a.warmup_passes):
+        for r in reqs:
+            run_one(client, r["messages"])
+        run_one(probe, PROBE)
+    meta["warmup_passes"] = a.warmup_passes
+    meta["metrics_start"] = metrics(a.endpoint)   # after warm-up: the counters cover only the recorded requests
     for rnd in range(a.rounds):
         for i, r in enumerate(reqs):
             rows.append({"kind": "replay", "round": rnd, "i": i, "tool": r["tool"], "episode": r["episode"],

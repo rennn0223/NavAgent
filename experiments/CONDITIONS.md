@@ -88,6 +88,34 @@ The map, keepout, approach algorithm and Nav2 parameters are unchanged from v1.1
    - Each LLM decision gets a `decision` event with timestamps and staleness (B-2).
    - Each run directory gets `resources.jsonl` from the separate monitor `experiments/tools/resmon.py` (B-1).
 
+### Runner checks and time base (2026-12-13; measurement-side, the agent's behaviour does not change)
+1. **Nav2 health check before every episode** (`navagent/health.py`, `RosNav.health_probe`):
+   - The 3 lifecycle managers report `is_active`, and 12 core nodes are in state `active`.
+   - Nav2 accepts a test goal at the current estimated pose and acknowledges its cancel, each within 5 s.
+   - On failure the run stops: `HEALTH_FAILED.json`, exit code 3, `stopped_by_health_check` in `summary.json`.
+2. **Every time metric in both wall and sim time** (`experiments/nav2_agent/timing.py`), with the episode's mean sim rate.
+   - A fraction is flagged when its two values differ by > 0.05.
+   - A duration ≥ 1 s is flagged when its local sim rate differs from the episode mean by > 20%.
+3. **Model server set in one place**: `--endpoint` or `NAVAGENT_LLM_ENDPOINT` (default `http://127.0.0.1:8001/v1`).
+   - Each reply's served model is in the `decision` events (`model_served`).
+   - The counts per client are in `summary.json` (`llm_served`, `verifier_served`).
+
+## Model serving (recorded 2026-12-13)
+**Task runs (M1/M2/M3)** use the container `qwen4-vllm`. Its full launch configuration is `experiments/serving/qwen4-vllm.sh`:
+- image `sha256:94aeafe6f680…`, i.e. `vllm/vllm-openai:nightly-b94097132064dde40977bb3fd8d4dc211c30f623`, vLLM `0.35.0rc1.dev807+gb94097132`
+- `Qwen/Qwen4-35B-A3B-FP8`, HF revision `96ea0a8503cae69ab63ba4710bce595e50d2998e`
+- prefix caching on, KV cache fixed at 12 GiB nvfp4, max-model-len 32768, max-num-seqs 4
+
+**B-3a LLM-only benchmark (no task runs)** used test containers from `experiments/serving/bench_vllm.sh`: the same image and the same common arguments as `qwen4-vllm`, with prefix caching on or off.
+
+| Model | HF revision | Model-specific arguments | Weights after load (vLLM log) | Attention block (= cache-hit alignment) |
+|---|---|---|---|---|
+| Qwen/Qwen3.5-4B | `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` | `--quantization fp8` (BF16 checkpoint converted to FP8 at load), `--reasoning-parser qwen3` | 5.03 GiB | 1920 tokens |
+| Qwen/Qwen3.5-27B-FP8 | `97f5941bf617e31c5e237364a8602ce3f03a551a` | `--reasoning-parser qwen3` | 28.42 GiB | 2816 tokens |
+| Qwen/Qwen4-35B-A3B-FP8 | `96ea0a8503cae69ab63ba4710bce595e50d2998e` | as `qwen4-vllm.sh` (`--attention-config.indexer_kv_dtype fp8`, qwen4 parsers, tool choice) | 36.5 GiB (+ PLE tables on the CPU side) | 2112 tokens |
+
+With these hybrid models, this vLLM caches prefixes only in whole attention blocks of 1920–2112 tokens. The agent's prompts are 450–1224 tokens, so prefix caching gives no hits (hit rate 0 in B-3a).
+
 ## Success criterion
 Status DONE, and the shortest distance from the robot's true position (base_link) to the true box of any object of the target class is ≤ 1.0 m. The agent's `done` check uses the same definition against its own estimated pose and memory box.
 

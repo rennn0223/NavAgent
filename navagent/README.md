@@ -63,7 +63,11 @@ The runner, for each episode:
 
 A 10 Hz sampler records wheel speed, Nav2 state and whether the LLM is generating. Each episode summary reports every time metric in both wall time and simulation time, with the episode's mean simulation rate (`time`, from `experiments/nav2_agent/timing.py`). A metric is flagged when the two clocks disagree a lot.
 
-The model server is set in one place: `--endpoint`, or the environment variable `NAVAGENT_LLM_ENDPOINT` (default `http://127.0.0.1:8001/v1`). This applies to the agent, the VLM verifier, and the perception scripts. Every request logs which model answered (`model_served`), and `summary.json` counts the answering models per client (`llm_served`). Logs go to `experiments/nav2_agent/runs/<run_id>/` (git-ignored).
+The model server is set in one place: `--endpoint`, or the environment variable `NAVAGENT_LLM_ENDPOINT` (default `http://127.0.0.1:8001/v1`). This applies to the agent, the VLM verifier, and the perception scripts. Every request logs which model answered (`model_served`), and `summary.json` counts the answering models per client (`llm_served`).
+
+`run_m1.py --inject-delay <s>` holds every LLM reply back by `<s>` seconds (`navagent/latency.py`), for latency-sweep experiments. The default is 0 (off). The delay is recorded in each reply's metadata and in the manifest.
+
+Logs go to `experiments/nav2_agent/runs/<run_id>/` (git-ignored).
 
 ## M1 results (oracle memory, Qwen4-35B-A3B, thinking off)
 
