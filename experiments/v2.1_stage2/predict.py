@@ -94,9 +94,13 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--calibrate-4b-tok-s", type=float, default=None)
+    ap.add_argument("--from-json", default=None, help="reuse the model tallies of an earlier output (no network)")
     ap.add_argument("--calibrate-4b-ttft-s", type=float, default=None, help="4B median TTFT, cache off")
     a = ap.parse_args(argv)
-    rows = {k: tally(v["repo"], v["fp8_at_load"]) for k, v in MODELS.items()}
+    if a.from_json:
+        rows = json.load(open(a.from_json))["models"]
+    else:
+        rows = {k: tally(v["repo"], v["fp8_at_load"]) for k, v in MODELS.items()}
     k4 = "Qwen3.5-4B (FP8 at load)"
     bw_eff = a.calibrate_4b_tok_s * rows[k4]["bytes_per_token_GB"] * 1e9 if a.calibrate_4b_tok_s else None
     for r in rows.values():

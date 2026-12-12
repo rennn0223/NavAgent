@@ -1,0 +1,104 @@
+{
+ "nominal_bandwidth_GBps": 273.0,
+ "effective_bandwidth_GBps_from_4b": 200.9,
+ "calibration_inputs": {
+  "4b_tok_s": 40.65,
+  "4b_ttft_s": 0.085
+ },
+ "models": {
+  "Qwen3.5-4B (FP8 at load)": {
+   "repo": "Qwen/Qwen3.5-4B",
+   "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+   "tied_lm_head": true,
+   "linear_attention_layers": 24,
+   "experts_fraction": 0.0,
+   "disk_GB": {
+    "embed": 1.271,
+    "dense": 7.14,
+    "mtp": 0.241,
+    "vision": 0.667
+   },
+   "loaded_GB": {
+    "embed": 1.271,
+    "dense": 3.571,
+    "mtp": 0.121,
+    "vision": 0.335
+   },
+   "pred_weights_GiB": 4.93,
+   "pred_cpu_side_GiB": 0.0,
+   "bytes_per_token_GB": 4.943,
+   "state_rw_MB": 100.7,
+   "active_params_B": 4.206,
+   "nominal_decode_tok_s": 55.2,
+   "nominal_ms_per_token": 18.12,
+   "calibrated_decode_tok_s": 40.6,
+   "calibrated_ttft_s": 0.085
+  },
+  "Qwen3.5-27B-FP8": {
+   "repo": "Qwen/Qwen3.5-27B-FP8",
+   "revision": "97f5941bf617e31c5e237364a8602ce3f03a551a",
+   "tied_lm_head": false,
+   "linear_attention_layers": 48,
+   "experts_fraction": 0.0,
+   "disk_GB": {
+    "dense": 24.382,
+    "mtp": 0.477,
+    "lm_head": 2.543,
+    "embed": 2.543,
+    "vision": 0.921
+   },
+   "loaded_GB": {
+    "dense": 24.382,
+    "mtp": 0.477,
+    "lm_head": 2.543,
+    "embed": 2.543,
+    "vision": 0.921
+   },
+   "pred_weights_GiB": 28.75,
+   "pred_cpu_side_GiB": 0.0,
+   "bytes_per_token_GB": 27.227,
+   "state_rw_MB": 302.0,
+   "active_params_B": 25.626,
+   "nominal_decode_tok_s": 10.0,
+   "nominal_ms_per_token": 100.0,
+   "calibrated_decode_tok_s": 7.4,
+   "calibrated_ttft_s": 0.518
+  },
+  "Qwen4-35B-A3B-FP8": {
+   "repo": "Qwen/Qwen4-35B-A3B-FP8",
+   "revision": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+   "tied_lm_head": false,
+   "linear_attention_layers": 30,
+   "experts_fraction": 0.03125,
+   "disk_GB": {
+    "ple": 20.523,
+    "dense": 3.323,
+    "shared_expert": 0.252,
+    "vision": 0.893,
+    "mtp": 0.912,
+    "lm_head": 1.017,
+    "embed": 1.017,
+    "experts": 32.22
+   },
+   "loaded_GB": {
+    "ple": 20.523,
+    "dense": 3.323,
+    "shared_expert": 0.252,
+    "vision": 0.893,
+    "mtp": 0.912,
+    "lm_head": 1.017,
+    "embed": 1.017,
+    "experts": 32.22
+   },
+   "pred_weights_GiB": 36.91,
+   "pred_cpu_side_GiB": 19.11,
+   "bytes_per_token_GB": 5.724,
+   "state_rw_MB": 125.8,
+   "active_params_B": 3.302,
+   "nominal_decode_tok_s": 47.7,
+   "nominal_ms_per_token": 20.96,
+   "calibrated_decode_tok_s": 35.1,
+   "calibrated_ttft_s": 0.067
+  }
+ }
+}
