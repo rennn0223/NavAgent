@@ -19,7 +19,7 @@ from navagent.mapping import LiveMemory, ObjectMap, score_memory
 from navagent.explore import Coverage
 from navagent.memory import MemoryObject, SemanticMemory
 from navagent.occupancy import FREE, OCCUPIED, Grid
-from navagent.vlm_detector import confirms, parse_boxes
+from navagent.vlm_detector import parse_boxes, parse_label
 from navagent import seq_baseline as sb
 
 PKG = Path(__file__).resolve().parents[1] / "navagent"
@@ -319,10 +319,11 @@ class VlmParseTests(unittest.TestCase):
                           '{"label": "sofa", "bbox_2d": [0,0,"x",1]}, {"label": "plant", "bbox_2d": [0,0,2000,10]}]')
         self.assertEqual([(d["label"], d["box"][2]) for d in out], [("plant", 1.0)])
 
-    def test_verify_needs_a_box_near_the_centre(self):
-        self.assertTrue(confirms([{"box": [0.3, 0.2, 0.6, 0.9]}]))
-        self.assertFalse(confirms([{"box": [0.0, 0.2, 0.15, 0.9]}]))  # at the image edge: not what we face
-        self.assertFalse(confirms([]))
+    def test_verify_answer_is_a_class_or_none(self):
+        self.assertEqual(parse_label('```json\n{"label": "Water cooler"}\n```', ["water cooler", "sofa"]), "water cooler")
+        self.assertEqual(parse_label('{"label": "kiosk"}', ["water cooler"]), "none")
+        with self.assertRaises(ValueError):
+            parse_label("a water cooler", ["water cooler"])
 
     def test_no_list_raises(self):
         with self.assertRaises(ValueError):
@@ -453,11 +454,38 @@ class M3AgentTests(unittest.TestCase):
         self.assertIn("distance_from_plant_m", first[0])
         self.assertEqual(last_result(llm)["error"], "UNKNOWN_ID_OR_LABEL")
 
+    def test_find_near_drops_far_objects(self):
+        far_plant = MemoryObject("plant_9", "plant", (9.0, 1.0, 9.3, 1.3))
+        agent, nav, llm, _, _ = make_m3([call("find", label="sofa", near="plant"), call("give_up", reason="x")],
+                                        objects=(SOFA, SOFA_FAR, far_plant))
+        agent.run("the sofa near a plant")
+        r = last_result(llm)
+        self.assertEqual(r["objects"], [])
+        self.assertIn("within 2.5 m", r["note"])
+
     def test_explore_returns_program_result(self):
         agent, nav, llm, events, _ = make_m3([call("explore"), call("give_up", reason="x")],
                                              explores=[{"new_objects": {"plant": 1}, "explored_frac": 0.4}])
         agent.run("find a plant")
         self.assertEqual(last_result(llm)["new_objects"], {"plant": 1})
+
+    def test_close_enough_stops_hunting(self):
+        """m3: Nav2 still correcting 0.4 m from the object counts as arrived; m1 keeps waiting."""
+        class Hunting(FakeNav):
+            def wait_result(self, timeout_s):
+                g = self.goals[-1]
+                self._pose = (g.x, g.y, g.yaw)
+                return "active"
+        nav = Hunting()
+        agent, nav, llm, _, _ = make_m3([call("go_to", id="sofa_1"), call("wait"), call("give_up", reason="x")], nav=nav)
+        agent.run("sofa")
+        r = last_result(llm)
+        self.assertEqual(r["drive"], "succeeded")
+        self.assertGreaterEqual(nav.cancels, 1)
+        nav1 = Hunting()
+        agent1, _, llm1, _ = make_agent([call("go_to", id="sofa_1"), call("wait"), call("give_up", reason="x")], nav=nav1)
+        agent1.run("sofa")
+        self.assertEqual(json.loads(llm1.calls[-1][-1]["content"])["drive"], "active")
 
     def test_m3_needs_backends(self):
         with self.assertRaises(ValueError):

@@ -78,36 +78,45 @@ class VlmDetector:
             return [], {**meta, "error": "PARSE:" + str(e)}
 
 
-VERIFY_PROMPT = ("The robot is facing straight ahead. Is there a {label} in this image? Answer only with JSON: "
-                 "a list of {{\"label\": \"{label}\", \"bbox_2d\": [x1, y1, x2, y2]}} for each {label} you see, or [] "
-                 "if there is none.")
-CENTER_BAND = (0.2, 0.8)  # a confirmed box's centre must lie in this horizontal band (robot faces the object)
+VERIFY_PROMPT = ("The robot faces the object in the middle of this image. Which of these classes is that object? "
+                 "Classes: {labels}. If it is none of them, answer \"none\". Answer only with JSON: "
+                 "{{\"label\": \"<class or none>\"}}")
 
 
-def confirms(dets: list[dict], band=CENTER_BAND) -> bool:
-    return any(band[0] <= (d["box"][0] + d["box"][2]) / 2 <= band[1] for d in dets)
+def parse_label(text: str, vocab) -> str:
+    """Model text -> a vocabulary class or "none". Raises ValueError if unreadable."""
+    m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        raise ValueError("no JSON object")
+    got = str(json.loads(m.group(0)).get("label", "")).strip().lower()
+    allowed = {v.lower(): v for v in vocab}
+    return allowed.get(got, "none")
 
 
 class VlmVerifier:
-    """``verify`` for M3: one grounding question for a single class on the current frame."""
+    """``verify`` for M3. The question is not leading: the model names the class of the object in front of
+    the robot from the whole vocabulary (a yes/no question about one class was answered "yes" to a
+    kiosk taken for a water cooler, run m3_20261212T..., l3-thirsty)."""
 
-    def __init__(self, endpoint: str, model: str, timeout_s: float = 60.0):
-        self.client = ChatClient(endpoint, model, sampling=GREEDY, max_tokens=300, timeout_s=timeout_s,
+    def __init__(self, endpoint: str, model: str, vocab=VOCAB, timeout_s: float = 60.0):
+        self.client = ChatClient(endpoint, model, sampling=GREEDY, max_tokens=100, timeout_s=timeout_s,
                                  json_mode=False)
+        self.vocab = list(vocab)
+        self.prompt = VERIFY_PROMPT.format(labels=", ".join(self.vocab))
 
     def manifest(self) -> dict:
-        return {"kind": "vlm-verify", "model": self.client.model, "prompt": VERIFY_PROMPT, "center_band": CENTER_BAND}
+        return {"kind": "vlm-classify-centre", "model": self.client.model, "prompt": self.prompt}
 
     def verify(self, image_bytes: bytes, label: str, mime: str = "image/jpeg") -> tuple[bool, dict]:
         url = f"data:{mime};base64," + base64.b64encode(image_bytes).decode()
         messages = [{"role": "user", "content": [{"type": "image_url", "image_url": {"url": url}},
-                                                 {"type": "text", "text": VERIFY_PROMPT.format(label=label)}]}]
+                                                 {"type": "text", "text": self.prompt}]}]
         try:
             text, meta = self.client.chat(messages)
         except LLMError as e:
             return False, {"error": e.code}
         try:
-            dets = [d for d in parse_boxes(text, [label]) if d["label"] == label]
+            said = parse_label(text, self.vocab)
         except ValueError as e:
             return False, {**meta, "error": "PARSE:" + str(e)}
-        return confirms(dets), {**meta, "boxes": [d["box"] for d in dets]}
+        return said == label, {**meta, "answer": said}

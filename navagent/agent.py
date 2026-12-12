@@ -50,7 +50,7 @@ Reply to every message with exactly ONE JSON object:
 {"tool": "<name>", "args": {...}, "note": "<one short sentence, at most 200 characters>"}
 
 Tools:
-- find {"label": "<one of known_labels>", "near": "<optional object id or class>"}: known objects of that class, nearest to the robot; with "near", nearest to that object or to any object of that class (for requests like "the plant next to the sofa").
+- find {"label": "<one of known_labels>", "near": "<optional object id or class>"}: known objects of that class, nearest to the robot; with "near", only objects within 2.5 m of that object or of any object of that class (for requests like "the plant next to the sofa").
 - go_to {"id": "<object id>"}: start driving to a stopping point next to that object. Returns at once; the robot keeps moving while you think.
 - wait {}: wait until the current drive succeeds or fails (or a timeout), then get the result.
 - verify {"id": "<object id>"}: the robot must be within 3 m of the object. It turns to the object and looks with the camera. If the object is not confirmed it is removed from memory.
@@ -63,13 +63,16 @@ Rules:
 1. Map the user's request (any language) to one class in known_labels; for an implicit need ("I am thirsty") pick the class that serves it. If none fits, use ask_user.
 2. For several steps ("first A, then B"), go to A, wait until it succeeded, then go to B. Call done only at the final object.
 3. Call verify after arriving next to the final object, and before done. If verification fails, try the next object of that class.
-4. If find returns no suitable object, call explore, then find again. "Next to" means within about 2 m: if even the closest match is farther, it is not the one asked for; explore. Give up after 3 explores without success.
+4. If find returns no suitable object, call explore, then find again. Give up after 3 explores without success.
 5. If a drive failed, go_to the same id once more (a different stopping point is used), then try another object.
 6. Use only ids returned by find."""
 
 TOOLS = {"find", "go_to", "wait", "done", "ask_user", "give_up"}
 TOOLS_M3 = TOOLS | {"verify", "explore"}
 VERIFY_RANGE = 3.0  # m
+NEAR_M = 2.5        # m (m3): find with "near" returns only objects this close to the reference
+CLOSE_ENOUGH = 0.6  # m (m3): a drive still "active" this close to its object is stopped and reported as arrived;
+                    # run m3_20261212T102255Z..: Nav2 corrected for 3 minutes at 0.4 m (xy tolerance 0.10 + AMCL)
 TERMINAL = {"done": "DONE", "ask_user": "ASKED", "give_up": "GAVE_UP"}
 
 
@@ -197,7 +200,9 @@ class Agent:
             if refs:
                 rd = {o.id: min(min(o.dist(*r.center), r.dist(*o.center)) for r in refs if r.id != o.id)
                       for o in cands if any(r.id != o.id for r in refs)}
-                cands = sorted((o for o in cands if o.id in rd), key=lambda o: (rd[o.id], o.id))
+                cands = sorted((o for o in cands if o.id in rd and rd[o.id] <= NEAR_M), key=lambda o: (rd[o.id], o.id))
+                if not cands:
+                    return {"objects": [], "note": f"no known {label} within {NEAR_M} m of {ref_name}"}
             out = []
             for o in cands[:5]:
                 item = {"id": o.id, "label": o.label, "distance_m": round(o.dist(x, y), 1)}
@@ -229,8 +234,13 @@ class Agent:
             target = self.memory.get(self._target) if self._target else None
             if target is not None:
                 nx, ny, _ = self.nav.pose()
+                d = target.dist(nx, ny)
+                if self.toolset == "m3" and state == "active" and d <= CLOSE_ENOUGH:
+                    self.nav.cancel()
+                    state = self._last_result = out["drive"] = "succeeded"
+                    out["note"] = "stopped close to the target"
                 out["target"] = self._target
-                out["distance_to_target_m"] = round(target.dist(nx, ny), 1)
+                out["distance_to_target_m"] = round(d, 1)
             return out
         if tool == "verify":
             obj = self.memory.get(args["id"])

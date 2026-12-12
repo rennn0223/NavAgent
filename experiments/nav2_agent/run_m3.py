@@ -119,8 +119,9 @@ class Backends:
     """verify (looker) and explore (explorer) for the agent; deterministic except the VLM answer."""
 
     def __init__(self, nav: RosNav, frames: Path, verifier: VlmVerifier, memory: LiveMemory, mapper: LiveMapper,
-                 cov: Coverage, validator: GoalValidator, log):
+                 cov: Coverage, validator: GoalValidator, log, save_prefix: Path | None = None):
         self.nav, self.frames, self.verifier, self.memory = nav, frames, verifier, memory
+        self.save_prefix, self.n_verify = save_prefix, 0
         self.mapper, self.cov, self.validator, self.log = mapper, cov, validator, log
         self.visited: list[tuple[float, float]] = []
 
@@ -152,8 +153,11 @@ class Backends:
             self.log("verify_detail", id=obj.id, error="NO_FRAME")
             return False
         ok, meta = self.verifier.verify(jpeg, obj.label)
+        if self.save_prefix is not None:  # the exact image the verifier saw, for inspection
+            self.n_verify += 1
+            Path(f"{self.save_prefix}_verify{self.n_verify}_{obj.id}_{'yes' if ok else 'no'}.jpg").write_bytes(jpeg)
         self.log("verify_detail", id=obj.id, label=obj.label, turned=turned, frame_t=ft,
-                 boxes=meta.get("boxes"), error=meta.get("error"), latency_s=meta.get("latency_s"))
+                 answer=meta.get("answer"), error=meta.get("error"), latency_s=meta.get("latency_s"))
         return ok
 
     def explore(self) -> dict:
@@ -249,7 +253,7 @@ def main(argv=None) -> int:
     nav.wait_ready(120)
     validator = GoalValidator(nav.grid)
     llm = ChatClient(args.endpoint, args.model)
-    verifier = VlmVerifier(args.endpoint, args.model)
+    verifier = VlmVerifier(args.endpoint, args.model, vocab=LABELS)
     tour_poses = [json.loads(line)["est"] for line in (tour_dir / "frames.jsonl").read_text().splitlines()]
 
     run_id = "m3_" + dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:6]
@@ -287,7 +291,8 @@ def main(argv=None) -> int:
                 t_start = nav.node.get_clock().now().nanoseconds / 1e9
                 mapper = LiveMapper(args.io_dir / "obs.jsonl", nav, live, cov, t_start)
                 mapper.start()
-                be = Backends(nav, args.io_dir / "frames", verifier, memory, mapper, cov, validator, emit)
+                be = Backends(nav, args.io_dir / "frames", verifier, memory, mapper, cov, validator, emit,
+                              save_prefix=out / f"{task['id']}_t{trial}")
                 agent = Agent(llm, memory, validator, nav, log=emit, max_turns=max_turns, toolset="m3",
                               looker=be.look, explorer=be.explore)
                 if not manifest_written:
