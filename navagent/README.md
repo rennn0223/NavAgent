@@ -131,6 +131,40 @@ Metrics come from `experiments/nav2_agent/compare.py`, computed the same way for
 - **v2 + camera (VLM), failures**: `info-desk` ×2 go to the reception desk (the VLM makes the same label confusion); `water-cooler-far` ×2 drive to a false "water cooler" 18 m from the real one. A wrong memory entry is worse than a missing one: with OWLv2 memory the agent asked the user instead.
 - **B2, failures**: six episodes hit the 40-turn limit, five of them after being within 1 m of the target; two said `done` 7 m and 18 m from the target. The robot stood still while the model was generating for 44% of the episode: the model set `observe_after_s` to the plan length almost every time, so plans ended before the next decision. The reflex layer blocked forward motion in most episodes (up to 1,325 control ticks).
 
-Open questions for the next step (need a decision before changing experiment conditions):
-- "information desk" vs "reception desk" are near-synonyms in this scene; every detector confuses them. Options: merge the classes in scoring, or keep them separate as a test of fine-grained grounding.
-- A memory entry seen few times should perhaps be verified (look again) before the agent commits to it; this changes the tool set (M3).
+Decisions (delegated to Claude, 2026-12-12):
+- "information desk" and "reception desk" stay separate classes in scoring (a test of fine-grained grounding); a merged score is reported only as analysis.
+- A `verify` tool is added in M3 (toolset `m3`); M1/M2 conditions keep toolset `m1`, so they remain reproducible no-verify baselines.
+
+## M3: exploration, verify, L2–L5 (development set, draft)
+
+Agent toolset `m3` (agent version 0.2.0), on top of M1's tools:
+
+| Tool | What the program does |
+|---|---|
+| `find {label, near?}` | `near` is an object id or a class; only objects within 2.5 m of it are returned |
+| `verify {id}` | must be within 3 m; turn to face the object, take the current frame, ask the VLM which class the centre object is (whole vocabulary or "none"); if not the asked class, the object is removed from memory |
+| `explore {}` | the program picks a viewpoint from camera coverage on the Nav2 map (`explore.py`; walls block the view), drives there, looks around at 4 headings; returns new object counts only (the LLM never sees coordinates, NTB-1) |
+| `done {id}` | only for a verified object |
+
+Memory is `LiveMemory`: the tour's camera memory (Qwen4 VLM, ≥5 sightings) plus a live map built during the episode by the perception worker (`--detector vlm`), placed with AMCL poses at the frame times (NTB-6). Task set `experiments/nav2_agent/tasks_m3.json` (v0.1.0, 10 tasks, L2–L5) is Claude's draft (SPEC V3 still needs the user's confirmation). Run:
+
+```bash
+scripts/navagent_stack.sh <io> --perception-vlm --camera 480x640
+/usr/bin/python3 experiments/nav2_agent/run_m3.py --io-dir <io> --memory <tour>/memory_vlm_t0_h5_est.json
+```
+
+| Run | Change | Success | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|
+| `m3_20261212T102619Z_53eebe` | first version | 4/10 | 2/3 | 2/3 | 0/2 | 0/2 |
+| `m3_20261212T111431Z_992ebc` | non-leading verify, `near` radius, stop within 0.6 m | 4/10 | 2/3 | 2/3 | 0/2 | 0/2 |
+
+Same score, different failures. In run 1, three of the six failures were wrong `done`s (a trash bin by the info sign accepted as a water cooler 18 m from the real one, a false shelf, a plant 8 m from the reception desk). In run 2 the only wrong `done` is a real plant that is not next to the reception desk; the other failures end with `give_up` (3) or the turn limit (2). Verify removed 8 false memory entries in run 2 (4 in run 1); every image the verifier saw is saved next to the episode log (`*_verifyN_<id>_{yes,no}.jpg`).
+
+Failure causes in run 2:
+- **Robot pinned (4 of 6)**: Nav2 drives the robot into places it cannot leave: an elevator / emergency-exit door frame at (−6.2, −10.5), which is free on the map, and the gap beside a rope-barrier post at (−5.4, 4.3). Afterwards planning, spin and backup all fail ("Collision Ahead"), so every later `go_to` and `explore` fails. The same two places trapped run 1. Exploration never reached a viewpoint for this reason.
+- **Perception recall (1)**: the two plants next to the reception desk were never detected in the tour, so "the plant next to the reception desk" has no candidate; the agent verified two false plants (correctly rejected) and finally chose a plant 12 m away.
+- **Water cooler (1)**: the only water cooler is outside the toured area; after rejecting the false one the agent gave up instead of claiming success.
+
+Next decisions (change experiment conditions or the map, so they need the user):
+- Pinning: add the door frame and the barrier gaps to a Nav2 keepout mask, or report them as a scene limitation.
+- Camera memory boxes are a fixed 0.4 m square; the approach pose (0.3–0.5 m from the box) can lie inside a large object. Sizing boxes from the measured width would change the M2 memory.

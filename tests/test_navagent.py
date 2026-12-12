@@ -403,7 +403,7 @@ def last_result(llm):
 
 
 class M3AgentTests(unittest.TestCase):
-    """SPEC M3: verify / explore / find.near; M1 tools unchanged."""
+    """SPEC M3 (L2-L5): verify / explore / find.near; M1 tools unchanged. NTB-1: tools take object ids only."""
 
     def test_m1_toolset_has_no_verify(self):
         with self.assertRaises(ContractError):
@@ -493,6 +493,7 @@ class M3AgentTests(unittest.TestCase):
 
 
 class LiveMemoryTests(unittest.TestCase):
+    """SPEC M3, NTB-6: live map from estimated poses joins the prior camera memory."""
     def test_live_objects_merge_and_dedup(self):
         live = ObjectMap(min_hits=1)
         live.add(obs(1.0, ("sofa", 0.5, 1.0, 0.0, 0.5), ("plant", 0.5, 4.0, 0.0, 0.3)), (5.6, 6.2, 0.0))
@@ -505,6 +506,7 @@ class LiveMemoryTests(unittest.TestCase):
 
 
 class CoverageTests(unittest.TestCase):
+    """SPEC M3 explore: camera coverage on the Nav2 map; regression: thin walls block the view."""
     def test_walls_block_the_view(self):
         g = open_room(walls=[(4.9, 0.0, 5.1, 10.0)])  # wall splits the room at x = 5
         cov = Coverage(g, max_range=4.0)
