@@ -23,20 +23,70 @@
   "SM_Personenleitsystem_A8",
   "SM_Personenleitsystem_A9",
   "SM_Personenleitsystem_A10",
-  "SM_Personenleitsystem_A11"
+  "SM_Personenleitsystem_A11",
+  "SM_Personenleitsystem_Red1m_32",
+  "SM_Personenleitsystem2_35"
  ],
  "doors": [
   {
-   "name": "BP_PanicDoor5 opening",
+   "name": "BP_PanicDoor5 opening (pinned the robot)",
    "box": [
     -6.25,
     -12.0,
     -5.85,
     -9.0
    ]
+  },
+  {
+   "name": "emergency-exit door opening x=-15 (same type)",
+   "box": [
+    -15.2,
+    -12.0,
+    -14.8,
+    -9.0
+   ]
+  },
+  {
+   "name": "emergency-exit door opening x=-18 (same type)",
+   "box": [
+    -18.2,
+    -12.0,
+    -17.8,
+    -9.0
+   ]
+  },
+  {
+   "name": "closed corridor-end door (audit region 28)",
+   "box": [
+    -10.65,
+    54.4,
+    -9.4,
+    56.8
+   ]
   }
  ],
  "gaps_filled": [
+  {
+   "center": [
+    -10.5,
+    -27.0
+   ],
+   "area_m2": 0.09
+  },
+  {
+   "center": [
+    -11.55,
+    -26.7
+   ],
+   "area_m2": 0.183
+  },
+  {
+   "center": [
+    -9.65,
+    -26.8
+   ],
+   "area_m2": 0.058
+  },
   {
    "center": [
     -2.0,
@@ -185,6 +235,6 @@
    "area_m2": 0.2
   }
  ],
- "keepout_cells": 4588,
- "keepout_area_m2": 11.47
+ "keepout_cells": 7392,
+ "keepout_area_m2": 18.48
 }

@@ -2,9 +2,12 @@
 
 1. The elevator-hall emergency-exit door opening at x = -6.0, y -12..-9 (BP_PanicDoor5): sealed whole,
    the door is treated as closed (run m3_20261212T111431Z_992ebc pinned the robot there twice).
-2. Every rope barrier in the lobby: its box, plus every gap between it and any other obstacle (map
-   obstacles or another barrier) narrower than robot width + 2 x margin (0.70 m), so the robot cannot
-   squeeze beside a post (pinned at (-5.4, 4.3) in two runs).
+2. Every rope barrier (in the lobby, user decision; the one pair outside it added by the same rule): its box,
+   plus every gap between it and any other obstacle (map obstacles or another barrier) narrower than robot
+   width + 2 x margin (0.70 m), so the robot cannot squeeze beside a post (pinned at (-5.4, 4.3) in two runs).
+3. From the whole-map audit (map_audit.py; user delegated the choice, 2026-12-12): the two other elevator-hall
+   emergency-exit doors of the same type (x = -15 and x = -18, y -12..-9), and a closed door at the end of a
+   corridor around (-10.0, 55.6) that the map shows as free.
 
 Truth boxes are used to draw the mask once, offline; the mask is part of the environment (like the
 map), shared by every Nav2 condition. Writes <out>/keepout_v1.1.png/.yaml with the map's size and
@@ -27,8 +30,11 @@ sys.path.insert(0, str(ROOT))
 from navagent.occupancy import Grid  # noqa: E402
 
 MAP = Path.home() / "IsaacSim-ros_workspaces/jazzy_ws/src/navigation/carter_navigation/maps/carter_office_navigation.yaml"
-LOBBY = (-16.0, -13.0, 6.0, 13.0)
-DOORS = [("BP_PanicDoor5 opening", (-6.25, -12.0, -5.85, -9.0))]
+LOBBY = (-16.0, -13.0, 6.0, 13.0)   # kept for the record; all barriers are used (item 2)
+DOORS = [("BP_PanicDoor5 opening (pinned the robot)", (-6.25, -12.0, -5.85, -9.0)),
+         ("emergency-exit door opening x=-15 (same type)", (-15.2, -12.0, -14.8, -9.0)),
+         ("emergency-exit door opening x=-18 (same type)", (-18.2, -12.0, -17.8, -9.0)),
+         ("closed corridor-end door (audit region 28)", (-10.65, 54.4, -9.4, 56.8))]
 GAP_M = 0.50 + 2 * 0.10      # robot width + 2 x margin
 NEAR_M = 0.45                # filled cells must be this close to a barrier box
 VERSION = "1.1"
@@ -61,9 +67,7 @@ def main(argv=None) -> int:
     data = np.array(grid.data, dtype=np.int16).reshape(grid.h, grid.w)
     occ = ~((data >= 0) & (data < 50))
     objs = json.loads(args.objects.read_text())["objects"]
-    x0, y0, x1, y1 = LOBBY
-    barriers = [o for o in objs if o["label"] == "barrier" and
-                x0 <= (o["box"][0] + o["box"][2]) / 2 <= x1 and y0 <= (o["box"][1] + o["box"][3]) / 2 <= y1]
+    barriers = [o for o in objs if o["label"] == "barrier"]
     bmask = box_mask(grid, [o["box"] for o in barriers], pad=0.05)
     # gaps: morphological closing of (map obstacles + barriers) with a disk of diameter GAP_M fills every
     # gap narrower than GAP_M; keep only the filled cells next to a barrier

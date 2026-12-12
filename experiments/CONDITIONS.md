@@ -26,12 +26,15 @@ Run manifests record the versions and file hashes they used. "Approved" means th
 1. **Keepout zones** (`navagent/config/maps/keepout_v1.1.{png,yaml,json}`, made by `experiments/nav2_agent/make_keepout.py` from the scene's object boxes).
    - **What is sealed:**
      - The whole elevator-hall emergency-exit door opening at x = −6.0, y −12…−9 (BP_PanicDoor5); the door counts as closed.
-     - Every rope barrier in the lobby (x −16…6, y −13…13): its box, plus every gap between it and another obstacle narrower than robot width + 2 × 0.10 m = 0.70 m.
+     - Every rope barrier: its box, plus every gap between it and another obstacle narrower than robot width + 2 × 0.10 m = 0.70 m. The user's rule named the lobby; the one pair outside it, at (−10.5, −26.6), was added under the same rule.
+     - From the whole-map audit (the user left the choice to Claude, 2026-12-12):
+       - the two other emergency-exit doors of the same type, at x = −15 and x = −18 (y −12…−9);
+       - the closed corridor-end door around (−10.0, 55.6).
+     - The other audit regions stay open: doors that are open in the camera images, areas the robot has already driven through, and 0.7–0.9 m dead-end gaps along the window wall.
    - **Where it applies:**
      - Nav2's global and local costmaps, through a `KeepoutFilter` (`carter1_nav.launch.xml` starts the mask and filter-info servers; `keepout:=False` gives v1.0).
      - The goal validator's static map (`Grid.with_keepout`).
    - **Check:** every run checks that the live costmap is lethal at the sealed door before it starts.
-   - **Not yet decided:** further candidates from the whole-map audit (`experiments/nav2_agent/map_audit.py`) are listed in the stage-1 report; none are sealed.
 2. **Approach pose** (`GoalValidator.approach` with the live Nav2 global costmap).
    - **Candidates:** 0.3–0.5 m from the object box and ≤ 2.0 m from its centre.
    - **Checks on each candidate:**
