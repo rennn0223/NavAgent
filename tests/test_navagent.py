@@ -13,7 +13,7 @@ from unittest import mock
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from navagent.agent import TOOLS_M3, Agent, ContractError, parse_reply
+from navagent.agent import RESULT_FORMAT, TOOLS_M3, Agent, ContractError, parse_reply
 from navagent.goals import BODY_OFFSET, STANDOFF, GoalError, GoalValidator, Pose
 from navagent.llm import ChatClient, LLMError
 from navagent.mapping import LiveMemory, ObjectMap, score_memory
@@ -22,7 +22,7 @@ from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition
 from navagent.occupancy import FREE, OCCUPIED, Grid
 from navagent.vlm_detector import parse_boxes, parse_label
 from navagent import seq_baseline as sb
-from navagent.stuck import StuckDetector
+from navagent.stuck import ProximityArrival, StuckDetector
 
 PKG = Path(__file__).resolve().parents[1] / "navagent"
 
@@ -185,7 +185,8 @@ class AgentTests(unittest.TestCase):
         agent, _, llm, events = make_agent([call("find", label="sofa"), call("find", label="kitchen"),
                                             call("give_up", reason="x")])
         agent.run("x")
-        first, second = events[0][1]["result"], events[1][1]["result"]
+        turns = [d for e, d in events if e == "turn"]   # B-2 adds "decision" events between turns
+        first, second = turns[0]["result"], turns[1]["result"]
         self.assertEqual([o["id"] for o in first["objects"]], ["sofa_1", "sofa_2"])
         self.assertEqual(second["error"], "UNKNOWN_LABEL")
 
@@ -497,24 +498,51 @@ class M3AgentTests(unittest.TestCase):
         self.assertEqual(last_result(llm)["new_objects"], {"plant": 1})
 
     def test_close_enough_stops_hunting(self):
-        """m3: Nav2 still correcting 0.4 m from the object counts as arrived; m1 keeps waiting."""
+        """Condition v1.2 (replaces the m3-only rule): both toolsets stop a drive that stays active while the robot
+        stands still near its object, and the LLM sees exactly what a Nav2 success returns (no extra note)."""
         class Hunting(FakeNav):
             def wait_result(self, timeout_s):
                 g = self.goals[-1]
                 self._pose = (g.x, g.y, g.yaw)
-                return "active"
-        nav = Hunting()
-        agent, nav, llm, _, _ = make_m3([call("go_to", id="sofa_1"), call("wait"), call("give_up", reason="x")], nav=nav)
-        with mock.patch("navagent.agent.WAIT_TIMEOUT_S", 0.05):
-            agent.run("sofa")
-        r = last_result(llm)
-        self.assertEqual(r["drive"], "succeeded")
-        self.assertGreaterEqual(nav.cancels, 1)
-        nav1 = Hunting()
-        agent1, _, llm1, _ = make_agent([call("go_to", id="sofa_1"), call("wait"), call("give_up", reason="x")], nav=nav1)
-        with mock.patch("navagent.agent.WAIT_TIMEOUT_S", 0.05):  # the fake never finishes; keep the wait short
-            agent1.run("sofa")
-        self.assertEqual(json.loads(llm1.calls[-1][-1]["content"])["drive"], "active")
+                return self.state
+        results = []
+        for toolset in ("m1", "m3"):
+            nav, t = Hunting(), [0.0]
+
+            def clock():
+                t[0] += 2.0
+                return t[0]
+            llm = FakeLLM([call("go_to", id="sofa_1")] + [call("wait")] * 3 + [call("give_up", reason="x")], nav)
+            events = []
+            kw = {"looker": lambda o: True, "explorer": lambda: {}} if toolset == "m3" else {}
+            mem = SemanticMemory([SOFA, SOFA_FAR, DESK], "test")
+            mem.reject = lambda i: None
+            agent = Agent(llm, mem, GoalValidator(open_room()), nav, log=lambda e, **d: events.append((e, d)),
+                          toolset=toolset, clock=clock, **kw)
+            with mock.patch("navagent.agent.WAIT_TIMEOUT_S", 0.05):
+                agent.run("sofa")
+            waits = [json.loads(m[-1]["content"]) for m in llm.calls[2:]]
+            self.assertTrue(any(w.get("drive") == "succeeded" for w in waits), (toolset, waits))
+            self.assertTrue(all(set(w) <= {"drive", "target", "distance_to_target_m"} for w in waits))
+            self.assertGreaterEqual(nav.cancels, 1)
+            arr = [d for e, d in events if e == "arrival"]
+            self.assertEqual(arr[0]["how"], "ARRIVED_BY_PROXIMITY")
+            results.append(next(w for w in waits if w.get("drive") == "succeeded"))
+        self.assertEqual(results[0], results[1])
+
+    def test_nav2_success_is_logged_and_looks_the_same(self):
+        """Condition v1.2: a Nav2 SUCCEEDED is logged as such; its wait result has the same keys as a proximity arrival."""
+        agent, nav, llm, events = make_agent([call("go_to", id="sofa_1"), call("wait"), call("give_up", reason="x")])
+        agent.run("sofa")
+        w = json.loads(llm.calls[2][-1]["content"])
+        self.assertEqual(set(w), {"drive", "target", "distance_to_target_m"})
+        self.assertEqual([d["how"] for e, d in events if e == "arrival"], ["SUCCEEDED"])
+
+    def test_result_formats_are_hashed(self):
+        """Condition v1.2: the tool-result formats are part of the manifest (CONDITIONS.md records the hashes)."""
+        agent, *_ = make_agent([])
+        self.assertEqual(len(agent.manifest()["result_format_sha256"]), 64)
+        self.assertNotIn("note", json.dumps(RESULT_FORMAT["m3"]["wait"]))
 
     def test_m3_needs_backends(self):
         with self.assertRaises(ValueError):
@@ -586,6 +614,44 @@ class LLMClientTests(unittest.TestCase):
         self.assertFalse(seen["body"]["chat_template_kwargs"]["enable_thinking"])
         self.assertEqual(seen["body"]["response_format"], {"type": "json_object"})
 
+    def test_streaming_times_first_token_and_drops_reasoning(self):
+        """B-2 / NTB-7: the streaming client returns the content and time to first token; reasoning deltas are dropped."""
+        seen = {}
+
+        class H(BaseHTTPRequestHandler):
+            def do_POST(self):
+                seen["body"] = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                chunks = [{"model": "served-m", "choices": [{"delta": {"reasoning_content": "SECRET-THOUGHTS"}}]},
+                          {"model": "served-m", "choices": [{"delta": {"content": '{"tool":"wait",'}}]},
+                          {"model": "served-m", "choices": [{"delta": {"content": '"args":{}}'}, "finish_reason": "stop"}]},
+                          {"model": "served-m", "choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 7}}]
+                for c in chunks:
+                    self.wfile.write(b"data: " + json.dumps(c).encode() + b"\n\n")
+                self.wfile.write(b"data: [DONE]\n\n")
+
+            def log_message(self, *a):
+                pass
+
+        srv = HTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            content, meta = ChatClient(f"http://127.0.0.1:{srv.server_port}/v1", "m", stream=True).chat(
+                [{"role": "user", "content": "x"}])
+        finally:
+            srv.shutdown()
+            srv.server_close()
+        self.assertEqual(content, '{"tool":"wait","args":{}}')
+        self.assertNotIn("SECRET", content + json.dumps(meta))
+        self.assertTrue(seen["body"]["stream"])
+        self.assertEqual((meta["finish_reason"], meta["model_served"]), ("stop", "served-m"))
+        self.assertEqual(meta["usage"]["completion_tokens"], 7)
+        self.assertLessEqual(meta["t_send"], meta["t_first_token"])
+        self.assertLessEqual(meta["t_first_token"], meta["t_done"])
+        self.assertGreaterEqual(meta["ttft_s"], 0.0)
+
     def test_text_mode_omits_response_format(self):
         """The VLM detector needs a JSON list, which json_object mode cannot express."""
         body = ChatClient("http://x/v1", "m", json_mode=False).body([{"role": "user", "content": "x"}])
@@ -636,6 +702,30 @@ class StuckTests(unittest.TestCase):
         d2 = StuckDetector()
         for t in range(0, 60, 5):
             self.assertIsNone(d2.update(float(t), 0.0, 0.0, t % 20 != 0))  # never 30 s of continuous navigation
+
+    def test_proximity_boundary(self):
+        """Condition v1.2: still for 5 s with a goal active: 0.59 m from the box arrives, 0.61 m does not."""
+        for dist, want in ((0.59, True), (0.61, False)):
+            a = ProximityArrival()
+            got = [a.update(t, 1.0, 1.0, True, dist) for t in (0.0, 2.0, 4.0, 5.0)]
+            self.assertEqual(got, [False, False, False, want], dist)
+
+    def test_proximity_needs_five_still_seconds(self):
+        """Condition v1.2: under 5 s, moving >= 0.05 m, or no active goal does not count as arrival."""
+        a = ProximityArrival()
+        self.assertFalse(any(a.update(t, 1.0, 1.0, True, 0.3) for t in (0.0, 2.0, 4.9)))
+        b = ProximityArrival()
+        self.assertFalse(any(b.update(float(t), 1.0 + 0.03 * t, 1.0, True, 0.3) for t in range(0, 12)))
+        c = ProximityArrival()
+        self.assertFalse(any(c.update(float(t), 1.0, 1.0, False, 0.3) for t in range(0, 12)))
+
+    def test_far_stall_is_still_stuck_after_30s(self):
+        """Condition v1.2: a stall farther than 0.6 m is not an arrival; it ends as STUCK after 30 s."""
+        a, d = ProximityArrival(), StuckDetector()
+        for t in range(0, 31, 1):
+            self.assertFalse(a.update(float(t), 1.0, 1.0, True, 0.61))
+            r = d.update(float(t), 1.0, 1.0, True)
+        self.assertEqual(r, "NO_PROGRESS")
 
     def test_three_failed_goals_without_moving(self):
         d = StuckDetector()
@@ -827,6 +917,13 @@ class ClassifyTests(unittest.TestCase):
         mem = {o.id: o for o in self.TRUTH}
         e = clf.classify_episode(episode("STUCK", (4, 4), "S"), "oracle", mem, self.TRUTH)
         self.assertEqual(e["cls"], "NAVIGATION")
+
+    def test_still_time_before_proximity_arrival(self):
+        """Condition v1.2: the delay cost of the tick-based rule = how long the robot really stood still before
+        ARRIVED_BY_PROXIMITY was logged (truth pose within 0.05 m)."""
+        samples = [{"tw": 100.0 + i, "x": 1.0 + (0.1 * i if i < 4 else 0.3), "y": 0.0} for i in range(12)]
+        self.assertEqual(clf.still_before(samples, 110.5), 7.5)   # still from tw=103 (x=0.3+1.0) to 110.5
+        self.assertIsNone(clf.still_before([{"t": 1.0, "x": 0.0, "y": 0.0}], 5.0))
 
     def test_wrong_choice_then_stuck_is_not_navigation(self):
         """Regression (baseline 20261212T152945Z_07f9e6c3, info-desk): a mislabelled memory object was chosen and

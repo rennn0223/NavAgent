@@ -51,3 +51,38 @@ class StuckDetector:
         if self._fails >= self.max_failed:
             self.reason = "GOALS_FAILED"
         return self.reason if self.reason == "GOALS_FAILED" else None
+
+
+# ---- arrival by proximity (condition v1.2, user decision 2026-12-13) ------------------------------------------
+PROX_M = 0.6        # m: estimated pose to the target's memory box
+STILL_S = 5.0       # s of simulated time with a goal active ...
+STILL_M = 0.05      # ... and every sample within this distance of the current one
+
+
+class ProximityArrival:
+    """A goal still active while the robot has stood still for STILL_S, within PROX_M of its target object,
+    counts as arrived: the agent cancels the Nav2 goal and reports "succeeded" exactly as for a Nav2 success
+    (the LLM cannot tell them apart; only the log records ARRIVED_BY_PROXIMITY). Farther stalls are left to
+    StuckDetector (30 s). Samples come from the agent's ticks, so detection can lag by one LLM call."""
+
+    def __init__(self, prox_m: float = PROX_M, still_s: float = STILL_S, still_m: float = STILL_M):
+        self.prox_m, self.still_s, self.still_m = prox_m, still_s, still_m
+        self._samples: list[tuple[float, float, float]] = []
+
+    def params(self) -> dict:
+        return {"prox_m": self.prox_m, "still_s": self.still_s, "still_m": self.still_m}
+
+    def reset(self) -> None:
+        self._samples.clear()
+
+    def update(self, t: float, x: float, y: float, nav_active: bool, dist_to_target: float | None) -> bool:
+        if not nav_active:
+            self._samples.clear()
+            return False
+        self._samples.append((t, x, y))
+        while len(self._samples) > 2 and self._samples[1][0] <= t - self.still_s:
+            self._samples.pop(0)   # keep one sample at or before the window start
+        if dist_to_target is None or dist_to_target > self.prox_m:
+            return False
+        return t - self._samples[0][0] >= self.still_s and \
+            all(math.hypot(sx - x, sy - y) < self.still_m for _, sx, sy in self._samples)

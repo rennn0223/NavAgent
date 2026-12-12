@@ -60,7 +60,7 @@ def fmt_rate(k: int, n: int) -> str:
 
 
 def load_episode(path: Path) -> dict:
-    ev = {"turns": [], "goals": []}
+    ev = {"turns": [], "goals": [], "arrivals": []}
     for line in path.read_text().splitlines():
         e = json.loads(line)
         k = e["event"]
@@ -68,9 +68,29 @@ def load_episode(path: Path) -> dict:
             ev["turns"].append(e)
         elif k == "goal":
             ev["goals"].append(e)
+        elif k == "arrival":
+            ev["arrivals"].append(e)
         elif k in ("start", "summary", "samples", "stuck"):
             ev[k] = e
     return ev
+
+
+STILL_M = 0.05   # condition v1.2: the stillness threshold of the proximity rule
+
+
+def still_before(samples: list[dict], at: float) -> float | None:
+    """Seconds (wall) the robot had actually stood still (truth pose within STILL_M of where it was declared
+    arrived) before an ARRIVED_BY_PROXIMITY event logged at wall time ``at``. None without wall-stamped samples."""
+    pts = [s for s in samples if s.get("tw") is not None and s.get("x") is not None and s["tw"] <= at]
+    if not pts:
+        return None
+    ex, ey = pts[-1]["x"], pts[-1]["y"]
+    onset = pts[-1]["tw"]
+    for s in reversed(pts):
+        if math.hypot(s["x"] - ex, s["y"] - ey) >= STILL_M:
+            break
+        onset = s["tw"]
+    return round(at - onset, 2)
 
 
 def chosen_id(ev: dict) -> str | None:
@@ -125,7 +145,11 @@ def classify_episode(ev: dict, condition: str, memory: dict, truth: list[MemoryO
             "cls": cls, "final_dist_m": round(final_d, 2), "est_err_m": est_err,
             "est_dist_to_chosen_m": None if est_d is None else round(est_d, 2),
             "correct_in_memory": any_correct, "wall_s": s.get("wall_s"), "turns": s.get("turns"),
-            "stuck": (ev.get("stuck") or {}).get("reason")}
+            "stuck": (ev.get("stuck") or {}).get("reason"),
+            "arrivals": [a["how"] for a in ev.get("arrivals", [])],   # none before condition v1.2
+            "final_arrival": ev["arrivals"][-1]["how"] if ev.get("arrivals") else None,
+            "proximity_still_s": [still_before((ev.get("samples") or {}).get("samples", []), a["at"])
+                                  for a in ev.get("arrivals", []) if a["how"] == "ARRIVED_BY_PROXIMITY"]}
 
 
 def classify_run(run: Path, truth_path: Path) -> dict:
@@ -161,7 +185,11 @@ def summarise(r: dict) -> dict:
     return {"n": n, "success": k(lambda e: e["success"]), "arrived": k(lambda e: e["arrived"]),
             "semantic_correct": k(lambda e: e["semantic"] == "correct"),
             "false_arrival": k(lambda e: e["false_arrival"]), "stuck": k(lambda e: e["status"] == "STUCK"),
-            "classes": classes}
+            "classes": classes,
+            "arrival_events": {h: sum(e["arrivals"].count(h) for e in eps) for h in ("SUCCEEDED", "ARRIVED_BY_PROXIMITY")},
+            "final_arrival_done": {h: k(lambda e, h=h: e["status"] == "DONE" and e["final_arrival"] == h)
+                                   for h in ("SUCCEEDED", "ARRIVED_BY_PROXIMITY")},
+            "proximity_still_s": sorted(x for e in eps for x in e["proximity_still_s"] if x is not None)}
 
 
 def markdown(r: dict) -> str:
@@ -173,15 +201,19 @@ def markdown(r: dict) -> str:
              f"- Arrived (truth within 1 m at the end): {fmt_rate(s['arrived'], n)}",
              f"- False arrival (DONE but > 1 m): {fmt_rate(s['false_arrival'], n)}",
              f"- STUCK: {s['stuck']}/{n}",
+             f"- Arrival events: Nav2 SUCCEEDED {s['arrival_events']['SUCCEEDED']}, ARRIVED_BY_PROXIMITY "
+             f"{s['arrival_events']['ARRIVED_BY_PROXIMITY']}; DONE episodes whose last drive ended by: SUCCEEDED "
+             f"{s['final_arrival_done']['SUCCEEDED']}, ARRIVED_BY_PROXIMITY {s['final_arrival_done']['ARRIVED_BY_PROXIMITY']}",
+             f"- Stood still before a proximity arrival (s): {s['proximity_still_s'] or '—'}",
              "- Failure classes: " + (", ".join(f"{c} {v}" for c, v in sorted(s["classes"].items())) or "none"), ""]
     if not r["memory_file_matches_manifest"]:
         lines += ["> Memory file differs from the one recorded in the manifest (rebuilt since); classes use the current file.", ""]
-    lines += ["| Task | Trial | Status | Success | Semantic | Chosen | Arrived | Final dist m | AMCL err m | Class |",
-              "|---|---|---|---|---|---|---|---|---|---|"]
+    lines += ["| Task | Trial | Status | Success | Semantic | Chosen | Arrived | Final dist m | AMCL err m | Last arrival | Class |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
     for e in r["episodes"]:
         lines.append(f"| {e['task']} | {e['trial']} | {e['status']} | {'yes' if e['success'] else 'no'} | {e['semantic']} | "
                      f"{e['chosen'] or '—'} | {'yes' if e['arrived'] else 'no'} | {e['final_dist_m']} | "
-                     f"{e['est_err_m'] if e['est_err_m'] is not None else '—'} | {e['cls'] or '—'} |")
+                     f"{e['est_err_m'] if e['est_err_m'] is not None else '—'} | {e['final_arrival'] or '—'} | {e['cls'] or '—'} |")
     return "\n".join(lines) + "\n"
 
 

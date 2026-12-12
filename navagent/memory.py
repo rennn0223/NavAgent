@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -36,6 +37,7 @@ class SemanticMemory:
         self.source = source
         self.objects = {o.id: o for o in objects}
         self.vocab = sorted(vocab) if vocab is not None else None
+        self.updated_at = time.time()   # B-2 staleness: a static memory never changes after loading
 
     @classmethod
     def from_sim_dump(cls, path: Path, exclude_labels=frozenset(), vocab=None) -> "SemanticMemory":

@@ -13,7 +13,7 @@ import math
 import time
 from typing import Callable, Protocol
 
-from .stuck import StuckDetector
+from .stuck import ProximityArrival, StuckDetector
 from .goals import GoalError, GoalValidator, Pose
 from .llm import ChatClient, LLMError
 from .memory import SemanticMemory
@@ -73,9 +73,31 @@ TOOLS = {"find", "go_to", "wait", "done", "ask_user", "give_up"}
 TOOLS_M3 = TOOLS | {"verify", "explore"}
 VERIFY_RANGE = 3.0  # m
 NEAR_M = 2.5        # m (m3): find with "near" returns only objects this close to the reference
-CLOSE_ENOUGH = 0.6  # m (m3): a drive still "active" this close to its object is stopped and reported as arrived;
-                    # run m3_20261212T102255Z..: Nav2 corrected for 3 minutes at 0.4 m (xy tolerance 0.10 + AMCL)
+# Arrival by proximity (condition v1.2, both toolsets): see stuck.ProximityArrival. It replaces the m3-only
+# CLOSE_ENOUGH rule (active and <= 0.6 m at a wait, no stillness, with a "note" the LLM could see).
 TERMINAL = {"done": "DONE", "ask_user": "ASKED", "give_up": "GAVE_UP"}
+
+# What the tools return to the LLM (condition v1.2). Hashed into the manifest so a change shows up in CONDITIONS.md.
+# A Nav2 success and an arrival by proximity return the same wait result: the LLM cannot tell them apart.
+RESULT_FORMAT = {
+    "m1": {"find": ['{"objects": [{"id", "label", "distance_m"}]}', '{"error": "UNKNOWN_LABEL", "known_labels"}'],
+           "go_to": ['{"status": "driving", "to", "distance_m"}', '{"error": "UNKNOWN_ID|NO_APPROACH|NOT_REACHABLE"}'],
+           "wait": ['{"drive": "succeeded|failed|canceled|active|idle", "target", "distance_to_target_m"}'],
+           "done": ['terminal', '{"error": "UNKNOWN_ID"}', '{"error": "NOT_THERE", "distance_m"}'],
+           "ask_user": ['terminal'], "give_up": ['terminal']},
+}
+RESULT_FORMAT["m3"] = dict(RESULT_FORMAT["m1"],
+    find=['{"objects": [{"id", "label", "distance_m", "distance_from_<ref>_m"?, "sightings", "verified"}]}',
+          '{"error": "UNKNOWN_LABEL", "known_labels"}', '{"objects": [], "error": "NO_REFERENCE_OBJECTS", "near"}',
+          '{"error": "UNKNOWN_ID_OR_LABEL", "near"}', '{"objects": [], "note": "no known <label> within 2.5 m of <ref>"}'],
+    verify=['{"id", "verified": true}', '{"id", "verified": false, "removed_from_memory": true}',
+            '{"error": "UNKNOWN_ID"}', '{"error": "TOO_FAR", "distance_m"}'],
+    explore=['<explorer result>'],
+    done=['terminal', '{"error": "UNKNOWN_ID"}', '{"error": "NOT_THERE", "distance_m"}', '{"error": "NOT_VERIFIED"}'])
+
+
+def result_format_sha256(toolset: str) -> str:
+    return hashlib.sha256(json.dumps(RESULT_FORMAT[toolset], sort_keys=True).encode()).hexdigest()
 
 
 class NavBackend(Protocol):
@@ -137,17 +159,43 @@ class Agent:
         self._last_result: str | None = None
         self.clock = clock or getattr(nav, "now", None) or time.monotonic
         self.stuck = StuckDetector()
+        self.arrival = ProximityArrival()
         self._goal_n = 0          # goals sent
         self._goal_reported = 0   # goals whose end was fed to the STUCK detector
+        self._arrived_goal = 0    # goal number that ended by proximity (its Nav2 goal was canceled)
+        self._stamps: dict = {}   # per-turn timestamps of the deterministic part (B-2 latency trace)
+        self.arrivals: list[dict] = []   # how each goal ended in arrival (SUCCEEDED / ARRIVED_BY_PROXIMITY)
+
+    def _nav_state(self) -> str:
+        """Navigation state as the agent reports it: a goal ended by proximity reads "succeeded"."""
+        if self._goal_n and self._arrived_goal == self._goal_n:
+            return "succeeded"
+        return self.nav.nav_state()
 
     def _tick(self) -> str | None:
-        """Sample pose and navigation state for STUCK detection (environment v1.1)."""
+        """Sample pose and navigation state: arrival by proximity (v1.2), then STUCK (v1.1)."""
         x, y, _ = self.nav.pose()
-        state = self.nav.nav_state()
+        state = self._nav_state()
+        t = self.clock()
+        target = self.memory.get(self._target) if self._target else None
+        d = target.dist(x, y) if target is not None else None
         if state in ("failed", "succeeded") and self._goal_reported < self._goal_n:
             self._goal_reported = self._goal_n
             self.stuck.goal_ended(state, x, y)
-        self.stuck.update(self.clock(), x, y, state == "active")
+            if state == "succeeded":
+                self.log("arrival", how="SUCCEEDED", goal_n=self._goal_n, target=self._target, sim_t=round(t, 2),
+                         dist_m=None if d is None else round(d, 3))
+                self.arrivals.append({"how": "SUCCEEDED", "goal_n": self._goal_n, "target": self._target})
+        if self.arrival.update(t, x, y, state == "active", d):
+            self.nav.cancel()
+            self._arrived_goal = self._goal_reported = self._goal_n
+            self.arrival.reset()
+            self.stuck.goal_ended("succeeded", x, y)
+            self.log("arrival", how="ARRIVED_BY_PROXIMITY", goal_n=self._goal_n, target=self._target,
+                     sim_t=round(t, 2), dist_m=round(d, 3), pose={"x": round(x, 3), "y": round(y, 3)})
+            self.arrivals.append({"how": "ARRIVED_BY_PROXIMITY", "goal_n": self._goal_n, "target": self._target})
+            state = "succeeded"
+        self.stuck.update(t, x, y, state == "active")
         return self.stuck.reason
 
     def _stuck_outcome(self, turn: int) -> dict:
@@ -165,7 +213,8 @@ class Agent:
         return {"version": AGENT_VERSION if self.toolset == "m1" else "0.2.0", "toolset": self.toolset,
                 "system_sha256": hashlib.sha256(self.system.encode()).hexdigest(), "done_radius_m": DONE_RADIUS, "wait_timeout_s": WAIT_TIMEOUT_S,
                 "max_turns": self.max_turns, "memory": self.memory.source, "llm": self.llm.manifest(),
-                "stuck": self.stuck.params()}
+                "stuck": self.stuck.params(), "arrival": self.arrival.params(),
+                "result_format_sha256": result_format_sha256(self.toolset)}
 
     def observation(self, instruction: str) -> dict:
         x, y, _ = self.nav.pose()
@@ -173,10 +222,36 @@ class Agent:
                 "robot": {"x": round(x, 2), "y": round(y, 2)}}
 
     def run(self, instruction: str) -> dict:
+        t_instruction = time.time()
+        goals0 = len(self.nav.goal_times()) if hasattr(self.nav, "goal_times") else 0
+        try:
+            return self._run(instruction, t_instruction)
+        finally:
+            if hasattr(self.nav, "goal_times"):   # Nav2 accept times arrive asynchronously; logged once at the end
+                self.log("nav_goal_times", goals=self.nav.goal_times()[goals0:])
+
+    def _decision(self, turn: int, t_instruction: float, t_prompt: float, pose_req, meta: dict, t_parsed,
+                  tool: str | None) -> None:
+        """B-2: one latency/staleness record per LLM decision (epoch seconds; ttft from the streaming client)."""
+        st = self._stamps
+        upd = getattr(self.memory, "updated_at", None)
+        rec = {"turn": turn, "tool": tool, "t_instruction": round(t_instruction, 3), "t_prompt": round(t_prompt, 3),
+               **{k: meta.get(k) for k in ("t_send", "t_first_token", "t_done", "ttft_s", "latency_s", "model_served")},
+               "t_parsed": t_parsed, "t_validated": st.get("t_validated"), "t_nav_sent": st.get("t_nav_sent"),
+               "nav_goal_index": st.get("goal_index"),
+               "memory_age_s": None if upd is None else round(meta.get("t_send", t_prompt) - upd, 3)}
+        if "pose_sent" in st and pose_req is not None:
+            rec["pose_shift_m"] = round(math.hypot(st["pose_sent"][0] - pose_req[0], st["pose_sent"][1] - pose_req[1]), 3)
+        self.log("decision", **rec)
+
+    def _run(self, instruction: str, t_instruction: float) -> dict:
         messages = [{"role": "system", "content": self.system},
                     {"role": "user", "content": json.dumps(self.observation(instruction), ensure_ascii=False)}]
         errors = 0
         for turn in range(1, self.max_turns + 1):
+            t_prompt = time.time()
+            pose_req = self.nav.pose()
+            self._stamps = {}
             self.thinking = True
             try:
                 content, meta = self.llm.chat(messages)
@@ -186,10 +261,12 @@ class Agent:
             finally:
                 self.thinking = False
             if self._tick():
+                self._decision(turn, t_instruction, t_prompt, pose_req, meta, None, None)
                 return self._stuck_outcome(turn)
             try:
                 call = parse_reply(content, self.tools)
             except ContractError as exc:
+                self._decision(turn, t_instruction, t_prompt, pose_req, meta, round(time.time(), 3), None)
                 errors += 1
                 self.log("contract_error", turn=turn, detail=str(exc), raw=content[:2000], **meta)
                 if errors >= MAX_CONTRACT_ERRORS:
@@ -198,8 +275,11 @@ class Agent:
                              {"role": "user", "content": json.dumps({"error": f"CONTRACT_ERROR: {exc}"})}]
                 continue
             errors = 0
+            t_parsed = round(time.time(), 3)
             result = self.execute(call)
-            self.log("turn", turn=turn, call=call, result=result, **meta)
+            self.log("turn", turn=turn, call=call, result=result,
+                     **{k: meta[k] for k in ("latency_s", "finish_reason", "usage") if k in meta})
+            self._decision(turn, t_instruction, t_prompt, pose_req, meta, t_parsed, call["tool"])
             if result.get("terminal"):
                 return {"status": result["terminal"], "turns": turn, "call": call}
             if self._tick():
@@ -257,7 +337,13 @@ class Agent:
                 pose = self.validator.approach(obj, (x, y), exclude=self._failed.get(obj.id, ()))
             except GoalError as exc:
                 return {"error": exc.code}
+            self._stamps["t_validated"] = round(time.time(), 3)
+            self._stamps["pose_sent"] = (x, y)
+            if hasattr(self.nav, "goal_times"):
+                self._stamps["goal_index"] = len(self.nav.goal_times())
             self.nav.navigate(pose)
+            self._stamps["t_nav_sent"] = round(time.time(), 3)
+            self.arrival.reset()
             self._goal_n += 1
             self.log("goal", id=obj.id, pose={"x": pose.x, "y": pose.y, "yaw": pose.yaw})  # log only; not sent to the LLM
             self._target, self._goal, self._last_result = obj.id, pose, None
@@ -270,10 +356,6 @@ class Agent:
             if target is not None:
                 nx, ny, _ = self.nav.pose()
                 d = target.dist(nx, ny)
-                if self.toolset == "m3" and state == "active" and d <= CLOSE_ENOUGH:
-                    self.nav.cancel()
-                    state = self._last_result = out["drive"] = "succeeded"
-                    out["note"] = "stopped close to the target"
                 out["target"] = self._target
                 out["distance_to_target_m"] = round(d, 1)
             return out
@@ -312,11 +394,12 @@ class Agent:
         return {"terminal": TERMINAL[tool]}
 
     def nav_state_after_wait(self) -> str:
-        """Block up to WAIT_TIMEOUT_S while the drive is active, sampling for STUCK once per second."""
-        state = self.nav.nav_state()
+        """Block up to WAIT_TIMEOUT_S while the drive is active, sampling for arrival and STUCK once per second."""
+        state = self._nav_state()
         t0 = time.monotonic()
         while state == "active" and time.monotonic() - t0 < WAIT_TIMEOUT_S:
-            state = self.nav.wait_result(min(1.0, WAIT_TIMEOUT_S - (time.monotonic() - t0)))
+            self.nav.wait_result(min(1.0, WAIT_TIMEOUT_S - (time.monotonic() - t0)))
             if self._tick():
                 break
-        return self.nav.nav_state()
+            state = self._nav_state()
+        return self._nav_state()

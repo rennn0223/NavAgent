@@ -61,6 +61,7 @@ class RosNav:
         self._lock = threading.Lock()
         self._done = threading.Event()
         self._state, self._handle, self._seq = "idle", None, 0
+        self._goal_times: list[dict] = []
         self.executor = MultiThreadedExecutor(num_threads=2)
         self.executor.add_node(self.node)
         self._spin = threading.Thread(target=self.executor.spin, daemon=True)
@@ -150,11 +151,21 @@ class RosNav:
             seq = self._seq
             self._state = "active"
             self._done.clear()
+            rec = {"t_sent": round(time.time(), 3), "t_accepted": None, "accepted": None}
+            self._goal_times.append(rec)
         fut = self.action.send_goal_async(goal)
-        fut.add_done_callback(lambda f: self._on_accepted(f, seq))
+        fut.add_done_callback(lambda f: self._on_accepted(f, seq, rec))
 
-    def _on_accepted(self, fut, seq: int):
+    def goal_times(self) -> list[dict]:
+        """Wall time each goal was sent and accepted by Nav2 (B-2 latency trace), in sending order."""
+        with self._lock:
+            return [dict(r) for r in self._goal_times]
+
+    def _on_accepted(self, fut, seq: int, rec: dict | None = None):
         handle = fut.result()
+        if rec is not None:
+            with self._lock:
+                rec["t_accepted"], rec["accepted"] = round(time.time(), 3), bool(handle.accepted)
         with self._lock:
             if seq != self._seq:
                 return  # superseded by a newer goal (Nav2 preempts the old one)

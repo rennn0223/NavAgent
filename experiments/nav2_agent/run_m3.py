@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from run_m1 import Sampler, SimIO, git_head, make_validator, motion_metrics, sha  # noqa: E402
+from run_m1 import Sampler, SimIO, git_head, make_validator, motion_metrics, sha, start_resmon, stop_resmon  # noqa: E402
 
 from navagent.agent import Agent  # noqa: E402
 from navagent.explore import Coverage  # noqa: E402
@@ -252,13 +252,14 @@ def main(argv=None) -> int:
     nav = RosNav("carter1")
     nav.wait_ready(120)
     validator, env = make_validator(nav)
-    llm = ChatClient(args.endpoint, args.model)
+    llm = ChatClient(args.endpoint, args.model, stream=True)   # stream: B-2 time to first token
     verifier = VlmVerifier(args.endpoint, args.model, vocab=LABELS)
     tour_poses = [json.loads(line)["est"] for line in (tour_dir / "frames.jsonl").read_text().splitlines()]
 
     run_id = "m3_" + dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:6]
     out = args.out / run_id
     out.mkdir(parents=True)
+    resmon, resmon_cmd = start_resmon(out)
     params = ROOT / "navagent" / "config" / "nav2_carter1.yaml"
     print(f"run {run_id}: {len(tasks)} tasks x {args.trials} trials", flush=True)
 
@@ -307,7 +308,8 @@ def main(argv=None) -> int:
                                            "live_perception": perception.get("detector"),
                                            "coverage_seed": "tour est poses"},
                                 "explore": {"drive_s": EXPLORE_DRIVE_S, "heading_s": EXPLORE_HEADING_S},
-                                "nav2_params_sha256": sha(params), "scene": dump.get("scene"), "environment": env}
+                                "nav2_params_sha256": sha(params), "scene": dump.get("scene"), "environment": env,
+                                "resmon": resmon_cmd}
                     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
                     manifest_written = True
                 emit("start", task=task, trial=trial, reset=done, prior_objects=len(prior.objects))
@@ -326,7 +328,8 @@ def main(argv=None) -> int:
                            "final_gt": {k: round(g[k], 3) for k in ("x", "y", "yaw")},
                            "live_frames": mapper.frames, "live_objects": len(live.objects()),
                            "rejected": sorted(memory.rejected), "verified": sorted(agent.verified),
-                           "explored_frac": round(cov.explored_frac(), 3), **motion_metrics(sampler.samples)}
+                           "explored_frac": round(cov.explored_frac(), 3), "arrivals": agent.arrivals,
+                           "stuck": outcome.get("stuck"), **motion_metrics(sampler.samples)}
                 emit("samples", samples=sampler.samples)
                 emit("summary", **summary)
             results.append(summary)
@@ -336,6 +339,7 @@ def main(argv=None) -> int:
     (out / "summary.json").write_text(json.dumps({"run_id": run_id, "success": n_ok, "n": len(results),
                                                    "results": results}, ensure_ascii=False, indent=1))
     print(f"success {n_ok}/{len(results)}  -> {out}", flush=True)
+    stop_resmon(resmon)
     nav.close()
     return 0
 

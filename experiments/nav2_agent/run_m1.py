@@ -22,6 +22,7 @@ import datetime as dt
 import hashlib
 import json
 import math
+import subprocess
 import sys
 import threading
 import time
@@ -63,6 +64,21 @@ def make_validator(nav: RosNav, keepout: Path = KEEPOUT) -> tuple[GoalValidator,
         "version": ENV_VERSION, "keepout": str(Path(keepout).relative_to(ROOT)), "keepout_sha256": sha(keepout),
         "keepout_png_sha256": sha(Path(keepout).with_suffix(".png")), "costmap_probe": {"xy": KEEPOUT_PROBE, "value": probe},
         "launch_sha256": sha(ROOT / "navagent" / "config" / "carter1_nav.launch.xml")}
+
+
+def start_resmon(out: Path):
+    """B-1: the resource monitor runs as its own process for the whole run; resources.jsonl in the run dir."""
+    cmd = [sys.executable, str(ROOT / "experiments" / "tools" / "resmon.py"), "--out", str(out / "resources.jsonl"),
+           "--clock"]
+    return subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL), cmd[1:]
+
+
+def stop_resmon(proc) -> None:
+    proc.terminate()
+    try:
+        proc.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        proc.kill()
 
 
 def sha(path: Path) -> str:
@@ -121,7 +137,8 @@ class Sampler(threading.Thread):
             g = self.sim.gt() or {}
             v, w = self.nav.speed
             est = self.nav._try_pose()   # AMCL (map -> base_link); None while TF is missing
-            self.samples.append({"t": round(time.monotonic() - t0, 2), "sim_t": g.get("sim_time"), "x": g.get("x"),
+            self.samples.append({"t": round(time.monotonic() - t0, 2), "tw": round(time.time(), 3),
+                                 "sim_t": g.get("sim_time"), "x": g.get("x"),
                                  "y": g.get("y"), "ex": None if est is None else round(est[0], 3),
                                  "ey": None if est is None else round(est[1], 3),
                                  "v": round(v, 3), "w": round(w, 3), "nav": self.nav.nav_state(),
@@ -189,20 +206,22 @@ def main(argv=None) -> int:
 
     nav = RosNav("carter1")
     nav.wait_ready(120)
-    llm = ChatClient(args.endpoint, args.model)
+    llm = ChatClient(args.endpoint, args.model, stream=True)   # stream: B-2 time to first token
 
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:8]
     out = args.out / run_id
     out.mkdir(parents=True)
     params = ROOT / "navagent" / "config" / "nav2_carter1.yaml"
     validator, env = make_validator(nav)
+    resmon, resmon_cmd = start_resmon(out)
     probe = Agent(llm, memory, validator, nav)
     manifest = {"run_id": run_id, "git_head": git_head(), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),
                 "tasks_version": spec["version"], "trials": args.trials, "success_radius_m": radius,
                 "agent": probe.manifest(), "memory": mem_manifest,
                 "nav2_params": str(params.relative_to(ROOT)), "nav2_params_sha256": sha(params),
-                "scene": dump.get("scene"), "stop_thresholds": {"v": STOP_V, "w": STOP_W}, "environment": env}
+                "scene": dump.get("scene"), "stop_thresholds": {"v": STOP_V, "w": STOP_W}, "environment": env,
+                "resmon": resmon_cmd}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     print(f"run {run_id}: {len(tasks)} tasks x {args.trials} trials", flush=True)
 
@@ -252,7 +271,8 @@ def main(argv=None) -> int:
                            "final_est": {"x": round(fx, 3), "y": round(fy, 3), "yaw": round(fyaw, 3)},
                            "est_err_m": round(math.hypot(fx - g["x"], fy - g["y"]), 3),
                            "chosen_id": (outcome.get("call") or {}).get("args", {}).get("id") or agent._target,
-                           "stuck": outcome.get("stuck"), **motion_metrics(sampler.samples)}
+                           "stuck": outcome.get("stuck"), "arrivals": agent.arrivals,
+                           **motion_metrics(sampler.samples)}
                 emit("samples", samples=sampler.samples)
                 emit("summary", **summary)
             results.append(summary)
@@ -262,6 +282,7 @@ def main(argv=None) -> int:
     (out / "summary.json").write_text(json.dumps({"run_id": run_id, "success": n_ok, "n": len(results),
                                                    "results": results}, ensure_ascii=False, indent=1))
     print(f"success {n_ok}/{len(results)}  -> {out}", flush=True)
+    stop_resmon(resmon)
     nav.close()
     return 0
 

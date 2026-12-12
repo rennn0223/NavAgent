@@ -61,6 +61,33 @@ Run manifests record the versions and file hashes they used. "Approved" means th
    - **Effect:** the episode ends with status STUCK. The log records the reason, pose, target, goal and Nav2's last error.
 5. **Sampling** also logs the AMCL estimate (`ex`, `ey`) at 10 Hz.
 
+### v1.2 (approved 2026-12-13; the environment of v1.1 plus an agent-side arrival rule)
+The map, keepout, approach algorithm and Nav2 parameters are unchanged from v1.1. Run manifests record `agent.arrival` and `agent.result_format_sha256`.
+
+1. **Arrival by proximity** (`navagent/stuck.py` `ProximityArrival`, both toolsets):
+   - **Trigger:** a navigation goal is active, the robot has moved < 0.05 m for 5 s of simulated time, and the estimated pose (AMCL) is ≤ 0.6 m from the target object's memory box.
+   - **Effect:** the agent cancels the Nav2 goal and treats the drive as arrived.
+   - **Sampling:** the rule is checked after every LLM call, after every tool, and once per second inside `wait`. A robot that stops while the LLM is thinking is detected only after that call. The classifier reports how long the robot really stood still before each such arrival.
+   - **Farther stalls** (> 0.6 m) still end as STUCK after 30 s (v1.1 rule 1).
+   - **What the LLM sees:** a Nav2 `SUCCEEDED` and an `ARRIVED_BY_PROXIMITY` return the same wait result, `{"drive": "succeeded", "target", "distance_to_target_m"}`. The difference is only logged (`arrival` events: `how`).
+2. **The m3-only `CLOSE_ENOUGH` rule is removed.** It required no stillness and added `"note": "stopped close to the target"`. That note is gone, so the m3 result format changed; only M3 development runs used it.
+3. **Tool-result formats** (`navagent/agent.py` `RESULT_FORMAT`, SHA-256 of its JSON):
+
+   | Toolset | Before v1.2 | v1.2 |
+   |---|---|---|
+   | m1 | `9988b606…` (format unchanged; a proximity arrival now reads `succeeded`) | `9988b6067f9c3bd61b34dbb42536a36024416b2fa7530119e09f5eace4ec2ff9` |
+   | m3 | `38dcdb21…` (with the note) | `2c6615a4b103b331d58931f4e18e363e9b422049fa36692858fce0812e36acb2` |
+
+   The system prompts are unchanged (m1 `17c9d75d…`, m3 `6fe7e17e…`).
+4. **Live VLM perception is off during M1/M2 runs.**
+   - Running it at the same time slowed the simulation to about 0.2× real time.
+   - The v1.1 and v1.2 baselines ran without it, so their memory comes only from the offline snapshot.
+   - The resource use with it on and off is measured in `experiments/v2.1_stage1b/REPORT.md`.
+5. **Measurement only; the agent's behaviour does not change:**
+   - The LLM client streams its replies so the time to first token can be measured. The content is unchanged and reasoning deltas are dropped.
+   - Each LLM decision gets a `decision` event with timestamps and staleness (B-2).
+   - Each run directory gets `resources.jsonl` from the separate monitor `experiments/tools/resmon.py` (B-1).
+
 ## Success criterion
 Status DONE, and the shortest distance from the robot's true position (base_link) to the true box of any object of the target class is ≤ 1.0 m. The agent's `done` check uses the same definition against its own estimated pose and memory box.
 
