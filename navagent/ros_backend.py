@@ -13,7 +13,9 @@ import time
 import rclpy
 from geometry_msgs.msg import PoseWithCovarianceStamped, Twist
 from nav2_msgs.action import NavigateToPose
+from lifecycle_msgs.srv import GetState
 from nav2_msgs.srv import ClearEntireCostmap
+from std_srvs.srv import Trigger
 from nav_msgs.msg import OccupancyGrid, Odometry
 from sensor_msgs.msg import LaserScan
 from rclpy.action import ActionClient
@@ -226,6 +228,63 @@ class RosNav:
             ok = ok and fut.done()
             self.node.destroy_client(cli)
         return ok
+
+    # ---- health check (navagent/health.py) -------------------------------------------------------------
+    def _call(self, srv_type, name: str, req, timeout_s: float):
+        cli = self.node.create_client(srv_type, f"/{self.ns}/{name}")
+        try:
+            if not cli.wait_for_service(timeout_sec=timeout_s):
+                return None
+            fut = cli.call_async(req)
+            t0 = time.monotonic()
+            while not fut.done() and time.monotonic() - t0 < timeout_s:
+                time.sleep(0.02)
+            return fut.result() if fut.done() else None
+        finally:
+            self.node.destroy_client(cli)
+
+    def health_probe(self, accept_timeout_s: float = 5.0, cancel_timeout_s: float = 5.0, srv_timeout_s: float = 3.0) -> dict:
+        """Raw answers for health.evaluate(): lifecycle managers, node states, a test goal accepted and canceled.
+
+        The test goal is the current estimated pose; it goes through its own action call, outside the agent's
+        goal bookkeeping (no _seq / _state change)."""
+        from .health import MANAGERS, NODES
+        managers = {}
+        for m in MANAGERS:
+            r = self._call(Trigger, f"{m}/is_active", Trigger.Request(), srv_timeout_s)
+            managers[m] = None if r is None else bool(r.success)
+        nodes = {}
+        for n in NODES:
+            r = self._call(GetState, f"{n}/get_state", GetState.Request(), srv_timeout_s)
+            nodes[n] = None if r is None else r.current_state.label
+        goal = {"accepted": None, "accept_s": None, "ended": None, "end_s": None}
+        p = self._try_pose()
+        if p is not None and self.action.wait_for_server(timeout_sec=accept_timeout_s):
+            g = NavigateToPose.Goal()
+            g.pose.header.frame_id = "map"
+            g.pose.pose.position.x, g.pose.pose.position.y = p[0], p[1]
+            g.pose.pose.orientation.z, g.pose.pose.orientation.w = math.sin(p[2] / 2), math.cos(p[2] / 2)
+            t0 = time.monotonic()
+            fut = self.action.send_goal_async(g)
+            while not fut.done() and time.monotonic() - t0 < accept_timeout_s:
+                time.sleep(0.02)
+            if fut.done():
+                h = fut.result()
+                goal["accepted"], goal["accept_s"] = bool(h.accepted), round(time.monotonic() - t0, 3)
+                if h.accepted:
+                    t1 = time.monotonic()
+                    res = h.get_result_async()
+                    cf = h.cancel_goal_async()
+                    # acknowledged = cancel response received or the goal already ended (it may succeed at once)
+                    while not (cf.done() or res.done()) and time.monotonic() - t1 < cancel_timeout_s:
+                        time.sleep(0.02)
+                    if cf.done() or res.done():
+                        goal["ended"], goal["end_s"] = True, round(time.monotonic() - t1, 3)
+                    else:
+                        goal["ended"] = False
+            else:
+                goal["accepted"] = False
+        return {"managers": managers, "nodes": nodes, "goal": goal}
 
     def reset_state(self) -> None:
         with self._lock:

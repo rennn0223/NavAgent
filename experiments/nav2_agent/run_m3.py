@@ -30,12 +30,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from run_m1 import Sampler, SimIO, git_head, make_validator, motion_metrics, sha, start_resmon, stop_resmon  # noqa: E402
+from run_m1 import HealthFailed, Sampler, SimIO, git_head, health_gate, make_validator, motion_metrics, sha, start_resmon, stop_resmon  # noqa: E402
 
 from navagent.agent import Agent  # noqa: E402
 from navagent.explore import Coverage  # noqa: E402
 from navagent.goals import GoalError, GoalValidator, Pose  # noqa: E402
-from navagent.llm import ChatClient  # noqa: E402
+from navagent.llm import DEFAULT_ENDPOINT, ChatClient  # noqa: E402
 from navagent.mapping import LABELS, LiveMemory, ObjectMap  # noqa: E402
 from navagent.memory import MemoryObject, SemanticMemory  # noqa: E402
 from navagent.ros_backend import RosNav  # noqa: E402
@@ -232,7 +232,7 @@ def main(argv=None) -> int:
     ap.add_argument("--tasks", type=Path, default=Path(__file__).with_name("tasks_m3.json"))
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--only", default="")
-    ap.add_argument("--endpoint", default="http://127.0.0.1:8001/v1")
+    ap.add_argument("--endpoint", default=DEFAULT_ENDPOINT, help="env NAVAGENT_LLM_ENDPOINT")
     ap.add_argument("--model", default="Qwen/Qwen4-35B-A3B-FP8")
     ap.add_argument("--out", type=Path, default=Path(__file__).with_name("runs"))
     args = ap.parse_args(argv)
@@ -263,8 +263,10 @@ def main(argv=None) -> int:
     params = ROOT / "navagent" / "config" / "nav2_carter1.yaml"
     print(f"run {run_id}: {len(tasks)} tasks x {args.trials} trials", flush=True)
 
-    results, manifest_written = [], False
+    results, manifest_written, stopped = [], False, None
     for task in tasks:
+        if stopped:
+            break
         for trial in range(args.trials):
             with (out / f"{task['id']}_t{trial}.jsonl").open("w") as fh:
                 def emit(event, **data):
@@ -281,6 +283,11 @@ def main(argv=None) -> int:
                     time.sleep(1.0)
                 nav.clear_costmaps()
                 time.sleep(2.0)
+                try:
+                    health_gate(nav, emit, out, f"{task['id']}_t{trial}")
+                except HealthFailed as e:
+                    stopped = str(e)
+                    break
 
                 cov = Coverage(nav.grid)
                 for p in tour_poses:
@@ -337,11 +344,11 @@ def main(argv=None) -> int:
 
     n_ok = sum(r["success"] for r in results)
     (out / "summary.json").write_text(json.dumps({"run_id": run_id, "success": n_ok, "n": len(results),
-                                                   "results": results}, ensure_ascii=False, indent=1))
+                                                   "stopped_by_health_check": stopped, "llm_served": llm.served_summary(), "verifier_served": verifier.client.served_summary(), "results": results}, ensure_ascii=False, indent=1))
     print(f"success {n_ok}/{len(results)}  -> {out}", flush=True)
     stop_resmon(resmon)
     nav.close()
-    return 0
+    return 0 if stopped is None else 3
 
 
 if __name__ == "__main__":

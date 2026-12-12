@@ -23,6 +23,7 @@ from navagent.occupancy import FREE, OCCUPIED, Grid
 from navagent.vlm_detector import parse_boxes, parse_label
 from navagent import seq_baseline as sb
 from navagent.stuck import ProximityArrival, StuckDetector
+from navagent import health
 
 PKG = Path(__file__).resolve().parents[1] / "navagent"
 
@@ -614,6 +615,47 @@ class LLMClientTests(unittest.TestCase):
         self.assertFalse(seen["body"]["chat_template_kwargs"]["enable_thinking"])
         self.assertEqual(seen["body"]["response_format"], {"type": "json_object"})
 
+    def test_served_model_is_counted_per_request(self):
+        """Axis C (minimal server-ization): every reply's served model is counted; a different model is a mismatch."""
+        names = iter(["m", "other-m", "m"])
+
+        class H(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers["Content-Length"]))
+                body = json.dumps({"model": next(names), "choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}]})
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(body.encode())
+
+            def log_message(self, *a):
+                pass
+
+        srv = HTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            c = ChatClient(f"http://127.0.0.1:{srv.server_port}/v1", "m")
+            served = [c.chat([{"role": "user", "content": "x"}])[1]["model_served"] for _ in range(3)]
+        finally:
+            srv.shutdown()
+            srv.server_close()
+        self.assertEqual(served, ["m", "other-m", "m"])
+        self.assertEqual(c.served_summary()["served"], {"m": 2, "other-m": 1})
+        self.assertEqual(c.served_summary()["mismatch"], 1)
+
+    def test_endpoint_default_comes_from_one_setting(self):
+        """Axis C: NAVAGENT_LLM_ENDPOINT moves every client; default stays the local server."""
+        import os
+        import subprocess
+        import sys
+        code = "from navagent.llm import DEFAULT_ENDPOINT as e; print(e)"
+        root = str(Path(__file__).resolve().parents[1])
+        env = {k: v for k, v in os.environ.items() if k != "NAVAGENT_LLM_ENDPOINT"}
+        run = lambda e: subprocess.run([sys.executable, "-c", code], cwd=root, env=e, capture_output=True,  # noqa: E731
+                                       text=True, check=True).stdout.strip()
+        self.assertEqual(run(env), "http://127.0.0.1:8001/v1")
+        self.assertEqual(run({**env, "NAVAGENT_LLM_ENDPOINT": "http://llm-host.example:8001/v1"}), "http://llm-host.example:8001/v1")
+
     def test_streaming_times_first_token_and_drops_reasoning(self):
         """B-2 / NTB-7: the streaming client returns the content and time to first token; reasoning deltas are dropped."""
         seen = {}
@@ -657,6 +699,60 @@ class LLMClientTests(unittest.TestCase):
         body = ChatClient("http://x/v1", "m", json_mode=False).body([{"role": "user", "content": "x"}])
         self.assertNotIn("response_format", body)
         self.assertFalse(body["chat_template_kwargs"]["enable_thinking"])
+
+
+class HealthCheckTests(unittest.TestCase):
+    """Nav2 pre-episode health check (2026-12-13 decision 3, after the 2 h Nav2 hang in stage 1b)."""
+
+    @staticmethod
+    def probe(**over):
+        p = {"managers": {m: True for m in health.MANAGERS}, "nodes": {n: "active" for n in health.NODES},
+             "goal": {"accepted": True, "accept_s": 0.02, "ended": True, "end_s": 0.02}}
+        p.update(over)
+        return p
+
+    class Nav:
+        def __init__(self, probe):
+            self.p, self.calls = probe, 0
+
+        def health_probe(self, accept_s, cancel_s):
+            self.calls += 1
+            return self.p
+
+    def test_all_active_and_goal_round_trip_passes(self):
+        self.assertTrue(health.evaluate(self.probe())["ok"])
+
+    def test_inactive_node_or_silent_manager_fails(self):
+        nodes = {n: "active" for n in health.NODES}
+        nodes["bt_navigator"] = "inactive"
+        r = health.evaluate(self.probe(nodes=nodes))
+        self.assertFalse(r["ok"])
+        self.assertIn("node bt_navigator: inactive", r["failures"])
+        mgr = {m: True for m in health.MANAGERS}
+        mgr["lifecycle_manager_navigation"] = None       # no answer in time (the hang in stage 1b)
+        self.assertFalse(health.evaluate(self.probe(managers=mgr))["ok"])
+
+    def test_goal_not_accepted_or_cancel_unacknowledged_fails(self):
+        self.assertFalse(health.evaluate(self.probe(goal={"accepted": None}))["ok"])
+        self.assertFalse(health.evaluate(self.probe(goal={"accepted": True, "ended": False}))["ok"])
+
+    def test_gate_logs_and_stops_the_run(self):
+        """A failed check writes HEALTH_FAILED.json and raises, so no further episode runs."""
+        events = []
+        with tempfile.TemporaryDirectory() as d:
+            ok = health.health_gate(self.Nav(self.probe()), lambda e, **k: events.append((e, k)), Path(d), "a_t0")
+            self.assertTrue(ok["ok"])
+            self.assertFalse((Path(d) / "HEALTH_FAILED.json").exists())
+            bad = self.Nav(self.probe(goal={"accepted": False}))
+            ran = []
+            with self.assertRaises(health.HealthFailed):
+                for ep in ("b_t0", "b_t1"):
+                    health.health_gate(bad, lambda e, **k: events.append((e, k)), Path(d), ep)
+                    ran.append(ep)
+            self.assertEqual((ran, bad.calls), ([], 1))
+            rec = json.loads((Path(d) / "HEALTH_FAILED.json").read_text())
+            self.assertEqual((rec["episode"], rec["ok"]), ("b_t0", False))
+        self.assertEqual([e for e, _ in events], ["health", "health"])
 
 
 class StaticTests(unittest.TestCase):
@@ -940,3 +1036,43 @@ class ClassifyTests(unittest.TestCase):
         e = clf.classify_episode(episode("MAX_TURNS", (1.0, 4.0), "S", est=(1.0, 4.0)), "oracle", mem, self.TRUTH)
         self.assertEqual(e["cls"], "NAVIGATION")
 
+
+
+import timing as tmg  # noqa: E402
+
+
+class DualTimeTests(unittest.TestCase):
+    """2026-12-13 decision 2: every time metric in wall and sim time, with the episode's mean sim rate."""
+
+    @staticmethod
+    def samples():
+        # 20 s wall at 1 Hz; sim runs at 0.8x while driving, 0.2x while the LLM thinks (t 5..9), robot still then
+        out, sim = [], 0.0
+        for i in range(21):
+            thinking = 5 <= i < 10
+            out.append({"t": float(i), "tw": 1000.0 + i, "sim_t": sim, "v": 0.0 if thinking else 0.5, "w": 0.0,
+                        "nav": "active", "thinking": thinking})
+            sim += 0.2 if thinking else 0.8
+        return out
+
+    def test_fractions_and_durations_in_both_clocks(self):
+        m = tmg.dual_metrics(self.samples())
+        self.assertAlmostEqual(m["sim_rate_mean"], (15 * 0.8 + 5 * 0.2) / 20, places=3)
+        self.assertEqual((m["thinking_s"]["wall"], m["thinking_s"]["sim"]), (5.0, 1.0))
+        self.assertAlmostEqual(m["stopped_while_active_frac"]["wall"], 0.25)
+        self.assertAlmostEqual(m["stopped_while_active_frac"]["sim"], round(1.0 / 13.0, 3))
+
+    def test_large_differences_are_flagged(self):
+        m = tmg.dual_metrics(self.samples())
+        self.assertTrue(m["stopped_while_active_frac"]["flag"])   # 0.25 vs 0.077
+        self.assertTrue(m["thinking_s"]["flag"])                  # local rate 0.2 vs mean 0.65
+        flat = [dict(s, sim_t=0.7 * i) for i, s in enumerate(self.samples())]
+        m = tmg.dual_metrics(flat)
+        self.assertFalse(m["stopped_while_active_frac"]["flag"] or m["thinking_s"]["flag"])
+
+    def test_wall_events_map_to_sim_time(self):
+        c = tmg.Clock(self.samples())
+        self.assertAlmostEqual(c.sim(1005.5), 4.0 + 0.1)
+        sp = c.span(1005.0, 1009.0)
+        self.assertEqual((sp["wall"], sp["sim"], sp["flag"]), (4.0, 0.8, True))
+        self.assertFalse(c.span(1005.0, 1005.5)["flag"])          # too short to judge (MIN_FLAG_S)

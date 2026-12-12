@@ -21,12 +21,13 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from navagent.llm import DEFAULT_ENDPOINT  # noqa: E402
 from navagent.owl_detector import auto_exposure, lift  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--tour", required=True, type=Path)
 ap.add_argument("--detector", required=True, choices=("owl", "vlm"))
-ap.add_argument("--endpoint", default="http://127.0.0.1:8001/v1")
+ap.add_argument("--endpoint", default=DEFAULT_ENDPOINT, help="env NAVAGENT_LLM_ENDPOINT")
 ap.add_argument("--model", default="Qwen/Qwen4-35B-A3B-FP8")
 ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--resume", action="store_true", help="keep existing obs lines and continue after them")

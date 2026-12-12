@@ -8,10 +8,14 @@ content token; reasoning deltas, if any, are dropped unread. The content is the 
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.error
 import urllib.request
 
+# Minimal server-ization (axis C): one setting moves every client (agent, verifier, perception) to another
+# OpenAI-compatible server; each reply's served model is counted and logged.
+DEFAULT_ENDPOINT = os.environ.get("NAVAGENT_LLM_ENDPOINT", "http://127.0.0.1:8001/v1")
 DEFAULT_SAMPLING = {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5}
 
 
@@ -30,6 +34,17 @@ class ChatClient:
         self.sampling = dict(DEFAULT_SAMPLING if sampling is None else sampling)
         self.max_tokens, self.timeout_s = max_tokens, timeout_s
         self._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        self.served: dict[str, int] = {}   # model name reported by the server -> replies
+
+    def served_summary(self) -> dict:
+        """Which model actually answered, over all requests of this client (logged in run summaries)."""
+        other = {m: n for m, n in self.served.items() if m != self.model}
+        return {"requested": self.model, "endpoint": self.endpoint, "served": dict(self.served),
+                "mismatch": sum(other.values())}
+
+    def _count(self, served):
+        key = str(served) if served is not None else "unknown"
+        self.served[key] = self.served.get(key, 0) + 1
 
     def manifest(self) -> dict:
         return {"endpoint": self.endpoint, "model": self.model, "sampling": self.sampling,
@@ -70,6 +85,7 @@ class ChatClient:
         meta = {"latency_s": round(time.monotonic() - t0, 3), "finish_reason": choice.get("finish_reason"),
                 "usage": obj.get("usage"), "t_send": round(t_send, 3), "t_done": round(time.time(), 3),
                 "model_served": obj.get("model")}
+        self._count(meta["model_served"])
         return content, meta
 
     def _chat_stream(self, req, t0: float, t_send: float) -> tuple[str, dict]:
@@ -106,4 +122,5 @@ class ChatClient:
                 "ttft_s": round(t_first - t0, 3), "t_send": round(t_send, 3),
                 "t_first_token": round(t_send + (t_first - t0), 3), "t_done": round(t_send + (t_end - t0), 3),
                 "model_served": served}
+        self._count(served)
         return content, meta

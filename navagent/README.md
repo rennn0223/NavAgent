@@ -57,10 +57,13 @@ Ground truth is used only for scoring and for the labelled oracle memory (NTB-6)
 The runner, for each episode:
 1. Cancels navigation and teleports the robot to the start.
 2. Re-initialises AMCL and clears the costmaps.
-3. Runs the agent.
-4. Scores the final ground-truth pose: success = the agent said `done` and the robot is within 1.0 m of any prim of the target class.
+3. Checks Nav2 health (`navagent/health.py`): every lifecycle manager is active, every core node is in state `active`, and Nav2 accepts a test goal and acknowledges its cancel within 5 s each. If the check fails, the whole run stops, `HEALTH_FAILED.json` is written in the run directory, and the runner exits with code 3.
+4. Runs the agent.
+5. Scores the final ground-truth pose: success = the agent said `done` and the robot is within 1.0 m of any prim of the target class.
 
-A 10 Hz sampler records wheel speed, Nav2 state and whether the LLM is generating. Logs go to `experiments/nav2_agent/runs/<run_id>/` (git-ignored).
+A 10 Hz sampler records wheel speed, Nav2 state and whether the LLM is generating. Each episode summary reports every time metric in both wall time and simulation time, with the episode's mean simulation rate (`time`, from `experiments/nav2_agent/timing.py`). A metric is flagged when the two clocks disagree a lot.
+
+The model server is set in one place: `--endpoint`, or the environment variable `NAVAGENT_LLM_ENDPOINT` (default `http://127.0.0.1:8001/v1`). This applies to the agent, the VLM verifier, and the perception scripts. Every request logs which model answered (`model_served`), and `summary.json` counts the answering models per client (`llm_served`). Logs go to `experiments/nav2_agent/runs/<run_id>/` (git-ignored).
 
 ## M1 results (oracle memory, Qwen4-35B-A3B, thinking off)
 

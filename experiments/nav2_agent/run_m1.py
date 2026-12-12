@@ -31,14 +31,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from navagent.agent import Agent  # noqa: E402
 from navagent.goals import GoalValidator  # noqa: E402
+from navagent.health import HealthFailed, health_gate  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
-from navagent.llm import ChatClient  # noqa: E402
+from navagent.llm import DEFAULT_ENDPOINT, ChatClient  # noqa: E402
 from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition  # noqa: E402
 from navagent.occupancy import Grid  # noqa: E402
 from navagent.ros_backend import RosNav  # noqa: E402
+from timing import dual_metrics  # noqa: E402
 
 STOP_V, STOP_W = 0.05, 0.05  # m/s, rad/s: below both counts as stationary
 ENV_VERSION = "1.1"        # map, keepout, approach (CONDITIONS.md)
@@ -170,7 +173,63 @@ def motion_metrics(samples: list[dict]) -> dict:
         "stopped_while_active_frac": round(sum(still[i] for i in span) / len(span), 3) if span else None,
         "stopped_in_drive_window_frac": round(sum(still[i] for i in window) / len(window), 3) if span else None,
         "thinking_while_moving_s": round(sum(1 for s, st in zip(samples, still) if s["thinking"] and not st) * dt_s, 1),
+        "time": dual_metrics(samples),   # wall and sim versions + mean sim rate (decision 2026-12-13)
     }
+
+
+def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, radius, out: Path, results: list) -> None:
+    for task in tasks:
+        for trial in range(args.trials):
+            log_path = out / f"{task['id']}_t{trial}.jsonl"
+            with log_path.open("w") as fh:
+                def emit(event, **data):
+                    fh.write(json.dumps({"at": round(time.time(), 3), "event": event, **data}, ensure_ascii=False) + "\n")
+                    fh.flush()
+
+                st = task["start"]
+                nav.cancel()
+                time.sleep(1.0)
+                nav.reset_state()
+                done = sim.reset(st["x"], st["y"], st["yaw_deg"])
+                yaw = math.radians(st["yaw_deg"])
+                for _ in range(3):
+                    nav.set_initial_pose(st["x"], st["y"], yaw)
+                    time.sleep(1.0)
+                cleared = nav.clear_costmaps()
+                time.sleep(2.0)
+                ex, ey, _ = nav.pose()
+                targets = [o for o in truth if o.label == task["target_class"]]
+                health_gate(nav, emit, out, f"{task['id']}_t{trial}")
+                emit("start", task=task, trial=trial, reset=done, est_pose_err_m=round(math.hypot(ex - st["x"], ey - st["y"]), 3),
+                     costmaps_cleared=cleared, start_dist_m=round(min(o.dist(st["x"], st["y"]) for o in targets), 2))
+
+                agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"])
+                sampler = Sampler(sim, nav, agent)
+                sampler.start()
+                outcome = agent.run(task["instruction"])
+                nav.cancel()
+                time.sleep(1.0)
+                sampler.stop_flag.set()
+                sampler.join()
+
+                g = sim.gt()
+                fx, fy, fyaw = nav.pose()
+                final_d = min(o.dist(g["x"], g["y"]) for o in targets)
+                xs = [(s["x"], s["y"]) for s in sampler.samples if s["x"] is not None]
+                min_d = min(min(o.dist(x, y) for o in targets) for x, y in xs) if xs else None
+                summary = {"task": task["id"], "trial": trial, "status": outcome["status"], "turns": outcome["turns"],
+                           "success": outcome["status"] == "DONE" and final_d <= radius,
+                           "final_dist_m": round(final_d, 3), "min_dist_m": round(min_d, 3) if min_d is not None else None,
+                           "final_gt": {k: round(g[k], 3) for k in ("x", "y", "yaw")},
+                           "final_est": {"x": round(fx, 3), "y": round(fy, 3), "yaw": round(fyaw, 3)},
+                           "est_err_m": round(math.hypot(fx - g["x"], fy - g["y"]), 3),
+                           "chosen_id": (outcome.get("call") or {}).get("args", {}).get("id") or agent._target,
+                           "stuck": outcome.get("stuck"), "arrivals": agent.arrivals,
+                           **motion_metrics(sampler.samples)}
+                emit("samples", samples=sampler.samples)
+                emit("summary", **summary)
+            results.append(summary)
+            print(json.dumps(summary, ensure_ascii=False), flush=True)
 
 
 def main(argv=None) -> int:
@@ -179,7 +238,7 @@ def main(argv=None) -> int:
     ap.add_argument("--tasks", type=Path, default=Path(__file__).with_name("tasks_m1.json"))
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--only", default="", help="comma list of task ids")
-    ap.add_argument("--endpoint", default="http://127.0.0.1:8001/v1")
+    ap.add_argument("--endpoint", default=DEFAULT_ENDPOINT, help="env NAVAGENT_LLM_ENDPOINT")
     ap.add_argument("--model", default="Qwen/Qwen4-35B-A3B-FP8")
     ap.add_argument("--out", type=Path, default=Path(__file__).with_name("runs"))
     ap.add_argument("--memory", type=Path, default=None,
@@ -227,65 +286,18 @@ def main(argv=None) -> int:
     print(f"run {run_id}: {len(tasks)} tasks x {args.trials} trials", flush=True)
 
     results = []
-    for task in tasks:
-        for trial in range(args.trials):
-            log_path = out / f"{task['id']}_t{trial}.jsonl"
-            with log_path.open("w") as fh:
-                def emit(event, **data):
-                    fh.write(json.dumps({"at": round(time.time(), 3), "event": event, **data}, ensure_ascii=False) + "\n")
-                    fh.flush()
-
-                st = task["start"]
-                nav.cancel()
-                time.sleep(1.0)
-                nav.reset_state()
-                done = sim.reset(st["x"], st["y"], st["yaw_deg"])
-                yaw = math.radians(st["yaw_deg"])
-                for _ in range(3):
-                    nav.set_initial_pose(st["x"], st["y"], yaw)
-                    time.sleep(1.0)
-                cleared = nav.clear_costmaps()
-                time.sleep(2.0)
-                ex, ey, _ = nav.pose()
-                targets = [o for o in truth if o.label == task["target_class"]]
-                emit("start", task=task, trial=trial, reset=done, est_pose_err_m=round(math.hypot(ex - st["x"], ey - st["y"]), 3),
-                     costmaps_cleared=cleared, start_dist_m=round(min(o.dist(st["x"], st["y"]) for o in targets), 2))
-
-                agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"])
-                sampler = Sampler(sim, nav, agent)
-                sampler.start()
-                outcome = agent.run(task["instruction"])
-                nav.cancel()
-                time.sleep(1.0)
-                sampler.stop_flag.set()
-                sampler.join()
-
-                g = sim.gt()
-                fx, fy, fyaw = nav.pose()
-                final_d = min(o.dist(g["x"], g["y"]) for o in targets)
-                xs = [(s["x"], s["y"]) for s in sampler.samples if s["x"] is not None]
-                min_d = min(min(o.dist(x, y) for o in targets) for x, y in xs) if xs else None
-                summary = {"task": task["id"], "trial": trial, "status": outcome["status"], "turns": outcome["turns"],
-                           "success": outcome["status"] == "DONE" and final_d <= radius,
-                           "final_dist_m": round(final_d, 3), "min_dist_m": round(min_d, 3) if min_d is not None else None,
-                           "final_gt": {k: round(g[k], 3) for k in ("x", "y", "yaw")},
-                           "final_est": {"x": round(fx, 3), "y": round(fy, 3), "yaw": round(fyaw, 3)},
-                           "est_err_m": round(math.hypot(fx - g["x"], fy - g["y"]), 3),
-                           "chosen_id": (outcome.get("call") or {}).get("args", {}).get("id") or agent._target,
-                           "stuck": outcome.get("stuck"), "arrivals": agent.arrivals,
-                           **motion_metrics(sampler.samples)}
-                emit("samples", samples=sampler.samples)
-                emit("summary", **summary)
-            results.append(summary)
-            print(json.dumps(summary, ensure_ascii=False), flush=True)
-
+    try:
+        run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, radius, out, results)
+        stopped = None
+    except HealthFailed as e:
+        stopped = str(e)
     n_ok = sum(r["success"] for r in results)
     (out / "summary.json").write_text(json.dumps({"run_id": run_id, "success": n_ok, "n": len(results),
-                                                   "results": results}, ensure_ascii=False, indent=1))
+                                                   "stopped_by_health_check": stopped, "llm_served": llm.served_summary(), "results": results}, ensure_ascii=False, indent=1))
     print(f"success {n_ok}/{len(results)}  -> {out}", flush=True)
     stop_resmon(resmon)
     nav.close()
-    return 0
+    return 0 if stopped is None else 3
 
 
 if __name__ == "__main__":

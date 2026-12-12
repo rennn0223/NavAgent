@@ -1,0 +1,5118 @@
+{
+ "20261212T180114Z_3d70ad97": {
+  "aggregate": {
+   "episodes": 18,
+   "sim_rate_mean": {
+    "median": 0.574,
+    "min": 0.496,
+    "max": 0.612
+   },
+   "stopped_while_active_frac": {
+    "wall": 0.142,
+    "sim": 0.135,
+    "flagged_episodes": []
+   },
+   "stopped_in_drive_window_frac": {
+    "wall": 0.142,
+    "sim": 0.135,
+    "flagged_episodes": []
+   },
+   "episode_s": {
+    "wall": 32.765,
+    "sim": 18.75,
+    "flagged_episodes": []
+   },
+   "thinking_s": {
+    "wall": 8.83,
+    "sim": 1.6,
+    "flagged_episodes": [
+     "info-desk_t0",
+     "info-desk_t1",
+     "info-desk_t2",
+     "reception-from-c2_t0",
+     "reception-from-c2_t1",
+     "reception-from-c2_t2",
+     "sofa-behind_t0",
+     "sofa-behind_t1",
+     "sofa-behind_t2",
+     "sofa-from-c2_t0",
+     "sofa-from-c2_t1",
+     "sofa-from-c2_t2",
+     "sofa-from-c3_t0",
+     "sofa-from-c3_t1",
+     "sofa-from-c3_t2",
+     "water-cooler-far_t0",
+     "water-cooler-far_t1",
+     "water-cooler-far_t2"
+    ]
+   },
+   "nav_active_s": {
+    "wall": 23.835,
+    "sim": 16.175,
+    "flagged_episodes": [
+     "info-desk_t2",
+     "reception-from-c2_t1",
+     "sofa-behind_t0",
+     "sofa-behind_t2",
+     "sofa-from-c3_t2"
+    ]
+   },
+   "ttft": {
+    "n": 87,
+    "wall_p50": 0.448,
+    "sim_p50": 0.1,
+    "flagged": 0
+   },
+   "decode": {
+    "n": 87,
+    "wall_p50": 1.51,
+    "sim_p50": 0.255,
+    "flagged": 85
+   },
+   "llm_total": {
+    "n": 87,
+    "wall_p50": 1.941,
+    "sim_p50": 0.351,
+    "flagged": 87
+   },
+   "prompt_to_accept": {
+    "n": 18,
+    "wall_p50": 2.109,
+    "sim_p50": 0.405,
+    "flagged": 18
+   }
+  },
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "time": {
+     "sim_rate_mean": 0.567,
+     "episode_s": {
+      "wall": 36.88,
+      "sim": 20.9,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 8.86,
+      "sim": 1.6,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 30.15,
+      "sim": 19.25,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.351,
+      "sim": 0.314,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.351,
+      "sim": 0.314,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 0.99,
+      "sim": 0.15,
+      "flag": false
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.376,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.256,
+       "sim": 0.238,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.632,
+       "sim": 0.288,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.402,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.573,
+       "sim": 0.285,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.975,
+       "sim": 0.385,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.008,
+       "sim": 0.4,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.417,
+       "sim": 0.056,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.076,
+       "sim": 0.195,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.493,
+       "sim": 0.251,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.431,
+       "sim": 0.094,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.209,
+       "sim": 0.219,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.64,
+       "sim": 0.312,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.461,
+       "sim": 0.068,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.599,
+       "sim": 0.285,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.06,
+       "sim": 0.353,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "info-desk_t1",
+    "time": {
+     "sim_rate_mean": 0.557,
+     "episode_s": {
+      "wall": 35.01,
+      "sim": 19.5,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 8.8,
+      "sim": 1.6,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 28.2,
+      "sim": 17.85,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.323,
+      "sim": 0.291,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.323,
+      "sim": 0.291,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 1.2,
+      "sim": 0.25,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.39,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.336,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.726,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.467,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.563,
+       "sim": 0.29,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.03,
+       "sim": 0.389,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.125,
+       "sim": 0.422,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.492,
+       "sim": 0.127,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.106,
+       "sim": 0.205,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.598,
+       "sim": 0.331,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.441,
+       "sim": 0.068,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.158,
+       "sim": 0.225,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.599,
+       "sim": 0.293,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.453,
+       "sim": 0.094,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.633,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.086,
+       "sim": 0.344,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "info-desk_t2",
+    "time": {
+     "sim_rate_mean": 0.55,
+     "episode_s": {
+      "wall": 24.18,
+      "sim": 13.3,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 7.21,
+      "sim": 1.35,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 17.59,
+      "sim": 11.65,
+      "flag": true
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.029,
+      "sim": 0.009,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.029,
+      "sim": 0.009,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 2.25,
+      "sim": 0.4,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.384,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.184,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.568,
+       "sim": 0.25,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.434,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.592,
+       "sim": 0.3,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.026,
+       "sim": 0.4,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.057,
+       "sim": 0.411,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.416,
+       "sim": 0.089,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.069,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.485,
+       "sim": 0.289,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.432,
+       "sim": 0.064,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.51,
+       "sim": 0.289,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.942,
+       "sim": 0.353,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "time": {
+     "sim_rate_mean": 0.612,
+     "episode_s": {
+      "wall": 28.67,
+      "sim": 17.55,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 7.73,
+      "sim": 1.5,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 22.57,
+      "sim": 15.85,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.337,
+      "sim": 0.325,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.337,
+      "sim": 0.325,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 0.99,
+      "sim": 0.2,
+      "flag": false
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.373,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.134,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.507,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.445,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.305,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.75,
+       "sim": 0.3,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.853,
+       "sim": 0.317,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.441,
+       "sim": 0.134,
+       "flag": false
+      },
+      "decode": {
+       "wall": 0.859,
+       "sim": 0.152,
+       "flag": false
+      },
+      "llm_total": {
+       "wall": 1.3,
+       "sim": 0.285,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.44,
+       "sim": 0.125,
+       "flag": false
+      },
+      "decode": {
+       "wall": 0.877,
+       "sim": 0.15,
+       "flag": false
+      },
+      "llm_total": {
+       "wall": 1.317,
+       "sim": 0.275,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.495,
+       "sim": 0.086,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.245,
+       "sim": 0.243,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.74,
+       "sim": 0.33,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "time": {
+     "sim_rate_mean": 0.496,
+     "episode_s": {
+      "wall": 39.89,
+      "sim": 19.8,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 18.93,
+      "sim": 3.4,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 23.8,
+      "sim": 16.25,
+      "flag": true
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.266,
+      "sim": 0.277,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.266,
+      "sim": 0.277,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 3.87,
+      "sim": 0.7,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.377,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 3.762,
+       "sim": 0.65,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 4.139,
+       "sim": 0.7,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.471,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 3.729,
+       "sim": 0.65,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 4.2,
+       "sim": 0.75,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 4.357,
+       "sim": 0.85,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.468,
+       "sim": 0.085,
+       "flag": false
+      },
+      "decode": {
+       "wall": 2.558,
+       "sim": 0.428,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 3.026,
+       "sim": 0.513,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.482,
+       "sim": 0.134,
+       "flag": false
+      },
+      "decode": {
+       "wall": 2.907,
+       "sim": 0.55,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 3.389,
+       "sim": 0.684,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.54,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 3.523,
+       "sim": 0.65,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 4.063,
+       "sim": 0.75,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "time": {
+     "sim_rate_mean": 0.599,
+     "episode_s": {
+      "wall": 29.56,
+      "sim": 17.7,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 8.72,
+      "sim": 1.65,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 23.11,
+      "sim": 16.0,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.352,
+      "sim": 0.331,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.352,
+      "sim": 0.331,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 0.91,
+      "sim": 0.15,
+      "flag": false
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.409,
+       "sim": 0.099,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.336,
+       "sim": 0.251,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.745,
+       "sim": 0.35,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.456,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.381,
+       "sim": 0.268,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.837,
+       "sim": 0.318,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.93,
+       "sim": 0.353,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.438,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.119,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.557,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.445,
+       "sim": 0.074,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.08,
+       "sim": 0.219,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.525,
+       "sim": 0.294,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.486,
+       "sim": 0.061,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.377,
+       "sim": 0.256,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.863,
+       "sim": 0.317,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "time": {
+     "sim_rate_mean": 0.554,
+     "episode_s": {
+      "wall": 24.81,
+      "sim": 13.75,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 7.91,
+      "sim": 1.5,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 17.51,
+      "sim": 11.85,
+      "flag": true
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.04,
+      "sim": 0.021,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.04,
+      "sim": 0.021,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 1.52,
+      "sim": 0.3,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.366,
+       "sim": 0.081,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.515,
+       "sim": 0.269,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.881,
+       "sim": 0.35,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.448,
+       "sim": 0.09,
+       "flag": false
+      },
+      "decode": {
+       "wall": 2.143,
+       "sim": 0.376,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.591,
+       "sim": 0.466,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.672,
+       "sim": 0.5,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.441,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.076,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.517,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.455,
+       "sim": 0.125,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.425,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.88,
+       "sim": 0.375,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "time": {
+     "sim_rate_mean": 0.581,
+     "episode_s": {
+      "wall": 27.2,
+      "sim": 15.8,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 7.18,
+      "sim": 1.4,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 20.54,
+      "sim": 13.95,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.041,
+      "sim": 0.022,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.041,
+      "sim": 0.022,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 1.46,
+      "sim": 0.35,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.37,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.449,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.819,
+       "sim": 0.35,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.458,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.483,
+       "sim": 0.257,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.941,
+       "sim": 0.357,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.963,
+       "sim": 0.368,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.466,
+       "sim": 0.083,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.012,
+       "sim": 0.207,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.478,
+       "sim": 0.29,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.447,
+       "sim": 0.122,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.419,
+       "sim": 0.247,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.866,
+       "sim": 0.368,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "time": {
+     "sim_rate_mean": 0.529,
+     "episode_s": {
+      "wall": 30.06,
+      "sim": 15.9,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 11.0,
+      "sim": 2.0,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 20.43,
+      "sim": 13.55,
+      "flag": true
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.047,
+      "sim": 0.018,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.047,
+      "sim": 0.018,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 2.32,
+      "sim": 0.45,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.373,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 2.282,
+       "sim": 0.427,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.655,
+       "sim": 0.477,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.46,
+       "sim": 0.073,
+       "flag": false
+      },
+      "decode": {
+       "wall": 2.665,
+       "sim": 0.499,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 3.125,
+       "sim": 0.572,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 3.151,
+       "sim": 0.572,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.473,
+       "sim": 0.096,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.912,
+       "sim": 0.347,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.385,
+       "sim": 0.442,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.457,
+       "sim": 0.092,
+       "flag": false
+      },
+      "decode": {
+       "wall": 2.39,
+       "sim": 0.45,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.847,
+       "sim": 0.542,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "time": {
+     "sim_rate_mean": 0.604,
+     "episode_s": {
+      "wall": 44.53,
+      "sim": 26.9,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 9.56,
+      "sim": 1.85,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 37.16,
+      "sim": 24.95,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.229,
+      "sim": 0.22,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.229,
+      "sim": 0.22,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 2.57,
+      "sim": 0.5,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.362,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.334,
+       "sim": 0.222,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.696,
+       "sim": 0.322,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.457,
+       "sim": 0.078,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.961,
+       "sim": 0.4,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.418,
+       "sim": 0.478,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.604,
+       "sim": 0.53,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.489,
+       "sim": 0.2,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.025,
+       "sim": 0.176,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.514,
+       "sim": 0.377,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.451,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.199,
+       "sim": 0.207,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.65,
+       "sim": 0.307,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.461,
+       "sim": 0.117,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.625,
+       "sim": 0.26,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.086,
+       "sim": 0.377,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "time": {
+     "sim_rate_mean": 0.607,
+     "episode_s": {
+      "wall": 40.58,
+      "sim": 24.65,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 8.89,
+      "sim": 1.6,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 33.73,
+      "sim": 22.8,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.027,
+      "sim": 0.011,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.027,
+      "sim": 0.011,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 2.88,
+      "sim": 0.55,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.363,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.323,
+       "sim": 0.249,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.686,
+       "sim": 0.349,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.457,
+       "sim": 0.072,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.531,
+       "sim": 0.279,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.988,
+       "sim": 0.351,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.119,
+       "sim": 0.377,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.449,
+       "sim": 0.125,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.057,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.506,
+       "sim": 0.325,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.452,
+       "sim": 0.098,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.108,
+       "sim": 0.208,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.56,
+       "sim": 0.306,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.454,
+       "sim": 0.074,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.558,
+       "sim": 0.281,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.012,
+       "sim": 0.355,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "time": {
+     "sim_rate_mean": 0.612,
+     "episode_s": {
+      "wall": 43.78,
+      "sim": 26.8,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 8.88,
+      "sim": 1.75,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 36.98,
+      "sim": 24.95,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.23,
+      "sim": 0.224,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.23,
+      "sim": 0.224,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 2.52,
+      "sim": 0.45,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.391,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.282,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.673,
+       "sim": 0.35,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.443,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.569,
+       "sim": 0.3,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.012,
+       "sim": 0.35,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.095,
+       "sim": 0.386,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.437,
+       "sim": 0.114,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.019,
+       "sim": 0.205,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.456,
+       "sim": 0.319,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.452,
+       "sim": 0.087,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.074,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.526,
+       "sim": 0.287,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.474,
+       "sim": 0.15,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.538,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.012,
+       "sim": 0.4,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "time": {
+     "sim_rate_mean": 0.59,
+     "episode_s": {
+      "wall": 30.52,
+      "sim": 18.0,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 8.43,
+      "sim": 1.5,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 23.87,
+      "sim": 16.1,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.325,
+      "sim": 0.298,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.325,
+      "sim": 0.298,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 0.7,
+      "sim": 0.1,
+      "flag": false
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.411,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.058,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.469,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.448,
+       "sim": 0.086,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.566,
+       "sim": 0.264,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.014,
+       "sim": 0.35,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.099,
+       "sim": 0.36,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.433,
+       "sim": 0.108,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.016,
+       "sim": 0.182,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.449,
+       "sim": 0.29,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.449,
+       "sim": 0.117,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.045,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.494,
+       "sim": 0.317,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.455,
+       "sim": 0.104,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.583,
+       "sim": 0.3,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.038,
+       "sim": 0.404,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "time": {
+     "sim_rate_mean": 0.584,
+     "episode_s": {
+      "wall": 27.49,
+      "sim": 16.05,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 7.09,
+      "sim": 1.3,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 20.84,
+      "sim": 14.25,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.252,
+      "sim": 0.232,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.252,
+      "sim": 0.232,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 0.7,
+      "sim": 0.15,
+      "flag": false
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.365,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.097,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.462,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.45,
+       "sim": 0.092,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.52,
+       "sim": 0.258,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.97,
+       "sim": 0.35,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.064,
+       "sim": 0.37,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.434,
+       "sim": 0.132,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.015,
+       "sim": 0.152,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.449,
+       "sim": 0.284,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.447,
+       "sim": 0.086,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.667,
+       "sim": 0.311,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.114,
+       "sim": 0.397,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "time": {
+     "sim_rate_mean": 0.554,
+     "episode_s": {
+      "wall": 23.57,
+      "sim": 13.05,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 7.19,
+      "sim": 1.35,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 16.83,
+      "sim": 11.25,
+      "flag": true
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.027,
+      "sim": 0.009,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.027,
+      "sim": 0.009,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 1.01,
+      "sim": 0.2,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.366,
+       "sim": 0.082,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.206,
+       "sim": 0.218,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.572,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.452,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.566,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.018,
+       "sim": 0.35,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.077,
+       "sim": 0.378,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.427,
+       "sim": 0.124,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.023,
+       "sim": 0.203,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.45,
+       "sim": 0.327,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.43,
+       "sim": 0.132,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.72,
+       "sim": 0.314,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.15,
+       "sim": 0.446,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "time": {
+     "sim_rate_mean": 0.505,
+     "episode_s": {
+      "wall": 72.53,
+      "sim": 36.6,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 29.21,
+      "sim": 5.3,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 56.58,
+      "sim": 33.1,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.015,
+      "sim": 0.006,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.015,
+      "sim": 0.006,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 13.91,
+      "sim": 2.5,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.367,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 4.101,
+       "sim": 0.75,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 4.468,
+       "sim": 0.8,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.452,
+       "sim": 0.079,
+       "flag": false
+      },
+      "decode": {
+       "wall": 4.995,
+       "sim": 0.921,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 5.447,
+       "sim": 1.0,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 5.671,
+       "sim": 1.099,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.451,
+       "sim": 0.101,
+       "flag": false
+      },
+      "decode": {
+       "wall": 3.463,
+       "sim": 0.638,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 3.914,
+       "sim": 0.739,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.494,
+       "sim": 0.126,
+       "flag": false
+      },
+      "decode": {
+       "wall": 4.499,
+       "sim": 0.8,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 4.993,
+       "sim": 0.926,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.508,
+       "sim": 0.102,
+       "flag": false
+      },
+      "decode": {
+       "wall": 4.891,
+       "sim": 0.886,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 5.399,
+       "sim": 0.988,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.568,
+       "sim": 0.096,
+       "flag": false
+      },
+      "decode": {
+       "wall": 4.354,
+       "sim": 0.8,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 4.922,
+       "sim": 0.896,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "time": {
+     "sim_rate_mean": 0.511,
+     "episode_s": {
+      "wall": 66.51,
+      "sim": 34.0,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 25.53,
+      "sim": 4.8,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 51.71,
+      "sim": 30.85,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.024,
+      "sim": 0.023,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.024,
+      "sim": 0.023,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 12.21,
+      "sim": 2.25,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.365,
+       "sim": 0.07,
+       "flag": false
+      },
+      "decode": {
+       "wall": 4.086,
+       "sim": 0.78,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 4.451,
+       "sim": 0.85,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.435,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 4.892,
+       "sim": 0.852,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 5.327,
+       "sim": 0.952,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 5.494,
+       "sim": 1.022,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.453,
+       "sim": 0.13,
+       "flag": false
+      },
+      "decode": {
+       "wall": 3.292,
+       "sim": 0.609,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 3.745,
+       "sim": 0.739,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.49,
+       "sim": 0.125,
+       "flag": false
+      },
+      "decode": {
+       "wall": 3.325,
+       "sim": 0.61,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 3.815,
+       "sim": 0.735,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.507,
+       "sim": 0.101,
+       "flag": false
+      },
+      "decode": {
+       "wall": 3.619,
+       "sim": 0.644,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 4.126,
+       "sim": 0.745,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.575,
+       "sim": 0.133,
+       "flag": false
+      },
+      "decode": {
+       "wall": 3.316,
+       "sim": 0.573,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 3.891,
+       "sim": 0.706,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "time": {
+     "sim_rate_mean": 0.602,
+     "episode_s": {
+      "wall": 54.21,
+      "sim": 32.65,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 12.39,
+      "sim": 2.35,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 46.16,
+      "sim": 30.55,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.055,
+      "sim": 0.049,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.055,
+      "sim": 0.049,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 5.26,
+      "sim": 1.0,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.374,
+       "sim": 0.086,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.704,
+       "sim": 0.315,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.078,
+       "sim": 0.401,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.435,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 2.38,
+       "sim": 0.452,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.815,
+       "sim": 0.502,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.941,
+       "sim": 0.55,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.435,
+       "sim": 0.101,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.028,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.463,
+       "sim": 0.301,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.449,
+       "sim": 0.107,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.367,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.816,
+       "sim": 0.357,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.461,
+       "sim": 0.108,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.399,
+       "sim": 0.255,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.86,
+       "sim": 0.363,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.479,
+       "sim": 0.146,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.615,
+       "sim": 0.255,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.094,
+       "sim": 0.401,
+       "flag": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "20261212T181443Z_f75bff51": {
+  "aggregate": {
+   "episodes": 18,
+   "sim_rate_mean": {
+    "median": 0.565,
+    "min": 0.485,
+    "max": 0.69
+   },
+   "stopped_while_active_frac": {
+    "wall": 0.242,
+    "sim": 0.209,
+    "flagged_episodes": []
+   },
+   "stopped_in_drive_window_frac": {
+    "wall": 0.242,
+    "sim": 0.209,
+    "flagged_episodes": []
+   },
+   "episode_s": {
+    "wall": 29.535,
+    "sim": 17.675,
+    "flagged_episodes": []
+   },
+   "thinking_s": {
+    "wall": 7.895,
+    "sim": 1.45,
+    "flagged_episodes": [
+     "info-desk_t0",
+     "info-desk_t1",
+     "info-desk_t2",
+     "reception-from-c2_t0",
+     "reception-from-c2_t1",
+     "reception-from-c2_t2",
+     "sofa-behind_t0",
+     "sofa-behind_t1",
+     "sofa-behind_t2",
+     "sofa-from-c2_t0",
+     "sofa-from-c2_t1",
+     "sofa-from-c2_t2",
+     "sofa-from-c3_t0",
+     "sofa-from-c3_t1",
+     "sofa-from-c3_t2",
+     "water-cooler-far_t0",
+     "water-cooler-far_t1",
+     "water-cooler-far_t2"
+    ]
+   },
+   "nav_active_s": {
+    "wall": 23.19,
+    "sim": 16.1,
+    "flagged_episodes": [
+     "info-desk_t0",
+     "info-desk_t1",
+     "info-desk_t2",
+     "reception-from-c2_t0",
+     "water-cooler-far_t0"
+    ]
+   },
+   "ttft": {
+    "n": 100,
+    "wall_p50": 0.442,
+    "sim_p50": 0.1,
+    "flagged": 0
+   },
+   "decode": {
+    "n": 100,
+    "wall_p50": 1.224,
+    "sim_p50": 0.218,
+    "flagged": 93
+   },
+   "llm_total": {
+    "n": 100,
+    "wall_p50": 1.667,
+    "sim_p50": 0.315,
+    "flagged": 100
+   },
+   "prompt_to_accept": {
+    "n": 24,
+    "wall_p50": 2.013,
+    "sim_p50": 0.4,
+    "flagged": 24
+   }
+  },
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "time": {
+     "sim_rate_mean": 0.558,
+     "episode_s": {
+      "wall": 23.14,
+      "sim": 12.9,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 6.91,
+      "sim": 1.3,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 16.6,
+      "sim": 11.15,
+      "flag": true
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.479,
+      "sim": 0.502,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.479,
+      "sim": 0.502,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 0.95,
+      "sim": 0.15,
+      "flag": false
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.378,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.187,
+       "sim": 0.222,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.565,
+       "sim": 0.272,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.438,
+       "sim": 0.078,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.396,
+       "sim": 0.267,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.834,
+       "sim": 0.345,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.13,
+       "sim": 0.51,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.45,
+       "sim": 0.112,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.037,
+       "sim": 0.163,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.487,
+       "sim": 0.275,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.431,
+       "sim": 0.113,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.459,
+       "sim": 0.263,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.89,
+       "sim": 0.376,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "info-desk_t1",
+    "time": {
+     "sim_rate_mean": 0.546,
+     "episode_s": {
+      "wall": 21.79,
+      "sim": 11.9,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 6.7,
+      "sim": 1.25,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 15.48,
+      "sim": 10.25,
+      "flag": true
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.082,
+      "sim": 0.044,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.082,
+      "sim": 0.044,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 0.7,
+      "sim": 0.15,
+      "flag": false
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.376,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.192,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.568,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.444,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.406,
+       "sim": 0.253,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.85,
+       "sim": 0.353,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.025,
+       "sim": 0.421,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.426,
+       "sim": 0.094,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.108,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.534,
+       "sim": 0.294,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.434,
+       "sim": 0.085,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.365,
+       "sim": 0.295,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.799,
+       "sim": 0.38,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "info-desk_t2",
+    "time": {
+     "sim_rate_mean": 0.552,
+     "episode_s": {
+      "wall": 22.36,
+      "sim": 12.35,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 6.91,
+      "sim": 1.3,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 16.01,
+      "sim": 10.7,
+      "flag": true
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.135,
+      "sim": 0.112,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.135,
+      "sim": 0.112,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 1.45,
+      "sim": 0.3,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.373,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.188,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.561,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.443,
+       "sim": 0.067,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.419,
+       "sim": 0.283,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.862,
+       "sim": 0.35,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.07,
+       "sim": 0.4,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.425,
+       "sim": 0.056,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.066,
+       "sim": 0.244,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.491,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.462,
+       "sim": 0.124,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.369,
+       "sim": 0.23,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.831,
+       "sim": 0.354,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "time": {
+     "sim_rate_mean": 0.593,
+     "episode_s": {
+      "wall": 24.12,
+      "sim": 14.3,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 7.22,
+      "sim": 1.35,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 17.35,
+      "sim": 12.45,
+      "flag": true
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.048,
+      "sim": 0.028,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.048,
+      "sim": 0.028,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 1.34,
+      "sim": 0.2,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.37,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.419,
+       "sim": 0.27,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.789,
+       "sim": 0.32,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.46,
+       "sim": 0.079,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.721,
+       "sim": 0.3,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.181,
+       "sim": 0.379,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.289,
+       "sim": 0.48,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.44,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 0.949,
+       "sim": 0.15,
+       "flag": false
+      },
+      "llm_total": {
+       "wall": 1.389,
+       "sim": 0.25,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.442,
+       "sim": 0.076,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.296,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.738,
+       "sim": 0.326,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "time": {
+     "sim_rate_mean": 0.599,
+     "episode_s": {
+      "wall": 30.31,
+      "sim": 18.15,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 8.13,
+      "sim": 1.6,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 23.75,
+      "sim": 16.45,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.404,
+      "sim": 0.38,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.404,
+      "sim": 0.38,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 0.94,
+      "sim": 0.2,
+      "flag": false
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.365,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.425,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.79,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.447,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.549,
+       "sim": 0.258,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.996,
+       "sim": 0.358,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.129,
+       "sim": 0.451,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.438,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 0.951,
+       "sim": 0.162,
+       "flag": false
+      },
+      "llm_total": {
+       "wall": 1.389,
+       "sim": 0.262,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.45,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 0.831,
+       "sim": 0.15,
+       "flag": false
+      },
+      "llm_total": {
+       "wall": 1.281,
+       "sim": 0.25,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.454,
+       "sim": 0.119,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.29,
+       "sim": 0.249,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.744,
+       "sim": 0.367,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "time": {
+     "sim_rate_mean": 0.605,
+     "episode_s": {
+      "wall": 28.76,
+      "sim": 17.4,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 7.68,
+      "sim": 1.35,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 22.63,
+      "sim": 15.8,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.278,
+      "sim": 0.237,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.278,
+      "sim": 0.237,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 0.44,
+      "sim": 0.05,
+      "flag": false
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.375,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.23,
+       "sim": 0.249,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.605,
+       "sim": 0.299,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.423,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.319,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.742,
+       "sim": 0.3,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.844,
+       "sim": 0.31,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.452,
+       "sim": 0.113,
+       "flag": false
+      },
+      "decode": {
+       "wall": 0.861,
+       "sim": 0.134,
+       "flag": false
+      },
+      "llm_total": {
+       "wall": 1.313,
+       "sim": 0.247,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.459,
+       "sim": 0.095,
+       "flag": false
+      },
+      "decode": {
+       "wall": 0.859,
+       "sim": 0.159,
+       "flag": false
+      },
+      "llm_total": {
+       "wall": 1.318,
+       "sim": 0.254,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.483,
+       "sim": 0.09,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.247,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.73,
+       "sim": 0.34,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "time": {
+     "sim_rate_mean": 0.566,
+     "episode_s": {
+      "wall": 26.24,
+      "sim": 14.85,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 7.42,
+      "sim": 1.35,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 19.32,
+      "sim": 13.05,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.031,
+      "sim": 0.011,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.031,
+      "sim": 0.011,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 1.44,
+      "sim": 0.3,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.393,
+       "sim": 0.092,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.502,
+       "sim": 0.258,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.895,
+       "sim": 0.35,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.446,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.901,
+       "sim": 0.327,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.347,
+       "sim": 0.427,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.418,
+       "sim": 0.45,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.443,
+       "sim": 0.101,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.064,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.507,
+       "sim": 0.301,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.45,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.282,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.732,
+       "sim": 0.3,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "time": {
+     "sim_rate_mean": 0.548,
+     "episode_s": {
+      "wall": 20.33,
+      "sim": 11.15,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 6.42,
+      "sim": 1.25,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 14.6,
+      "sim": 9.55,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.092,
+      "sim": 0.063,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.092,
+      "sim": 0.063,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 0.96,
+      "sim": 0.2,
+      "flag": false
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.383,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.141,
+       "sim": 0.203,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.524,
+       "sim": 0.304,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.435,
+       "sim": 0.097,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.276,
+       "sim": 0.239,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.711,
+       "sim": 0.335,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.728,
+       "sim": 0.344,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.433,
+       "sim": 0.065,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.081,
+       "sim": 0.206,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.514,
+       "sim": 0.271,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.444,
+       "sim": 0.097,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.234,
+       "sim": 0.243,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.678,
+       "sim": 0.34,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "time": {
+     "sim_rate_mean": 0.569,
+     "episode_s": {
+      "wall": 24.68,
+      "sim": 14.05,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 6.57,
+      "sim": 1.2,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 18.79,
+      "sim": 12.5,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.065,
+      "sim": 0.044,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.065,
+      "sim": 0.044,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 1.46,
+      "sim": 0.25,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.406,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.117,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.523,
+       "sim": 0.25,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.444,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.311,
+       "sim": 0.243,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.755,
+       "sim": 0.343,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.771,
+       "sim": 0.35,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.449,
+       "sim": 0.071,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.021,
+       "sim": 0.18,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.47,
+       "sim": 0.251,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.442,
+       "sim": 0.101,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.238,
+       "sim": 0.214,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.68,
+       "sim": 0.315,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "time": {
+     "sim_rate_mean": 0.69,
+     "episode_s": {
+      "wall": 116.83,
+      "sim": 80.65,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 17.73,
+      "sim": 3.45,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 108.53,
+      "sim": 78.45,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.75,
+      "sim": 0.769,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.758,
+      "sim": 0.771,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 3.15,
+      "sim": 0.6,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.411,
+       "sim": 0.099,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.225,
+       "sim": 0.201,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.636,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.424,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.332,
+       "sim": 0.239,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.756,
+       "sim": 0.338,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.841,
+       "sim": 0.37,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.417,
+       "sim": 0.131,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.023,
+       "sim": 0.184,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.44,
+       "sim": 0.315,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.443,
+       "sim": 0.077,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.017,
+       "sim": 0.196,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.46,
+       "sim": 0.273,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.441,
+       "sim": 0.076,
+       "flag": false
+      },
+      "decode": {
+       "wall": 0.988,
+       "sim": 0.2,
+       "flag": false
+      },
+      "llm_total": {
+       "wall": 1.429,
+       "sim": 0.276,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.458,
+       "sim": 0.127,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.447,
+       "sim": 0.27,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.905,
+       "sim": 0.397,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.913,
+       "sim": 0.397,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.508,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 0.989,
+       "sim": 0.181,
+       "flag": false
+      },
+      "llm_total": {
+       "wall": 1.497,
+       "sim": 0.281,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.492,
+       "sim": 0.133,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.005,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.497,
+       "sim": 0.333,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.497,
+       "sim": 0.126,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.549,
+       "sim": 0.285,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.046,
+       "sim": 0.411,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.075,
+       "sim": 0.425,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.532,
+       "sim": 0.102,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.04,
+       "sim": 0.177,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.572,
+       "sim": 0.279,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.541,
+       "sim": 0.142,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.045,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.586,
+       "sim": 0.342,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "time": {
+     "sim_rate_mean": 0.683,
+     "episode_s": {
+      "wall": 118.1,
+      "sim": 80.65,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 19.69,
+      "sim": 3.75,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 108.73,
+      "sim": 78.4,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.75,
+      "sim": 0.764,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.76,
+      "sim": 0.767,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 3.43,
+      "sim": 0.7,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.37,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.503,
+       "sim": 0.251,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.873,
+       "sim": 0.351,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.451,
+       "sim": 0.099,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.461,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.912,
+       "sim": 0.349,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.001,
+       "sim": 0.406,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.465,
+       "sim": 0.093,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.023,
+       "sim": 0.207,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.488,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.449,
+       "sim": 0.123,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.138,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.587,
+       "sim": 0.323,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.448,
+       "sim": 0.122,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.148,
+       "sim": 0.212,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.596,
+       "sim": 0.333,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.461,
+       "sim": 0.081,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.668,
+       "sim": 0.315,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.129,
+       "sim": 0.396,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.138,
+       "sim": 0.4,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.513,
+       "sim": 0.093,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.0,
+       "sim": 0.19,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.513,
+       "sim": 0.282,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.522,
+       "sim": 0.094,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.098,
+       "sim": 0.21,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.62,
+       "sim": 0.304,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.512,
+       "sim": 0.064,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.83,
+       "sim": 0.351,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.342,
+       "sim": 0.415,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.353,
+       "sim": 0.42,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.566,
+       "sim": 0.13,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.084,
+       "sim": 0.188,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.65,
+       "sim": 0.318,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.542,
+       "sim": 0.117,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.209,
+       "sim": 0.249,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.751,
+       "sim": 0.366,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "time": {
+     "sim_rate_mean": 0.684,
+     "episode_s": {
+      "wall": 116.02,
+      "sim": 79.4,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 18.39,
+      "sim": 3.55,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 107.63,
+      "sim": 77.2,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.778,
+      "sim": 0.778,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.786,
+      "sim": 0.781,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 1.41,
+      "sim": 0.25,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.364,
+       "sim": 0.08,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.123,
+       "sim": 0.22,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.487,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.437,
+       "sim": 0.061,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.258,
+       "sim": 0.243,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.695,
+       "sim": 0.304,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.759,
+       "sim": 0.336,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.418,
+       "sim": 0.066,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.021,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.439,
+       "sim": 0.266,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.437,
+       "sim": 0.094,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.058,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.495,
+       "sim": 0.294,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.435,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.059,
+       "sim": 0.206,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.494,
+       "sim": 0.306,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.457,
+       "sim": 0.105,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.6,
+       "sim": 0.3,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.057,
+       "sim": 0.405,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.064,
+       "sim": 0.405,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.504,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.02,
+       "sim": 0.158,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.524,
+       "sim": 0.258,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.492,
+       "sim": 0.125,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.041,
+       "sim": 0.163,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.533,
+       "sim": 0.288,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.504,
+       "sim": 0.139,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.545,
+       "sim": 0.262,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.049,
+       "sim": 0.402,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 2.06,
+       "sim": 0.407,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.568,
+       "sim": 0.118,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.068,
+       "sim": 0.218,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.636,
+       "sim": 0.336,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.559,
+       "sim": 0.111,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.144,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.703,
+       "sim": 0.311,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "time": {
+     "sim_rate_mean": 0.554,
+     "episode_s": {
+      "wall": 32.7,
+      "sim": 18.1,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 8.3,
+      "sim": 1.55,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 26.57,
+      "sim": 16.5,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.206,
+      "sim": 0.182,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.206,
+      "sim": 0.182,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 2.41,
+      "sim": 0.45,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.368,
+       "sim": 0.083,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.222,
+       "sim": 0.218,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.59,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.437,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.292,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.729,
+       "sim": 0.3,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.777,
+       "sim": 0.302,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.423,
+       "sim": 0.11,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.016,
+       "sim": 0.205,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.439,
+       "sim": 0.315,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.444,
+       "sim": 0.112,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.211,
+       "sim": 0.21,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.655,
+       "sim": 0.322,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.459,
+       "sim": 0.065,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.328,
+       "sim": 0.258,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.787,
+       "sim": 0.323,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "time": {
+     "sim_rate_mean": 0.563,
+     "episode_s": {
+      "wall": 31.9,
+      "sim": 17.95,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 8.11,
+      "sim": 1.55,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 26.01,
+      "sim": 16.4,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.3,
+      "sim": 0.256,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.3,
+      "sim": 0.256,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 0.91,
+      "sim": 0.15,
+      "flag": false
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.382,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.068,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.45,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.441,
+       "sim": 0.086,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.301,
+       "sim": 0.214,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.742,
+       "sim": 0.3,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.781,
+       "sim": 0.301,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.426,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.015,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.441,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.44,
+       "sim": 0.068,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.033,
+       "sim": 0.205,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.473,
+       "sim": 0.273,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.452,
+       "sim": 0.081,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.35,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.802,
+       "sim": 0.331,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "time": {
+     "sim_rate_mean": 0.57,
+     "episode_s": {
+      "wall": 25.09,
+      "sim": 14.3,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 6.27,
+      "sim": 1.2,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 19.3,
+      "sim": 12.75,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.14,
+      "sim": 0.118,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.14,
+      "sim": 0.118,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 1.15,
+      "sim": 0.25,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.363,
+       "sim": 0.08,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.087,
+       "sim": 0.198,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.45,
+       "sim": 0.278,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.436,
+       "sim": 0.072,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.295,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.731,
+       "sim": 0.322,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.803,
+       "sim": 0.322,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.429,
+       "sim": 0.112,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.013,
+       "sim": 0.203,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.442,
+       "sim": 0.315,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.442,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.245,
+       "sim": 0.243,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.687,
+       "sim": 0.293,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "time": {
+     "sim_rate_mean": 0.485,
+     "episode_s": {
+      "wall": 43.83,
+      "sim": 21.25,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 17.67,
+      "sim": 3.15,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 30.66,
+      "sim": 18.45,
+      "flag": true
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.027,
+      "sim": 0.014,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.027,
+      "sim": 0.014,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 5.47,
+      "sim": 1.0,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.369,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 4.093,
+       "sim": 0.75,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 4.462,
+       "sim": 0.8,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.446,
+       "sim": 0.082,
+       "flag": false
+      },
+      "decode": {
+       "wall": 3.717,
+       "sim": 0.668,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 4.163,
+       "sim": 0.75,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 4.211,
+       "sim": 0.75,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.435,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 2.342,
+       "sim": 0.408,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.777,
+       "sim": 0.508,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.47,
+       "sim": 0.118,
+       "flag": false
+      },
+      "decode": {
+       "wall": 2.165,
+       "sim": 0.365,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 2.635,
+       "sim": 0.483,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.54,
+       "sim": 0.116,
+       "flag": false
+      },
+      "decode": {
+       "wall": 2.967,
+       "sim": 0.5,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 3.507,
+       "sim": 0.616,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "time": {
+     "sim_rate_mean": 0.565,
+     "episode_s": {
+      "wall": 35.73,
+      "sim": 20.2,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 8.87,
+      "sim": 1.6,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 29.15,
+      "sim": 18.55,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.344,
+      "sim": 0.313,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.344,
+      "sim": 0.313,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 1.21,
+      "sim": 0.25,
+      "flag": true
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.367,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.364,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.731,
+       "sim": 0.35,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.415,
+       "sim": 0.05,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.399,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.814,
+       "sim": 0.3,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.841,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.423,
+       "sim": 0.1,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.114,
+       "sim": 0.205,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.537,
+       "sim": 0.305,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.433,
+       "sim": 0.092,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.171,
+       "sim": 0.2,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.604,
+       "sim": 0.292,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.442,
+       "sim": 0.057,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.548,
+       "sim": 0.269,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.99,
+       "sim": 0.325,
+       "flag": true
+      }
+     }
+    ]
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "time": {
+     "sim_rate_mean": 0.558,
+     "episode_s": {
+      "wall": 33.52,
+      "sim": 18.7,
+      "flag": false
+     },
+     "thinking_s": {
+      "wall": 8.6,
+      "sim": 1.55,
+      "flag": true
+     },
+     "nav_active_s": {
+      "wall": 26.99,
+      "sim": 17.1,
+      "flag": false
+     },
+     "stopped_while_active_frac": {
+      "wall": 0.288,
+      "sim": 0.246,
+      "flag": false
+     },
+     "stopped_in_drive_window_frac": {
+      "wall": 0.288,
+      "sim": 0.246,
+      "flag": false
+     },
+     "thinking_while_moving_s": {
+      "wall": 0.95,
+      "sim": 0.15,
+      "flag": false
+     }
+    },
+    "decisions": [
+     {
+      "tool": "find",
+      "ttft": {
+       "wall": 0.388,
+       "sim": 0.08,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.394,
+       "sim": 0.264,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.782,
+       "sim": 0.345,
+       "flag": true
+      }
+     },
+     {
+      "tool": "go_to",
+      "ttft": {
+       "wall": 0.437,
+       "sim": 0.055,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.356,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.793,
+       "sim": 0.305,
+       "flag": true
+      },
+      "prompt_to_accept": {
+       "wall": 1.84,
+       "sim": 0.305,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.41,
+       "sim": 0.097,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.111,
+       "sim": 0.203,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.521,
+       "sim": 0.3,
+       "flag": true
+      }
+     },
+     {
+      "tool": "wait",
+      "ttft": {
+       "wall": 0.424,
+       "sim": 0.11,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.128,
+       "sim": 0.21,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.552,
+       "sim": 0.321,
+       "flag": true
+      }
+     },
+     {
+      "tool": "done",
+      "ttft": {
+       "wall": 0.441,
+       "sim": 0.076,
+       "flag": false
+      },
+      "decode": {
+       "wall": 1.509,
+       "sim": 0.25,
+       "flag": true
+      },
+      "llm_total": {
+       "wall": 1.95,
+       "sim": 0.326,
+       "flag": true
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -21,12 +21,13 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from navagent.llm import DEFAULT_ENDPOINT  # noqa: E402
 from navagent.owl_detector import OwlDetector, auto_exposure, lift  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--io-dir", required=True, type=Path)
 ap.add_argument("--detector", choices=("owl", "vlm"), default="owl")
-ap.add_argument("--endpoint", default="http://127.0.0.1:8001/v1")
+ap.add_argument("--endpoint", default=DEFAULT_ENDPOINT, help="env NAVAGENT_LLM_ENDPOINT")
 ap.add_argument("--model", default="Qwen/Qwen4-35B-A3B-FP8")
 ap.add_argument("--threshold", type=float, default=0.2,
                 help="0.2 (vision-nav used 0.25): darker scene; mapping needs >= 2 sightings anyway")

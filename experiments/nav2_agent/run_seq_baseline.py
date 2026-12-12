@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from run_m1 import Sampler, SimIO, git_head, motion_metrics, sha  # noqa: E402
 
+from navagent.llm import DEFAULT_ENDPOINT  # noqa: E402
 from navagent import seq_baseline as sb  # noqa: E402
 from navagent.memory import MemoryObject  # noqa: E402
 from navagent.ros_backend import RosNav  # noqa: E402
@@ -302,7 +303,7 @@ def main(argv=None) -> int:
     ap.add_argument("--tasks", type=Path, default=Path(__file__).with_name("tasks_m1.json"))
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--only", default="")
-    ap.add_argument("--endpoint", default="http://127.0.0.1:8001/v1")
+    ap.add_argument("--endpoint", default=DEFAULT_ENDPOINT, help="env NAVAGENT_LLM_ENDPOINT")
     ap.add_argument("--model", default="Qwen/Qwen4-35B-A3B-FP8")
     ap.add_argument("--out", type=Path, default=Path(__file__).with_name("runs"))
     args = ap.parse_args(argv)
