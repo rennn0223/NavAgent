@@ -1,0 +1,2095 @@
+{
+ "map": "/home/nvidia/IsaacSim-ros_workspaces/jazzy_ws/src/navigation/carter_navigation/maps/carter_office_navigation.yaml",
+ "robot_width_m": 0.5,
+ "margin_m": 0.1,
+ "R_m": 0.35,
+ "solid_labels": [
+  "door",
+  "barrier",
+  "glass wall",
+  "wall",
+  "pillar"
+ ],
+ "skipped_large_door_boxes": [
+  "SK_Elevator_doors_outside",
+  "SK_Elevator_doors_outside",
+  "SK_Elevator_doors_inside",
+  "SK_DoorsOutside_Floor2",
+  "SK_DoorsOutside_Floor1"
+ ],
+ "regions": [
+  {
+   "id": 1,
+   "center": [
+    -15.7,
+    1.38
+   ],
+   "box": [
+    -23.6,
+    -8.65,
+    -7.8,
+    11.4
+   ],
+   "area_m2": 71.47,
+   "map_width_m": 8.02,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorC_Security_350 (door)",
+    "BP_DoorGlassDecor_250cm_368 (door)",
+    "BP_DoorMrSmith_3041 (door)",
+    "SM_ColumnA31 (pillar)",
+    "SM_ColumnA32 (pillar)",
+    "SM_PaperCase_door_L (door)",
+    "SM_PaperCase_door_R (door)",
+    "SM_WallStairs2 (wall)",
+    "SM_WallStairs4 (wall)",
+    "SM_WallStairs_8 (wall)",
+    "SM_Wall_2m10_353 (wall)",
+    "SM_Wall_2m9_352 (wall)",
+    "SM_Wall_3m10_252 (wall)",
+    "SM_Wall_3m13 (wall)",
+    "SM_Wall_3m17_273 (wall)",
+    "SM_Wall_3m18_275 (wall)",
+    "SM_Wall_3m20 (wall)",
+    "SM_Wall_3m23_354 (wall)",
+    "SM_Wall_3m26_359 (wall)",
+    "SM_Wall_3m27_361 (wall)",
+    "SM_Wall_3m31_386 (wall)",
+    "SM_Wall_3m32_387 (wall)",
+    "SM_Wall_3m8 (wall)",
+    "SM_Wall_3m_door11_254 (door)",
+    "SM_Wall_3m_door12_274 (door)",
+    "SM_Wall_3m_door18 (door)",
+    "SM_Wall_3m_door19 (door)",
+    "SM_Wall_3m_doorElevator10_246 (door)",
+    "SM_Wall_3m_doorElevator11_247 (door)",
+    "SM_Wall_3m_doorElevator12_258 (door)",
+    "SM_Wall_3m_doorElevator13_259 (door)",
+    "SM_Wall_3m_doorElevator17 (door)",
+    "SM_Wall_3m_doorElevator18 (door)",
+    "SM_Wall_3m_doorElevator24 (door)",
+    "SM_Wall_3m_doorElevator25 (door)",
+    "SM_Wall_6m20_248 (wall)",
+    "SM_Wall_6m21_249 (wall)",
+    "SM_Wall_6m30 (wall)",
+    "SM_Wall_6m34 (wall)",
+    "SM_Wall_corner_inside7_257 (wall)",
+    "SM_Wall_corner_outside14 (wall)",
+    "SM_Wall_corner_outside4_253 (wall)",
+    "SM_WallsElevator2 (wall)",
+    "SM_WallsElevator4 (wall)",
+    "SM_WallsElevator_2 (wall)",
+    "SM_Window_3m_A37 (glass wall)",
+    "SM_Window_3m_A38 (glass wall)",
+    "SM_Window_3m_B2 (glass wall)",
+    "SM_Window_3m_B3 (glass wall)",
+    "SM_Window_3m_B4 (glass wall)",
+    "SM_Window_3m_B_2 (glass wall)"
+   ]
+  },
+  {
+   "id": 2,
+   "center": [
+    -4.55,
+    -7.92
+   ],
+   "box": [
+    -6.5,
+    -11.3,
+    -2.6,
+    -4.55
+   ],
+   "area_m2": 14.63,
+   "map_width_m": 4.48,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorEntrance_2651 (door)",
+    "BP_PanicDoor5 (door)",
+    "SM_Personenleitsystem_A1_241 (barrier)",
+    "SM_Personenleitsystem_A_238 (barrier)",
+    "SM_Wall_3m15_266 (wall)",
+    "SM_Wall_3m4_235 (wall)",
+    "SM_Wall_3m_doorElevator14_262 (door)",
+    "SM_Wall_3m_doorElevator15_263 (door)",
+    "SM_Wall_3m_doorElevator16_264 (door)",
+    "SM_Wall_3m_doorElevator5_236 (door)",
+    "SM_Wall_corner_outside9_261 (wall)"
+   ]
+  },
+  {
+   "id": 3,
+   "center": [
+    1.22,
+    5.33
+   ],
+   "box": [
+    -3.2,
+    2.7,
+    5.65,
+    7.95
+   ],
+   "area_m2": 13.75,
+   "map_width_m": 5.31,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA24 (pillar)",
+    "SM_ColumnA28 (pillar)",
+    "SM_ColumnA29 (pillar)",
+    "SM_Personenleitsystem_A10 (barrier)",
+    "SM_Personenleitsystem_A11 (barrier)",
+    "SM_Personenleitsystem_A8 (barrier)",
+    "SM_Personenleitsystem_A9 (barrier)",
+    "SM_Wall_6m23_268 (wall)",
+    "SM_Wall_6m24_269 (wall)",
+    "SM_Wall_corner_inside8_267 (wall)",
+    "SM_Wall_corner_outside5_260 (wall)",
+    "SM_Window_3m_A33 (glass wall)",
+    "SM_Window_3m_A35 (glass wall)",
+    "SM_Window_3m_A36 (glass wall)"
+   ]
+  },
+  {
+   "id": 4,
+   "center": [
+    -4.8,
+    0.03
+   ],
+   "box": [
+    -7.3,
+    -3.8,
+    -2.3,
+    3.85
+   ],
+   "area_m2": 13.11,
+   "map_width_m": 1.98,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorEntrance_2651 (door)",
+    "SM_Wall_6m29 (wall)",
+    "SM_Wall_6m30 (wall)",
+    "SM_Wall_corner_inside7_257 (wall)",
+    "SM_Wall_corner_inside8_267 (wall)",
+    "SM_Wall_corner_outside5_260 (wall)"
+   ]
+  },
+  {
+   "id": 5,
+   "center": [
+    -18.65,
+    -10.9
+   ],
+   "box": [
+    -20.55,
+    -12.35,
+    -16.75,
+    -9.45
+   ],
+   "area_m2": 7.39,
+   "map_width_m": 2.7,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_PanicDoor2_368 (door)",
+    "BP_PanicDoor4 (door)",
+    "BP_PanicDoor6 (door)",
+    "SM_Wall_3m19 (wall)",
+    "SM_Wall_3m51 (wall)",
+    "SM_Wall_3m52 (wall)",
+    "SM_Wall_3m6 (wall)",
+    "SM_Wall_3m7_244 (wall)",
+    "SM_Wall_3m_doorElevator20 (door)",
+    "SM_Wall_3m_doorElevator31 (door)",
+    "SM_Wall_3m_doorElevator38 (door)",
+    "SM_Wall_3m_doorElevator8_242 (door)",
+    "SM_Wall_3m_doorElevator9_243 (door)",
+    "SM_Wall_corner_inside16 (wall)",
+    "SM_Wall_corner_inside17 (wall)",
+    "SM_Wall_corner_inside18 (wall)"
+   ]
+  },
+  {
+   "id": 6,
+   "center": [
+    -15.35,
+    10.83
+   ],
+   "box": [
+    -16.3,
+    6.35,
+    -14.4,
+    15.3
+   ],
+   "area_m2": 7.16,
+   "map_width_m": 3.86,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlassDecor_250cm2 (door)",
+    "BP_DoorGlassDecor_250cm_368 (door)",
+    "SM_Wall_3m_doorElevator26 (door)",
+    "SM_Wall_3m_doorElevator27 (door)",
+    "SM_Wall_6m20_248 (wall)",
+    "SM_Wall_6m21_249 (wall)",
+    "SM_Wall_6m22_250 (wall)",
+    "SM_Wall_6m33 (wall)",
+    "SM_Wall_corner_outside12 (wall)",
+    "SM_Wall_corner_outside14 (wall)"
+   ]
+  },
+  {
+   "id": 7,
+   "center": [
+    -19.08,
+    12.2
+   ],
+   "box": [
+    -20.3,
+    9.95,
+    -17.85,
+    14.45
+   ],
+   "area_m2": 5.66,
+   "map_width_m": 2.18,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorMrSmith_3041 (door)",
+    "SM_PaperCase_door_L (door)",
+    "SM_PaperCase_door_R (door)",
+    "SM_Wall_3m28_365 (wall)",
+    "SM_Wall_3m31_386 (wall)",
+    "SM_Wall_3m32_387 (wall)",
+    "SM_Wall_3m_door18 (door)",
+    "SM_Wall_3m_door19 (door)",
+    "SM_Wall_corner_inside12_362 (wall)",
+    "SM_Wall_corner_outside13 (wall)"
+   ]
+  },
+  {
+   "id": 8,
+   "center": [
+    1.42,
+    -8.2
+   ],
+   "box": [
+    -2.3,
+    -9.3,
+    5.15,
+    -7.1
+   ],
+   "area_m2": 5.58,
+   "map_width_m": 4.8,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA23 (pillar)",
+    "SM_ColumnA25 (pillar)",
+    "SM_Personenleitsystem_274 (barrier)",
+    "SM_Personenleitsystem_A4 (barrier)",
+    "SM_Personenleitsystem_A5 (barrier)",
+    "SM_Personenleitsystem_Band2 (barrier)",
+    "SM_Personenleitsystem_Band_279 (barrier)"
+   ]
+  },
+  {
+   "id": 9,
+   "center": [
+    -6.08,
+    7.75
+   ],
+   "box": [
+    -7.1,
+    4.0,
+    -5.05,
+    11.5
+   ],
+   "area_m2": 4.86,
+   "map_width_m": 6.46,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorB2_356 (door)",
+    "SM_Personenleitsystem_A7 (barrier)",
+    "SM_Wall_2m9_352 (wall)",
+    "SM_Wall_3m_door13_277 (door)",
+    "SM_Wall_6m29 (wall)"
+   ]
+  },
+  {
+   "id": 10,
+   "center": [
+    -17.38,
+    50.55
+   ],
+   "box": [
+    -22.8,
+    49.75,
+    -11.95,
+    51.35
+   ],
+   "area_m2": 3.13,
+   "map_width_m": 2.5,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlass_887 (door)",
+    "SM_ColumnA7 (pillar)",
+    "SM_Glass_1m10 (glass wall)",
+    "SM_Glass_1m2 (glass wall)",
+    "SM_Glass_1m3 (glass wall)",
+    "SM_Glass_1m4 (glass wall)",
+    "SM_Glass_1m5 (glass wall)",
+    "SM_Glass_1m6 (glass wall)",
+    "SM_Glass_1m7 (glass wall)",
+    "SM_Glass_1m8 (glass wall)",
+    "SM_Glass_1m9 (glass wall)",
+    "SM_Glass_1m_2 (glass wall)"
+   ]
+  },
+  {
+   "id": 11,
+   "center": [
+    -2.97,
+    12.43
+   ],
+   "box": [
+    -4.7,
+    11.6,
+    -1.25,
+    13.25
+   ],
+   "area_m2": 2.61,
+   "map_width_m": 2.26,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlassDecor_1397 (door)",
+    "SM_DoorEntrance_door_L (door)",
+    "SM_GlassDecor_1m2 (glass wall)",
+    "SM_GlassDecor_1m_5 (glass wall)",
+    "SM_Wall_corner_inside9 (wall)",
+    "SM_Wall_corner_outside6 (wall)",
+    "SM_Wall_corner_outside6_150 (wall)",
+    "SM_Wall_corner_outside7 (wall)"
+   ]
+  },
+  {
+   "id": 12,
+   "center": [
+    -16.57,
+    7.45
+   ],
+   "box": [
+    -17.4,
+    6.6,
+    -15.75,
+    8.3
+   ],
+   "area_m2": 2.37,
+   "map_width_m": 2.16,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlassDecor_250cm_368 (door)",
+    "SM_Wall_3m_doorElevator24 (door)",
+    "SM_Wall_3m_doorElevator25 (door)"
+   ]
+  },
+  {
+   "id": 13,
+   "center": [
+    -3.07,
+    23.57
+   ],
+   "box": [
+    -4.5,
+    22.75,
+    -1.65,
+    24.4
+   ],
+   "area_m2": 2.35,
+   "map_width_m": 2.12,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_Door_250cm_488 (door)",
+    "SM_ColumnA14 (pillar)",
+    "SM_ColumnD6 (pillar)",
+    "SM_Wall_3m_doorElevator28 (door)",
+    "SM_Wall_3m_doorElevator29 (door)"
+   ]
+  },
+  {
+   "id": 14,
+   "center": [
+    -10.4,
+    -12.45
+   ],
+   "box": [
+    -11.25,
+    -13.25,
+    -9.55,
+    -11.65
+   ],
+   "area_m2": 2.31,
+   "map_width_m": 2.18,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlassDecor_377 (door)",
+    "SM_GlassDecor_1m3_54 (glass wall)",
+    "SM_GlassDecor_1m4_57 (glass wall)"
+   ]
+  },
+  {
+   "id": 15,
+   "center": [
+    -15.73,
+    23.57
+   ],
+   "box": [
+    -17.0,
+    22.75,
+    -14.45,
+    24.4
+   ],
+   "area_m2": 2.31,
+   "map_width_m": 2.12,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_Door_250cm2 (door)",
+    "SM_ColumnD15 (pillar)",
+    "SM_ColumnD8 (pillar)",
+    "SM_Wall_3m24_356 (wall)",
+    "SM_Wall_3m_doorElevator23_107 (door)",
+    "SM_Wall_3m_doorElevator30 (door)"
+   ]
+  },
+  {
+   "id": 16,
+   "center": [
+    -2.97,
+    48.23
+   ],
+   "box": [
+    -3.8,
+    47.4,
+    -2.15,
+    49.05
+   ],
+   "area_m2": 2.29,
+   "map_width_m": 2.16,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_Door_250cm4 (door)",
+    "SM_Wall_3m_doorElevator3 (door)",
+    "SM_Wall_3m_doorElevator4 (door)"
+   ]
+  },
+  {
+   "id": 17,
+   "center": [
+    -2.93,
+    35.93
+   ],
+   "box": [
+    -3.75,
+    35.1,
+    -2.1,
+    36.75
+   ],
+   "area_m2": 2.22,
+   "map_width_m": 2.09,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_Door_250cm3 (door)",
+    "SM_Wall_3m_doorElevator2 (door)",
+    "SM_Wall_3m_doorElevator_285 (door)"
+   ]
+  },
+  {
+   "id": 18,
+   "center": [
+    0.58,
+    24.23
+   ],
+   "box": [
+    -0.2,
+    23.2,
+    1.35,
+    25.25
+   ],
+   "area_m2": 2.14,
+   "map_width_m": 1.99,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlass4_305 (door)",
+    "SM_ColumnA13 (pillar)",
+    "SM_ColumnA14 (pillar)"
+   ]
+  },
+  {
+   "id": 19,
+   "center": [
+    -5.45,
+    28.35
+   ],
+   "box": [
+    -6.35,
+    27.4,
+    -4.55,
+    29.3
+   ],
+   "area_m2": 1.47,
+   "map_width_m": 2.18,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorD_1190 (door)",
+    "SM_Wall_3m_door3 (door)",
+    "SM_Wall_3m_door5 (door)"
+   ]
+  },
+  {
+   "id": 20,
+   "center": [
+    -10.45,
+    -15.18
+   ],
+   "box": [
+    -11.5,
+    -15.75,
+    -9.4,
+    -14.6
+   ],
+   "area_m2": 1.4,
+   "map_width_m": 2.73,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorC_155 (door)",
+    "SM_Wall_3m5_238 (wall)",
+    "SM_Wall_3m_door23 (door)",
+    "SM_Wall_corner_outside11_344 (wall)"
+   ]
+  },
+  {
+   "id": 21,
+   "center": [
+    -2.73,
+    57.88
+   ],
+   "box": [
+    -3.6,
+    57.2,
+    -1.85,
+    58.55
+   ],
+   "area_m2": 1.34,
+   "map_width_m": 2.1,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorD3 (door)",
+    "SM_Wall_3m2_337 (wall)",
+    "SM_Wall_3m_door8 (door)",
+    "SM_Wall_3m_door9 (door)"
+   ]
+  },
+  {
+   "id": 22,
+   "center": [
+    -11.6,
+    57.9
+   ],
+   "box": [
+    -12.5,
+    56.95,
+    -10.7,
+    58.85
+   ],
+   "area_m2": 1.28,
+   "map_width_m": 1.78,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorD2 (door)",
+    "SM_ColumnA21_311 (pillar)",
+    "SM_ColumnA22_314 (pillar)",
+    "SM_Wall_3m_door4 (door)",
+    "SM_Wall_3m_door6 (door)"
+   ]
+  },
+  {
+   "id": 23,
+   "center": [
+    -15.0,
+    -10.47
+   ],
+   "box": [
+    -15.4,
+    -11.3,
+    -14.6,
+    -9.65
+   ],
+   "area_m2": 1.19,
+   "map_width_m": 2.06,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "SM_Wall_3m_doorElevator19 (door)",
+    "SM_Wall_3m_doorElevator21 (door)",
+    "SM_Wall_3m_doorElevator6_240 (door)",
+    "SM_Wall_3m_doorElevator7_241 (door)"
+   ]
+  },
+  {
+   "id": 24,
+   "center": [
+    -3.0,
+    -11.05
+   ],
+   "box": [
+    -3.4,
+    -11.5,
+    -2.6,
+    -10.6
+   ],
+   "area_m2": 0.51,
+   "map_width_m": 1.22,
+   "cuts_passage": true,
+   "map_components": 1,
+   "objects": [
+    "SM_Wall_2m3_345 (wall)",
+    "SM_Wall_3m_doorElevator15_263 (door)",
+    "SM_Wall_3m_doorElevator16_264 (door)"
+   ]
+  },
+  {
+   "id": 25,
+   "center": [
+    -17.6,
+    -2.97
+   ],
+   "box": [
+    -20.6,
+    -5.65,
+    -14.6,
+    -0.3
+   ],
+   "area_m2": 29.74,
+   "map_width_m": 5.98,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_WallStairs2 (wall)",
+    "SM_WallStairs4 (wall)",
+    "SM_WallStairs_8 (wall)",
+    "SM_Wall_3m20 (wall)",
+    "SM_Wall_3m8 (wall)",
+    "SM_Wall_3m_doorElevator10_246 (door)",
+    "SM_Wall_3m_doorElevator11_247 (door)",
+    "SM_Wall_3m_doorElevator17 (door)",
+    "SM_Wall_3m_doorElevator18 (door)",
+    "SM_WallsElevator2 (wall)",
+    "SM_WallsElevator4 (wall)",
+    "SM_WallsElevator_2 (wall)"
+   ]
+  },
+  {
+   "id": 26,
+   "center": [
+    0.87,
+    13.88
+   ],
+   "box": [
+    -0.55,
+    12.45,
+    2.3,
+    15.3
+   ],
+   "area_m2": 6.66,
+   "map_width_m": 2.73,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_DoorEntrance_door_R_6 (door)",
+    "SM_Wall_2m20 (wall)",
+    "SM_Wall_2m21 (wall)",
+    "SM_Wall_corner_inside9 (wall)",
+    "SM_Wall_corner_outside6 (wall)",
+    "SM_Wall_corner_outside6_150 (wall)",
+    "SM_Wall_end2 (wall)",
+    "SM_Wall_end5 (wall)"
+   ]
+  },
+  {
+   "id": 27,
+   "center": [
+    3.0,
+    2.0
+   ],
+   "box": [
+    2.2,
+    1.2,
+    3.8,
+    2.8
+   ],
+   "area_m2": 2.66,
+   "map_width_m": 6.53,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA24 (pillar)"
+   ]
+  },
+  {
+   "id": 28,
+   "center": [
+    -10.02,
+    55.6
+   ],
+   "box": [
+    -10.65,
+    54.4,
+    -9.4,
+    56.8
+   ],
+   "area_m2": 2.58,
+   "map_width_m": 1.9,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnD_331 (pillar)",
+    "SM_Wall_3m_328 (wall)",
+    "SM_Wall_3m_door10 (door)",
+    "SM_Wall_3m_door7_334 (door)",
+    "SM_Wall_corner_inside3 (wall)",
+    "SM_Wall_corner_outside3_319 (wall)"
+   ]
+  },
+  {
+   "id": 29,
+   "center": [
+    -0.55,
+    18.02
+   ],
+   "box": [
+    -0.6,
+    15.4,
+    -0.5,
+    20.65
+   ],
+   "area_m2": 0.69,
+   "map_width_m": 0.9,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_DoorEntrance_door_R_6 (door)",
+    "SM_Wall_3m43 (wall)",
+    "SM_Wall_end_12 (wall)"
+   ]
+  },
+  {
+   "id": 30,
+   "center": [
+    4.95,
+    -6.18
+   ],
+   "box": [
+    4.25,
+    -7.0,
+    5.65,
+    -5.35
+   ],
+   "area_m2": 0.45,
+   "map_width_m": 0.9,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA26 (pillar)",
+    "SM_Personenleitsystem_A2_244 (barrier)",
+    "SM_Personenleitsystem_A4 (barrier)",
+    "SM_Personenleitsystem_A5 (barrier)",
+    "SM_Wall_6m25_270 (wall)",
+    "SM_Wall_6m26_271 (wall)",
+    "SM_Window_3m_A31 (glass wall)"
+   ]
+  },
+  {
+   "id": 31,
+   "center": [
+    -10.53,
+    -26.45
+   ],
+   "box": [
+    -11.5,
+    -26.7,
+    -9.55,
+    -26.2
+   ],
+   "area_m2": 0.41,
+   "map_width_m": 1.2,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorB_404 (door)",
+    "SM_Personenleitsystem2_35 (barrier)",
+    "SM_Personenleitsystem_Red1m_32 (barrier)",
+    "SM_Wall_3m_door24 (door)"
+   ]
+  },
+  {
+   "id": 32,
+   "center": [
+    -6.95,
+    -25.48
+   ],
+   "box": [
+    -7.0,
+    -26.5,
+    -6.9,
+    -24.45
+   ],
+   "area_m2": 0.29,
+   "map_width_m": 0.9,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_PanicDoor_347 (door)",
+    "SM_Wall_3m_doorElevator37 (door)",
+    "SM_Wall_corner_outside15 (wall)"
+   ]
+  },
+  {
+   "id": 33,
+   "center": [
+    2.65,
+    -5.5
+   ],
+   "box": [
+    1.85,
+    -5.65,
+    3.45,
+    -5.35
+   ],
+   "area_m2": 0.26,
+   "map_width_m": 1.08,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_Personenleitsystem_A2_244 (barrier)",
+    "SM_Personenleitsystem_A3 (barrier)",
+    "SM_Personenleitsystem_A5 (barrier)"
+   ]
+  },
+  {
+   "id": 34,
+   "center": [
+    5.62,
+    -2.5
+   ],
+   "box": [
+    5.6,
+    -3.65,
+    5.65,
+    -1.35
+   ],
+   "area_m2": 0.24,
+   "map_width_m": 0.8,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA26 (pillar)",
+    "SM_ColumnA27 (pillar)",
+    "SM_Wall_6m25_270 (wall)",
+    "SM_Window_3m_A34 (glass wall)"
+   ]
+  },
+  {
+   "id": 35,
+   "center": [
+    5.62,
+    1.5
+   ],
+   "box": [
+    5.6,
+    0.35,
+    5.65,
+    2.65
+   ],
+   "area_m2": 0.24,
+   "map_width_m": 0.8,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA27 (pillar)",
+    "SM_ColumnA28 (pillar)",
+    "SM_Wall_6m24_269 (wall)",
+    "SM_Window_3m_A33 (glass wall)"
+   ]
+  },
+  {
+   "id": 36,
+   "center": [
+    4.5,
+    58.5
+   ],
+   "box": [
+    3.35,
+    57.35,
+    5.65,
+    59.65
+   ],
+   "area_m2": 0.23,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_Window_3m_A10 (glass wall)",
+    "SM_Window_3m_A8 (glass wall)",
+    "SM_Window_3m_A9 (glass wall)"
+   ]
+  },
+  {
+   "id": 37,
+   "center": [
+    5.43,
+    14.32
+   ],
+   "box": [
+    5.2,
+    12.5,
+    5.65,
+    16.15
+   ],
+   "area_m2": 0.21,
+   "map_width_m": 0.81,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnD2_3 (pillar)",
+    "SM_Window_3m_A20 (glass wall)",
+    "SM_Window_3m_A21 (glass wall)"
+   ]
+  },
+  {
+   "id": 38,
+   "center": [
+    5.43,
+    18.27
+   ],
+   "box": [
+    5.2,
+    16.4,
+    5.65,
+    20.15
+   ],
+   "area_m2": 0.21,
+   "map_width_m": 0.81,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnD3 (pillar)",
+    "SM_Window_3m_A19 (glass wall)",
+    "SM_Window_3m_A20 (glass wall)"
+   ]
+  },
+  {
+   "id": 39,
+   "center": [
+    -9.35,
+    -19.83
+   ],
+   "box": [
+    -9.45,
+    -20.8,
+    -9.25,
+    -18.85
+   ],
+   "area_m2": 0.19,
+   "map_width_m": 1.1,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorC2_431 (door)",
+    "SM_Wall_3m_door21 (door)",
+    "SM_Wall_3m_door22 (door)",
+    "SM_Wall_corner_inside14 (wall)",
+    "SM_Wall_corner_outside15 (wall)"
+   ]
+  },
+  {
+   "id": 40,
+   "center": [
+    -9.35,
+    -16.8
+   ],
+   "box": [
+    -9.45,
+    -17.75,
+    -9.25,
+    -15.85
+   ],
+   "area_m2": 0.19,
+   "map_width_m": 1.1,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorC_155 (door)",
+    "SM_Wall_3m35_391 (wall)",
+    "SM_Wall_3m36_392 (wall)",
+    "SM_Wall_3m_door20 (door)",
+    "SM_Wall_3m_door21 (door)",
+    "SM_Wall_3m_door22 (door)",
+    "SM_Wall_3m_door23 (door)"
+   ]
+  },
+  {
+   "id": 41,
+   "center": [
+    -11.58,
+    -19.48
+   ],
+   "box": [
+    -11.6,
+    -20.25,
+    -11.55,
+    -18.7
+   ],
+   "area_m2": 0.16,
+   "map_width_m": 0.8,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_Door_250cm_56 (door)",
+    "SM_Wall_3m_doorElevator32 (door)"
+   ]
+  },
+  {
+   "id": 42,
+   "center": [
+    -14.6,
+    -7.47
+   ],
+   "box": [
+    -14.6,
+    -8.7,
+    -14.6,
+    -6.25
+   ],
+   "area_m2": 0.13,
+   "map_width_m": 0.71,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_WallStairs2 (wall)",
+    "SM_WallStairs4 (wall)",
+    "SM_WallStairs_8 (wall)",
+    "SM_Wall_3m_doorElevator10_246 (door)",
+    "SM_Wall_3m_doorElevator17 (door)",
+    "SM_Wall_3m_doorElevator19 (door)",
+    "SM_Wall_3m_doorElevator6_240 (door)",
+    "SM_WallsElevator2 (wall)",
+    "SM_WallsElevator4 (wall)",
+    "SM_WallsElevator_2 (wall)"
+   ]
+  },
+  {
+   "id": 43,
+   "center": [
+    -4.75,
+    -4.07
+   ],
+   "box": [
+    -5.3,
+    -4.1,
+    -4.2,
+    -4.05
+   ],
+   "area_m2": 0.12,
+   "map_width_m": 0.8,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_Personenleitsystem_A1_241 (barrier)",
+    "SM_Personenleitsystem_A_238 (barrier)"
+   ]
+  },
+  {
+   "id": 44,
+   "center": [
+    5.65,
+    9.5
+   ],
+   "box": [
+    5.65,
+    8.35,
+    5.65,
+    10.65
+   ],
+   "area_m2": 0.12,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA29 (pillar)",
+    "SM_ColumnA30 (pillar)",
+    "SM_Window_3m_A35 (glass wall)"
+   ]
+  },
+  {
+   "id": 45,
+   "center": [
+    -20.2,
+    12.88
+   ],
+   "box": [
+    -20.3,
+    12.65,
+    -20.1,
+    13.1
+   ],
+   "area_m2": 0.12,
+   "map_width_m": 1.1,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_Wall_corner_inside12_362 (wall)",
+    "SM_Wall_corner_outside13 (wall)"
+   ]
+  },
+  {
+   "id": 46,
+   "center": [
+    -11.35,
+    38.0
+   ],
+   "box": [
+    -11.35,
+    36.85,
+    -11.35,
+    39.15
+   ],
+   "area_m2": 0.12,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlass3 (door)",
+    "SM_Glass_2m2 (glass wall)",
+    "SM_Glass_2m_14 (glass wall)"
+   ]
+  },
+  {
+   "id": 47,
+   "center": [
+    -11.35,
+    45.0
+   ],
+   "box": [
+    -11.35,
+    43.85,
+    -11.35,
+    46.15
+   ],
+   "area_m2": 0.12,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlass2 (door)",
+    "SM_Glass_2m3 (glass wall)",
+    "SM_Glass_2m4 (glass wall)"
+   ]
+  },
+  {
+   "id": 48,
+   "center": [
+    5.65,
+    49.53
+   ],
+   "box": [
+    5.65,
+    48.35,
+    5.65,
+    50.7
+   ],
+   "area_m2": 0.12,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA18 (pillar)",
+    "SM_Window_3m_A11 (glass wall)",
+    "SM_Window_3m_A12 (glass wall)"
+   ]
+  },
+  {
+   "id": 49,
+   "center": [
+    5.65,
+    52.53
+   ],
+   "box": [
+    5.65,
+    51.35,
+    5.65,
+    53.7
+   ],
+   "area_m2": 0.12,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_Window_3m_A10 (glass wall)",
+    "SM_Window_3m_A11 (glass wall)",
+    "SM_Window_3m_A12 (glass wall)"
+   ]
+  },
+  {
+   "id": 50,
+   "center": [
+    5.65,
+    55.53
+   ],
+   "box": [
+    5.65,
+    54.35,
+    5.65,
+    56.7
+   ],
+   "area_m2": 0.12,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_Window_3m_A10 (glass wall)",
+    "SM_Window_3m_A11 (glass wall)",
+    "SM_Window_3m_A9 (glass wall)"
+   ]
+  },
+  {
+   "id": 51,
+   "center": [
+    -1.47,
+    59.65
+   ],
+   "box": [
+    -2.65,
+    59.65,
+    -0.3,
+    59.65
+   ],
+   "area_m2": 0.12,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA20_308 (pillar)",
+    "SM_Window_3m_A6 (glass wall)",
+    "SM_Window_3m_A7 (glass wall)"
+   ]
+  },
+  {
+   "id": 52,
+   "center": [
+    1.53,
+    59.65
+   ],
+   "box": [
+    0.35,
+    59.65,
+    2.7,
+    59.65
+   ],
+   "area_m2": 0.12,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_Window_3m_A7 (glass wall)",
+    "SM_Window_3m_A8 (glass wall)"
+   ]
+  },
+  {
+   "id": 53,
+   "center": [
+    -4.43,
+    12.82
+   ],
+   "box": [
+    -4.5,
+    12.4,
+    -4.35,
+    13.25
+   ],
+   "area_m2": 0.09,
+   "map_width_m": 0.8,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlassDecor_1397 (door)",
+    "SM_DoorEntrance_door_L (door)"
+   ]
+  },
+  {
+   "id": 54,
+   "center": [
+    -17.62,
+    16.53
+   ],
+   "box": [
+    -17.7,
+    16.25,
+    -17.55,
+    16.8
+   ],
+   "area_m2": 0.09,
+   "map_width_m": 1.0,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorB_WC_woman_542 (door)",
+    "SM_Wall_3m_door14_357 (door)",
+    "SM_Wall_3m_door16 (door)"
+   ]
+  },
+  {
+   "id": 55,
+   "center": [
+    -17.62,
+    22.53
+   ],
+   "box": [
+    -17.7,
+    22.25,
+    -17.55,
+    22.8
+   ],
+   "area_m2": 0.09,
+   "map_width_m": 1.0,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorB_WC_man_982 (door)",
+    "SM_Wall_3m_door15 (door)",
+    "SM_Wall_3m_door17 (door)"
+   ]
+  },
+  {
+   "id": 56,
+   "center": [
+    -1.3,
+    16.08
+   ],
+   "box": [
+    -1.3,
+    15.3,
+    -1.3,
+    16.85
+   ],
+   "area_m2": 0.08,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_DoorEntrance_door_R_6 (door)",
+    "SM_Glass_2m6 (glass wall)",
+    "SM_Glass_2m7 (glass wall)",
+    "SM_Wall_corner_outside6 (wall)",
+    "SM_Wall_corner_outside6_150 (wall)",
+    "SM_Wall_end2 (wall)",
+    "SM_Wall_end5 (wall)"
+   ]
+  },
+  {
+   "id": 57,
+   "center": [
+    -4.4,
+    48.7
+   ],
+   "box": [
+    -4.5,
+    48.35,
+    -4.3,
+    49.05
+   ],
+   "area_m2": 0.08,
+   "map_width_m": 0.8,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_Door_250cm4 (door)",
+    "SM_ColumnA16 (pillar)"
+   ]
+  },
+  {
+   "id": 58,
+   "center": [
+    -14.32,
+    12.15
+   ],
+   "box": [
+    -14.4,
+    11.6,
+    -14.25,
+    12.7
+   ],
+   "area_m2": 0.06,
+   "map_width_m": 0.76,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlassDecor_250cm2 (door)",
+    "SM_Wall_corner_outside12 (wall)"
+   ]
+  },
+  {
+   "id": 59,
+   "center": [
+    -1.5,
+    12.75
+   ],
+   "box": [
+    -1.55,
+    12.4,
+    -1.45,
+    13.1
+   ],
+   "area_m2": 0.05,
+   "map_width_m": 0.8,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlassDecor_1397 (door)",
+    "SM_DoorEntrance_door_L (door)",
+    "SM_Wall_corner_outside6 (wall)",
+    "SM_Wall_corner_outside6_150 (wall)"
+   ]
+  },
+  {
+   "id": 60,
+   "center": [
+    -1.57,
+    48.7
+   ],
+   "box": [
+    -1.65,
+    48.35,
+    -1.5,
+    49.05
+   ],
+   "area_m2": 0.05,
+   "map_width_m": 0.8,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_Door_250cm4 (door)",
+    "SM_ColumnA15 (pillar)"
+   ]
+  },
+  {
+   "id": 61,
+   "center": [
+    -16.2,
+    8.88
+   ],
+   "box": [
+    -16.5,
+    8.85,
+    -15.9,
+    8.9
+   ],
+   "area_m2": 0.04,
+   "map_width_m": 0.76,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlassDecor_250cm_368 (door)"
+   ]
+  },
+  {
+   "id": 62,
+   "center": [
+    -0.78,
+    25.05
+   ],
+   "box": [
+    -0.85,
+    24.85,
+    -0.7,
+    25.25
+   ],
+   "area_m2": 0.04,
+   "map_width_m": 0.82,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlass4_305 (door)",
+    "SM_ColumnA14 (pillar)"
+   ]
+  },
+  {
+   "id": 63,
+   "center": [
+    5.2,
+    27.52
+   ],
+   "box": [
+    5.2,
+    27.2,
+    5.2,
+    27.85
+   ],
+   "area_m2": 0.04,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnD9 (pillar)"
+   ]
+  },
+  {
+   "id": 64,
+   "center": [
+    5.2,
+    39.53
+   ],
+   "box": [
+    5.2,
+    39.2,
+    5.2,
+    39.85
+   ],
+   "area_m2": 0.04,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnD11 (pillar)"
+   ]
+  },
+  {
+   "id": 65,
+   "center": [
+    -1.93,
+    47.03
+   ],
+   "box": [
+    -2.0,
+    46.7,
+    -1.85,
+    47.35
+   ],
+   "area_m2": 0.04,
+   "map_width_m": 0.76,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_Door_250cm4 (door)",
+    "SM_ColumnA15 (pillar)"
+   ]
+  },
+  {
+   "id": 66,
+   "center": [
+    -11.48,
+    53.45
+   ],
+   "box": [
+    -11.55,
+    53.1,
+    -11.4,
+    53.8
+   ],
+   "area_m2": 0.04,
+   "map_width_m": 0.76,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_Wall_corner_outside3_319 (wall)"
+   ]
+  },
+  {
+   "id": 67,
+   "center": [
+    -1.12,
+    56.18
+   ],
+   "box": [
+    -1.5,
+    56.1,
+    -0.75,
+    56.25
+   ],
+   "area_m2": 0.04,
+   "map_width_m": 0.76,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_Wall_2m_342 (wall)"
+   ]
+  },
+  {
+   "id": 68,
+   "center": [
+    -19.48,
+    59.2
+   ],
+   "box": [
+    -19.8,
+    59.2,
+    -19.15,
+    59.2
+   ],
+   "area_m2": 0.04,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnD13 (pillar)"
+   ]
+  },
+  {
+   "id": 69,
+   "center": [
+    -15.48,
+    59.2
+   ],
+   "box": [
+    -15.8,
+    59.2,
+    -15.15,
+    59.2
+   ],
+   "area_m2": 0.04,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnD14 (pillar)"
+   ]
+  },
+  {
+   "id": 70,
+   "center": [
+    -9.4,
+    -18.45
+   ],
+   "box": [
+    -9.4,
+    -18.75,
+    -9.4,
+    -18.15
+   ],
+   "area_m2": 0.03,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorC2_431 (door)",
+    "SM_Wall_3m_door22 (door)",
+    "SM_Wall_3m_door23 (door)"
+   ]
+  },
+  {
+   "id": 71,
+   "center": [
+    -4.22,
+    36.53
+   ],
+   "box": [
+    -4.3,
+    36.3,
+    -4.15,
+    36.75
+   ],
+   "area_m2": 0.03,
+   "map_width_m": 0.76,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_Door_250cm3 (door)",
+    "SM_ColumnA17 (pillar)"
+   ]
+  },
+  {
+   "id": 72,
+   "center": [
+    -17.6,
+    10.0
+   ],
+   "box": [
+    -17.75,
+    10.0,
+    -17.45,
+    10.0
+   ],
+   "area_m2": 0.02,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorMrSmith_3041 (door)",
+    "SM_Wall_3m27_361 (wall)",
+    "SM_Wall_3m_door18 (door)"
+   ]
+  },
+  {
+   "id": 73,
+   "center": [
+    4.62,
+    11.6
+   ],
+   "box": [
+    4.5,
+    11.6,
+    4.75,
+    11.6
+   ],
+   "area_m2": 0.02,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA30 (pillar)",
+    "SM_Wall_3m21_351 (wall)"
+   ]
+  },
+  {
+   "id": 74,
+   "center": [
+    -14.23,
+    24.65
+   ],
+   "box": [
+    -14.3,
+    24.5,
+    -14.15,
+    24.8
+   ],
+   "area_m2": 0.02,
+   "map_width_m": 0.76,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnD7 (pillar)"
+   ]
+  },
+  {
+   "id": 75,
+   "center": [
+    1.85,
+    24.98
+   ],
+   "box": [
+    1.85,
+    24.85,
+    1.85,
+    25.1
+   ],
+   "area_m2": 0.02,
+   "map_width_m": 0.73,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorGlass4_305 (door)",
+    "SM_ColumnA13 (pillar)"
+   ]
+  },
+  {
+   "id": 76,
+   "center": [
+    -1.82,
+    34.88
+   ],
+   "box": [
+    -1.9,
+    34.7,
+    -1.75,
+    35.05
+   ],
+   "area_m2": 0.02,
+   "map_width_m": 0.76,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_Door_250cm3 (door)",
+    "SM_ColumnA12_291 (pillar)",
+    "SM_Wall_3m_doorElevator_285 (door)"
+   ]
+  },
+  {
+   "id": 77,
+   "center": [
+    -1.57,
+    36.55
+   ],
+   "box": [
+    -1.65,
+    36.35,
+    -1.5,
+    36.75
+   ],
+   "area_m2": 0.02,
+   "map_width_m": 0.76,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_Door_250cm3 (door)",
+    "SM_ColumnA12_291 (pillar)"
+   ]
+  },
+  {
+   "id": 78,
+   "center": [
+    -2.55,
+    59.08
+   ],
+   "box": [
+    -2.65,
+    59.05,
+    -2.45,
+    59.1
+   ],
+   "area_m2": 0.02,
+   "map_width_m": 0.81,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "BP_DoorD3 (door)",
+    "SM_ColumnA20_308 (pillar)"
+   ]
+  },
+  {
+   "id": 79,
+   "center": [
+    -9.32,
+    -24.32
+   ],
+   "box": [
+    -9.4,
+    -24.4,
+    -9.25,
+    -24.25
+   ],
+   "area_m2": 0.01,
+   "map_width_m": 0.72,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_Wall_corner_inside14 (wall)",
+    "SM_Wall_corner_outside15 (wall)"
+   ]
+  },
+  {
+   "id": 80,
+   "center": [
+    4.88,
+    -5.22
+   ],
+   "box": [
+    4.8,
+    -5.3,
+    4.95,
+    -5.15
+   ],
+   "area_m2": 0.01,
+   "map_width_m": 0.72,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA26 (pillar)"
+   ]
+  },
+  {
+   "id": 81,
+   "center": [
+    4.88,
+    -1.22
+   ],
+   "box": [
+    4.8,
+    -1.3,
+    4.95,
+    -1.15
+   ],
+   "area_m2": 0.01,
+   "map_width_m": 0.72,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA27 (pillar)"
+   ]
+  },
+  {
+   "id": 82,
+   "center": [
+    4.88,
+    2.78
+   ],
+   "box": [
+    4.8,
+    2.7,
+    4.95,
+    2.85
+   ],
+   "area_m2": 0.01,
+   "map_width_m": 0.72,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA28 (pillar)"
+   ]
+  },
+  {
+   "id": 83,
+   "center": [
+    4.88,
+    6.78
+   ],
+   "box": [
+    4.8,
+    6.7,
+    4.95,
+    6.85
+   ],
+   "area_m2": 0.01,
+   "map_width_m": 0.72,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA29 (pillar)"
+   ]
+  },
+  {
+   "id": 84,
+   "center": [
+    4.88,
+    10.78
+   ],
+   "box": [
+    4.8,
+    10.7,
+    4.95,
+    10.85
+   ],
+   "area_m2": 0.01,
+   "map_width_m": 0.72,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA30 (pillar)"
+   ]
+  },
+  {
+   "id": 85,
+   "center": [
+    5.2,
+    31.3
+   ],
+   "box": [
+    5.2,
+    31.2,
+    5.2,
+    31.4
+   ],
+   "area_m2": 0.01,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnD10 (pillar)"
+   ]
+  },
+  {
+   "id": 86,
+   "center": [
+    2.45,
+    35.1
+   ],
+   "box": [
+    2.35,
+    35.1,
+    2.55,
+    35.1
+   ],
+   "area_m2": 0.01,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_Wall_6m16 (wall)"
+   ]
+  },
+  {
+   "id": 87,
+   "center": [
+    -11.73,
+    40.78
+   ],
+   "box": [
+    -11.8,
+    40.7,
+    -11.65,
+    40.85
+   ],
+   "area_m2": 0.01,
+   "map_width_m": 0.72,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA11 (pillar)"
+   ]
+  },
+  {
+   "id": 88,
+   "center": [
+    5.2,
+    43.28
+   ],
+   "box": [
+    5.2,
+    43.2,
+    5.2,
+    43.35
+   ],
+   "area_m2": 0.01,
+   "map_width_m": 0.7,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnD12 (pillar)"
+   ]
+  },
+  {
+   "id": 89,
+   "center": [
+    -4.22,
+    58.78
+   ],
+   "box": [
+    -4.3,
+    58.7,
+    -4.15,
+    58.85
+   ],
+   "area_m2": 0.01,
+   "map_width_m": 0.72,
+   "cuts_passage": false,
+   "map_components": 1,
+   "objects": [
+    "SM_ColumnA20_308 (pillar)"
+   ]
+  }
+ ]
+}

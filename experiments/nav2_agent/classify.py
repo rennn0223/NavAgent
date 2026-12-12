@@ -9,12 +9,13 @@ reports per episode:
   - success: status DONE and arrived (the existing criterion);
   - false_arrival: status DONE but not arrived (counted on its own, overlaps the classes below);
   - cls: one primary class for every unsuccessful episode, by the first rule that applies:
-      STUCK status                                              -> NAVIGATION
       LLM_ERROR / CONTRACT_ERROR                                -> NEEDS_REVIEW
-      no choice, or a wrong choice:
+      no choice, or a wrong choice (checked before STUCK: driving to the wrong object is the primary
+      cause even if the robot then got stuck; STUCK is still counted on its own):
         oracle memory                                           -> DECISION
         camera memory, a correct object was in memory           -> DECISION (incl. giving up)
         camera memory, no correct object in memory              -> PERCEPTION (missing or mislabelled)
+      correct choice, STUCK status                              -> NAVIGATION
       correct choice, not arrived:
         end-of-episode AMCL error > LOC_ERR_M and the estimate
           was within 1 m of the chosen box                      -> LOCALIZATION
@@ -105,12 +106,12 @@ def classify_episode(ev: dict, condition: str, memory: dict, truth: list[MemoryO
     est_d = chosen.dist(est["x"], est["y"]) if (chosen is not None and est) else None
     cls = None
     if not success:
-        if status == "STUCK":
-            cls = "NAVIGATION"
-        elif status in ("LLM_ERROR", "CONTRACT_ERROR"):
+        if status in ("LLM_ERROR", "CONTRACT_ERROR"):
             cls = "NEEDS_REVIEW"
         elif semantic != "correct":
             cls = "DECISION" if (condition == "oracle" or any_correct) else "PERCEPTION"
+        elif status == "STUCK":
+            cls = "NAVIGATION"
         elif not arrived:
             if est_d is not None and est_d <= RADIUS:
                 cls = "LOCALIZATION" if (est_err or 0) > LOC_ERR_M else "NEEDS_REVIEW"

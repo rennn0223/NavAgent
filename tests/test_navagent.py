@@ -828,6 +828,13 @@ class ClassifyTests(unittest.TestCase):
         e = clf.classify_episode(episode("STUCK", (4, 4), "S"), "oracle", mem, self.TRUTH)
         self.assertEqual(e["cls"], "NAVIGATION")
 
+    def test_wrong_choice_then_stuck_is_not_navigation(self):
+        """Regression (baseline 20261212T152945Z_07f9e6c3, info-desk): a mislabelled memory object was chosen and
+        the robot then got stuck; the primary cause is the choice."""
+        mem = {"sofa_1": MemoryObject("sofa_1", "sofa", (8, 8, 8.4, 8.4), "camera")}
+        e = clf.classify_episode(episode("STUCK", (8.2, 7.5), "sofa_1"), "camera", mem, self.TRUTH)
+        self.assertEqual((e["cls"], e["status"]), ("PERCEPTION", "STUCK"))
+
     def test_correct_choice_localisation_vs_navigation(self):
         mem = {o.id: o for o in self.TRUTH}
         # AMCL thought it was next to the sofa (est 0.5 m away) but truth is 1.6 m away, error 1.2 m

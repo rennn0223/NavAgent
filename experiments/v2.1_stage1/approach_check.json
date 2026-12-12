@@ -1,0 +1,19 @@
+{
+ "v1.0": {
+  "counts": {
+   "ok": 155,
+   "NO_APPROACH": 57
+  },
+  "median_s": 0.006,
+  "max_s": 0.029
+ },
+ "v1.1": {
+  "counts": {
+   "ok": 154,
+   "NO_APPROACH": 58
+  },
+  "median_s": 0.14,
+  "max_s": 0.38
+ },
+ "n_objects": 212
+}
