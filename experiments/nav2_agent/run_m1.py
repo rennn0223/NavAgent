@@ -8,8 +8,12 @@ and the Qwen4 endpoint. Run with the system python and host Jazzy sourced:
 
 Per episode: cancel navigation, teleport the robot (reset.json), re-initialise AMCL, clear costmaps,
 run the agent, then score the final ground-truth pose against every prim of the target class
-(NTB-6: truth is used for scoring only). A 10 Hz sampler records truth pose, wheel speed, Nav2
-state and whether the LLM is generating, for the stop-and-go metrics.
+(NTB-6: truth is used for scoring only). A 10 Hz sampler records truth pose, the AMCL estimate, wheel
+speed, Nav2 state and whether the LLM is generating, for the stop-and-go metrics and failure classes.
+
+Environment v1.1 (experiments/CONDITIONS.md): Nav2 runs with the keepout mask (carter1_nav.launch.xml), the
+goal validator merges the same mask into its static map and picks approach poses on the live global
+costmap, and the agent ends pinned episodes as STUCK.
 """
 from __future__ import annotations
 
@@ -31,10 +35,34 @@ from navagent.agent import Agent  # noqa: E402
 from navagent.goals import GoalValidator  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
 from navagent.llm import ChatClient  # noqa: E402
-from navagent.memory import MemoryObject, SemanticMemory  # noqa: E402
+from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition  # noqa: E402
+from navagent.occupancy import Grid  # noqa: E402
 from navagent.ros_backend import RosNav  # noqa: E402
 
 STOP_V, STOP_W = 0.05, 0.05  # m/s, rad/s: below both counts as stationary
+ENV_VERSION = "1.1"
+KEEPOUT = ROOT / "navagent" / "config" / "maps" / "keepout_v1.1.yaml"
+KEEPOUT_PROBE = (-6.05, -10.5)  # a keepout cell (sealed door): the live costmap must be lethal there
+
+
+def make_validator(nav: RosNav, keepout: Path = KEEPOUT) -> tuple[GoalValidator, dict]:
+    """Environment v1.1 goal validator: static map + keepout mask, approach poses on the live global costmap."""
+    grid = nav.grid.with_keepout(Grid.from_map_yaml(keepout))
+    cm = None
+    for _ in range(50):
+        cm = nav.costmap()
+        if cm is not None:
+            break
+        time.sleep(0.2)
+    if cm is None:
+        raise SystemExit("no global costmap")
+    probe = cm.value(*cm.cell(*KEEPOUT_PROBE))
+    if probe != 100:
+        raise SystemExit(f"keepout filter not active in Nav2 (cost {probe} at {KEEPOUT_PROBE})")
+    return GoalValidator(grid, costmap_fn=nav.costmap), {
+        "version": ENV_VERSION, "keepout": str(Path(keepout).relative_to(ROOT)), "keepout_sha256": sha(keepout),
+        "keepout_png_sha256": sha(Path(keepout).with_suffix(".png")), "costmap_probe": {"xy": KEEPOUT_PROBE, "value": probe},
+        "launch_sha256": sha(ROOT / "navagent" / "config" / "carter1_nav.launch.xml")}
 
 
 def sha(path: Path) -> str:
@@ -92,8 +120,11 @@ class Sampler(threading.Thread):
         while not self.stop_flag.is_set():
             g = self.sim.gt() or {}
             v, w = self.nav.speed
+            est = self.nav._try_pose()   # AMCL (map -> base_link); None while TF is missing
             self.samples.append({"t": round(time.monotonic() - t0, 2), "sim_t": g.get("sim_time"), "x": g.get("x"),
-                                 "y": g.get("y"), "v": round(v, 3), "w": round(w, 3), "nav": self.nav.nav_state(),
+                                 "y": g.get("y"), "ex": None if est is None else round(est[0], 3),
+                                 "ey": None if est is None else round(est[1], 3),
+                                 "v": round(v, 3), "w": round(w, 3), "nav": self.nav.nav_state(),
                                  "thinking": self.agent.thinking})
             time.sleep(self.dt)
 
@@ -154,6 +185,7 @@ def main(argv=None) -> int:
     else:
         memory = SemanticMemory.from_sim_dump(args.io_dir / "objects.json", exclude_labels=STRUCTURE)
         mem_manifest = {"condition": "oracle", "objects": len(memory.objects), "excluded_labels": sorted(STRUCTURE)}
+    check_memory_condition(memory, mem_manifest["condition"])   # non-oracle conditions never hold truth objects
 
     nav = RosNav("carter1")
     nav.wait_ready(120)
@@ -163,13 +195,14 @@ def main(argv=None) -> int:
     out = args.out / run_id
     out.mkdir(parents=True)
     params = ROOT / "navagent" / "config" / "nav2_carter1.yaml"
-    probe = Agent(llm, memory, GoalValidator(nav.grid), nav)
+    validator, env = make_validator(nav)
+    probe = Agent(llm, memory, validator, nav)
     manifest = {"run_id": run_id, "git_head": git_head(), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),
                 "tasks_version": spec["version"], "trials": args.trials, "success_radius_m": radius,
                 "agent": probe.manifest(), "memory": mem_manifest,
                 "nav2_params": str(params.relative_to(ROOT)), "nav2_params_sha256": sha(params),
-                "scene": dump.get("scene"), "stop_thresholds": {"v": STOP_V, "w": STOP_W}}
+                "scene": dump.get("scene"), "stop_thresholds": {"v": STOP_V, "w": STOP_W}, "environment": env}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     print(f"run {run_id}: {len(tasks)} tasks x {args.trials} trials", flush=True)
 
@@ -198,8 +231,7 @@ def main(argv=None) -> int:
                 emit("start", task=task, trial=trial, reset=done, est_pose_err_m=round(math.hypot(ex - st["x"], ey - st["y"]), 3),
                      costmaps_cleared=cleared, start_dist_m=round(min(o.dist(st["x"], st["y"]) for o in targets), 2))
 
-                agent = Agent(llm, memory, GoalValidator(nav.grid), nav, log=emit,
-                              max_turns=spec["defaults"]["max_turns"])
+                agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"])
                 sampler = Sampler(sim, nav, agent)
                 sampler.start()
                 outcome = agent.run(task["instruction"])
@@ -218,7 +250,9 @@ def main(argv=None) -> int:
                            "final_dist_m": round(final_d, 3), "min_dist_m": round(min_d, 3) if min_d is not None else None,
                            "final_gt": {k: round(g[k], 3) for k in ("x", "y", "yaw")},
                            "final_est": {"x": round(fx, 3), "y": round(fy, 3), "yaw": round(fyaw, 3)},
-                           "est_err_m": round(math.hypot(fx - g["x"], fy - g["y"]), 3), **motion_metrics(sampler.samples)}
+                           "est_err_m": round(math.hypot(fx - g["x"], fy - g["y"]), 3),
+                           "chosen_id": (outcome.get("call") or {}).get("args", {}).get("id") or agent._target,
+                           "stuck": outcome.get("stuck"), **motion_metrics(sampler.samples)}
                 emit("samples", samples=sampler.samples)
                 emit("summary", **summary)
             results.append(summary)

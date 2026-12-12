@@ -6,8 +6,12 @@ TF, never simulator truth: NTB-6). Detections of the same class within a gate of
 fused into it (score-weighted mean); a track becomes a memory object after ``min_hits`` sightings in
 different frames, which suppresses one-frame false positives.
 
-The lifted point is on the object's near surface (25th-percentile depth), so a memory object's box is a
-small square around it: the stopping pose then lands next to the surface the camera saw.
+The lifted point is on the object's near surface (25th-percentile depth). Environment v1.1 (user decision
+2026-12-12): a memory object's box is a rectangle whose near edge passes through that point. Its long side is
+the median measured width, perpendicular to the main viewing direction; its short side, away from the
+camera, is the median measured depth spread, or DEFAULT_DEPTH when none was measured. Sides are clamped to
+[MIN_SIDE, MAX_SIDE]; with no width at all the box falls back to DEFAULT_SIDE. Memory boxes are axis-aligned,
+so the viewing direction is snapped to the nearest map axis (the office furniture is axis-aligned).
 """
 from __future__ import annotations
 
@@ -20,7 +24,10 @@ from .memory import MemoryObject
 
 GATE_M = 1.0        # m: base association gate
 MIN_HITS = 2        # sightings (distinct frames) before a track is trusted
-HALF_BOX = 0.2      # m: half side of the box placed around a fused point
+HALF_BOX = 0.2      # m: v1.0 box (0.4 m square around the fused point); kept for reference
+MIN_SIDE, MAX_SIDE = 0.4, 3.0   # m: clamp of each side (v1.1)
+DEFAULT_SIDE = 0.4  # m: width when none was measured
+DEFAULT_DEPTH = 0.6  # m: side along the view when no depth spread was measured
 LABELS = sorted({label for _, label in CLASSES} - STRUCTURE)
 
 
@@ -34,6 +41,9 @@ class Track:
     frames: set = field(default_factory=set)
     score_max: float = 0.0
     widths: list = field(default_factory=list)
+    extents: list = field(default_factory=list)   # measured depth spreads (None-free)
+    vc: float = 0.0   # score-weighted sum of unit view vectors (robot -> object)
+    vs: float = 0.0
 
     @property
     def xy(self) -> tuple[float, float]:
@@ -43,6 +53,24 @@ class Track:
     def width(self) -> float:
         ws = sorted(self.widths)
         return ws[len(ws) // 2] if ws else 0.0
+
+    def box(self) -> tuple[tuple[float, float, float, float], dict]:
+        """Axis-aligned rectangle (v1.1) and where each side came from."""
+        x, y = self.xy
+        ws = sorted(w for w in self.widths if w > 0)
+        es = sorted(self.extents)
+        long_ = min(max(ws[len(ws) // 2], MIN_SIDE), MAX_SIDE) if ws else DEFAULT_SIDE
+        short = min(max(es[len(es) // 2], MIN_SIDE), MAX_SIDE) if es else DEFAULT_DEPTH
+        info = {"size_source": "measured" if ws else "default",
+                "width_source": "measured" if ws else "default", "depth_source": "measured" if es else "default",
+                "view_deg": round(math.degrees(math.atan2(self.vs, self.vc)), 1)}
+        if abs(self.vc) >= abs(self.vs):   # seen mostly along x: long side along y, box extends away in x
+            x0, x1 = (x, x + short) if self.vc >= 0 else (x - short, x)
+            y0, y1 = y - long_ / 2, y + long_ / 2
+        else:
+            y0, y1 = (y, y + short) if self.vs >= 0 else (y - short, y)
+            x0, x1 = x - long_ / 2, x + long_ / 2
+        return (round(x0, 3), round(y0, 3), round(x1, 3), round(y1, 3)), info
 
 
 class ObjectMap:
@@ -58,7 +86,9 @@ class ObjectMap:
         self.frames_used = 0
 
     def manifest(self) -> dict:
-        return {"gate_m": self.gate_m, "min_hits": self.min_hits, "half_box_m": HALF_BOX, "labels": self._labels}
+        return {"gate_m": self.gate_m, "min_hits": self.min_hits, "labels": self._labels,
+                "box": {"version": "1.1", "min_side_m": MIN_SIDE, "max_side_m": MAX_SIDE,
+                        "default_side_m": DEFAULT_SIDE, "default_depth_m": DEFAULT_DEPTH}}
 
     # ---- fusion -------------------------------------------------------------------------------------------
     def add(self, obs: dict, pose: tuple[float, float, float]) -> int:
@@ -95,6 +125,13 @@ class ObjectMap:
                 best.frames.add(frame)
                 best.score_max = max(best.score_max, score)
                 best.widths.append(width)
+                if d.get("depth_extent_m") is not None:
+                    best.extents.append(float(d["depth_extent_m"]))
+                vx, vy = mx - rx, my - ry
+                n_ = math.hypot(vx, vy)
+                if n_ > 1e-6:
+                    best.vc += score * vx / n_
+                    best.vs += score * vy / n_
                 used += 1
             self.frames_used += 1
         return used
@@ -105,10 +142,7 @@ class ObjectMap:
             out = []
             for t in self.tracks:
                 if len(t.frames) >= self.min_hits:
-                    x, y = t.xy
-                    out.append(MemoryObject(t.id, t.label, (round(x - HALF_BOX, 3), round(y - HALF_BOX, 3),
-                                                            round(x + HALF_BOX, 3), round(y + HALF_BOX, 3)), "camera",
-                                            len(t.frames)))
+                    out.append(MemoryObject(t.id, t.label, t.box()[0], "camera", len(t.frames)))
             return out
 
     def labels(self) -> list[str]:
@@ -127,8 +161,9 @@ class ObjectMap:
         with self._lock:
             tracks = [{"id": t.id, "label": t.label, "xy": [round(v, 3) for v in t.xy], "hits": len(t.frames),
                        "score_max": round(t.score_max, 3), "width_m": round(t.width, 2)} for t in self.tracks]
+            info = {t.id: t.box()[1] for t in self.tracks}
         return {"source": "camera", "frames_used": self.frames_used, "params": self.manifest(), "tracks": tracks,
-                "objects": [{"id": o.id, "label": o.label, "box": list(o.box), "sightings": o.sightings}
+                "objects": [{"id": o.id, "label": o.label, "box": list(o.box), "sightings": o.sightings, **info[o.id]}
                             for o in self.objects()]}
 
 

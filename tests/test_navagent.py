@@ -9,6 +9,7 @@ import tempfile
 import threading
 import unittest
 import zlib
+from unittest import mock
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
@@ -17,10 +18,11 @@ from navagent.goals import BODY_OFFSET, STANDOFF, GoalError, GoalValidator, Pose
 from navagent.llm import ChatClient, LLMError
 from navagent.mapping import LiveMemory, ObjectMap, score_memory
 from navagent.explore import Coverage
-from navagent.memory import MemoryObject, SemanticMemory
+from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition
 from navagent.occupancy import FREE, OCCUPIED, Grid
 from navagent.vlm_detector import parse_boxes, parse_label
 from navagent import seq_baseline as sb
+from navagent.stuck import StuckDetector
 
 PKG = Path(__file__).resolve().parents[1] / "navagent"
 
@@ -258,8 +260,33 @@ class MappingTests(unittest.TestCase):
         m.add(obs(1.0, ("sofa", 0.5, 2.0, 0.0, 1.0)), (1.0, 1.0, math.pi / 2))  # 2 m ahead, facing +y
         (o,) = m.objects()
         self.assertAlmostEqual(o.center[0], 1.0, places=3)
-        self.assertAlmostEqual(o.center[1], 3.0, places=3)
+        # v1.1 (CONDITIONS.md): the box's near edge, not its centre, is on the seen surface (y = 3)
+        self.assertAlmostEqual(o.box[1], 3.0, places=3)
         self.assertEqual(o.source, "camera")
+
+    def test_box_is_a_rectangle_from_measured_size(self):
+        """Env v1.1 (user decision 2026-12-12): long side = median width across the view, short side = depth spread
+        away from the camera; clamped to 0.4-3.0 m; the snapshot records where each side came from."""
+        m = ObjectMap(min_hits=1)
+        for t, w in ((1.0, 1.8), (2.0, 2.0), (3.0, 2.2)):
+            d = obs(t, ("sofa", 0.5, 2.0, 0.0, w))
+            d["dets"][0]["depth_extent_m"] = 0.9
+            m.add(d, (0.0, 0.0, 0.0))  # seen along +x
+        (o,) = m.objects()
+        self.assertEqual(o.box, (2.0, -1.0, 2.9, 1.0))
+        info = m.snapshot()["objects"][0]
+        self.assertEqual((info["size_source"], info["width_source"], info["depth_source"]),
+                         ("measured", "measured", "measured"))
+
+    def test_box_defaults_and_clamps(self):
+        m = ObjectMap(min_hits=1)
+        m.add(obs(1.0, ("sofa", 0.5, 0.0, 2.0, 9.0)), (0.0, 0.0, 0.0))  # seen along +y, huge width, no spread
+        m.add(obs(1.0, ("plant", 0.5, 2.0, 0.0, 0.0)), (0.0, 0.0, 0.0))  # no width measured
+        boxes = {o.label: o.box for o in m.objects()}
+        self.assertEqual(boxes["sofa"], (-1.5, 2.0, 1.5, 2.6))   # long side clamped to 3.0, depth default 0.6
+        self.assertEqual(boxes["plant"], (2.0, -0.2, 2.6, 0.2))  # width default 0.4
+        src = {o["label"]: o["size_source"] for o in m.snapshot()["objects"]}
+        self.assertEqual(src, {"sofa": "measured", "plant": "default"})
 
     def test_needs_two_frames_before_it_is_memory(self):
         """One-frame false positives never reach the agent."""
@@ -478,13 +505,15 @@ class M3AgentTests(unittest.TestCase):
                 return "active"
         nav = Hunting()
         agent, nav, llm, _, _ = make_m3([call("go_to", id="sofa_1"), call("wait"), call("give_up", reason="x")], nav=nav)
-        agent.run("sofa")
+        with mock.patch("navagent.agent.WAIT_TIMEOUT_S", 0.05):
+            agent.run("sofa")
         r = last_result(llm)
         self.assertEqual(r["drive"], "succeeded")
         self.assertGreaterEqual(nav.cancels, 1)
         nav1 = Hunting()
         agent1, _, llm1, _ = make_agent([call("go_to", id="sofa_1"), call("wait"), call("give_up", reason="x")], nav=nav1)
-        agent1.run("sofa")
+        with mock.patch("navagent.agent.WAIT_TIMEOUT_S", 0.05):  # the fake never finishes; keep the wait short
+            agent1.run("sofa")
         self.assertEqual(json.loads(llm1.calls[-1][-1]["content"])["drive"], "active")
 
     def test_m3_needs_backends(self):
@@ -588,3 +617,210 @@ class StaticTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StuckTests(unittest.TestCase):
+    """Env v1.1 STUCK (user decision 2026-12-12): no progress for 30 sim-s while navigating, or 3 failed goals in a
+    row without moving, ends the episode as STUCK; later drives are not counted as separate failures."""
+
+    def test_no_progress_while_navigating(self):
+        d = StuckDetector()
+        for t in range(0, 30, 5):
+            self.assertIsNone(d.update(float(t), 1.0, 1.0 + t * 0.001, True))
+        self.assertEqual(d.update(30.0, 1.0, 1.03, True), "NO_PROGRESS")
+
+    def test_moving_or_idle_is_not_stuck(self):
+        d = StuckDetector()
+        for t in range(0, 60, 5):
+            self.assertIsNone(d.update(float(t), t * 0.1, 0.0, True))  # 0.5 m every 5 s
+        d2 = StuckDetector()
+        for t in range(0, 60, 5):
+            self.assertIsNone(d2.update(float(t), 0.0, 0.0, t % 20 != 0))  # never 30 s of continuous navigation
+
+    def test_three_failed_goals_without_moving(self):
+        d = StuckDetector()
+        self.assertIsNone(d.goal_ended("failed", 0.0, 0.0))
+        self.assertIsNone(d.goal_ended("failed", 0.05, 0.0))
+        self.assertEqual(d.goal_ended("failed", 0.0, 0.05), "GOALS_FAILED")
+        d2 = StuckDetector()
+        d2.goal_ended("failed", 0.0, 0.0)
+        d2.goal_ended("failed", 0.0, 0.0)
+        self.assertIsNone(d2.goal_ended("failed", 1.0, 0.0))   # moved: the count starts again
+        self.assertIsNone(d2.goal_ended("succeeded", 1.0, 0.0))
+
+    def test_agent_ends_pinned_episode_as_stuck(self):
+        class Pinned(FakeNav):
+            def wait_result(self, timeout_s):
+                return "active"   # Nav2 keeps trying; the robot does not move
+        t = [0.0]
+
+        def clock():
+            t[0] += 2.0
+            return t[0]
+        nav = Pinned()
+        llm = FakeLLM([call("go_to", id="sofa_1")] + [call("wait")] * 10 + [call("give_up", reason="x")], nav)
+        events = []
+        agent = Agent(llm, SemanticMemory([SOFA, SOFA_FAR, DESK], "test"), GoalValidator(open_room()), nav,
+                      log=lambda e, **d: events.append((e, d)), clock=clock)
+        with mock.patch("navagent.agent.WAIT_TIMEOUT_S", 0.05):
+            out = agent.run("sofa")
+        self.assertEqual(out["status"], "STUCK")
+        self.assertEqual(out["stuck"]["reason"], "NO_PROGRESS")
+        self.assertEqual(out["stuck"]["target"], "sofa_1")
+        self.assertIn("goal", out["stuck"])
+        self.assertTrue(any(e == "stuck" for e, _ in events))
+        self.assertGreaterEqual(nav.cancels, 1)
+
+    def test_agent_stops_after_three_failed_goals(self):
+        nav = FakeNav(result="failed")
+        replies = [call("go_to", id="sofa_1"), call("wait"), call("go_to", id="sofa_2"), call("wait"),
+                   call("go_to", id="desk_1"), call("wait"), call("give_up", reason="x")]
+        agent, nav, llm, events = make_agent(replies, nav=nav)
+        out = agent.run("sofa")
+        self.assertEqual((out["status"], out["stuck"]["reason"]), ("STUCK", "GOALS_FAILED"))
+
+
+def costmap_of(grid: Grid, costs=()):
+    """Costmap with the static grid's obstacles as lethal (100) and extra (x0, y0, x1, y1, value) boxes."""
+    data = [100 if v >= 50 else 0 for v in grid.data]
+    for r in range(grid.h):
+        for c in range(grid.w):
+            x, y = grid.center(c, r)
+            for x0, y0, x1, y1, v in costs:
+                if x0 <= x <= x1 and y0 <= y <= y1:
+                    data[r * grid.w + c] = v
+    return Grid(grid.w, grid.h, grid.res, (grid.ox, grid.oy), data)
+
+
+class ApproachV11Tests(unittest.TestCase):
+    """Env v1.1 approach (user decisions 2026-12-12): STANDOFF 0.3-0.5 m from the box, costmap cost < 253
+    (OccupancyGrid value <= 98) at base and body, reachable from the robot; lowest cost, then nearest the object."""
+
+    def test_lowest_cost_wins(self):
+        g = open_room()
+        cm = costmap_of(g, [(0, 0, 10, 10, 90), (6.0, 6.8, 7.0, 7.2, 10)])  # cheap strip north of the sofa
+        p = GoalValidator(g, costmap_fn=lambda: cm).approach(SOFA, (5.0, 2.0))
+        self.assertGreater(p.y, 6.5)   # north side, although the robot comes from the south
+
+    def test_ties_go_to_the_nearest_ring(self):
+        g = open_room()
+        cm = costmap_of(g)
+        p = GoalValidator(g, costmap_fn=lambda: cm).approach(SOFA, (5.0, 2.0))
+        self.assertLessEqual(SOFA.dist(p.x, p.y), STANDOFF[0] + 0.1)
+
+    def test_inscribed_cells_are_rejected(self):
+        g = open_room()
+        cm = costmap_of(g, [(4.0, 4.0, 9.0, 9.0, 99)])   # everything around the sofa inscribed
+        with self.assertRaises(GoalError) as e:
+            GoalValidator(g, costmap_fn=lambda: cm).approach(SOFA, (2.0, 2.0))
+        self.assertEqual(e.exception.code, "NO_APPROACH")
+
+    def test_unreachable_is_reported_not_sent(self):
+        g = open_room()
+        cm = costmap_of(g, [(4.5, 4.5, 8.5, 4.7, 100), (4.5, 8.3, 8.5, 8.5, 100),
+                            (4.5, 4.5, 4.7, 8.5, 100), (8.3, 4.5, 8.5, 8.5, 100)])  # closed ring around the sofa
+        with self.assertRaises(GoalError) as e:
+            GoalValidator(g, costmap_fn=lambda: cm).approach(SOFA, (2.0, 2.0))
+        self.assertEqual(e.exception.code, "NOT_REACHABLE")
+
+    def test_robot_in_inscribed_zone_can_still_leave(self):
+        g = open_room()
+        cm = costmap_of(g, [(1.5, 1.5, 2.5, 2.5, 99)])   # robot stands in an inscribed patch
+        p = GoalValidator(g, costmap_fn=lambda: cm).approach(SOFA, (2.0, 2.0))
+        self.assertLessEqual(SOFA.dist(p.x, p.y), STANDOFF[1] + 1e-6)
+
+    def test_keepout_merges_into_static_checks(self):
+        g = open_room()
+        mask = Grid(g.w, g.h, g.res, (0.0, 0.0), [OCCUPIED if 4.0 <= (i % g.w) * g.res <= 4.4 else FREE
+                                                    for i in range(g.w * g.h)])
+        v = GoalValidator(g.with_keepout(mask))
+        with self.assertRaises(GoalError):
+            v.check_point(4.2, 5.0, 0.0)
+        self.assertEqual(GoalValidator(g).check_point(4.2, 5.0, 0.0).x, 4.2)
+        with self.assertRaises(ValueError):
+            g.with_keepout(Grid(10, 10, 0.1, (0.0, 0.0), [FREE] * 100))
+
+
+class TruthAccessTests(unittest.TestCase):
+    """NTB-6 (user requirement for v2.1): simulator truth only for scoring and the labelled oracle condition."""
+
+    def test_core_modules_never_read_truth(self):
+        """Static: no agent-side module names the simulator's truth files or truth pose."""
+        root = Path(__file__).resolve().parents[1] / "navagent"
+        allowed = {"memory.py"}   # the generic snapshot loader; the runner decides which file it gets
+        for f in sorted(root.glob("*.py")):
+            if f.name in allowed:
+                continue
+            text = f.read_text()
+            for needle in ("objects.json", "gt_pose", ".gt(", "\"gt\""):
+                self.assertNotIn(needle, text, f"{f.name} mentions {needle}")
+
+    def test_camera_condition_rejects_truth_objects(self):
+        """Run-time: run_m1 calls this before every run."""
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "objects.json"
+            p.write_text(json.dumps({"objects": [{"id": "s", "label": "sofa", "box": [0, 0, 1, 1]}]}))
+            oracle = SemanticMemory.from_sim_dump(p)
+            check_memory_condition(oracle, "oracle")
+            with self.assertRaises(ValueError):
+                check_memory_condition(oracle, "camera")
+        camera = SemanticMemory([MemoryObject("s", "sofa", (0, 0, 1, 1), "camera")], "camera")
+        check_memory_condition(camera, "camera")
+
+
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "nav2_agent"))
+import classify as clf  # noqa: E402
+
+
+def episode(status, final_xy, chosen=None, est=None, est_err=0.0, target="sofa"):
+    ev = {"start": {"task": {"id": "t", "target_class": target}, "trial": 0}, "goals": [], "turns": [],
+          "summary": {"status": status, "final_gt": {"x": final_xy[0], "y": final_xy[1]},
+                      "final_est": {"x": (est or final_xy)[0], "y": (est or final_xy)[1]}, "est_err_m": est_err}}
+    if chosen:
+        ev["goals"].append({"id": chosen})
+    return ev
+
+
+class ClassifyTests(unittest.TestCase):
+    """v2.1 failure classes (user decision 2026-12-12) and Wilson intervals."""
+    TRUTH = [MemoryObject("S", "sofa", (0, 0, 2, 1), "truth"), MemoryObject("D", "desk", (5, 5, 6, 6), "truth")]
+
+    def test_wilson(self):
+        lo, hi = clf.wilson(12, 12)
+        self.assertAlmostEqual(lo, 0.757, places=2)
+        self.assertEqual(hi, 1.0)
+        lo, hi = clf.wilson(0, 12)
+        self.assertEqual(lo, 0.0)
+        self.assertAlmostEqual(hi, 0.243, places=2)
+
+    def test_oracle_wrong_choice_is_decision(self):
+        mem = {o.id: o for o in self.TRUTH}
+        e = clf.classify_episode(episode("DONE", (5.5, 4.5), "D"), "oracle", mem, self.TRUTH)
+        self.assertEqual((e["semantic"], e["cls"], e["false_arrival"]), ("wrong", "DECISION", True))
+
+    def test_camera_without_correct_object_is_perception(self):
+        mem = {"sofa_1": MemoryObject("sofa_1", "sofa", (8, 8, 8.4, 8.4), "camera")}   # false sofa only
+        e = clf.classify_episode(episode("DONE", (8.2, 7.5), "sofa_1"), "camera", mem, self.TRUTH)
+        self.assertEqual(e["cls"], "PERCEPTION")
+        e = clf.classify_episode(episode("GAVE_UP", (3, 3)), "camera", mem, self.TRUTH)
+        self.assertEqual((e["semantic"], e["cls"]), ("none", "PERCEPTION"))
+
+    def test_giving_up_with_correct_object_in_memory_is_decision(self):
+        mem = {"sofa_1": MemoryObject("sofa_1", "sofa", (0.8, 1.0, 1.2, 1.4), "camera")}
+        e = clf.classify_episode(episode("GAVE_UP", (3, 3)), "camera", mem, self.TRUTH)
+        self.assertEqual(e["cls"], "DECISION")
+
+    def test_stuck_is_navigation(self):
+        mem = {o.id: o for o in self.TRUTH}
+        e = clf.classify_episode(episode("STUCK", (4, 4), "S"), "oracle", mem, self.TRUTH)
+        self.assertEqual(e["cls"], "NAVIGATION")
+
+    def test_correct_choice_localisation_vs_navigation(self):
+        mem = {o.id: o for o in self.TRUTH}
+        # AMCL thought it was next to the sofa (est 0.5 m away) but truth is 1.6 m away, error 1.2 m
+        e = clf.classify_episode(episode("DONE", (1.0, 2.6), "S", est=(1.0, 1.5), est_err=1.1), "oracle", mem, self.TRUTH)
+        self.assertEqual((e["semantic"], e["cls"], e["false_arrival"]), ("correct", "LOCALIZATION", True))
+        e = clf.classify_episode(episode("MAX_TURNS", (1.0, 4.0), "S", est=(1.0, 4.0)), "oracle", mem, self.TRUTH)
+        self.assertEqual(e["cls"], "NAVIGATION")
+

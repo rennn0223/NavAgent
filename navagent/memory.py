@@ -59,3 +59,17 @@ class SemanticMemory:
         hits = [o for o in self.objects.values() if o.label.lower() == want]
         hits.sort(key=lambda o: (o.dist(*near), o.id))
         return hits[:limit]
+
+
+TRUTH_SOURCES = ("truth", "oracle")
+
+
+def check_memory_condition(memory, condition: str) -> None:
+    """NTB-6 run-time check: only the oracle condition may hold objects taken from simulator truth."""
+    if condition == "oracle":
+        return
+    objs = memory.objects.values() if isinstance(memory.objects, dict) else memory.objects()
+    bad = [o.id for o in objs if o.source in TRUTH_SOURCES]
+    if bad or getattr(memory, "source", "") in TRUTH_SOURCES:
+        raise ValueError(f"condition {condition!r} holds simulator-truth objects: {bad[:5]}")
+

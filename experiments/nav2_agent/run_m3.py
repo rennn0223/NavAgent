@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from run_m1 import Sampler, SimIO, git_head, motion_metrics, sha  # noqa: E402
+from run_m1 import Sampler, SimIO, git_head, make_validator, motion_metrics, sha  # noqa: E402
 
 from navagent.agent import Agent  # noqa: E402
 from navagent.explore import Coverage  # noqa: E402
@@ -251,7 +251,7 @@ def main(argv=None) -> int:
 
     nav = RosNav("carter1")
     nav.wait_ready(120)
-    validator = GoalValidator(nav.grid)
+    validator, env = make_validator(nav)
     llm = ChatClient(args.endpoint, args.model)
     verifier = VlmVerifier(args.endpoint, args.model, vocab=LABELS)
     tour_poses = [json.loads(line)["est"] for line in (tour_dir / "frames.jsonl").read_text().splitlines()]
@@ -307,7 +307,7 @@ def main(argv=None) -> int:
                                            "live_perception": perception.get("detector"),
                                            "coverage_seed": "tour est poses"},
                                 "explore": {"drive_s": EXPLORE_DRIVE_S, "heading_s": EXPLORE_HEADING_S},
-                                "nav2_params_sha256": sha(params), "scene": dump.get("scene")}
+                                "nav2_params_sha256": sha(params), "scene": dump.get("scene"), "environment": env}
                     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
                     manifest_written = True
                 emit("start", task=task, trial=trial, reset=done, prior_objects=len(prior.objects))

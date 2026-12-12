@@ -3,6 +3,8 @@
     python3 experiments/nav2_agent/build_memory.py --tour runs/<tour_id> --detector owl --threshold 0.15
 
 Uses obs_<detector>.jsonl (navagent_detect_offline.py) and the AMCL pose recorded with each frame.
+Detections recorded before environment v1.1 have no ``depth_extent_m``; they are lifted again from the
+tour's saved depth frames (same boxes, same p_base), so v1.1 memory boxes need no new tour or detector run.
 ``--pose gt`` substitutes the true pose: an analysis condition only (separates detection error from
 localisation error), never used for task runs (NTB-6). Writes memory_<detector>_<tag>.json, loadable by
 SemanticMemory.from_sim_dump (run_m1.py --memory), and prints precision / recall.
@@ -25,10 +27,20 @@ RECALL_CLASSES = ("sofa", "reception desk", "information desk", "water cooler")
 LOBBY = (-16.0, -13.0, 6.0, 13.0)  # x0, y0, x1, y1
 
 
+def relift(tour: Path, fr: dict, dets: list[dict]) -> list[dict]:
+    """Old detections -> lifted again with the v1.1 lift (adds depth_extent_m)."""
+    import numpy as np
+    from navagent.owl_detector import lift
+    cam = json.loads((tour / "camera.json").read_text())
+    depth = np.load(tour / "frames" / fr["file"])["depth"].astype(np.float32)
+    raw = [{k: v for k, v in d.items() if k not in ("p_base", "depth_m", "width_m", "depth_extent_m")} for d in dets]
+    return lift(raw, depth, cam)
+
+
 def build(tour: Path, detector: str, threshold: float, min_hits: int, gate: float, pose: str):
     frames = {round(f["sim_time"], 3): f for f in map(json.loads, (tour / "frames.jsonl").read_text().splitlines())}
     om = ObjectMap(gate_m=gate, min_hits=min_hits)
-    skipped = 0
+    skipped = relifted = 0
     for line in (tour / f"obs_{detector}.jsonl").read_text().splitlines():
         obs = json.loads(line)
         fr = frames.get(round(obs["sim_time"], 3))
@@ -37,7 +49,11 @@ def build(tour: Path, detector: str, threshold: float, min_hits: int, gate: floa
             skipped += 1
             continue
         obs["dets"] = [d for d in obs["dets"] if d["score"] >= threshold]
+        if obs["dets"] and any("depth_extent_m" not in d for d in obs["dets"]):
+            obs["dets"] = relift(tour, fr, obs["dets"])
+            relifted += 1
         om.add(obs, tuple(p))
+    build.relifted = relifted
     return om, skipped
 
 
@@ -71,7 +87,8 @@ def main(argv=None) -> int:
     rec = recall(objs, truth)
     snap = om.snapshot()
     snap.update({"tour": args.tour.name, "detector": args.detector, "threshold": args.threshold, "pose": args.pose,
-                 "frames_skipped": skipped, "score": score, "recall": rec})
+                 "frames_skipped": skipped, "frames_relifted": getattr(build, "relifted", 0),
+                 "score": score, "recall": rec})
     tag = args.tag or f"t{args.threshold:g}_h{args.min_hits}_{args.pose}"
     path = args.tour / f"memory_{args.detector}_{tag}.json"
     path.write_text(json.dumps(snap, indent=1))

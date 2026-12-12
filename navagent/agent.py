@@ -10,8 +10,10 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import time
 from typing import Callable, Protocol
 
+from .stuck import StuckDetector
 from .goals import GoalError, GoalValidator, Pose
 from .llm import ChatClient, LLMError
 from .memory import SemanticMemory
@@ -112,10 +114,12 @@ def parse_reply(text: str, tools=TOOLS) -> dict:
 class Agent:
     def __init__(self, llm: ChatClient, memory: SemanticMemory, validator: GoalValidator, nav: NavBackend,
                  log: Callable[..., None] = lambda event, **data: None, max_turns: int = 20,
-                 toolset: str = "m1", looker: Callable | None = None, explorer: Callable | None = None):
+                 toolset: str = "m1", looker: Callable | None = None, explorer: Callable | None = None,
+                 clock: Callable[[], float] | None = None):
         """toolset "m1": the M1/M2 tools (version 0.1.0). "m3": adds find.near, verify and explore
         (version 0.2.0); ``looker(obj) -> bool`` confirms an object with the camera, ``explorer() -> dict``
-        drives to an unexplored viewpoint and looks around; the memory must support ``reject``."""
+        drives to an unexplored viewpoint and looks around; the memory must support ``reject``.
+        ``clock``: simulated seconds for STUCK detection (default: the backend's ``now`` or monotonic time)."""
         if toolset not in ("m1", "m3"):
             raise ValueError(toolset)
         if toolset == "m3" and (looker is None or explorer is None):
@@ -131,11 +135,37 @@ class Agent:
         self._target: str | None = None
         self._goal: Pose | None = None
         self._last_result: str | None = None
+        self.clock = clock or getattr(nav, "now", None) or time.monotonic
+        self.stuck = StuckDetector()
+        self._goal_n = 0          # goals sent
+        self._goal_reported = 0   # goals whose end was fed to the STUCK detector
+
+    def _tick(self) -> str | None:
+        """Sample pose and navigation state for STUCK detection (environment v1.1)."""
+        x, y, _ = self.nav.pose()
+        state = self.nav.nav_state()
+        if state in ("failed", "succeeded") and self._goal_reported < self._goal_n:
+            self._goal_reported = self._goal_n
+            self.stuck.goal_ended(state, x, y)
+        self.stuck.update(self.clock(), x, y, state == "active")
+        return self.stuck.reason
+
+    def _stuck_outcome(self, turn: int) -> dict:
+        x, y, yaw = self.nav.pose()
+        err = self.nav.last_error() if hasattr(self.nav, "last_error") else None
+        info = {"reason": self.stuck.reason, "pose": {"x": round(x, 3), "y": round(y, 3), "yaw": round(yaw, 3)},
+                "target": self._target,
+                "goal": None if self._goal is None else {"x": self._goal.x, "y": self._goal.y, "yaw": self._goal.yaw},
+                "nav_error": err}
+        self.nav.cancel()
+        self.log("stuck", turn=turn, **info)
+        return {"status": "STUCK", "turns": turn, "stuck": info}
 
     def manifest(self) -> dict:
         return {"version": AGENT_VERSION if self.toolset == "m1" else "0.2.0", "toolset": self.toolset,
                 "system_sha256": hashlib.sha256(self.system.encode()).hexdigest(), "done_radius_m": DONE_RADIUS, "wait_timeout_s": WAIT_TIMEOUT_S,
-                "max_turns": self.max_turns, "memory": self.memory.source, "llm": self.llm.manifest()}
+                "max_turns": self.max_turns, "memory": self.memory.source, "llm": self.llm.manifest(),
+                "stuck": self.stuck.params()}
 
     def observation(self, instruction: str) -> dict:
         x, y, _ = self.nav.pose()
@@ -155,6 +185,8 @@ class Agent:
                 return {"status": "LLM_ERROR", "turns": turn}
             finally:
                 self.thinking = False
+            if self._tick():
+                return self._stuck_outcome(turn)
             try:
                 call = parse_reply(content, self.tools)
             except ContractError as exc:
@@ -170,6 +202,8 @@ class Agent:
             self.log("turn", turn=turn, call=call, result=result, **meta)
             if result.get("terminal"):
                 return {"status": result["terminal"], "turns": turn, "call": call}
+            if self._tick():
+                return self._stuck_outcome(turn)
             messages += [{"role": "assistant", "content": content},
                          {"role": "user", "content": json.dumps(result, ensure_ascii=False)}]
         self.nav.cancel()
@@ -224,6 +258,7 @@ class Agent:
             except GoalError as exc:
                 return {"error": exc.code}
             self.nav.navigate(pose)
+            self._goal_n += 1
             self.log("goal", id=obj.id, pose={"x": pose.x, "y": pose.y, "yaw": pose.yaw})  # log only; not sent to the LLM
             self._target, self._goal, self._last_result = obj.id, pose, None
             return {"status": "driving", "to": obj.id, "distance_m": round(math.hypot(pose.x - x, pose.y - y), 1)}
@@ -277,5 +312,11 @@ class Agent:
         return {"terminal": TERMINAL[tool]}
 
     def nav_state_after_wait(self) -> str:
+        """Block up to WAIT_TIMEOUT_S while the drive is active, sampling for STUCK once per second."""
         state = self.nav.nav_state()
-        return self.nav.wait_result(WAIT_TIMEOUT_S) if state == "active" else state
+        t0 = time.monotonic()
+        while state == "active" and time.monotonic() - t0 < WAIT_TIMEOUT_S:
+            state = self.nav.wait_result(min(1.0, WAIT_TIMEOUT_S - (time.monotonic() - t0)))
+            if self._tick():
+                break
+        return self.nav.nav_state()

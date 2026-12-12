@@ -70,11 +70,17 @@ def auto_exposure(rgb: np.ndarray, percentile: float = 99.0, gamma: float = 0.6)
     return (np.clip(x / hi, 0.0, 1.0) ** gamma * 255.0).astype(np.uint8)
 
 
+EXTENT_MIN_PX = 20
+
+
 def lift(dets: list[dict], depth: np.ndarray, cam: dict) -> list[dict]:
-    """Adds ``p_base`` [x, y, z] (m, base_link) and ``width_m`` to each detection with usable depth.
+    """Adds ``p_base`` [x, y, z] (m, base_link), ``width_m`` and ``depth_extent_m`` to each detection with
+    usable depth.
 
     Depth is the 25th percentile of the central half of the box: the object's near surface, robust to
     background pixels around it. The point is placed on the ray through the box centre.
+    ``depth_extent_m`` (environment v1.1): spread of the same depths, 75th minus 10th percentile, or None
+    with fewer than EXTENT_MIN_PX valid pixels; the memory uses it for the box side along the view.
     """
     h, w = depth.shape
     fx, fy, cx, cy = cam["fx"], cam["fy"], cam["cx"], cam["cy"]
@@ -92,8 +98,10 @@ def lift(dets: list[dict], depth: np.ndarray, cam: dict) -> list[dict]:
             continue
         u, v = (x0 + x1) / 2, (y0 + y1) / 2
         xo, yo = (u - cx) / fx * z, (v - cy) / fy * z  # optical: x right, y down, z forward
+        extent = (round(float(np.percentile(vals, 75) - np.percentile(vals, 10)), 3)
+                  if vals.size >= EXTENT_MIN_PX else None)
         out.append({**d, "p_base": [round(mx + z, 3), round(my - xo, 3), round(mz - yo, 3)],
-                    "depth_m": round(z, 3), "width_m": round(bw / fx * z, 3)})
+                    "depth_m": round(z, 3), "width_m": round(bw / fx * z, 3), "depth_extent_m": extent})
     return out
 
 

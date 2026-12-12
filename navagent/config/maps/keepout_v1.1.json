@@ -1,0 +1,190 @@
+{
+ "version": "1.1",
+ "map": "/home/nvidia/IsaacSim-ros_workspaces/jazzy_ws/src/navigation/carter_navigation/maps/carter_office_navigation.yaml",
+ "gap_m": 0.7,
+ "near_m": 0.45,
+ "lobby": [
+  -16.0,
+  -13.0,
+  6.0,
+  13.0
+ ],
+ "barriers": [
+  "SM_Personenleitsystem_274",
+  "SM_Personenleitsystem_Band_279",
+  "SM_Personenleitsystem_Band2",
+  "SM_Personenleitsystem_A_238",
+  "SM_Personenleitsystem_A1_241",
+  "SM_Personenleitsystem_A2_244",
+  "SM_Personenleitsystem_A3",
+  "SM_Personenleitsystem_A4",
+  "SM_Personenleitsystem_A5",
+  "SM_Personenleitsystem_A7",
+  "SM_Personenleitsystem_A8",
+  "SM_Personenleitsystem_A9",
+  "SM_Personenleitsystem_A10",
+  "SM_Personenleitsystem_A11"
+ ],
+ "doors": [
+  {
+   "name": "BP_PanicDoor5 opening",
+   "box": [
+    -6.25,
+    -12.0,
+    -5.85,
+    -9.0
+   ]
+  }
+ ],
+ "gaps_filled": [
+  {
+   "center": [
+    -2.0,
+    -9.2
+   ],
+   "area_m2": 0.068
+  },
+  {
+   "center": [
+    -1.0,
+    -9.1
+   ],
+   "area_m2": 0.048
+  },
+  {
+   "center": [
+    -2.3,
+    -8.55
+   ],
+   "area_m2": 0.008
+  },
+  {
+   "center": [
+    5.55,
+    -7.6
+   ],
+   "area_m2": 0.585
+  },
+  {
+   "center": [
+    3.5,
+    -6.7
+   ],
+   "area_m2": 0.083
+  },
+  {
+   "center": [
+    4.15,
+    -7.0
+   ],
+   "area_m2": 0.048
+  },
+  {
+   "center": [
+    1.95,
+    -5.9
+   ],
+   "area_m2": 0.043
+  },
+  {
+   "center": [
+    4.1,
+    -5.65
+   ],
+   "area_m2": 0.008
+  },
+  {
+   "center": [
+    3.7,
+    -5.55
+   ],
+   "area_m2": 0.038
+  },
+  {
+   "center": [
+    -5.9,
+    -4.4
+   ],
+   "area_m2": 0.038
+  },
+  {
+   "center": [
+    -3.7,
+    -4.4
+   ],
+   "area_m2": 0.038
+  },
+  {
+   "center": [
+    -5.55,
+    -4.2
+   ],
+   "area_m2": 0.048
+  },
+  {
+   "center": [
+    -4.0,
+    -4.2
+   ],
+   "area_m2": 0.048
+  },
+  {
+   "center": [
+    -5.85,
+    -4.1
+   ],
+   "area_m2": 0.048
+  },
+  {
+   "center": [
+    -3.7,
+    -4.1
+   ],
+   "area_m2": 0.045
+  },
+  {
+   "center": [
+    -5.85,
+    4.1
+   ],
+   "area_m2": 0.048
+  },
+  {
+   "center": [
+    -5.6,
+    4.1
+   ],
+   "area_m2": 0.03
+  },
+  {
+   "center": [
+    -5.9,
+    4.35
+   ],
+   "area_m2": 0.038
+  },
+  {
+   "center": [
+    2.6,
+    6.3
+   ],
+   "area_m2": 0.048
+  },
+  {
+   "center": [
+    3.3,
+    7.1
+   ],
+   "area_m2": 0.048
+  },
+  {
+   "center": [
+    4.9,
+    7.45
+   ],
+   "area_m2": 0.2
+  }
+ ],
+ "keepout_cells": 4588,
+ "keepout_area_m2": 11.47
+}

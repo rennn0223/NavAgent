@@ -243,6 +243,12 @@ local_costmap:
       mark_threshold: 2
       always_send_full_costmap: True
       plugins: ["front_3d_lidar_layer", "front_2d_lidar_layer", "back_2d_lidar_layer", "inflation_layer", "static_map_layer"]
+      # environment v1.1: same keepout zones as the global costmap
+      filters: ["keepout_filter"]
+      keepout_filter:
+        plugin: "nav2_costmap_2d::KeepoutFilter"
+        enabled: True
+        filter_info_topic: "/carter1/costmap_filter_info"
       static_map_layer:
         plugin: "nav2_costmap_2d::StaticLayer"
         map_subscribe_transient_local: True
@@ -373,6 +379,12 @@ global_costmap:
         cost_scaling_factor: 0.3
         inflation_radius: 1.0
       always_send_full_costmap: True
+      # environment v1.1 (experiments/CONDITIONS.md): keepout zones where the map is free but the scene is not
+      filters: ["keepout_filter"]
+      keepout_filter:
+        plugin: "nav2_costmap_2d::KeepoutFilter"
+        enabled: True
+        filter_info_topic: "/carter1/costmap_filter_info"
   global_costmap_client:
     ros__parameters:
       use_sim_time: True
@@ -487,4 +499,3 @@ waypoint_follower:
       plugin: "nav2_waypoint_follower::WaitAtWaypoint"
       enabled: True
       waypoint_pause_duration: 200
-

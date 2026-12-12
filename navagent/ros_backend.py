@@ -48,6 +48,9 @@ class RosNav:
                              reliability=ReliabilityPolicy.RELIABLE)
         self.grid: Grid | None = None
         self.node.create_subscription(OccupancyGrid, f"/{ns}/map", self._on_map, latched)
+        self._costmap_msg = None  # Nav2 global costmap (always_send_full_costmap: True), for goal approach poses
+        self.node.create_subscription(OccupancyGrid, f"/{ns}/global_costmap/costmap",
+                                      lambda m: setattr(self, "_costmap_msg", m), latched)
         self.speed = (0.0, 0.0)  # (|v| m/s, |w| rad/s) from wheel odometry
         self.node.create_subscription(Odometry, f"/{ns}/chassis/odom", self._on_odom, 10)
         self.initialpose = self.node.create_publisher(PoseWithCovarianceStamped, f"/{ns}/initialpose", 10)
@@ -83,6 +86,14 @@ class RosNav:
         self.cmd_vel.publish(t)
 
     # ---- readiness ----------------------------------------------------------------------------------------
+    def costmap(self) -> Grid | None:
+        """Latest Nav2 global costmap as a Grid (OccupancyGrid cost values), or None before the first message."""
+        m = self._costmap_msg
+        if m is None:
+            return None
+        i = m.info
+        return Grid(i.width, i.height, i.resolution, (i.origin.position.x, i.origin.position.y), m.data)
+
     def wait_ready(self, timeout_s: float = 60.0) -> None:
         t0 = time.monotonic()
         while time.monotonic() - t0 < timeout_s:
@@ -158,12 +169,24 @@ class RosNav:
         with self._lock:
             if seq != self._seq:
                 return
-            self._state = _STATUS.get(fut.result().status, "failed")
+            res = fut.result()
+            self._state = _STATUS.get(res.status, "failed")
+            if self._state == "failed":   # Nav2 >= Jazzy reports why; kept for STUCK logs
+                r = res.result
+                self._last_error = {"code": int(getattr(r, "error_code", 0)), "msg": str(getattr(r, "error_msg", ""))}
             self._done.set()
 
     def nav_state(self) -> str:
         with self._lock:
             return self._state
+
+    def last_error(self) -> dict | None:
+        """Error code and message of the last failed Nav2 goal."""
+        return getattr(self, "_last_error", None)
+
+    def now(self) -> float:
+        """Simulated time (s), from the node's sim clock."""
+        return self.node.get_clock().now().nanoseconds / 1e9
 
     def wait_result(self, timeout_s: float) -> str:
         self._done.wait(timeout_s)
