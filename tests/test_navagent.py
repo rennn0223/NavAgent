@@ -2016,3 +2016,75 @@ class StartEventFieldsTests(unittest.TestCase):
                      and n.args and isinstance(n.args[0], _ast.Constant) and n.args[0].value == "start"]
             self.assertEqual(len(calls), 1, name)
             self.assertLessEqual(want, {k.arg for k in calls[0].keywords}, name)
+
+
+_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "v2.2"))
+import analyze_v22 as av  # noqa: E402
+
+
+def _sh(ids, dists, cur_ids=None, cur_d=None, ref="current"):
+    def out(i, d):
+        return {"ids": i, "distance_m": d, "min_displayed": [x for x, v in zip(i, d) if v == min(d)]}
+    return {"event": "find_shadow", "find_ref": ref, "instruction": out(ids, dists),
+            "current": out(cur_ids or ids, cur_d or dists)}
+
+
+def _go(i):
+    return {"event": "turn", "call": {"tool": "go_to", "args": {"id": i}}}
+
+
+class AnalyzeV22Tests(unittest.TestCase):
+    """v2.2 analysis on fake logs (PREDICTIONS_v2.2.md definitions; user request 2026-12-14)."""
+
+    def test_tie_expected_is_first_listed(self):
+        e = av.episode([_sh(["a", "b", "c"], [4.3, 4.3, 4.7]), _go("b")])
+        self.assertEqual((e["first_expected"], e["first_ties"]), ("a", ["a", "b"]))
+        c = av.cell([e])
+        self.assertEqual((c["deviation"], c["deviation_ties"]), (1, 0))     # deviates; not in the tie version
+
+    def test_go_to_without_find_is_counted_separately(self):
+        c = av.cell([av.episode([_go("a")])])
+        self.assertEqual((c["no_find"], c["deviation"], c["deviation_ties"]), (1, 0, 0))
+        self.assertEqual(c["go_to_eq_expected"], "0/0")
+
+    def test_multiple_finds_use_last_before_go_to(self):
+        e = av.episode([_sh(["a", "b"], [1.0, 2.0]), _sh(["b", "a"], [0.5, 0.9]), _go("b")])
+        self.assertEqual(e["first_expected"], "b")
+        self.assertEqual(av.cell([e])["deviation"], 0)
+
+    def test_retarget_classes_and_spec_not_first(self):
+        spec = {"event": "spec_goal", "id": "s"}
+        rt = {"event": "retarget", "id": "s", "to": "x"}
+        e = av.episode([spec, _sh(["s", "x"], [1.0, 2.0]), rt, _go("x")])           # to != expected -> (a)
+        self.assertEqual(av.cell([e])["a"], 1)
+        e = av.episode([spec, _sh(["x", "s"], [1.0, 1.2]), rt, _go("x")])           # to == expected, spec 2nd -> (b)
+        c = av.cell([e])
+        self.assertEqual((c["b"], c["b_spec_not_first"]), (1, 1))
+
+    def test_seen_output_and_shadow_agreement(self):
+        e = av.episode([_sh(["a", "b"], [1.0, 2.0], ["b", "a"], [0.5, 1.5], ref="current"), _go("b")])
+        c = av.cell([e])
+        self.assertEqual((c["go_to_eq_seen_expected"], c["go_to_eq_expected"], c["shadow_agree"]), ("1/1", "0/1", "0/1"))
+
+    def test_groups_from_manifest(self):
+        self.assertEqual(av.group_of({"strategy": "S0"}), "S0")
+        self.assertEqual(av.group_of({"strategy": "S1"}), "S1-old")
+        self.assertEqual(av.group_of({"strategy": "S1", "find_ref": "instruction"}), "S1-v2.2")
+
+    def test_s0_majority_over_both_L_and_tie_fallback(self):
+        def run(root, name, agent, L, eps):
+            d = Path(root) / name
+            d.mkdir()
+            (d / "manifest.json").write_text(json.dumps({"agent": {**agent, "llm": {"latency_control": {"target_s": L}}}}))
+            for i, (task, choice) in enumerate(eps):
+                ev = [_sh([choice, "z"], [1.0, 2.0]), _go(choice), {"event": "summary"}]
+                (d / f"{task}_t{i}.jsonl").write_text("\n".join(json.dumps(x) for x in ev) + "\n")
+            return d
+        with _tempfile.TemporaryDirectory() as t:
+            runs = [run(t, "s0a", {"strategy": "S0"}, 4, [("sofa-behind", "p"), ("sofa-behind", "p"), ("info-desk", "u")]),
+                    run(t, "s0b", {"strategy": "S0"}, 8, [("sofa-behind", "q"), ("info-desk", "v")]),
+                    run(t, "v22", {"strategy": "S1", "find_ref": "instruction"}, 4, [("sofa-behind", "p")])]
+            out = av.analyse(runs)
+        self.assertEqual(out["s0_majority"]["sofa-behind"]["id"], "p")                 # 2 of 3 over both L
+        self.assertEqual(out["s0_majority"]["info-desk"]["source"], "L1 (no majority)")
+        self.assertEqual(out["v22_vs_s0_majority"]["S1-v2.2"]["main_total"], "1/1")
