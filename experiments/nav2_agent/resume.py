@@ -27,4 +27,5 @@ def completed_summary(log_path: Path) -> dict | None:
 
 def resume_mismatch(old: dict, new: dict) -> list[str]:
     """Condition fields that differ between the original manifest and the resumed one."""
+    new = json.loads(json.dumps(new, ensure_ascii=False))   # as it would be stored: tuples become lists
     return [k for k in RESUME_KEYS if old.get(k) != new.get(k)]

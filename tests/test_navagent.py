@@ -1474,6 +1474,15 @@ class ResumeTests(unittest.TestCase):
         self.assertEqual(rsm.resume_mismatch(old, same), [])
         self.assertEqual(rsm.resume_mismatch(old, other), ["agent"])
 
+    def test_resume_mismatch_ignores_tuple_vs_list(self):
+        """Regression (2026-12-13): the stored manifest has lists where the live one has tuples
+        (environment.costmap_probe.xy); that is not a condition change."""
+        live = {"environment": {"costmap_probe": {"xy": (-6.05, -10.5), "value": 100}}}
+        stored = json.loads(json.dumps(live))
+        self.assertEqual(rsm.resume_mismatch(stored, live), [])
+        live2 = {"environment": {"costmap_probe": {"xy": (-6.05, -10.5), "value": 0}}}
+        self.assertEqual(rsm.resume_mismatch(stored, live2), ["environment"])
+
 
 from navagent import reset as rst  # noqa: E402
 
