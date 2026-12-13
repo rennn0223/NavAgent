@@ -8,7 +8,7 @@ set -u
 IO=$1
 OUT=${2:-experiments/nav2_agent/runs/v22}
 cd "$(dirname "$0")/../.."
-source /opt/ros/jazzy/setup.bash
+set +u; source /opt/ros/jazzy/setup.bash; set -u     # ROS setup uses unset variables
 declare -A ARGS=([S0]="--strategy S0" [S1-old]="--strategy S1" [S1-v2.2]="--strategy S1 --find-ref instruction")
 ORDER=("S0 S1-old S1-v2.2" "S1-old S1-v2.2 S0" "S1-v2.2 S0 S1-old")
 for L in 4 8; do
