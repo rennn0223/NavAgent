@@ -145,6 +145,12 @@ LLM-stopped time (robot still while the LLM generates) is split by episode phase
 - **Unattended-sweep stop rules (`experiments/v2.1_stage4/watch_sweep.py`):** R1 S1 success < S0 − 2 or false arrivals > S0 + 1 at the same L; R3 an error the rules do not cover.
   - R2 was revised by the user on 2026-12-13, after the S0 L = 1 s cell and before the first S1 cell finished: stop if the blocking wait share differs from its point prediction by more than 0.10 (absolute). The earlier rule (any predicted quantity off by a factor > 2) is withdrawn.
   - This revision changes only when the sweep stops. Whether a prediction held is still judged against `PREDICTIONS.md`, and misses are reported as they are.
+  - **R1 stop at L = 4 s and resume** (user decision 2026-12-13):
+    - On 2026-12-13 21:29, R1 stopped the sweep after the L = 4 s cells: success S1 14 vs S0 17; false arrivals 3 vs 1. Diagnosis: `experiments/v2.1_stage4/STOP_L4.md`.
+    - After manual review, the user decided to resume with conditions unchanged (`resume_sweep.sh`: L = 8 s S1 and S0, then the S1g smoke test).
+    - For the rest of this sweep R1 only records (`watch_sweep.py --r1-log-only`) and does not stop. R2 and R3 still stop.
+    - The L = 4 s violation of the success limit is reported as it is.
+  - **info-desk post-hoc analysis** (user decision 2026-12-13): an extra analysis excluding info-desk is reported. It is labelled post hoc and does not replace the main results.
 
 ## Model serving (recorded 2026-12-13)
 **Task runs (M1/M2/M3)** use the container `qwen4-vllm`. Its full launch configuration is `experiments/serving/qwen4-vllm.sh`:

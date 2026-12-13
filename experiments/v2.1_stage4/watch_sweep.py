@@ -2,6 +2,8 @@
 
 Checked whenever a cell (run dir started at or after --since) gets its summary.json:
   R1  S1 success < S0 success - 2, or S1 false arrivals > S0 false arrivals + 1 (same L; checked once both exist)
+      With --r1-log-only (user decision 2026-12-13, after manual review of the R1 stop at L = 4 s: resume the
+      sweep unchanged): R1 hits are recorded in the log and in R1_RECORDED.json but do not stop the sweep.
   R2  (revised by the user 2026-12-13, before the first S1 cell finished): the blocking wait share (median, sim,
       all episodes) differs from its point prediction by more than 0.10 in absolute terms (S0: blocking_share;
       S1: blocking_share_point). The earlier factor-of-2 rule on all predicted quantities is withdrawn.
@@ -96,12 +98,16 @@ def main(argv=None) -> int:
     ap.add_argument("--truth", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--poll-s", type=float, default=60.0)
+    ap.add_argument("--r1-log-only", action="store_true",
+                    help="record R1 (success / false arrivals) without stopping (user decision 2026-12-13)")
     a = ap.parse_args(argv)
     pred = json.loads((Path(__file__).with_name("predictions_s0_s1.json")).read_text())
     a.out.mkdir(parents=True, exist_ok=True)
     seen = set()
     print(time.strftime("%Y-%m-%d %H:%M:%S"), f"watcher start; R2 = |blocking measured - predicted point| > {R2_ABS} "
-          "(user revision 2026-12-13; factor-of-2 rule withdrawn); R1, R3 unchanged", flush=True)
+          "(user revision 2026-12-13; factor-of-2 rule withdrawn); R3 unchanged; "
+          + ("R1 LOG ONLY (user decision 2026-12-13 after manual review of the R1 stop at L = 4 s)" if a.r1_log_only
+             else "R1 stops"), flush=True)
     while True:
         done, pending = find_cells(a.since, a.truth)
         new = set(done) - seen
@@ -109,6 +115,12 @@ def main(argv=None) -> int:
             seen |= new
             print(time.strftime("%H:%M:%S"), "cells done:", sorted(seen), flush=True)
             why = check(done, pred)
+            if a.r1_log_only:
+                rec = [w for w in why if w.startswith("R1")]
+                why = [w for w in why if not w.startswith("R1")]
+                if rec:
+                    print("R1 recorded (not stopping, --r1-log-only):", *rec, sep="\n  ", flush=True)
+                    (a.out / "R1_RECORDED.json").write_text(json.dumps({"recorded": rec, "at": time.time()}, indent=1) + "\n")
             if why:
                 (a.out / "STOPPED.json").write_text(json.dumps({"reasons": why, "cells_done": sorted(map(list, seen)),
                                                                 "at": time.time()}, indent=1) + "\n")
