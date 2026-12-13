@@ -142,6 +142,9 @@ LLM-stopped time (robot still while the LLM generates) is split by episode phase
   - The first navigation goal is the earlier of `goal` and `spec_goal`.
   - Arrival events are the `arrival` events plus the `spec_arrival` of a speculative goal that the LLM later adopted (`spec_adopted`).
   - A `spec_arrival` that the LLM later replaced (`retarget`) is not an arrival.
+- **Unattended-sweep stop rules (`experiments/v2.1_stage4/watch_sweep.py`):** R1 S1 success < S0 − 2 or false arrivals > S0 + 1 at the same L; R3 an error the rules do not cover.
+  - R2 was revised by the user on 2026-12-13, after the S0 L = 1 s cell and before the first S1 cell finished: stop if the blocking wait share differs from its point prediction by more than 0.10 (absolute). The earlier rule (any predicted quantity off by a factor > 2) is withdrawn.
+  - This revision changes only when the sweep stops. Whether a prediction held is still judged against `PREDICTIONS.md`, and misses are reported as they are.
 
 ## Model serving (recorded 2026-12-13)
 **Task runs (M1/M2/M3)** use the container `qwen4-vllm`. Its full launch configuration is `experiments/serving/qwen4-vllm.sh`:

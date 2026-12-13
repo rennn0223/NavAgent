@@ -2,9 +2,10 @@
 
 Checked whenever a cell (run dir started at or after --since) gets its summary.json:
   R1  S1 success < S0 success - 2, or S1 false arrivals > S0 false arrivals + 1 (same L; checked once both exist)
-  R2  a result differs from its point prediction (PREDICTIONS.md / predictions_s0_s1.json) by a factor > 2:
-      S0: stop share, blocking wait share, post-arrival share, episode sim time (medians, sim time, all episodes);
-      S1: blocking wait share (point estimate), episode sim time (point estimate)
+  R2  (revised by the user 2026-12-13, before the first S1 cell finished): the blocking wait share (median, sim,
+      all episodes) differs from its point prediction by more than 0.10 in absolute terms (S0: blocking_share;
+      S1: blocking_share_point). The earlier factor-of-2 rule on all predicted quantities is withdrawn.
+      This changes only when the sweep stops; whether each prediction held is still judged by PREDICTIONS.md.
   R3  an error the rules do not cover: health-check stop, an episode status outside DONE / GAVE_UP / ASKED /
       MAX_TURNS / STUCK / CONTRACT_ERROR, a NEEDS_REVIEW class, or the sweep ending with a cell unfinished.
 On a hit: write <out>/STOPPED.json with the reasons, terminate the sweep (the given PIDs: the sweep script and
@@ -31,11 +32,11 @@ CELLS = [(1.0, "S0"), (1.0, "S1"), (2.0, "S1"), (2.0, "S0"), (4.0, "S0"), (4.0, 
 OK_STATUS = {"DONE", "GAVE_UP", "ASKED", "MAX_TURNS", "STUCK", "CONTRACT_ERROR"}
 
 
-def ratio_bad(measured, predicted) -> bool:
-    if measured is None or predicted is None or predicted <= 0:
-        return False
-    r = measured / predicted if measured > 0 else float("inf")
-    return r > 2 or r < 0.5
+R2_ABS = 0.10   # user decision 2026-12-13
+
+
+def abs_bad(measured, predicted) -> bool:
+    return measured is not None and predicted is not None and abs(measured - predicted) > R2_ABS
 
 
 def check(cells: dict, pred: dict) -> list[str]:
@@ -43,15 +44,10 @@ def check(cells: dict, pred: dict) -> list[str]:
     for (L, strat), r in cells.items():
         s = r["all"]["sim"]
         p = pred["cells"].get(str(L))
-        if strat == "S0":
-            for key, pk in (("stop_share", "stop_share"), ("blocking_share", "blocking_share"),
-                            ("post_arrival_share", "post_arrival_share"), ("episode_s", "episode_sim_s")):
-                if ratio_bad(s[key]["median"], p["S0"][pk]["median"]):
-                    why.append(f"R2 L={L} S0 {key}: measured {s[key]['median']} vs predicted {p['S0'][pk]['median']}")
-        elif strat == "S1":
-            for key, pk in (("blocking_share", "blocking_share_point"), ("episode_s", "episode_sim_s_point")):
-                if ratio_bad(s[key]["median"], p["S1"][pk]["median"]):
-                    why.append(f"R2 L={L} S1 {key}: measured {s[key]['median']} vs predicted {p['S1'][pk]['median']}")
+        pk = {"S0": ("S0", "blocking_share"), "S1": ("S1", "blocking_share_point")}.get(strat)
+        if pk and abs_bad(s["blocking_share"]["median"], p[pk[0]][pk[1]]["median"]):
+            why.append(f"R2 L={L} {strat} blocking_share: measured {s['blocking_share']['median']} vs predicted "
+                       f"{p[pk[0]][pk[1]]['median']} (|diff| > {R2_ABS})")
         if strat == "S1" and (L, "S0") in cells:
             b = cells[(L, "S0")]
             if r["success"] < b["success"] - 2:
@@ -104,6 +100,8 @@ def main(argv=None) -> int:
     pred = json.loads((Path(__file__).with_name("predictions_s0_s1.json")).read_text())
     a.out.mkdir(parents=True, exist_ok=True)
     seen = set()
+    print(time.strftime("%Y-%m-%d %H:%M:%S"), f"watcher start; R2 = |blocking measured - predicted point| > {R2_ABS} "
+          "(user revision 2026-12-13; factor-of-2 rule withdrawn); R1, R3 unchanged", flush=True)
     while True:
         done, pending = find_cells(a.since, a.truth)
         new = set(done) - seen
