@@ -46,7 +46,7 @@ v1.2 的失敗回合：
 | oracle | info-desk | 0 | DONE | 對 | 1.14 | 1.08 | PROXIMITY | LOCALIZATION |
 | oracle | info-desk | 2 | DONE | 對 | 1.28 | 1.44 | SUCCEEDED | LOCALIZATION |
 | 相機 | info-desk | 0–2 | DONE | 錯（`information_desk_11`，其實是接待櫃台） | 8.6 | 0.04–0.09 | P／S／S | PERCEPTION |
-| 相機 | water-cooler-far | 0–2 | DONE | 錯（18 m 外的假飲水機） | 18.0 | 1.0–1.4 | S／P／S | PERCEPTION |
+| 相機 | water-cooler-far | 0–2 | DONE | 錯（18 m 外的假飲水機） | 18.0 | 1.0–1.4 | S／P／S | ~~PERCEPTION~~ → SCENE_MISMATCH（2026-12-13 改歸，見文末補記） |
 | 相機 | sofa-from-c2 | 0–2 | STUCK（GOALS_FAILED） | 對（`sofa_22`） | 0.12–0.16 | 0.33–0.45 | — | NAVIGATION |
 | 相機 | sofa-from-c3 | 1 | DONE | 對 | 1.00 | 0.49 | PROXIMITY | LOCALIZATION |
 
@@ -182,5 +182,7 @@ B-1 到 B-3 的「第二台機器」由你向實驗室確認；B-3 尚未開始�
 ## 補記（2026-12-13）：飲水機在影像中看不到
 
 - 可見性標記（`experiments/visibility/`）顯示，water-cooler-far 的目標 SM_WaterCooler6_304 在巡檢影像中**沒有渲染**（`not_rendered`）。外框內看到的是它後面的景物。
-- 所以 M2 找不到飲水機（上表該列），暫時歸為 **PERCEPTION（物件不可見）**，不是 DECISION。分類結果和上表相同，這裡補上原因。
+- **原因**（`experiments/visibility/NOT_RENDERED.md`）：這台飲水機在 office 場景的下一層（z −3.3 到 −2.2 m），機器人所在的樓層拍不到。
+- **歸類**：M2 找不到飲水機，依使用者決定（2026-12-13）改歸 **SCENE_MISMATCH**（ground truth 中的物件在畫面上不存在）。原本暫定的 PERCEPTION 作廢。
+- **oracle 條件的「成功」**：開到它正上方的平面位置。
 - 之後 M2 和相機記憶的結果，一律分「全部物件」和「僅可見物件」兩組報告（`experiments/CONDITIONS.md`）。

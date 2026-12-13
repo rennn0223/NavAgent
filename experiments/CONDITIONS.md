@@ -172,7 +172,12 @@ Status DONE, and the shortest distance from the robot's true position (base_link
 The user asked on 2026-12-12 whether the distance was measured to the centre or to the box: it was already measured to the box (`MemoryObject.dist`), so nothing changed and old runs need no rescoring.
 
 ## Failure classes (v2.1, `experiments/nav2_agent/classify.py`)
-DECISION, PERCEPTION, LOCALIZATION, NAVIGATION (includes STUCK), TIMEOUT, NEEDS_REVIEW. FALSE_ARRIVAL is counted on its own. The rules are in the module docstring. The semantic choice and arrival are reported separately, with Wilson 95% intervals.
+DECISION, PERCEPTION, LOCALIZATION, NAVIGATION (includes STUCK), TIMEOUT, NEEDS_REVIEW.
+
+- **SCENE_MISMATCH** (user decision 2026-12-13): the target in the ground truth does not exist in the image, for example `not_rendered` / lower floor.
+  - It is applied by hand on top of `classify.py`'s output, which still prints PERCEPTION for such episodes; the classifier is unchanged.
+  - Every report lists the episodes it was applied to.
+ FALSE_ARRIVAL is counted on its own. The rules are in the module docstring. The semantic choice and arrival are reported separately, with Wilson 95% intervals.
 
 **Known localization limitation (recorded 2026-12-13, user decision):** on the info-desk route, AMCL's heading drifts from about x ≈ −5 onward (to 13–19°, and 0.8–1.0 m of position error at the goal). The drift remains on map v1.3, so the lobby map errors were not its main cause. There will be no further AMCL tuning or map changes. Episodes that fail because of this drift are classified LOCALIZATION. The diagnostic is in `experiments/v1.3_map/loc_diagnostic.{png,json}` and REPORT.md.
 
@@ -182,11 +187,17 @@ DECISION, PERCEPTION, LOCALIZATION, NAVIGATION (includes STUCK), TIMEOUT, NEEDS_
   - `occluded`: something stands in front of it;
   - `out_of_fov`: too low or too high for the camera;
   - `too_small`: too small in the image;
-  - `not_rendered`: added by Claude, awaiting the user's confirmation. The object is in the list, but the image shows what lies behind it.
+  - `not_rendered`: the object is in the list, but the image shows what lies behind it. Accepted by the user as a fifth reason on 2026-12-13.
+    - Cause (`experiments/visibility/NOT_RENDERED.md`): 61 of the 62 lie entirely below the robot's floor, on the office scene's lower level (z −3.3 to −1 m).
+    - The remaining one is the thin barrier A10, a known method limit.
 - The labels are in `experiments/visibility/visibility.json` (method `VISIBILITY.md`, SHA-256 in `VISIBILITY.sha256`). They are fixed and are not changed after any experiment result.
 - No object is deleted. The L1 task set and the oracle memory are unchanged.
 - **From now on, M2 and every camera-memory result is reported twice: "all objects" and "visible objects only".**
-- **The L1 water-cooler-far target SM_WaterCooler6_304 is `not_rendered`.** M2's failure to find the water cooler is therefore provisionally classed **PERCEPTION (object not visible)**, not DECISION.
+- **The L1 water-cooler-far target SM_WaterCooler6_304 is `not_rendered`; it is on the lower floor (z −3.3 to −2.2 m).**
+  - User decision 2026-12-13: M2's failure to find the water cooler is classed **SCENE_MISMATCH** (an object in the ground truth that does not exist in the image). This replaces the earlier provisional PERCEPTION.
+  - L1 water-cooler-far runs as planned. Every report marks its target as `not_rendered` / lower floor: an oracle "success" there means reaching the XY point above it.
+- **Objects below the floor:** 121 of the 1097 objects in `objects.json` lie entirely below z = 0. They remain in the oracle memory and in scoring; whether to exclude them is a condition change for the user to decide.
+  - 19 of them are labelled `visible` by the frozen visibility method (doors and barriers with a same-XY object directly above). These are listed as a limitation; the labels are not changed.
 - `not_covered` objects are listed in `experiments/visibility/not_covered.md`. That is a tour-coverage question; whether to re-tour is decided later.
 
 ## Task sets
