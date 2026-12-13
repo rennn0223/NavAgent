@@ -1,0 +1,1751 @@
+{
+ "Qwen3.5-4B": {
+  "run": "20261213T065446Z_6aa145c6",
+  "all": {
+   "episodes": 18,
+   "sim": {
+    "a_start": {
+     "s_per_episode": 2.4,
+     "share_mean": 0.296,
+     "share_median": 0.104,
+     "share_pooled": 0.132
+    },
+    "b_mid": {
+     "s_per_episode": 0.13,
+     "share_mean": 0.006,
+     "share_median": 0.004,
+     "share_pooled": 0.007
+    },
+    "c_end": {
+     "s_per_episode": 1.01,
+     "share_mean": 0.042,
+     "share_median": 0.037,
+     "share_pooled": 0.056
+    },
+    "a+b": {
+     "s_per_episode": 2.53,
+     "share_mean": 0.302,
+     "share_median": 0.112,
+     "share_pooled": 0.139
+    },
+    "llm_total": {
+     "s_per_episode": 3.54,
+     "share_mean": 0.344,
+     "share_median": 0.158,
+     "share_pooled": 0.195
+    },
+    "episode_s_mean": 18.19
+   },
+   "wall": {
+    "a_start": {
+     "s_per_episode": 5.73,
+     "share_mean": 0.353,
+     "share_median": 0.159,
+     "share_pooled": 0.198
+    },
+    "b_mid": {
+     "s_per_episode": 0.47,
+     "share_mean": 0.014,
+     "share_median": 0.011,
+     "share_pooled": 0.016
+    },
+    "c_end": {
+     "s_per_episode": 2.16,
+     "share_mean": 0.057,
+     "share_median": 0.063,
+     "share_pooled": 0.075
+    },
+    "a+b": {
+     "s_per_episode": 6.2,
+     "share_mean": 0.367,
+     "share_median": 0.177,
+     "share_pooled": 0.215
+    },
+    "llm_total": {
+     "s_per_episode": 8.36,
+     "share_mean": 0.424,
+     "share_median": 0.249,
+     "share_pooled": 0.29
+    },
+    "episode_s_mean": 28.85
+   }
+  },
+  "valid": {
+   "episodes": 13,
+   "sim": {
+    "a_start": {
+     "s_per_episode": 2.28,
+     "share_mean": 0.101,
+     "share_median": 0.094,
+     "share_pooled": 0.096
+    },
+    "b_mid": {
+     "s_per_episode": 0.18,
+     "share_mean": 0.008,
+     "share_median": 0.005,
+     "share_pooled": 0.008
+    },
+    "c_end": {
+     "s_per_episode": 1.4,
+     "share_mean": 0.058,
+     "share_median": 0.043,
+     "share_pooled": 0.059
+    },
+    "a+b": {
+     "s_per_episode": 2.47,
+     "share_mean": 0.109,
+     "share_median": 0.099,
+     "share_pooled": 0.103
+    },
+    "llm_total": {
+     "s_per_episode": 3.87,
+     "share_mean": 0.167,
+     "share_median": 0.153,
+     "share_pooled": 0.162
+    },
+    "episode_s_mean": 23.89
+   },
+   "wall": {
+    "a_start": {
+     "s_per_episode": 5.52,
+     "share_mean": 0.153,
+     "share_median": 0.143,
+     "share_pooled": 0.148
+    },
+    "b_mid": {
+     "s_per_episode": 0.65,
+     "share_mean": 0.019,
+     "share_median": 0.013,
+     "share_pooled": 0.018
+    },
+    "c_end": {
+     "s_per_episode": 2.99,
+     "share_mean": 0.079,
+     "share_median": 0.068,
+     "share_pooled": 0.08
+    },
+    "a+b": {
+     "s_per_episode": 6.17,
+     "share_mean": 0.172,
+     "share_median": 0.16,
+     "share_pooled": 0.166
+    },
+    "llm_total": {
+     "s_per_episode": 9.16,
+     "share_mean": 0.251,
+     "share_median": 0.241,
+     "share_pooled": 0.246
+    },
+    "episode_s_mean": 37.2
+   }
+  },
+  "by_task_sim_a+b_mean": {
+   "info-desk": 0.152,
+   "reception-from-c2": 0.124,
+   "sofa-behind": 0.574,
+   "sofa-from-c2": 0.313,
+   "sofa-from-c3": 0.329,
+   "water-cooler-far": 0.318
+  },
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "T": {
+     "wall": 42.60899996757507,
+     "sim": 26.699999999611464
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.007999897003174,
+      "sim": 2.2999999999665306
+     },
+     "b_mid": {
+      "wall": 0.29600000381469727,
+      "sim": 0.049999999999272404
+     },
+     "c_end": {
+      "wall": 0.6560001373291016,
+      "sim": 0.44999999999345164
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "info-desk_t1",
+    "T": {
+     "wall": 40.80999994277954,
+     "sim": 22.099999999678403
+    },
+    "llm": {
+     "a_start": {
+      "wall": 14.11299991607666,
+      "sim": 5.599999999918509
+     },
+     "b_mid": {
+      "wall": 0.40400004386901855,
+      "sim": 0.049999999999272404
+     },
+     "c_end": {
+      "wall": 8.776000022888184,
+      "sim": 4.649999999932334
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "info-desk_t2",
+    "T": {
+     "wall": 27.54800009727478,
+     "sim": 16.8499999997548
+    },
+    "llm": {
+     "a_start": {
+      "wall": 4.542999982833862,
+      "sim": 1.849999999973079
+     },
+     "b_mid": {
+      "wall": 0.33100008964538574,
+      "sim": 0.049999999999272404
+     },
+     "c_end": {
+      "wall": 2.059999942779541,
+      "sim": 0.7499999999890861
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "T": {
+     "wall": 30.028000116348267,
+     "sim": 19.94999999970969
+    },
+    "llm": {
+     "a_start": {
+      "wall": 4.801000118255615,
+      "sim": 2.199999999967986
+     },
+     "b_mid": {
+      "wall": 0.503000020980835,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 1.928999900817871,
+      "sim": 0.7499999999890861
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "T": {
+     "wall": 26.305000066757202,
+     "sim": 17.24999999974898
+    },
+    "llm": {
+     "a_start": {
+      "wall": 4.727999925613403,
+      "sim": 1.7499999999745341
+     },
+     "b_mid": {
+      "wall": 0.5539999008178711,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 1.7690000534057617,
+      "sim": 0.7999999999883585
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "T": {
+     "wall": 31.47100019454956,
+     "sim": 20.699999999698775
+    },
+    "llm": {
+     "a_start": {
+      "wall": 4.503000020980835,
+      "sim": 1.9999999999708962
+     },
+     "b_mid": {
+      "wall": 2.555000066757202,
+      "sim": 1.099999999983993
+     },
+     "c_end": {
+      "wall": 1.9589998722076416,
+      "sim": 0.7499999999890861
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "T": {
+     "wall": 6.726999998092651,
+     "sim": 3.099999999954889
+    },
+    "llm": {
+     "a_start": {
+      "wall": 5.86299991607666,
+      "sim": 2.49999999996362
+     },
+     "b_mid": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "c_end": {
+      "wall": 0.0,
+      "sim": 0.0
+     }
+    },
+    "valid": false,
+    "goals": 0,
+    "arrivals": 0
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "T": {
+     "wall": 7.071000099182129,
+     "sim": 3.2999999999519787
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.215000152587891,
+      "sim": 2.6499999999614374
+     },
+     "b_mid": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "c_end": {
+      "wall": 0.0,
+      "sim": 0.0
+     }
+    },
+    "valid": false,
+    "goals": 0,
+    "arrivals": 0
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "T": {
+     "wall": 28.121000051498413,
+     "sim": 17.999999999738066
+    },
+    "llm": {
+     "a_start": {
+      "wall": 4.46399998664856,
+      "sim": 1.8999999999723514
+     },
+     "b_mid": {
+      "wall": 0.5069999694824219,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 1.9110000133514404,
+      "sim": 0.8499999999876309
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "T": {
+     "wall": 6.697999954223633,
+     "sim": 2.9999999999563443
+    },
+    "llm": {
+     "a_start": {
+      "wall": 5.9090001583099365,
+      "sim": 2.3999999999650754
+     },
+     "b_mid": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "c_end": {
+      "wall": 0.0,
+      "sim": 0.0
+     }
+    },
+    "valid": false,
+    "goals": 0,
+    "arrivals": 0
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "T": {
+     "wall": 50.61500000953674,
+     "sim": 33.04999999951906
+    },
+    "llm": {
+     "a_start": {
+      "wall": 5.005999803543091,
+      "sim": 2.199999999967986
+     },
+     "b_mid": {
+      "wall": 0.6370000839233398,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 6.7840001583099365,
+      "sim": 4.299999999937427
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "T": {
+     "wall": 45.97500014305115,
+     "sim": 30.099999999561987
+    },
+    "llm": {
+     "a_start": {
+      "wall": 4.65500020980835,
+      "sim": 1.9499999999716238
+     },
+     "b_mid": {
+      "wall": 0.30099987983703613,
+      "sim": 0.1499999999978172
+     },
+     "c_end": {
+      "wall": 4.233000040054321,
+      "sim": 1.6999999999752617
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "T": {
+     "wall": 30.515000104904175,
+     "sim": 19.599999999714782
+    },
+    "llm": {
+     "a_start": {
+      "wall": 4.41700005531311,
+      "sim": 1.849999999973079
+     },
+     "b_mid": {
+      "wall": 0.4649999141693115,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 2.2649998664855957,
+      "sim": 0.7999999999883585
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "T": {
+     "wall": 7.901000022888184,
+     "sim": 3.9999999999417923
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.873000144958496,
+      "sim": 3.199999999953434
+     },
+     "b_mid": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "c_end": {
+      "wall": 0.0,
+      "sim": 0.0
+     }
+    },
+    "valid": false,
+    "goals": 0,
+    "arrivals": 0
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "T": {
+     "wall": 31.10599994659424,
+     "sim": 19.899999999710417
+    },
+    "llm": {
+     "a_start": {
+      "wall": 4.115000009536743,
+      "sim": 1.599999999976717
+     },
+     "b_mid": {
+      "wall": 0.7929999828338623,
+      "sim": 0.1499999999978172
+     },
+     "c_end": {
+      "wall": 2.2820000648498535,
+      "sim": 0.8499999999876309
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "T": {
+     "wall": 51.33799982070923,
+     "sim": 34.79999999949359
+    },
+    "llm": {
+     "a_start": {
+      "wall": 4.633999824523926,
+      "sim": 1.7999999999738066
+     },
+     "b_mid": {
+      "wall": 0.5510001182556152,
+      "sim": 0.1499999999978172
+     },
+     "c_end": {
+      "wall": 2.1600000858306885,
+      "sim": 0.7499999999890861
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "T": {
+     "wall": 7.408999919891357,
+     "sim": 3.3999999999505235
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.434000015258789,
+      "sim": 2.7499999999599822
+     },
+     "b_mid": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "c_end": {
+      "wall": 0.0,
+      "sim": 0.0
+     }
+    },
+    "valid": false,
+    "goals": 0,
+    "arrivals": 0
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "T": {
+     "wall": 47.11299991607666,
+     "sim": 31.59999999954016
+    },
+    "llm": {
+     "a_start": {
+      "wall": 5.783999919891357,
+      "sim": 2.69999999996071
+     },
+     "b_mid": {
+      "wall": 0.6039998531341553,
+      "sim": 0.1499999999978172
+     },
+     "c_end": {
+      "wall": 2.059999942779541,
+      "sim": 0.7999999999883585
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   }
+  ]
+ },
+ "Qwen4-35B-A3B": {
+  "run": "20261213T063635Z_38f0608f",
+  "all": {
+   "episodes": 18,
+   "sim": {
+    "a_start": {
+     "s_per_episode": 2.75,
+     "share_mean": 0.121,
+     "share_median": 0.127,
+     "share_pooled": 0.114
+    },
+    "b_mid": {
+     "s_per_episode": 0.34,
+     "share_mean": 0.014,
+     "share_median": 0.005,
+     "share_pooled": 0.014
+    },
+    "c_end": {
+     "s_per_episode": 1.29,
+     "share_mean": 0.058,
+     "share_median": 0.056,
+     "share_pooled": 0.054
+    },
+    "a+b": {
+     "s_per_episode": 3.08,
+     "share_mean": 0.136,
+     "share_median": 0.138,
+     "share_pooled": 0.128
+    },
+    "llm_total": {
+     "s_per_episode": 4.37,
+     "share_mean": 0.193,
+     "share_median": 0.2,
+     "share_pooled": 0.182
+    },
+    "episode_s_mean": 24.05
+   },
+   "wall": {
+    "a_start": {
+     "s_per_episode": 7.09,
+     "share_mean": 0.187,
+     "share_median": 0.201,
+     "share_pooled": 0.179
+    },
+    "b_mid": {
+     "s_per_episode": 0.99,
+     "share_mean": 0.025,
+     "share_median": 0.014,
+     "share_pooled": 0.025
+    },
+    "c_end": {
+     "s_per_episode": 3.12,
+     "share_mean": 0.083,
+     "share_median": 0.082,
+     "share_pooled": 0.079
+    },
+    "a+b": {
+     "s_per_episode": 8.08,
+     "share_mean": 0.212,
+     "share_median": 0.223,
+     "share_pooled": 0.204
+    },
+    "llm_total": {
+     "s_per_episode": 11.2,
+     "share_mean": 0.295,
+     "share_median": 0.306,
+     "share_pooled": 0.282
+    },
+    "episode_s_mean": 39.69
+   }
+  },
+  "valid": {
+   "episodes": 18,
+   "sim": {
+    "a_start": {
+     "s_per_episode": 2.75,
+     "share_mean": 0.121,
+     "share_median": 0.127,
+     "share_pooled": 0.114
+    },
+    "b_mid": {
+     "s_per_episode": 0.34,
+     "share_mean": 0.014,
+     "share_median": 0.005,
+     "share_pooled": 0.014
+    },
+    "c_end": {
+     "s_per_episode": 1.29,
+     "share_mean": 0.058,
+     "share_median": 0.056,
+     "share_pooled": 0.054
+    },
+    "a+b": {
+     "s_per_episode": 3.08,
+     "share_mean": 0.136,
+     "share_median": 0.138,
+     "share_pooled": 0.128
+    },
+    "llm_total": {
+     "s_per_episode": 4.37,
+     "share_mean": 0.193,
+     "share_median": 0.2,
+     "share_pooled": 0.182
+    },
+    "episode_s_mean": 24.05
+   },
+   "wall": {
+    "a_start": {
+     "s_per_episode": 7.09,
+     "share_mean": 0.187,
+     "share_median": 0.201,
+     "share_pooled": 0.179
+    },
+    "b_mid": {
+     "s_per_episode": 0.99,
+     "share_mean": 0.025,
+     "share_median": 0.014,
+     "share_pooled": 0.025
+    },
+    "c_end": {
+     "s_per_episode": 3.12,
+     "share_mean": 0.083,
+     "share_median": 0.082,
+     "share_pooled": 0.079
+    },
+    "a+b": {
+     "s_per_episode": 8.08,
+     "share_mean": 0.212,
+     "share_median": 0.223,
+     "share_pooled": 0.204
+    },
+    "llm_total": {
+     "s_per_episode": 11.2,
+     "share_mean": 0.295,
+     "share_median": 0.306,
+     "share_pooled": 0.282
+    },
+    "episode_s_mean": 39.69
+   }
+  },
+  "by_task_sim_a+b_mean": {
+   "info-desk": 0.191,
+   "reception-from-c2": 0.151,
+   "sofa-behind": 0.132,
+   "sofa-from-c2": 0.085,
+   "sofa-from-c3": 0.167,
+   "water-cooler-far": 0.087
+  },
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "T": {
+     "wall": 40.188000202178955,
+     "sim": 23.49999999965803
+    },
+    "llm": {
+     "a_start": {
+      "wall": 5.843000173568726,
+      "sim": 2.249999999967258
+     },
+     "b_mid": {
+      "wall": 3.371000051498413,
+      "sim": 1.1999999999825377
+     },
+     "c_end": {
+      "wall": 6.120999813079834,
+      "sim": 2.9999999999563443
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "info-desk_t1",
+    "T": {
+     "wall": 27.213000059127808,
+     "sim": 15.499999999774445
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.026000022888184,
+      "sim": 2.249999999967258
+     },
+     "b_mid": {
+      "wall": 0.40199995040893555,
+      "sim": 0.049999999999272404
+     },
+     "c_end": {
+      "wall": 2.125999927520752,
+      "sim": 0.9499999999861757
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "info-desk_t2",
+    "T": {
+     "wall": 41.28399991989136,
+     "sim": 24.449999999644206
+    },
+    "llm": {
+     "a_start": {
+      "wall": 7.299999952316284,
+      "sim": 3.3999999999505235
+     },
+     "b_mid": {
+      "wall": 6.51800012588501,
+      "sim": 3.3999999999505235
+     },
+     "c_end": {
+      "wall": 4.247999906539917,
+      "sim": 1.849999999973079
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "T": {
+     "wall": 32.55799984931946,
+     "sim": 20.549999999700958
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.504999876022339,
+      "sim": 2.449999999964348
+     },
+     "b_mid": {
+      "wall": 0.34599995613098145,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 2.8499999046325684,
+      "sim": 1.099999999983993
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "T": {
+     "wall": 32.77999997138977,
+     "sim": 20.59999999970023
+    },
+    "llm": {
+     "a_start": {
+      "wall": 8.605999946594238,
+      "sim": 3.7999999999447027
+     },
+     "b_mid": {
+      "wall": 0.6459999084472656,
+      "sim": 0.1499999999978172
+     },
+     "c_end": {
+      "wall": 2.7829999923706055,
+      "sim": 1.24999999998181
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "T": {
+     "wall": 29.312999963760376,
+     "sim": 18.449999999731517
+    },
+    "llm": {
+     "a_start": {
+      "wall": 5.956000089645386,
+      "sim": 2.449999999964348
+     },
+     "b_mid": {
+      "wall": 0.4030001163482666,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 2.88700008392334,
+      "sim": 1.2999999999810825
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "T": {
+     "wall": 34.15000009536743,
+     "sim": 18.74999999972715
+    },
+    "llm": {
+     "a_start": {
+      "wall": 7.11899995803833,
+      "sim": 1.8999999999723514
+     },
+     "b_mid": {
+      "wall": 0.6740000247955322,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 2.2829999923706055,
+      "sim": 0.9499999999861757
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "T": {
+     "wall": 27.874000072479248,
+     "sim": 16.44999999976062
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.3440001010894775,
+      "sim": 2.349999999965803
+     },
+     "b_mid": {
+      "wall": 0.5230000019073486,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 2.5239999294281006,
+      "sim": 1.1499999999832653
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "T": {
+     "wall": 31.282000064849854,
+     "sim": 17.24999999974898
+    },
+    "llm": {
+     "a_start": {
+      "wall": 7.0959999561309814,
+      "sim": 2.2999999999665306
+     },
+     "b_mid": {
+      "wall": 0.5480000972747803,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 3.688000202178955,
+      "sim": 1.349999999980355
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "T": {
+     "wall": 46.79100012779236,
+     "sim": 29.799999999566353
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.361000061035156,
+      "sim": 2.69999999996071
+     },
+     "b_mid": {
+      "wall": 0.5049998760223389,
+      "sim": 0.1499999999978172
+     },
+     "c_end": {
+      "wall": 2.8919999599456787,
+      "sim": 1.0499999999847205
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "T": {
+     "wall": 48.74300003051758,
+     "sim": 30.99999999954889
+    },
+    "llm": {
+     "a_start": {
+      "wall": 5.5320000648498535,
+      "sim": 2.099999999969441
+     },
+     "b_mid": {
+      "wall": 0.4050002098083496,
+      "sim": 0.049999999999272404
+     },
+     "c_end": {
+      "wall": 2.624000072479248,
+      "sim": 0.9499999999861757
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "T": {
+     "wall": 47.95099997520447,
+     "sim": 30.049999999562715
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.769000053405762,
+      "sim": 2.6499999999614374
+     },
+     "b_mid": {
+      "wall": 0.4029998779296875,
+      "sim": 0.049999999999272404
+     },
+     "c_end": {
+      "wall": 1.8450000286102295,
+      "sim": 1.099999999983993
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "T": {
+     "wall": 27.509999990463257,
+     "sim": 15.99999999976717
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.1499998569488525,
+      "sim": 2.69999999996071
+     },
+     "b_mid": {
+      "wall": 0.5080001354217529,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 3.2799999713897705,
+      "sim": 1.24999999998181
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "T": {
+     "wall": 33.90700006484985,
+     "sim": 20.99999999969441
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.677999973297119,
+      "sim": 2.849999999958527
+     },
+     "b_mid": {
+      "wall": 0.30100011825561523,
+      "sim": 0.049999999999272404
+     },
+     "c_end": {
+      "wall": 3.0299999713897705,
+      "sim": 1.099999999983993
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "T": {
+     "wall": 35.88300013542175,
+     "sim": 22.24999999967622
+    },
+    "llm": {
+     "a_start": {
+      "wall": 8.19700002670288,
+      "sim": 4.099999999940337
+     },
+     "b_mid": {
+      "wall": 0.6089999675750732,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 2.759999990463257,
+      "sim": 1.2999999999810825
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "T": {
+     "wall": 67.54900002479553,
+     "sim": 37.349999999456486
+    },
+    "llm": {
+     "a_start": {
+      "wall": 14.138000011444092,
+      "sim": 4.499999999934516
+     },
+     "b_mid": {
+      "wall": 0.502000093460083,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 4.117000102996826,
+      "sim": 1.0499999999847205
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "T": {
+     "wall": 54.865999937057495,
+     "sim": 35.1499999994885
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.585999965667725,
+      "sim": 2.249999999967258
+     },
+     "b_mid": {
+      "wall": 0.6099998950958252,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 3.690999984741211,
+      "sim": 1.599999999976717
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "T": {
+     "wall": 54.513999938964844,
+     "sim": 34.849999999492866
+    },
+    "llm": {
+     "a_start": {
+      "wall": 6.483000040054321,
+      "sim": 2.449999999964348
+     },
+     "b_mid": {
+      "wall": 0.4699997901916504,
+      "sim": 0.049999999999272404
+     },
+     "c_end": {
+      "wall": 2.432999849319458,
+      "sim": 0.9499999999861757
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   }
+  ]
+ },
+ "Qwen3.5-27B": {
+  "run": "20261213T071013Z_29638a20",
+  "all": {
+   "episodes": 18,
+   "sim": {
+    "a_start": {
+     "s_per_episode": 9.41,
+     "share_mean": 0.257,
+     "share_median": 0.242,
+     "share_pooled": 0.251
+    },
+    "b_mid": {
+     "s_per_episode": 1.03,
+     "share_mean": 0.022,
+     "share_median": 0.004,
+     "share_pooled": 0.027
+    },
+    "c_end": {
+     "s_per_episode": 5.79,
+     "share_mean": 0.156,
+     "share_median": 0.144,
+     "share_pooled": 0.154
+    },
+    "a+b": {
+     "s_per_episode": 10.44,
+     "share_mean": 0.279,
+     "share_median": 0.274,
+     "share_pooled": 0.278
+    },
+    "llm_total": {
+     "s_per_episode": 16.23,
+     "share_mean": 0.435,
+     "share_median": 0.445,
+     "share_pooled": 0.433
+    },
+    "episode_s_mean": 37.51
+   },
+   "wall": {
+    "a_start": {
+     "s_per_episode": 22.74,
+     "share_mean": 0.324,
+     "share_median": 0.325,
+     "share_pooled": 0.316
+    },
+    "b_mid": {
+     "s_per_episode": 2.06,
+     "share_mean": 0.025,
+     "share_median": 0.008,
+     "share_pooled": 0.029
+    },
+    "c_end": {
+     "s_per_episode": 13.06,
+     "share_mean": 0.184,
+     "share_median": 0.178,
+     "share_pooled": 0.182
+    },
+    "a+b": {
+     "s_per_episode": 24.8,
+     "share_mean": 0.349,
+     "share_median": 0.333,
+     "share_pooled": 0.345
+    },
+    "llm_total": {
+     "s_per_episode": 37.86,
+     "share_mean": 0.533,
+     "share_median": 0.539,
+     "share_pooled": 0.526
+    },
+    "episode_s_mean": 71.92
+   }
+  },
+  "valid": {
+   "episodes": 18,
+   "sim": {
+    "a_start": {
+     "s_per_episode": 9.41,
+     "share_mean": 0.257,
+     "share_median": 0.242,
+     "share_pooled": 0.251
+    },
+    "b_mid": {
+     "s_per_episode": 1.03,
+     "share_mean": 0.022,
+     "share_median": 0.004,
+     "share_pooled": 0.027
+    },
+    "c_end": {
+     "s_per_episode": 5.79,
+     "share_mean": 0.156,
+     "share_median": 0.144,
+     "share_pooled": 0.154
+    },
+    "a+b": {
+     "s_per_episode": 10.44,
+     "share_mean": 0.279,
+     "share_median": 0.274,
+     "share_pooled": 0.278
+    },
+    "llm_total": {
+     "s_per_episode": 16.23,
+     "share_mean": 0.435,
+     "share_median": 0.445,
+     "share_pooled": 0.433
+    },
+    "episode_s_mean": 37.51
+   },
+   "wall": {
+    "a_start": {
+     "s_per_episode": 22.74,
+     "share_mean": 0.324,
+     "share_median": 0.325,
+     "share_pooled": 0.316
+    },
+    "b_mid": {
+     "s_per_episode": 2.06,
+     "share_mean": 0.025,
+     "share_median": 0.008,
+     "share_pooled": 0.029
+    },
+    "c_end": {
+     "s_per_episode": 13.06,
+     "share_mean": 0.184,
+     "share_median": 0.178,
+     "share_pooled": 0.182
+    },
+    "a+b": {
+     "s_per_episode": 24.8,
+     "share_mean": 0.349,
+     "share_median": 0.333,
+     "share_pooled": 0.345
+    },
+    "llm_total": {
+     "s_per_episode": 37.86,
+     "share_mean": 0.533,
+     "share_median": 0.539,
+     "share_pooled": 0.526
+    },
+    "episode_s_mean": 71.92
+   }
+  },
+  "by_task_sim_a+b_mean": {
+   "info-desk": 0.245,
+   "reception-from-c2": 0.341,
+   "sofa-behind": 0.302,
+   "sofa-from-c2": 0.273,
+   "sofa-from-c3": 0.285,
+   "water-cooler-far": 0.229
+  },
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "T": {
+     "wall": 64.90899991989136,
+     "sim": 31.749999999537977
+    },
+    "llm": {
+     "a_start": {
+      "wall": 21.300999879837036,
+      "sim": 8.449999999877036
+     },
+     "b_mid": {
+      "wall": 0.502000093460083,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 12.875999927520752,
+      "sim": 4.799999999930151
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "info-desk_t1",
+    "T": {
+     "wall": 61.306999921798706,
+     "sim": 29.54999999956999
+    },
+    "llm": {
+     "a_start": {
+      "wall": 20.003000020980835,
+      "sim": 7.249999999894499
+     },
+     "b_mid": {
+      "wall": 0.20099997520446777,
+      "sim": 0.049999999999272404
+     },
+     "c_end": {
+      "wall": 10.382999897003174,
+      "sim": 3.349999999951251
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "info-desk_t2",
+    "T": {
+     "wall": 71.82200002670288,
+     "sim": 37.099999999460124
+    },
+    "llm": {
+     "a_start": {
+      "wall": 21.10599994659424,
+      "sim": 7.999999999883585
+     },
+     "b_mid": {
+      "wall": 0.5260000228881836,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 10.210999965667725,
+      "sim": 3.4999999999490683
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "T": {
+     "wall": 57.08999991416931,
+     "sim": 29.899999999564898
+    },
+    "llm": {
+     "a_start": {
+      "wall": 21.719000101089478,
+      "sim": 8.849999999871216
+     },
+     "b_mid": {
+      "wall": 0.20099997520446777,
+      "sim": 0.049999999999272404
+     },
+     "c_end": {
+      "wall": 9.783999919891357,
+      "sim": 3.7499999999454303
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "T": {
+     "wall": 70.47599983215332,
+     "sim": 37.59999999945285
+    },
+    "llm": {
+     "a_start": {
+      "wall": 31.98799991607666,
+      "sim": 15.099999999780266
+     },
+     "b_mid": {
+      "wall": 0.5409998893737793,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 12.007000207901001,
+      "sim": 5.549999999919237
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "T": {
+     "wall": 52.984999895095825,
+     "sim": 26.79999999961001
+    },
+    "llm": {
+     "a_start": {
+      "wall": 20.658999919891357,
+      "sim": 8.499999999876309
+     },
+     "b_mid": {
+      "wall": 0.42799997329711914,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 9.780999898910522,
+      "sim": 3.8999999999432475
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "T": {
+     "wall": 58.694000005722046,
+     "sim": 28.749999999581632
+    },
+    "llm": {
+     "a_start": {
+      "wall": 18.795000076293945,
+      "sim": 6.849999999900319
+     },
+     "b_mid": {
+      "wall": 0.5019998550415039,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 10.809000015258789,
+      "sim": 4.099999999940337
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "T": {
+     "wall": 59.503000020980835,
+     "sim": 27.84999999959473
+    },
+    "llm": {
+     "a_start": {
+      "wall": 24.367000102996826,
+      "sim": 9.14999999986685
+     },
+     "b_mid": {
+      "wall": 0.4289999008178711,
+      "sim": 0.1499999999978172
+     },
+     "c_end": {
+      "wall": 11.075999975204468,
+      "sim": 4.399999999935972
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "T": {
+     "wall": 54.50399994850159,
+     "sim": 26.449999999615102
+    },
+    "llm": {
+     "a_start": {
+      "wall": 21.39199995994568,
+      "sim": 8.549999999875581
+     },
+     "b_mid": {
+      "wall": 0.40199995040893555,
+      "sim": 0.1499999999978172
+     },
+     "c_end": {
+      "wall": 11.870000123977661,
+      "sim": 5.299999999922875
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "T": {
+     "wall": 98.00600004196167,
+     "sim": 55.649999999190186
+    },
+    "llm": {
+     "a_start": {
+      "wall": 37.085999965667725,
+      "sim": 21.349999999689317
+     },
+     "b_mid": {
+      "wall": 4.275000333786011,
+      "sim": 2.7999999999592546
+     },
+     "c_end": {
+      "wall": 10.055999994277954,
+      "sim": 3.7999999999447027
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "T": {
+     "wall": 88.08800005912781,
+     "sim": 47.24999999931242
+    },
+    "llm": {
+     "a_start": {
+      "wall": 19.810999870300293,
+      "sim": 7.799999999886495
+     },
+     "b_mid": {
+      "wall": 2.321000099182129,
+      "sim": 1.349999999980355
+     },
+     "c_end": {
+      "wall": 13.477999925613403,
+      "sim": 5.949999999913416
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "T": {
+     "wall": 83.96099996566772,
+     "sim": 46.499999999323336
+    },
+    "llm": {
+     "a_start": {
+      "wall": 19.444000005722046,
+      "sim": 7.69999999988795
+     },
+     "b_mid": {
+      "wall": 2.55400013923645,
+      "sim": 1.24999999998181
+     },
+     "c_end": {
+      "wall": 23.71500015258789,
+      "sim": 14.54999999978827
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "T": {
+     "wall": 65.45300006866455,
+     "sim": 32.44999999952779
+    },
+    "llm": {
+     "a_start": {
+      "wall": 24.805999994277954,
+      "sim": 9.899999999855936
+     },
+     "b_mid": {
+      "wall": 0.4010000228881836,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 13.032999992370605,
+      "sim": 5.4999999999199645
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "T": {
+     "wall": 82.5789999961853,
+     "sim": 42.79999999937718
+    },
+    "llm": {
+     "a_start": {
+      "wall": 20.146000146865845,
+      "sim": 8.049999999882857
+     },
+     "b_mid": {
+      "wall": 11.684999942779541,
+      "sim": 5.049999999926513
+     },
+     "c_end": {
+      "wall": 21.198000192642212,
+      "sim": 11.199999999837019
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "T": {
+     "wall": 70.81399989128113,
+     "sim": 37.099999999460124
+    },
+    "llm": {
+     "a_start": {
+      "wall": 22.896999835968018,
+      "sim": 8.849999999871216
+     },
+     "b_mid": {
+      "wall": 0.4230000972747803,
+      "sim": 0.09999999999854481
+     },
+     "c_end": {
+      "wall": 20.75499987602234,
+      "sim": 11.149999999837746
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "T": {
+     "wall": 85.89199995994568,
+     "sim": 47.24999999931242
+    },
+    "llm": {
+     "a_start": {
+      "wall": 20.551999807357788,
+      "sim": 7.749999999887223
+     },
+     "b_mid": {
+      "wall": 5.132999897003174,
+      "sim": 2.69999999996071
+     },
+     "c_end": {
+      "wall": 12.243000030517578,
+      "sim": 5.099999999925785
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "T": {
+     "wall": 77.26399993896484,
+     "sim": 39.199999999429565
+    },
+    "llm": {
+     "a_start": {
+      "wall": 19.66700005531311,
+      "sim": 7.199999999895226
+     },
+     "b_mid": {
+      "wall": 0.562999963760376,
+      "sim": 0.1499999999978172
+     },
+     "c_end": {
+      "wall": 10.480000019073486,
+      "sim": 3.6499999999468855
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "T": {
+     "wall": 91.27300000190735,
+     "sim": 51.249999999254214
+    },
+    "llm": {
+     "a_start": {
+      "wall": 23.615000009536743,
+      "sim": 10.149999999852298
+     },
+     "b_mid": {
+      "wall": 5.953999996185303,
+      "sim": 4.1499999999396096
+     },
+     "c_end": {
+      "wall": 11.351999998092651,
+      "sim": 4.649999999932334
+     }
+    },
+    "valid": true,
+    "goals": 1,
+    "arrivals": 1
+   }
+  ]
+ }
+}
