@@ -20,7 +20,7 @@ from navagent.llm import ChatClient, LLMError
 from navagent.mapping import LiveMemory, ObjectMap, score_memory
 from navagent.explore import Coverage
 from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition
-from navagent.occupancy import FREE, OCCUPIED, Grid
+from navagent.occupancy import FREE, OCCUPIED, UNKNOWN, Grid, same_map
 from navagent.vlm_detector import parse_boxes, parse_label
 from navagent import seq_baseline as sb
 from navagent.stuck import ProximityArrival, StuckDetector
@@ -1257,3 +1257,30 @@ class SimTimeLatencyControlTests(unittest.TestCase):
         agent, _, _, events = make_agent([call("go_to", id="sofa_1"), call("wait"), call("done", id="sofa_1")])
         agent.run("x")
         self.assertTrue(all("latency_control" not in d for e, d in events if e == "decision"))
+
+
+class MapVersionTests(unittest.TestCase):
+    """Environment v1.3 (CONDITIONS.md, user decision 2026-12-13): runs refuse to start unless Nav2's map is the
+    versioned map file cell for cell."""
+
+    def grid(self, data, origin=(0.0, 0.0)):
+        return Grid(2, 2, 0.05, origin, list(data))
+
+    def test_identical_map_matches(self):
+        self.assertTrue(same_map(self.grid([FREE, OCCUPIED, UNKNOWN, FREE]), self.grid([FREE, OCCUPIED, UNKNOWN, FREE])))
+
+    def test_one_cell_or_origin_difference_is_refused(self):
+        ref = self.grid([FREE, OCCUPIED, UNKNOWN, FREE])
+        self.assertFalse(same_map(self.grid([FREE, FREE, UNKNOWN, FREE]), ref))
+        self.assertFalse(same_map(self.grid([FREE, OCCUPIED, UNKNOWN, FREE], origin=(0.05, 0.0)), ref))
+        self.assertFalse(same_map(Grid(4, 1, 0.05, (0.0, 0.0), [FREE, OCCUPIED, UNKNOWN, FREE]), ref))
+
+    def test_v13_map_file_differs_from_stock_only_in_the_two_lobby_boxes(self):
+        """The committed v1.3 map: elevator doors closed (box A), recess opened (box B), nothing else changed."""
+        root = Path(__file__).resolve().parents[1]
+        v13 = Grid.from_map_yaml(root / "navagent" / "config" / "maps" / "office_v1.3.yaml")
+        self.assertEqual(v13.state(-15.1, -4.5), "occupied")     # closed elevator door
+        self.assertEqual(v13.state(-15.1, -7.5), "free")         # recess drawn solid in the stock map
+        self.assertEqual(v13.state(-16.5, -7.5), "occupied")     # behind the recess: unchanged
+        changes = json.loads((root / "experiments" / "v1.3_map" / "map_changes.json").read_text())
+        self.assertTrue(changes["outside_boxes_unchanged"] and changes["reread_equals_written"])

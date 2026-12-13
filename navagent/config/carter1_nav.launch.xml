@@ -7,10 +7,13 @@
        filter then waits for filter info and stays inactive) -->
   <arg name="keepout" default="True"/>
   <arg name="keepout_mask" default="$(dirname)/maps/keepout_v1.1.yaml"/>
+  <!-- environment v1.3 map (elevator-lobby fix, experiments/v1.3_map); the stock map gives v1.1/v1.2:
+       map:=$(find-pkg-share carter_navigation)/maps/carter_office_navigation.yaml -->
+  <arg name="map" default="$(dirname)/maps/office_v1.3.yaml"/>
   <include file="$(find-pkg-share carter_navigation)/launch/carter_navigation_robot.launch.xml">
     <arg name="robot_name" value="carter1"/>
     <arg name="params_file" value="$(var params_file)"/>
-    <arg name="map" value="$(find-pkg-share carter_navigation)/maps/carter_office_navigation.yaml"/>
+    <arg name="map" value="$(var map)"/>
     <arg name="default_bt_xml_filename" value="$(find-pkg-share nav2_bt_navigator)/behavior_trees/navigate_w_replanning_and_recovery.xml"/>
     <arg name="autostart" value="True"/>
     <arg name="rviz_config" value="$(find-pkg-share carter_navigation)/rviz2/carter_navigation_namespaced.rviz"/>

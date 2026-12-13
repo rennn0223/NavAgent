@@ -40,19 +40,23 @@ from navagent.labels import STRUCTURE  # noqa: E402
 from navagent.latency import DelayedLLM, TargetLatencyLLM, latency_control_summary  # noqa: E402
 from navagent.llm import DEFAULT_ENDPOINT, ChatClient  # noqa: E402
 from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition  # noqa: E402
-from navagent.occupancy import Grid  # noqa: E402
+from navagent.occupancy import Grid, same_map  # noqa: E402
 from navagent.ros_backend import RosNav  # noqa: E402
 from timing import dual_metrics  # noqa: E402
 
 STOP_V, STOP_W = 0.05, 0.05  # m/s, rad/s: below both counts as stationary
-ENV_VERSION = "1.1"        # map, keepout, approach (CONDITIONS.md)
-CONDITION_VERSION = "1.2"  # environment v1.1 + agent-side arrival rule (CONDITIONS.md)
+ENV_VERSION = "1.3"        # map (v1.3 lobby fix), keepout v1.1, approach (CONDITIONS.md)
+CONDITION_VERSION = "1.3"  # environment v1.3 + v1.2 agent-side arrival rule (CONDITIONS.md)
+MAP = ROOT / "navagent" / "config" / "maps" / "office_v1.3.yaml"   # must equal what Nav2 publishes
 KEEPOUT = ROOT / "navagent" / "config" / "maps" / "keepout_v1.1.yaml"
 KEEPOUT_PROBE = (-6.05, -10.5)  # a keepout cell (sealed door): the live costmap must be lethal there
 
 
 def make_validator(nav: RosNav, keepout: Path = KEEPOUT) -> tuple[GoalValidator, dict]:
     """Environment v1.1 goal validator: static map + keepout mask, approach poses on the live global costmap."""
+    ref = Grid.from_map_yaml(MAP)
+    if not same_map(nav.grid, ref):
+        raise SystemExit(f"Nav2's map is not {MAP.name} (environment v{ENV_VERSION}); check carter1_nav.launch.xml map:=")
     grid = nav.grid.with_keepout(Grid.from_map_yaml(keepout))
     cm = None
     for _ in range(50):
@@ -68,7 +72,8 @@ def make_validator(nav: RosNav, keepout: Path = KEEPOUT) -> tuple[GoalValidator,
     return GoalValidator(grid, costmap_fn=nav.costmap), {
         "version": ENV_VERSION, "condition_version": CONDITION_VERSION, "keepout": str(Path(keepout).relative_to(ROOT)), "keepout_sha256": sha(keepout),
         "keepout_png_sha256": sha(Path(keepout).with_suffix(".png")), "costmap_probe": {"xy": KEEPOUT_PROBE, "value": probe},
-        "launch_sha256": sha(ROOT / "navagent" / "config" / "carter1_nav.launch.xml")}
+        "launch_sha256": sha(ROOT / "navagent" / "config" / "carter1_nav.launch.xml"),
+        "map": str(MAP.relative_to(ROOT)), "map_sha256": sha(MAP), "map_png_sha256": sha(MAP.with_suffix(".png"))}
 
 
 def start_resmon(out: Path):

@@ -103,6 +103,12 @@ class Grid:
         return cls(w, h, res, (origin[0], origin[1]), data)
 
 
+def same_map(live: Grid, ref: Grid, tol: float = 1e-6) -> bool:
+    """True if the live map (e.g. Nav2's /map) is cell-for-cell the reference file (environment version check)."""
+    return (live.w, live.h) == (ref.w, ref.h) and abs(live.res - ref.res) < tol and abs(live.ox - ref.ox) < tol \
+        and abs(live.oy - ref.oy) < tol and list(live.data) == list(ref.data)
+
+
 def read_png(path: Path):
     """Minimal PNG reader: 8-bit gray/gray+alpha/RGB/RGBA, non-interlaced. Returns (w, h, channels, rows)."""
     data = Path(path).read_bytes()

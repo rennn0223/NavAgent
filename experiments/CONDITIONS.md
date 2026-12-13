@@ -88,6 +88,16 @@ The map, keepout, approach algorithm and Nav2 parameters are unchanged from v1.1
    - Each LLM decision gets a `decision` event with timestamps and staleness (B-2).
    - Each run directory gets `resources.jsonl` from the separate monitor `experiments/tools/resmon.py` (B-1).
 
+### v1.3 (approved 2026-12-13; v1.2 with the elevator-lobby map fixed)
+The keepout mask (v1.1), approach algorithm, Nav2 parameters, arrival rule (v1.2), prompts and tool formats are unchanged. Only the static map changes.
+1. **Map** `navagent/config/maps/office_v1.3.{png,yaml}`: the stock `carter_office_navigation` map with two lobby errors fixed. It is made by `experiments/v1.3_map/make_map.py` from lidar scans with the simulator truth pose (environment authoring, like the keepout mask). Details are in `experiments/v1.3_map/map_changes.json` and REPORT.md.
+   - **Box A** (x −15.6..−14.85, y −5.3..−0.7): the two elevator-door openings at x ≈ −15 were free in the map. They are now closed where the lidar sees the doors (88 cells → occupied).
+   - **Box B** (x −15.6..−14.85, y −9.05..−6.05): a 0.45 m recess drawn solid is opened up to the surface the lidar sees, x ≈ −15.37 (440 cells → free).
+   - No cell outside the two boxes changed (checked when the map is made). The size and origin are unchanged, so the v1.1 keepout mask still aligns.
+2. **Launch:** `carter1_nav.launch.xml` loads the v1.3 map by default. `map:=<stock yaml>` gives v1.2.
+3. **Runner check:** `run_m1.py` / `run_m3.py` refuse to start unless Nav2's `/carter1/map` equals `office_v1.3` cell for cell (`same_map`). The manifest records `environment.version = 1.3`, `condition_version = 1.3`, and the map's file hashes.
+4. **Camera memory:** the M2 baseline keeps the v1.2 snapshot (`memory_vlm_t0_h5_est_v1.1.json`), so only the map changes. That snapshot was built with AMCL poses on the old map.
+
 ### Runner checks and time base (2026-12-13; measurement-side, the agent's behaviour does not change)
 1. **Nav2 health check before every episode** (`navagent/health.py`, `RosNav.health_probe`):
    - The 3 lifecycle managers report `is_active`, and 12 core nodes are in state `active`.
@@ -136,6 +146,8 @@ The user asked on 2026-12-12 whether the distance was measured to the centre or 
 
 ## Failure classes (v2.1, `experiments/nav2_agent/classify.py`)
 DECISION, PERCEPTION, LOCALIZATION, NAVIGATION (includes STUCK), TIMEOUT, NEEDS_REVIEW. FALSE_ARRIVAL is counted on its own. The rules are in the module docstring. The semantic choice and arrival are reported separately, with Wilson 95% intervals.
+
+**Known localization limitation (recorded 2026-12-13, user decision):** on the info-desk route, AMCL's heading drifts from about x ≈ −5 onward (to 13–19°, and 0.8–1.0 m of position error at the goal). The drift remains on map v1.3, so the lobby map errors were not its main cause. There will be no further AMCL tuning or map changes. Episodes that fail because of this drift are classified LOCALIZATION. The diagnostic is in `experiments/v1.3_map/loc_diagnostic.{png,json}` and REPORT.md.
 
 ## Task sets
 | File | Version | Status |
