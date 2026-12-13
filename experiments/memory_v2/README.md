@@ -4,7 +4,7 @@
 |---|---|---|
 | v1 | `objects.json` 全部物件 | 至今所有 run（含 stage-4 L1 推測實驗與 S1g 冒煙測試） |
 | v2 | z 區間和 [0, 3.0] m 重疊 > 0.02 m（`FLOOR_RULE.md`，SHA-256 在 `FLOOR_RULE.sha256`） | **已由 v2.1 取代**，不用於任何實驗 |
-| v2.1 | z 區間和 0.02–2.98 m 有交集（`FLOOR_RULE_v2.1_PROPOSAL.md`） | 邊界物件待使用者確認，之後才凍結 |
+| v2.1 | z 區間和 0.02–2.98 m 有交集（`FLOOR_RULE_v2.1.md`，SHA-256 在 `FLOOR_RULE_v2.1.sha256`；邊界確認見 `FLOOR_RULE_v2.1_PROPOSAL.md`） | **2026-12-13 凍結**（使用者確認邊界物件）。`run_m1.py --memory-version v2.1`；M3 開發集 0.2.0 起用於評分 |
 
 **v2 的缺陷**
 

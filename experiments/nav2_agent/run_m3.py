@@ -39,6 +39,7 @@ from navagent.goals import GoalError, GoalValidator, Pose  # noqa: E402
 from navagent.llm import DEFAULT_ENDPOINT, ChatClient  # noqa: E402
 from navagent.mapping import LABELS, LiveMemory, ObjectMap  # noqa: E402
 from navagent.memory import MemoryObject, SemanticMemory  # noqa: E402
+from memory_versions import floor_filter  # noqa: E402
 from navagent.ros_backend import RosNav  # noqa: E402
 from navagent.vlm_detector import VlmVerifier  # noqa: E402
 
@@ -247,7 +248,12 @@ def main(argv=None) -> int:
     tour_dir = args.memory.parent
     sim = SimIO(args.io_dir)
     dump = json.loads((args.io_dir / "objects.json").read_text())
-    truth = [MemoryObject(o["id"], o["label"], tuple(o["box"]), "truth") for o in dump["objects"]]
+    try:                       # scoring truth: memory version from the task file (tasks_m3 0.2.0: v2.1, user 2026-12-13)
+        keep, floor_rule = floor_filter(spec["defaults"].get("memory_version", "v1"))
+    except ValueError as e:
+        raise SystemExit(str(e))
+    truth = [MemoryObject(o["id"], o["label"], tuple(o["box"]), "truth") for o in dump["objects"]
+             if keep is None or keep(o)]
     perception = json.loads((args.io_dir / "perception.json").read_text())
 
     nav = RosNav("carter1")
@@ -317,7 +323,8 @@ def main(argv=None) -> int:
                                            "coverage_seed": "tour est poses"},
                                 "explore": {"drive_s": EXPLORE_DRIVE_S, "heading_s": EXPLORE_HEADING_S},
                                 "nav2_params_sha256": sha(params), "scene": dump.get("scene"), "environment": env,
-                                "resmon": resmon_cmd}
+                                "resmon": resmon_cmd, "truth_floor_rule": floor_rule,
+                                "truth_objects": len(truth)}
                     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
                     manifest_written = True
                 emit("start", task=task, trial=trial, reset=done, prior_objects=len(prior.objects))

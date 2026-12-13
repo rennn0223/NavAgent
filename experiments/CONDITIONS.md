@@ -211,12 +211,16 @@ DECISION, PERCEPTION, LOCALIZATION, NAVIGATION (includes STUCK), TIMEOUT, NEEDS_
   - v2 excludes 134 of the 1100 entries: 120 on the lower level, 7 on the upper level, and **7 thin objects on the robot's floor** (round-table overlays and tablet PCs, 2–6 mm thick at z ≈ 0.75 m).
     - The last 7 are a rule defect, found when the rule was applied.
     - The rule is not changed. The amendment is left to the user.
-  - Of those, 91 are memory objects (STRUCTURE excluded).
+  - Of those, 90 are memory objects (STRUCTURE excluded; first reported as 91 because of duplicate ids, corrected 2026-12-13).
   - All 19 objects that the frozen visibility method wrongly labels `visible` are excluded in v2; the visibility labels themselves are unchanged.
   - Affected tasks are listed in `experiments/memory_v2/AFFECTED.md`.
   - **v2 is superseded by v2.1** (user decision 2026-12-13), because of the thin-object defect.
     - v2.1 keeps an object if its z range intersects 0.02–2.98 m.
-    - It is frozen only after the user confirms the boundary objects (`experiments/memory_v2/FLOOR_RULE_v2.1_PROPOSAL.md`).
+    - **Frozen on 2026-12-13**, after the user confirmed the boundary objects (`FLOOR_RULE_v2.1_PROPOSAL.md`).
+      - Rule: `experiments/memory_v2/FLOOR_RULE_v2.1.md`; code: `navagent/floors_v21.py`; SHA-256 in `FLOOR_RULE_v2.1.sha256`.
+      - v2.1 excludes 127 of the 1100 entries (120 on the lower level, 7 on the upper level); 83 of them are memory objects.
+    - Use it with `run_m1.py --memory-version v2.1` (oracle memory and scoring truth). With v2.1 the runner drops water-cooler-far and records that in the manifest.
+    - The runner no longer accepts v2.
     - The v2 files are kept; v2 is never used in an experiment.
   - **Task decisions** (user, 2026-12-13):
     - **water-cooler-far is dropped from v2.1 on.** L1 results with it are used as before, marked "v1 only". No replacement task for now.
@@ -229,4 +233,4 @@ DECISION, PERCEPTION, LOCALIZATION, NAVIGATION (includes STUCK), TIMEOUT, NEEDS_
 | File | Version | Status |
 |---|---|---|
 | `experiments/nav2_agent/tasks_m1.json` | 0.1.0 | L1, 6 tasks; used for M1/M2 and the v2.1 baselines |
-| `experiments/nav2_agent/tasks_m3.json` | 0.1.0 | M3 development set only; must not appear in the formal set |
+| `experiments/nav2_agent/tasks_m3.json` | 0.2.0 | M3 development set only; must not appear in the formal set. From 0.2.0, scoring truth uses floor rule v2.1 (user decision 2026-12-13; `experiments/nav2_agent/TASKS_M3_CHANGELOG.md`). 0.1.0 results were scored on v1 truth |

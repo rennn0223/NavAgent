@@ -1607,3 +1607,48 @@ class FloorRuleTests(unittest.TestCase):
         for name, h in want.items():
             p = d / name if "/" in name else d / "experiments/memory_v2" / name
             self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(), h, name)
+
+
+from navagent import floors_v21 as flr21  # noqa: E402
+import memory_versions as mv  # noqa: E402  (experiments/nav2_agent)
+
+
+class FloorRuleV21Tests(unittest.TestCase):
+    """Oracle memory floor rule v2.1 (user decision 2026-12-13; experiments/memory_v2/FLOOR_RULE_v2.1.md)."""
+
+    def test_confirmed_boundary_objects(self):
+        self.assertFalse(flr21.on_robot_floor([-3.3, 0.0]))      # SM_WallsElevator4 / SM_WallStairs4: excluded
+        self.assertTrue(flr21.on_robot_floor([0.002, 0.047]))    # SM_BoxPortableCapC2_467: kept
+        self.assertFalse(flr21.on_robot_floor([-3.3, -0.3]))     # lower level
+        self.assertFalse(flr21.on_robot_floor([3.3, 6.3]))       # upper level
+        self.assertTrue(flr21.on_robot_floor([0.75, 0.752]))     # thin overlay on a table: kept (v2 dropped it)
+        self.assertTrue(flr21.on_robot_floor([-2.3, 2.3]))       # spans both floors
+
+    def test_versions(self):
+        self.assertEqual(mv.floor_filter("v1"), (None, None))
+        with self.assertRaises(ValueError):
+            mv.floor_filter("v2")                                # superseded
+        with self.assertRaises(ValueError):
+            mv.floor_filter("v3")
+        keep, rec = mv.floor_filter("v2.1")
+        self.assertEqual(rec["version"], "v2.1")
+        self.assertTrue(keep({"z": [0.0, 1.1]}) and not keep({"z": [-3.3, -2.2]}))
+        self.assertIn("water-cooler-far", mv.DROPPED_TASKS["v2.1"])
+
+    def test_changed_rule_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "experiments" / "memory_v2").mkdir(parents=True)
+            (root / "navagent").mkdir()
+            src = Path(__file__).resolve().parents[1]
+            for rel in ("experiments/memory_v2/FLOOR_RULE_v2.1.md", "experiments/memory_v2/FLOOR_RULE_v2.1.sha256",
+                        "navagent/floors_v21.py"):
+                (root / rel).write_bytes((src / rel).read_bytes())
+            mv.floor_filter("v2.1", root)                        # unchanged copy passes
+            (root / "navagent/floors_v21.py").write_text("# edited\n")
+            with self.assertRaises(ValueError):
+                mv.floor_filter("v2.1", root)
+
+    def test_m3_task_file_uses_v21(self):
+        spec = json.loads((Path(__file__).resolve().parents[1] / "experiments/nav2_agent/tasks_m3.json").read_text())
+        self.assertEqual((spec["version"], spec["defaults"]["memory_version"]), ("0.2.0", "v2.1"))

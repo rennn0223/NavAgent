@@ -1,7 +1,7 @@
 """Look-back over existing logs (user request 2026-12-13; logs only, nothing rerun).
 
 For every oracle-memory episode in the given runs:
-  - final_off_floor: the LLM's last go_to target (or done id) is an object off the robot's floor (memory v2 rule);
+  - final_off_floor: the LLM's last go_to target (or done id) is an object off the robot's floor (memory v2.1 rule);
   - spec_off_floor: S1/S1g speculative target (spec_goal) off the floor;
   - affected: some find result in the episode listed an off-floor object.
 "LLM picks find's first result": for each go_to, the rank of its id in the latest find result that contains it
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from navagent.floors import on_robot_floor  # noqa: E402
+from navagent.floors_v21 import on_robot_floor  # noqa: E402  (v2.1, frozen 2026-12-13)
 
 
 def episode(path: Path, off: set) -> dict | None:
@@ -55,7 +55,9 @@ def main(argv=None) -> int:
     ap.add_argument("runs", nargs="+", type=Path)
     ap.add_argument("--out", type=Path, default=Path(__file__).with_name("retro_lower_floor.json"))
     a = ap.parse_args(argv)
-    off = {o["id"] for o in json.loads(a.objects.read_text())["objects"] if not on_robot_floor(o["z"])}
+    objs = json.loads(a.objects.read_text())["objects"]
+    on = {o["id"] for o in objs if on_robot_floor(o["z"])}
+    off = {o["id"] for o in objs} - on               # an id is off-floor only if every entry with it is (duplicate ids)
     runs, eps = {}, []
     for r in a.runs:
         m = json.loads((r / "manifest.json").read_text())

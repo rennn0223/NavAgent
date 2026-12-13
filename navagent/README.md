@@ -73,6 +73,13 @@ The model server is set in one place: `--endpoint`, or the environment variable 
 
 `run_m1.py --reset-mode fixed|converge` sets how each episode is reset. The default, `fixed`, uses the old fixed sleeps. `converge` waits until the robot has stopped, AMCL has converged on the start pose, and the global costmap has updated once; each wait is capped at the old fixed time. `converge` is approved only for new experiments after the stage-4 L1 sweep; its criteria are in `experiments/RESET_CONVERGE.md`.
 
+`run_m1.py --memory-version v1|v2.1` selects the oracle memory floor version, which also applies to the scoring truth.
+
+- `v1`, the default, uses every object.
+- `v2.1` keeps only objects on the robot's floor (`experiments/memory_v2/FLOOR_RULE_v2.1.md`) and drops the task water-cooler-far.
+- The runner refuses to run if the rule no longer matches its recorded SHA-256.
+- `run_m3.py` takes the version from the task file: `tasks_m3.json` 0.2.0 uses `v2.1`.
+
 `run_m1.py --resume <run dir>` continues an interrupted run. It keeps finished episodes and reruns the others. It refuses to resume if the run conditions differ.
 
 Logs go to `experiments/nav2_agent/runs/<run_id>/` (git-ignored).
