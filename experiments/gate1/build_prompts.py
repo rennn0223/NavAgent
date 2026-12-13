@@ -1,0 +1,79 @@
+"""Gate 1 expansion (user decision 2026-12-13; overnight item 6, 2026-12-14): first-turn contract-screen prompts.
+Status: v0 待審 (drafted by Claude, awaiting user review). No simulator, no LLM.
+
+Prompt = the agent's own first-turn messages: system prompt (navagent.agent.SYSTEM for L1 tasks, SYSTEM_M3 for the
+M3 development set) + observation {instruction, known_labels, robot}. Grid:
+  tasks  : L1 (tasks_m1.json) minus water-cooler-far (retired from v2.1, user 2026-12-13) + M3 dev set (L2-L5)
+  starts : c1 (-3, -6), c2 (2.5, 0), c3 (-2, 5), plus a1 (1.75, -7.15) and a2 (3.1, 4.35): legal approach poses
+           of SM_Sofa8_330 and SM_Plant7_463 (experiments/tasks/DRAFT.md section 4), i.e. places the robot can stand
+  memory : oracle v2.1 (labels = classes present after the v2.1 floor rule) and camera (detector vocabulary of
+           memory_vlm_t0_h5_est_v1.1.json). The two label lists are identical, so the memory condition does not change
+           the first-turn prompt; duplicates are merged and both conditions are listed on the prompt.
+Formal-set items (experiments/tasks/DRAFT.md N/K) are excluded by construction and checked.
+
+    python3 experiments/gate1/build_prompts.py OBJECTS_JSON CAMERA_MEMORY_JSON --out experiments/gate1/prompts_v0.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "experiments" / "nav2_agent"))
+from navagent.agent import SYSTEM, SYSTEM_M3  # noqa: E402
+from navagent.labels import STRUCTURE  # noqa: E402
+
+STARTS = {"c1": (-3.0, -6.0), "c2": (2.5, 0.0), "c3": (-2.0, 5.0), "a1": (1.75, -7.15), "a2": (3.1, 4.35)}
+RETIRED = {"water-cooler-far"}
+FORMAL = {"去茶几旁邊的沙發", "Take me to the plant next to the coffee table.", "Take me to the sofa by the coffee table.",
+          "去圍欄旁邊的盆栽"}   # DRAFT.md N1-N4 / K1 instructions: never part of the screening set
+
+
+def build(oracle_labels: list[str], camera_labels: list[str]) -> list[dict]:
+    m1 = json.loads((ROOT / "experiments/nav2_agent/tasks_m1.json").read_text())["tasks"]
+    m3 = json.loads((ROOT / "experiments/nav2_agent/tasks_m3.json").read_text())["tasks"]
+    tasks = [(t, "m1") for t in m1 if t["id"] not in RETIRED] + [(t, "m3") for t in m3]
+    out: dict[str, dict] = {}
+    for t, toolset in tasks:
+        if t["instruction"] in FORMAL:
+            raise SystemExit(f"formal-set instruction in screening set: {t['id']}")
+        for mem, labels in (("oracle_v2.1", oracle_labels), ("camera", camera_labels)):
+            for s, (x, y) in STARTS.items():
+                obs = {"instruction": t["instruction"], "known_labels": labels, "robot": {"x": x, "y": y}}
+                msgs = [{"role": "system", "content": SYSTEM_M3 if toolset == "m3" else SYSTEM},
+                        {"role": "user", "content": json.dumps(obs, ensure_ascii=False)}]
+                key = json.dumps(msgs, ensure_ascii=False)
+                if key in out:
+                    out[key]["memory"].append(mem)
+                else:
+                    out[key] = {"id": f"{t['id']}|{s}", "task": t["id"], "toolset": toolset, "memory": [mem], "start": s,
+                                "messages": msgs}
+    return list(out.values())
+
+
+def oracle_labels_v21(objects: Path) -> list[str]:
+    from memory_versions import floor_filter
+    keep, _ = floor_filter("v2.1")
+    dump = json.loads(objects.read_text())
+    return sorted({o["label"] for o in dump["objects"] if o["label"] not in STRUCTURE and keep(o)})
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("objects", type=Path)
+    ap.add_argument("camera_memory", type=Path)
+    ap.add_argument("--out", type=Path, required=True)
+    a = ap.parse_args(argv)
+    cam = json.loads(a.camera_memory.read_text())["params"]["labels"]
+    ps = build(oracle_labels_v21(a.objects), cam)
+    a.out.write_text(json.dumps({"status": "v0 待審", "n_prompts": len(ps), "camera_memory": a.camera_memory.name,
+                                 "prompts": ps}, ensure_ascii=False, indent=1) + "\n")
+    print(len(ps), "prompts ->", a.out)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
