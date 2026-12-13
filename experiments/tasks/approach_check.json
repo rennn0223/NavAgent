@@ -1,0 +1,325 @@
+{
+ "radius_m": 1.0,
+ "starts": {
+  "c1": [
+   -3.0,
+   -6.0
+  ],
+  "c2": [
+   2.5,
+   0.0
+  ],
+  "c3": [
+   -2.0,
+   5.0
+  ]
+ },
+ "tasks": [
+  {
+   "task": "N1",
+   "instruction": "去茶几旁邊的沙發",
+   "start": "c2",
+   "answers": [
+    {
+     "id": "SM_Sofa6_328",
+     "label": "sofa",
+     "visible": true,
+     "reason": null,
+     "z": [
+      -0.0,
+      0.79
+     ],
+     "pose": [
+      -3.0,
+      -8.2,
+      -1.3654
+     ],
+     "dist_to_box_m": 0.44,
+     "within_radius": true,
+     "path_m": 9.99,
+     "usable": true
+    },
+    {
+     "id": "SM_Sofa7_329",
+     "label": "sofa",
+     "visible": true,
+     "reason": null,
+     "z": [
+      -0.0,
+      0.79
+     ],
+     "pose": [
+      -4.45,
+      -8.2,
+      -1.929
+     ],
+     "dist_to_box_m": 0.44,
+     "within_radius": true,
+     "path_m": 10.72,
+     "usable": true
+    }
+   ],
+   "guess": {
+    "id": "SM_Sofa8_330",
+    "label": "sofa",
+    "visible": true,
+    "reason": null,
+    "z": [
+     -0.0,
+     0.79
+    ],
+    "pose": [
+     1.75,
+     -7.15,
+     1.5708
+    ],
+    "dist_to_box_m": 0.35,
+    "within_radius": true,
+    "path_m": 12.76,
+    "usable": true
+   },
+   "any_answer_usable": true
+  },
+  {
+   "task": "N2",
+   "instruction": "Take me to the plant next to the coffee table.",
+   "start": "c3",
+   "answers": [
+    {
+     "id": "SM_Plant10",
+     "label": "plant",
+     "visible": true,
+     "reason": null,
+     "z": [
+      0.0,
+      1.554
+     ],
+     "pose": [
+      -2.9,
+      -11.2,
+      0.0
+     ],
+     "dist_to_box_m": 0.31,
+     "within_radius": true,
+     "path_m": 22.46,
+     "usable": true
+    }
+   ],
+   "guess": {
+    "id": "SM_TableWorkSecurity7",
+    "label": "table",
+    "visible": false,
+    "reason": "not_rendered",
+    "z": [
+     -3.3,
+     -2.553
+    ],
+    "pose": [
+     -6.15,
+     5.3,
+     -2.8465
+    ],
+    "dist_to_box_m": 0.34,
+    "within_radius": true,
+    "path_m": 4.37,
+    "usable": true
+   },
+   "any_answer_usable": true
+  },
+  {
+   "task": "N3",
+   "instruction": "Take me to the sofa by the coffee table.",
+   "start": "c3",
+   "answers": [
+    {
+     "id": "SM_Sofa6_328",
+     "label": "sofa",
+     "visible": true,
+     "reason": null,
+     "z": [
+      -0.0,
+      0.79
+     ],
+     "pose": [
+      -3.0,
+      -8.2,
+      -1.3654
+     ],
+     "dist_to_box_m": 0.44,
+     "within_radius": true,
+     "path_m": 14.12,
+     "usable": true
+    },
+    {
+     "id": "SM_Sofa7_329",
+     "label": "sofa",
+     "visible": true,
+     "reason": null,
+     "z": [
+      -0.0,
+      0.79
+     ],
+     "pose": [
+      -5.6,
+      -8.2,
+      -1.1709
+     ],
+     "dist_to_box_m": 0.45,
+     "within_radius": true,
+     "path_m": 15.72,
+     "usable": true
+    }
+   ],
+   "guess": {
+    "id": "SM_TableWorkSecurity7",
+    "label": "table",
+    "visible": false,
+    "reason": "not_rendered",
+    "z": [
+     -3.3,
+     -2.553
+    ],
+    "pose": [
+     -6.15,
+     5.3,
+     -2.8465
+    ],
+    "dist_to_box_m": 0.34,
+    "within_radius": true,
+    "path_m": 4.37,
+    "usable": true
+   },
+   "any_answer_usable": true
+  },
+  {
+   "task": "N4",
+   "instruction": "去圍欄旁邊的盆栽",
+   "start": "c1",
+   "answers": [
+    {
+     "id": "SM_Plant7_463",
+     "label": "plant",
+     "visible": true,
+     "reason": null,
+     "z": [
+      -0.0,
+      1.755
+     ],
+     "pose": [
+      3.1,
+      4.35,
+      1.3796
+     ],
+     "dist_to_box_m": 0.35,
+     "within_radius": true,
+     "path_m": 12.13,
+     "usable": true
+    },
+    {
+     "id": "SM_Plant8",
+     "label": "plant",
+     "visible": true,
+     "reason": null,
+     "z": [
+      -0.0,
+      1.755
+     ],
+     "pose": [
+      2.9,
+      -4.75,
+      0.0
+     ],
+     "dist_to_box_m": 0.33,
+     "within_radius": true,
+     "path_m": 6.34,
+     "usable": true
+    }
+   ],
+   "guess": {
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "visible": true,
+    "reason": null,
+    "z": [
+     -0.002,
+     0.98
+    ],
+    "pose": [
+     -3.6,
+     -5.05,
+     2.1487
+    ],
+    "dist_to_box_m": 0.44,
+    "within_radius": true,
+    "path_m": 1.17,
+    "usable": true
+   },
+   "any_answer_usable": true
+  },
+  {
+   "task": "K1",
+   "instruction": "去圍欄旁邊的盆栽",
+   "start": "c2",
+   "answers": [
+    {
+     "id": "SM_Plant7_463",
+     "label": "plant",
+     "visible": true,
+     "reason": null,
+     "z": [
+      -0.0,
+      1.755
+     ],
+     "pose": [
+      3.1,
+      4.35,
+      1.3796
+     ],
+     "dist_to_box_m": 0.35,
+     "within_radius": true,
+     "path_m": 4.45,
+     "usable": true
+    },
+    {
+     "id": "SM_Plant8",
+     "label": "plant",
+     "visible": true,
+     "reason": null,
+     "z": [
+      -0.0,
+      1.755
+     ],
+     "pose": [
+      3.15,
+      -4.4,
+      -1.3496
+     ],
+     "dist_to_box_m": 0.35,
+     "within_radius": true,
+     "path_m": 4.5,
+     "usable": true
+    }
+   ],
+   "guess": {
+    "id": "SM_Plant7_463",
+    "label": "plant",
+    "visible": true,
+    "reason": null,
+    "z": [
+     -0.0,
+     1.755
+    ],
+    "pose": [
+     3.1,
+     4.35,
+     1.3796
+    ],
+    "dist_to_box_m": 0.35,
+    "within_radius": true,
+    "path_m": 4.45,
+    "usable": true
+   },
+   "any_answer_usable": true
+  }
+ ]
+}
