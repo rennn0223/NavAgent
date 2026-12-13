@@ -77,6 +77,13 @@ def episode(path: Path, boxes: dict) -> dict | None:
     return {"lag_sim_s": lag, "blocking": b_reg / T, "blocking_rule": b_rule / T}
 
 
+def run_key(m: dict) -> str:
+    """Group and L of a run; v2.2 groups by find_ref (S1-old / S1-v2.2)."""
+    ref = {"current": "-old", "instruction": "-v2.2"}.get(m["agent"].get("find_ref"), "")
+    strat = m["agent"].get("strategy", "S0")
+    return f'{strat}{ref if strat != "S0" else ""} L={m["agent"]["llm"].get("latency_control", {}).get("target_s")}'
+
+
 def summarise(rows: list[dict]) -> dict:
     """Cell summary; a cell without any logged arrival (e.g. all STUCK) gives n = 0 and None medians."""
     lags = [e["lag_sim_s"] for e in rows if e["lag_sim_s"] is not None]
@@ -97,15 +104,20 @@ def main(argv=None) -> int:
         dest = Path(argv[i + 1])
         del argv[i:i + 2]
     boxes = {o["id"]: o["box"] for o in json.loads(Path(argv[0]).read_text())["objects"]}
+    rows: dict[str, list] = {}
+    runs: dict[str, list] = {}
+    for r in map(Path, argv[1:]):             # runs of the same group and L are merged (v2.2: one dir per rep)
+        key = run_key(json.loads((r / "manifest.json").read_text()))
+        runs.setdefault(key, []).append(r.name)
+        rows.setdefault(key, []).extend({**e, "episode": f"{r.name}/{f.name}"}
+                                        for f in sorted(r.glob("*_t?.jsonl")) if (e := episode(f, boxes)))
     out = {}
-    for r in map(Path, argv[1:]):
-        m = json.loads((r / "manifest.json").read_text())
-        ref = {"current": "-old", "instruction": "-v2.2"}.get(m["agent"].get("find_ref"), "")   # v2.2 groups
-        strat = m["agent"].get("strategy", "S0")
-        key = f'{strat}{ref if strat != "S0" else ""} L={m["agent"]["llm"].get("latency_control", {}).get("target_s")}'
-        rows = [e for f in sorted(r.glob("*_t?.jsonl")) if (e := episode(f, boxes))]
-        out[key] = {"run": r.name, **summarise(rows)}
+    for key in rows:
+        rr = runs[key]
+        out[key] = {"run": rr[0] if len(rr) == 1 else rr, **summarise(rows[key])}
         print(key, out[key])
+        if len(rr) > 1:
+            out[key]["episodes"] = [{"episode": e["episode"], "lag_sim_s": e["lag_sim_s"]} for e in rows[key]]
     dest.write_text(json.dumps(out, indent=1) + "\n")
     return 0
 

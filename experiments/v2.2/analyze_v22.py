@@ -71,13 +71,15 @@ def episode(events: list[dict]) -> dict:
     return out
 
 
-def load(run: Path) -> tuple[str, float, dict[str, list[dict]]]:
+def load(run: Path, skipped: list | None = None) -> tuple[str, float, dict[str, list[dict]]]:
     man = json.loads((run / "manifest.json").read_text())
     L = man["agent"]["llm"].get("latency_control", {}).get("target_s")
     eps = defaultdict(list)
     for f in sorted(run.glob("*_t*.jsonl")):
         ev = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
         if not ev or ev[-1].get("event") != "summary":
+            if skipped is not None:
+                skipped.append(f"{run.name}/{f.name}")
             continue
         eps[f.name.rsplit("_t", 1)[0]].append(episode(ev))
     return group_of(man["agent"]), L, eps
@@ -104,11 +106,13 @@ def cell(eps: list[dict]) -> dict:
 
 def analyse(runs: list[Path]) -> dict:
     data = defaultdict(lambda: defaultdict(list))       # group -> (task, L) -> episodes
+    skipped: list[str] = []
     for r in runs:
-        g, L, eps = load(r)
+        g, L, eps = load(r, skipped)
         for task, es in eps.items():
             data[g][(task, L)] += es
-    out = {"cells": {}, "totals_main": {}, "s0_majority": {}, "v22_vs_s0_majority": {}}
+    out = {"skipped_no_summary": {"n": len(skipped), "files": skipped},
+           "cells": {}, "totals_main": {}, "s0_majority": {}, "v22_vs_s0_majority": {}}
     for g, cells in data.items():
         for (task, L), es in sorted(cells.items()):
             out["cells"][f"{g} | {task} | L={L:g}"] = cell(es)

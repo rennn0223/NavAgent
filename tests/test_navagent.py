@@ -2105,3 +2105,23 @@ class ArrivalLagSummaryTests(unittest.TestCase):
         s = _al.summarise([{"lag_sim_s": None, "blocking": 0.1, "blocking_rule": 0.1},
                            {"lag_sim_s": 1.5, "blocking": 0.3, "blocking_rule": 0.2}])
         self.assertEqual((s["lag_measured"], s["lag_over_1s"], s["blocking_median_rule_at_10hz"]), (1, 1, 0.15))
+
+    def test_skipped_episodes_listed(self):
+        with _tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "r"
+            d.mkdir()
+            (d / "manifest.json").write_text(json.dumps({"agent": {"strategy": "S0", "llm": {"latency_control": {"target_s": 4}}}}))
+            (d / "sofa-behind_t0.jsonl").write_text(json.dumps(_go("a")) + "\n")          # no summary: unfinished
+            out = av.analyse([d])
+        self.assertEqual(out["skipped_no_summary"], {"n": 1, "files": ["r/sofa-behind_t0.jsonl"]})
+
+
+class ArrivalLagMergeTests(unittest.TestCase):
+    """v2.2 runs one dir per (group, L, rep): arrival_lag merges runs with the same group and L (2026-12-14)."""
+
+    def test_run_key(self):
+        m = lambda **a: {"agent": {**a, "llm": {"latency_control": {"target_s": 4.0}}}}
+        self.assertEqual(_al.run_key(m(strategy="S0", find_ref="current")), "S0 L=4.0")
+        self.assertEqual(_al.run_key(m(strategy="S1", find_ref="current")), "S1-old L=4.0")
+        self.assertEqual(_al.run_key(m(strategy="S1", find_ref="instruction")), "S1-v2.2 L=4.0")
+        self.assertEqual(_al.run_key(m(strategy="S1")), "S1 L=4.0")              # stage-4 runs: key unchanged
