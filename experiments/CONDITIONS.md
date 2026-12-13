@@ -150,6 +150,15 @@ LLM-stopped time (robot still while the LLM generates) is split by episode phase
     - After manual review, the user decided to resume with conditions unchanged (`resume_sweep.sh`: L = 8 s S1 and S0, then the S1g smoke test).
     - For the rest of this sweep R1 only records (`watch_sweep.py --r1-log-only`) and does not stop. R2 and R3 still stop.
     - The L = 4 s violation of the success limit is reported as it is.
+  - **R2 stop at L = 8 s S1 and resume** (user decision 2026-12-13):
+    - On 2026-12-13 22:17, R2 stopped the sweep: blocking 0.249 vs predicted 0.128.
+    - Cause: arrival-detection lag. Proximity arrival is evaluated only on agent ticks, and there are none during LLM calls (`experiments/v2.1_stage4/STOP_L8.md`).
+    - Before resuming, the runner was fixed to exit on SIGTERM and stop its resource monitor (infrastructure, no condition change).
+    - The sweep then resumed with conditions unchanged (L = 8 s S0, then the S1g smoke test). For the rest of this sweep R1 and R2 only record (`--r1-log-only --r2-log-only`); R3 (errors the rules do not cover) still stops.
+  - **Two blocking measures in the stage-4 report** (user decision 2026-12-13):
+    - the registered metric;
+    - a post-hoc version with arrival taken from the 10 Hz samples under the same proximity rule (`arrival_lag.py`), computed the same way for S0 and S1 and labelled post hoc.
+    - Predictions are judged on the registered metric only.
   - **info-desk post-hoc analysis** (user decision 2026-12-13): an extra analysis excluding info-desk is reported. It is labelled post hoc and does not replace the main results.
 
 ## Model serving (recorded 2026-12-13)
