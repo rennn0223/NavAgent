@@ -1,0 +1,46 @@
+{
+ "base_run": "20261213T060302Z_b51da2f5",
+ "episodes": 18,
+ "calls": 88,
+ "base_sim": {
+  "stop_share_median": 0.267,
+  "call_sim_s_median": 0.35,
+  "still_share_of_calls": 0.759,
+  "episode_sim_s_median": 18.8
+ },
+ "models": {
+  "q35_4b": {
+   "L_by_tool_s": {
+    "done": 0.859,
+    "find": 0.774,
+    "go_to": 0.976,
+    "wait": 0.744
+   },
+   "stop_share_sim": 0.314,
+   "llm_wait_share_sim": 0.145,
+   "episode_sim_s": 20.8
+  },
+  "qwen4": {
+   "L_by_tool_s": {
+    "done": 1.347,
+    "find": 1.127,
+    "go_to": 1.35,
+    "wait": 1.002
+   },
+   "stop_share_sim": 0.344,
+   "llm_wait_share_sim": 0.198,
+   "episode_sim_s": 22.4
+  },
+  "q35_27b": {
+   "L_by_tool_s": {
+    "done": 4.761,
+    "find": 3.659,
+    "go_to": 5.006,
+    "wait": 3.641
+   },
+   "stop_share_sim": 0.53,
+   "llm_wait_share_sim": 0.464,
+   "episode_sim_s": 35.9
+  }
+ }
+}
