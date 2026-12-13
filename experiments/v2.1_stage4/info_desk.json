@@ -1,0 +1,665 @@
+[
+ {
+  "run": "20261213T115453Z_0d6689a7",
+  "strategy": "S0",
+  "L": 1.0,
+  "trial": "t0",
+  "success": false,
+  "goals": [
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "SUCCEEDED"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -7.905,
+   -10.877
+  ],
+  "final_est_to_box": 0.662,
+  "final_est_to_goal": 0.226,
+  "final_gt": [
+   -8.869,
+   -10.354
+  ],
+  "final_gt_to_box": 1.164,
+  "final_bearing_deg": 112,
+  "amcl_err_m": 1.097,
+  "final_yaw_gt_deg": -134
+ },
+ {
+  "run": "20261213T115453Z_0d6689a7",
+  "strategy": "S0",
+  "L": 1.0,
+  "trial": "t1",
+  "success": true,
+  "goals": [
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "ARRIVED_BY_PROXIMITY"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -8.044,
+   -10.957
+  ],
+  "final_est_to_box": 0.531,
+  "final_est_to_goal": 0.093,
+  "final_gt": [
+   -8.636,
+   -10.579
+  ],
+  "final_gt_to_box": 0.888,
+  "final_bearing_deg": 105,
+  "amcl_err_m": 0.702,
+  "final_yaw_gt_deg": -113
+ },
+ {
+  "run": "20261213T115453Z_0d6689a7",
+  "strategy": "S0",
+  "L": 1.0,
+  "trial": "t2",
+  "success": true,
+  "goals": [
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "SUCCEEDED"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -8.036,
+   -10.951
+  ],
+  "final_est_to_box": 0.539,
+  "final_est_to_goal": 0.1,
+  "final_gt": [
+   -8.689,
+   -10.487
+  ],
+  "final_gt_to_box": 0.988,
+  "final_bearing_deg": 106,
+  "amcl_err_m": 0.802,
+  "final_yaw_gt_deg": -116
+ },
+ {
+  "run": "20261213T120921Z_b799baf1",
+  "strategy": "S1",
+  "L": 1.0,
+  "trial": "t0",
+  "success": true,
+  "goals": [
+   [
+    "spec_goal",
+    -8.05,
+    -11.05
+   ],
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "ARRIVED_BY_PROXIMITY"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -8.016,
+   -10.949
+  ],
+  "final_est_to_box": 0.549,
+  "final_est_to_goal": 0.107,
+  "final_gt": [
+   -8.723,
+   -10.527
+  ],
+  "final_gt_to_box": 0.956,
+  "final_bearing_deg": 108,
+  "amcl_err_m": 0.824,
+  "final_yaw_gt_deg": -120
+ },
+ {
+  "run": "20261213T120921Z_b799baf1",
+  "strategy": "S1",
+  "L": 1.0,
+  "trial": "t1",
+  "success": false,
+  "goals": [
+   [
+    "spec_goal",
+    -8.05,
+    -11.05
+   ],
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "SUCCEEDED"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -7.738,
+   -10.894
+  ],
+  "final_est_to_box": 0.745,
+  "final_est_to_goal": 0.349,
+  "final_gt": [
+   -8.876,
+   -10.346
+  ],
+  "final_gt_to_box": 1.173,
+  "final_bearing_deg": 112,
+  "amcl_err_m": 1.263,
+  "final_yaw_gt_deg": -135
+ },
+ {
+  "run": "20261213T120921Z_b799baf1",
+  "strategy": "S1",
+  "L": 1.0,
+  "trial": "t2",
+  "success": false,
+  "goals": [
+   [
+    "spec_goal",
+    -8.05,
+    -11.05
+   ],
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "ARRIVED_BY_PROXIMITY"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -8.001,
+   -10.924
+  ],
+  "final_est_to_box": 0.577,
+  "final_est_to_goal": 0.135,
+  "final_gt": [
+   -8.865,
+   -10.339
+  ],
+  "final_gt_to_box": 1.176,
+  "final_bearing_deg": 111,
+  "amcl_err_m": 1.044,
+  "final_yaw_gt_deg": -129
+ },
+ {
+  "run": "20261213T123746Z_cf75ee88",
+  "strategy": "S0",
+  "L": 2.0,
+  "trial": "t0",
+  "success": false,
+  "goals": [
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "ARRIVED_BY_PROXIMITY"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -7.984,
+   -10.951
+  ],
+  "final_est_to_box": 0.56,
+  "final_est_to_goal": 0.119,
+  "final_gt": [
+   -8.943,
+   -10.373
+  ],
+  "final_gt_to_box": 1.172,
+  "final_bearing_deg": 115,
+  "amcl_err_m": 1.12,
+  "final_yaw_gt_deg": -149
+ },
+ {
+  "run": "20261213T123746Z_cf75ee88",
+  "strategy": "S0",
+  "L": 2.0,
+  "trial": "t1",
+  "success": true,
+  "goals": [
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "ARRIVED_BY_PROXIMITY"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -8.04,
+   -10.919
+  ],
+  "final_est_to_box": 0.568,
+  "final_est_to_goal": 0.131,
+  "final_gt": [
+   -8.689,
+   -10.517
+  ],
+  "final_gt_to_box": 0.958,
+  "final_bearing_deg": 106,
+  "amcl_err_m": 0.763,
+  "final_yaw_gt_deg": -109
+ },
+ {
+  "run": "20261213T123746Z_cf75ee88",
+  "strategy": "S0",
+  "L": 2.0,
+  "trial": "t2",
+  "success": false,
+  "goals": [
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "ARRIVED_BY_PROXIMITY"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -8.015,
+   -10.957
+  ],
+  "final_est_to_box": 0.542,
+  "final_est_to_goal": 0.099,
+  "final_gt": [
+   -8.965,
+   -10.382
+  ],
+  "final_gt_to_box": 1.172,
+  "final_bearing_deg": 116,
+  "amcl_err_m": 1.111,
+  "final_yaw_gt_deg": -121
+ },
+ {
+  "run": "20261213T122322Z_1f64fd1b",
+  "strategy": "S1",
+  "L": 2.0,
+  "trial": "t0",
+  "success": false,
+  "goals": [
+   [
+    "spec_goal",
+    -8.05,
+    -11.05
+   ],
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "SUCCEEDED"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -7.628,
+   -10.874
+  ],
+  "final_est_to_box": 0.835,
+  "final_est_to_goal": 0.457,
+  "final_gt": [
+   -8.996,
+   -10.327
+  ],
+  "final_gt_to_box": 1.235,
+  "final_bearing_deg": 116,
+  "amcl_err_m": 1.473,
+  "final_yaw_gt_deg": -145
+ },
+ {
+  "run": "20261213T122322Z_1f64fd1b",
+  "strategy": "S1",
+  "L": 2.0,
+  "trial": "t1",
+  "success": false,
+  "goals": [
+   [
+    "spec_goal",
+    -8.05,
+    -11.05
+   ],
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "ARRIVED_BY_PROXIMITY"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -8.014,
+   -10.919
+  ],
+  "final_est_to_box": 0.577,
+  "final_est_to_goal": 0.136,
+  "final_gt": [
+   -8.913,
+   -10.38
+  ],
+  "final_gt_to_box": 1.154,
+  "final_bearing_deg": 114,
+  "amcl_err_m": 1.048,
+  "final_yaw_gt_deg": -119
+ },
+ {
+  "run": "20261213T122322Z_1f64fd1b",
+  "strategy": "S1",
+  "L": 2.0,
+  "trial": "t2",
+  "success": false,
+  "goals": [
+   [
+    "spec_goal",
+    -8.05,
+    -11.05
+   ],
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "SUCCEEDED"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -7.767,
+   -10.835
+  ],
+  "final_est_to_box": 0.773,
+  "final_est_to_goal": 0.355,
+  "final_gt": [
+   -8.935,
+   -10.274
+  ],
+  "final_gt_to_box": 1.261,
+  "final_bearing_deg": 113,
+  "amcl_err_m": 1.296,
+  "final_yaw_gt_deg": -145
+ },
+ {
+  "run": "20261213T125323Z_263d0aab",
+  "strategy": "S0",
+  "L": 4.0,
+  "trial": "t0",
+  "success": false,
+  "goals": [
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "ARRIVED_BY_PROXIMITY"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -7.988,
+   -10.952
+  ],
+  "final_est_to_box": 0.557,
+  "final_est_to_goal": 0.116,
+  "final_gt": [
+   -9.006,
+   -10.297
+  ],
+  "final_gt_to_box": 1.267,
+  "final_bearing_deg": 116,
+  "amcl_err_m": 1.211,
+  "final_yaw_gt_deg": -144
+ },
+ {
+  "run": "20261213T125323Z_263d0aab",
+  "strategy": "S0",
+  "L": 4.0,
+  "trial": "t1",
+  "success": true,
+  "goals": [
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ],
+   [
+    "goal",
+    -8.9,
+    -11.3
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "SUCCEEDED",
+   "ARRIVED_BY_PROXIMITY"
+  ],
+  "goal_to_box": 0.436,
+  "goal_bearing_deg": 149,
+  "final_est": [
+   -9.01,
+   -11.373
+  ],
+  "final_est_to_box": 0.523,
+  "final_est_to_goal": 0.132,
+  "final_gt": [
+   -8.984,
+   -11.129
+  ],
+  "final_gt_to_box": 0.589,
+  "final_bearing_deg": 141,
+  "amcl_err_m": 0.246,
+  "final_yaw_gt_deg": 25
+ },
+ {
+  "run": "20261213T125323Z_263d0aab",
+  "strategy": "S0",
+  "L": 4.0,
+  "trial": "t2",
+  "success": true,
+  "goals": [
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "SUCCEEDED"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -8.033,
+   -10.953
+  ],
+  "final_est_to_box": 0.539,
+  "final_est_to_goal": 0.098,
+  "final_gt": [
+   -8.666,
+   -10.546
+  ],
+  "final_gt_to_box": 0.925,
+  "final_bearing_deg": 106,
+  "amcl_err_m": 0.753,
+  "final_yaw_gt_deg": -130
+ },
+ {
+  "run": "20261213T131236Z_214880a7",
+  "strategy": "S1",
+  "L": 4.0,
+  "trial": "t0",
+  "success": false,
+  "goals": [
+   [
+    "spec_goal",
+    -8.05,
+    -11.05
+   ],
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "SUCCEEDED"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -7.999,
+   -10.967
+  ],
+  "final_est_to_box": 0.539,
+  "final_est_to_goal": 0.097,
+  "final_gt": [
+   -8.902,
+   -10.417
+  ],
+  "final_gt_to_box": 1.116,
+  "final_bearing_deg": 114,
+  "amcl_err_m": 1.057,
+  "final_yaw_gt_deg": -145
+ },
+ {
+  "run": "20261213T131236Z_214880a7",
+  "strategy": "S1",
+  "L": 4.0,
+  "trial": "t1",
+  "success": false,
+  "goals": [
+   [
+    "spec_goal",
+    -8.05,
+    -11.05
+   ],
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "SUCCEEDED"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -7.797,
+   -10.833
+  ],
+  "final_est_to_box": 0.757,
+  "final_est_to_goal": 0.333,
+  "final_gt": [
+   -8.976,
+   -10.27
+  ],
+  "final_gt_to_box": 1.279,
+  "final_bearing_deg": 114,
+  "amcl_err_m": 1.306,
+  "final_yaw_gt_deg": -142
+ },
+ {
+  "run": "20261213T131236Z_214880a7",
+  "strategy": "S1",
+  "L": 4.0,
+  "trial": "t2",
+  "success": false,
+  "goals": [
+   [
+    "spec_goal",
+    -8.05,
+    -11.05
+   ],
+   [
+    "goal",
+    -8.05,
+    -11.05
+   ]
+  ],
+  "retarget": false,
+  "arrival": [
+   "SUCCEEDED"
+  ],
+  "goal_to_box": 0.442,
+  "goal_bearing_deg": 62,
+  "final_est": [
+   -7.805,
+   -10.862
+  ],
+  "final_est_to_box": 0.728,
+  "final_est_to_goal": 0.309,
+  "final_gt": [
+   -9.006,
+   -10.277
+  ],
+  "final_gt_to_box": 1.285,
+  "final_bearing_deg": 116,
+  "amcl_err_m": 1.336,
+  "final_yaw_gt_deg": -147
+ }
+]
