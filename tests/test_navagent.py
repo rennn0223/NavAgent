@@ -1446,3 +1446,30 @@ class SpeculationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             make_agent([], log=None)[0].__class__(FakeLLM([]), SemanticMemory([], "t"), GoalValidator(open_room()),
                                                   FakeNav(), strategy="S2")
+
+
+import resume as rsm  # noqa: E402  (experiments/nav2_agent is on sys.path above)
+
+
+class ResumeTests(unittest.TestCase):
+    """Runner resume after an interruption (user request 2026-12-13): finished episodes are kept, others rerun,
+    and a resume with different conditions is refused."""
+
+    def test_completed_summary(self):
+        with tempfile.TemporaryDirectory() as d:
+            done, partial, empty = Path(d, "a_t0.jsonl"), Path(d, "a_t1.jsonl"), Path(d, "a_t2.jsonl")
+            done.write_text(json.dumps({"at": 1, "event": "start"}) + "\n"
+                            + json.dumps({"at": 2, "event": "summary", "task": "a", "success": True}) + "\n")
+            partial.write_text(json.dumps({"at": 1, "event": "start"}) + "\n" + '{"at": 2, "event": "tu')
+            empty.write_text("")
+            self.assertEqual(rsm.completed_summary(done), {"task": "a", "success": True})
+            self.assertIsNone(rsm.completed_summary(partial))
+            self.assertIsNone(rsm.completed_summary(empty))
+            self.assertIsNone(rsm.completed_summary(Path(d, "missing.jsonl")))
+
+    def test_resume_mismatch(self):
+        old = {"tasks_sha256": "x", "trials": 3, "agent": {"strategy": "S1", "llm": {"target_s": 2.0}}, "git_head": "a"}
+        same = {**old, "git_head": "b"}            # code provenance may differ; conditions may not
+        other = {**old, "agent": {"strategy": "S0", "llm": {"target_s": 2.0}}}
+        self.assertEqual(rsm.resume_mismatch(old, same), [])
+        self.assertEqual(rsm.resume_mismatch(old, other), ["agent"])

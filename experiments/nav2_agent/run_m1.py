@@ -38,6 +38,7 @@ from navagent.goals import GoalValidator  # noqa: E402
 from navagent.health import HealthFailed, health_gate  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
 from provenance import git_state  # noqa: E402
+from resume import completed_summary, resume_mismatch  # noqa: E402
 from navagent.latency import DelayedLLM, TargetLatencyLLM, latency_control_summary  # noqa: E402
 from navagent.llm import DEFAULT_ENDPOINT, ChatClient  # noqa: E402
 from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition  # noqa: E402
@@ -87,9 +88,9 @@ def make_validator(nav: RosNav, keepout: Path = KEEPOUT) -> tuple[GoalValidator,
         "map": str(MAP.relative_to(ROOT)), "map_sha256": sha(MAP), "map_png_sha256": sha(MAP.with_suffix(".png"))}
 
 
-def start_resmon(out: Path):
+def start_resmon(out: Path, name: str = "resources.jsonl"):
     """B-1: the resource monitor runs as its own process for the whole run; resources.jsonl in the run dir."""
-    cmd = [sys.executable, str(ROOT / "experiments" / "tools" / "resmon.py"), "--out", str(out / "resources.jsonl"),
+    cmd = [sys.executable, str(ROOT / "experiments" / "tools" / "resmon.py"), "--out", str(out / name),
            "--clock"]
     return subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL), cmd[1:]
 
@@ -198,6 +199,17 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
     for task in tasks:
         for trial in range(args.trials):
             log_path = out / f"{task['id']}_t{trial}.jsonl"
+            if args.resume is not None:
+                done_summary = completed_summary(log_path)
+                if done_summary is not None:          # finished before the interruption: keep, do not rerun
+                    results.append(done_summary)
+                    print(f"resume: skip {log_path.name}", flush=True)
+                    continue
+                if log_path.exists():                 # interrupted mid-episode: keep the partial log aside, rerun
+                    k = 1
+                    while log_path.with_name(f"{log_path.name}.aborted{k}").exists():
+                        k += 1
+                    log_path.rename(log_path.with_name(f"{log_path.name}.aborted{k}"))
             with log_path.open("w") as fh:
                 def emit(event, **data):
                     fh.write(json.dumps({"at": round(time.time(), 3), "event": event, **data}, ensure_ascii=False) + "\n")
@@ -272,6 +284,8 @@ def main(argv=None) -> int:
     ap.add_argument("--target-latency-seed", type=int, default=0)
     ap.add_argument("--strategy", choices=("S0", "S1", "S1g"), default="S0",
                     help="speculation (experiments/v2.1_stage4/S1_RULES.md); default S0 = wait, as before")
+    ap.add_argument("--resume", type=Path, default=None,
+                    help="existing run dir: skip finished episodes, rerun the rest; the conditions must match")
     ap.add_argument("--memory", type=Path, default=None,
                     help="camera memory snapshot (build_memory.py); default: oracle memory from the simulator")
     args = ap.parse_args(argv)
@@ -312,12 +326,17 @@ def main(argv=None) -> int:
                                seed=args.target_latency_seed,
                                source=f"{args.target_latency_dist.name}:{args.target_latency_model}:{sha(args.target_latency_dist)[:12]}")
 
-    run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:8]
-    out = args.out / run_id
-    out.mkdir(parents=True)
+    if args.resume is not None:
+        out = args.resume
+        run_id = out.name
+        n_resume = 1 + len(list(out.glob("manifest_resume*.json")))
+    else:
+        run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:8]
+        out = args.out / run_id
+        out.mkdir(parents=True)
     params = ROOT / "navagent" / "config" / "nav2_carter1.yaml"
     validator, env = make_validator(nav)
-    resmon, resmon_cmd = start_resmon(out)
+    resmon, resmon_cmd = start_resmon(out, "resources.jsonl" if args.resume is None else f"resources_resume{n_resume}.jsonl")
     probe = Agent(llm, memory, validator, nav, strategy=args.strategy)
     spec_rules = speculation_rules()
     manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -327,7 +346,16 @@ def main(argv=None) -> int:
                 "nav2_params": str(params.relative_to(ROOT)), "nav2_params_sha256": sha(params),
                 "scene": dump.get("scene"), "stop_thresholds": {"v": STOP_V, "w": STOP_W}, "environment": env,
                 "resmon": resmon_cmd, "speculation_rules": spec_rules}
-    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
+    if args.resume is not None:
+        old = json.loads((out / "manifest.json").read_text())
+        bad = resume_mismatch(old, manifest)
+        if bad:
+            stop_resmon(resmon)
+            raise SystemExit(f"cannot resume {run_id}: conditions differ in {bad}")
+        manifest["resumed"] = n_resume
+        (out / f"manifest_resume{n_resume}.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
+    else:
+        (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     print(f"run {run_id}: {len(tasks)} tasks x {args.trials} trials", flush=True)
 
     results = []
