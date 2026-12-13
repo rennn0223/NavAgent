@@ -71,6 +71,10 @@ The model server is set in one place: `--endpoint`, or the environment variable 
 
 `run_m1.py --strategy S0|S1|S1g` chooses the speculation strategy (default S0 = wait, as before). S1 drives to the nearest rule-baseline candidate (`navagent/rules.py`) while the first LLM requests run; S1g does so only if the high-confidence gate passes. The speculation never shows in the LLM's context. Rules: `experiments/v2.1_stage4/S1_RULES.md`; the runner refuses to start if that document or `RULE_BASELINE.md` no longer matches `S1_RULES.sha256`.
 
+`run_m1.py --reset-mode fixed|converge` sets how each episode is reset. The default, `fixed`, uses the old fixed sleeps. `converge` waits until the robot has stopped, AMCL has converged on the start pose, and the global costmap has updated once; each wait is capped at the old fixed time. `converge` is approved only for new experiments after the stage-4 L1 sweep; its criteria are in `experiments/RESET_CONVERGE.md`.
+
+`run_m1.py --resume <run dir>` continues an interrupted run. It keeps finished episodes and reruns the others. It refuses to resume if the run conditions differ.
+
 Logs go to `experiments/nav2_agent/runs/<run_id>/` (git-ignored).
 
 ## M1 results (oracle memory, Qwen4-35B-A3B, thinking off)

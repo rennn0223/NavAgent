@@ -214,6 +214,29 @@ class RosNav:
         if handle is not None and active:
             handle.cancel_goal_async()
 
+    # ---- converge reset (navagent/reset.py; only with run_m1 --reset-mode converge) ------------------------------
+    def enable_amcl_pose(self) -> None:
+        """Subscribe to AMCL's pose estimate. Not called in the fixed reset, so default runs are unchanged."""
+        self._amcl = None
+        q = QoSProfile(depth=1, durability=DurabilityPolicy.VOLATILE, reliability=ReliabilityPolicy.RELIABLE)
+        self.node.create_subscription(PoseWithCovarianceStamped, f"/{self.ns}/amcl_pose", self._on_amcl, q)
+
+    def _on_amcl(self, m: PoseWithCovarianceStamped) -> None:
+        p, c = m.pose.pose, m.pose.covariance
+        self._amcl = (p.position.x, p.position.y, _yaw(p.orientation), math.sqrt(max(c[0], c[7], 0.0)),
+                      m.header.stamp.sec + m.header.stamp.nanosec * 1e-9)
+
+    def amcl_pose(self):
+        """(x, y, yaw, position std m, stamp s) of the latest AMCL pose, or None."""
+        return getattr(self, "_amcl", None)
+
+    def sim_now(self) -> float:
+        return self.node.get_clock().now().nanoseconds * 1e-9
+
+    def global_costmap_stamp(self):
+        m = self._costmap_msg
+        return None if m is None else m.header.stamp.sec + m.header.stamp.nanosec * 1e-9
+
     def clear_costmaps(self, timeout_s: float = 5.0) -> bool:
         ok = True
         for name in ("global_costmap/clear_entirely_global_costmap", "local_costmap/clear_entirely_local_costmap"):

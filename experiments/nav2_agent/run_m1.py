@@ -36,6 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from navagent.agent import Agent  # noqa: E402
 from navagent.goals import GoalValidator  # noqa: E402
 from navagent.health import HealthFailed, health_gate  # noqa: E402
+from navagent.reset import converge_reset  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
 from provenance import git_state  # noqa: E402
 from resume import completed_summary, resume_mismatch  # noqa: E402
@@ -216,21 +217,27 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                     fh.flush()
 
                 st = task["start"]
-                nav.cancel()
-                time.sleep(1.0)
-                nav.reset_state()
-                done = sim.reset(st["x"], st["y"], st["yaw_deg"])
-                yaw = math.radians(st["yaw_deg"])
-                for _ in range(3):
-                    nav.set_initial_pose(st["x"], st["y"], yaw)
+                reset_wait = None
+                if args.reset_mode == "converge":   # user approval 2026-12-13: new experiments after L1 + S1g smoke only
+                    r = converge_reset(nav, sim, st["x"], st["y"], st["yaw_deg"])
+                    done, cleared, reset_wait = r["reset"], r["costmaps_cleared"], r["reset_wait"]
+                else:
+                    nav.cancel()
                     time.sleep(1.0)
-                cleared = nav.clear_costmaps()
-                time.sleep(2.0)
+                    nav.reset_state()
+                    done = sim.reset(st["x"], st["y"], st["yaw_deg"])
+                    yaw = math.radians(st["yaw_deg"])
+                    for _ in range(3):
+                        nav.set_initial_pose(st["x"], st["y"], yaw)
+                        time.sleep(1.0)
+                    cleared = nav.clear_costmaps()
+                    time.sleep(2.0)
                 ex, ey, _ = nav.pose()
                 targets = [o for o in truth if o.label == task["target_class"]]
                 health_gate(nav, emit, out, f"{task['id']}_t{trial}")
+                extra = {} if reset_wait is None else {"reset_wait": reset_wait}
                 emit("start", task=task, trial=trial, reset=done, est_pose_err_m=round(math.hypot(ex - st["x"], ey - st["y"]), 3),
-                     costmaps_cleared=cleared, start_dist_m=round(min(o.dist(st["x"], st["y"]) for o in targets), 2))
+                     costmaps_cleared=cleared, start_dist_m=round(min(o.dist(st["x"], st["y"]) for o in targets), 2), **extra)
 
                 lc0 = len(getattr(llm, "records", []))
                 agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"],
@@ -284,6 +291,9 @@ def main(argv=None) -> int:
     ap.add_argument("--target-latency-seed", type=int, default=0)
     ap.add_argument("--strategy", choices=("S0", "S1", "S1g"), default="S0",
                     help="speculation (experiments/v2.1_stage4/S1_RULES.md); default S0 = wait, as before")
+    ap.add_argument("--reset-mode", choices=("fixed", "converge"), default="fixed",
+                    help="episode reset: fixed sleeps (default, all runs so far) or wait for conditions "
+                         "(navagent/reset.py; approved 2026-12-13 for new experiments after L1 + S1g smoke)")
     ap.add_argument("--resume", type=Path, default=None,
                     help="existing run dir: skip finished episodes, rerun the rest; the conditions must match")
     ap.add_argument("--memory", type=Path, default=None,
@@ -314,6 +324,8 @@ def main(argv=None) -> int:
     check_memory_condition(memory, mem_manifest["condition"])   # non-oracle conditions never hold truth objects
 
     nav = RosNav("carter1")
+    if args.reset_mode == "converge":
+        nav.enable_amcl_pose()
     nav.wait_ready(120)
     llm = ChatClient(args.endpoint, args.model, stream=True)   # stream: B-2 time to first token
     if args.inject_delay > 0:
@@ -346,6 +358,9 @@ def main(argv=None) -> int:
                 "nav2_params": str(params.relative_to(ROOT)), "nav2_params_sha256": sha(params),
                 "scene": dump.get("scene"), "stop_thresholds": {"v": STOP_V, "w": STOP_W}, "environment": env,
                 "resmon": resmon_cmd, "speculation_rules": spec_rules}
+    if args.reset_mode != "fixed":     # absent for fixed: manifests of default runs are unchanged
+        manifest["reset_mode"] = {"mode": args.reset_mode, "criteria": "navagent/reset.py",
+                                  "criteria_sha256": sha(ROOT / "navagent" / "reset.py")}
     if args.resume is not None:
         old = json.loads((out / "manifest.json").read_text())
         bad = resume_mismatch(old, manifest)

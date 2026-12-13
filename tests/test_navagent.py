@@ -1473,3 +1473,94 @@ class ResumeTests(unittest.TestCase):
         other = {**old, "agent": {"strategy": "S0", "llm": {"target_s": 2.0}}}
         self.assertEqual(rsm.resume_mismatch(old, same), [])
         self.assertEqual(rsm.resume_mismatch(old, other), ["agent"])
+
+
+from navagent import reset as rst  # noqa: E402
+
+
+class _Clk:
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+    def sleep(self, d):
+        self.t += d
+
+
+class _ResetNav:
+    """Fake backend: stops after stop_at s, AMCL converges loc_after s after an initial pose, the global costmap
+    publishes every period s (sim time = wall time here)."""
+
+    def __init__(self, clk, stop_at=0.2, loc_after=0.4, period=1.0, loc_err=0.0, std=0.05):
+        self.c, self.stop_at, self.loc_after, self.period, self.loc_err, self.std = clk, stop_at, loc_after, period, loc_err, std
+        self.sends, self.calls, self.sent_at = 0, [], None
+
+    @property
+    def speed(self):
+        return (0.0, 0.0) if self.c.t >= self.stop_at else (0.3, 0.0)
+
+    def cancel(self): self.calls.append("cancel")
+    def reset_state(self): self.calls.append("reset_state")
+    def sim_now(self): return self.c.t
+    def clear_costmaps(self): self.calls.append("clear"); return True
+
+    def set_initial_pose(self, x, y, yaw):
+        self.sends += 1
+        self.sent_at, self.goal = self.c.t, (x + self.loc_err, y, yaw)
+
+    def amcl_pose(self):
+        if self.sent_at is None or self.c.t < self.sent_at + self.loc_after:
+            return None
+        return (*self.goal, self.std, self.sent_at + self.loc_after)
+
+    def _try_pose(self):
+        a = self.amcl_pose()
+        return None if a is None else a[:3]
+
+    def global_costmap_stamp(self):
+        return (self.c.t // self.period) * self.period
+
+
+class _Sim:
+    def reset(self, x, y, yaw_deg): return True
+
+
+class ConvergeResetTests(unittest.TestCase):
+    """Reset that waits for conditions (user approval 2026-12-13; navagent/reset.py C1-C3)."""
+
+    def test_converges_faster_than_fixed(self):
+        c = _Clk()
+        nav = _ResetNav(c)
+        r = rst.converge_reset(nav, _Sim(), 1.0, 2.0, 90, clock=c, sleep=c.sleep)["reset_wait"]
+        self.assertTrue(r["stop_ok"] and r["localise_ok"] and r["costmap_ok"])
+        self.assertEqual(r["initial_pose_sends"], 1)
+        self.assertLess(r["total_s"], 6.0)                  # fixed reset waits 6 s
+        self.assertEqual(nav.calls, ["cancel", "reset_state", "clear"])
+
+    def test_not_localised_hits_cap_and_resends(self):
+        c = _Clk()
+        nav = _ResetNav(c, loc_err=0.2)                     # AMCL settles 0.2 m off: C2 never holds
+        r = rst.converge_reset(nav, _Sim(), 1.0, 2.0, 90, clock=c, sleep=c.sleep)["reset_wait"]
+        self.assertFalse(r["localise_ok"])
+        self.assertGreaterEqual(r["localise_s"], rst.CAP["localise"])
+        self.assertEqual(r["initial_pose_sends"], 3)        # every RESEND_S within the 3 s cap, as the fixed reset
+
+    def test_wide_covariance_is_not_converged(self):
+        c = _Clk()
+        r = rst.converge_reset(_ResetNav(c, std=0.3), _Sim(), 0, 0, 0, clock=c, sleep=c.sleep)["reset_wait"]
+        self.assertFalse(r["localise_ok"])
+
+    def test_costmap_needs_a_full_update_after_clear(self):
+        c = _Clk()
+        nav = _ResetNav(c, period=1.0)
+        r = rst.converge_reset(nav, _Sim(), 0, 0, 0, clock=c, sleep=c.sleep)["reset_wait"]
+        self.assertTrue(r["costmap_ok"])
+        self.assertGreaterEqual(r["costmap_s"], rst.GLOBAL_PERIOD_S - 0.5)   # not satisfied by a stale map
+
+    def test_still_moving_hits_stop_cap(self):
+        c = _Clk()
+        r = rst.converge_reset(_ResetNav(c, stop_at=99), _Sim(), 0, 0, 0, clock=c, sleep=c.sleep)["reset_wait"]
+        self.assertFalse(r["stop_ok"])
+        self.assertAlmostEqual(r["stop_s"], rst.CAP["stop"], delta=0.06)
