@@ -1,0 +1,486 @@
+{
+ "sofa_behind": {
+  "n": 6,
+  "no_spec_goal": 6,
+  "gate_failed": [
+   {
+    "pass": false,
+    "failed": "G2"
+   },
+   {
+    "pass": false,
+    "failed": "G2"
+   },
+   {
+    "pass": false,
+    "failed": "G2"
+   },
+   {
+    "pass": false,
+    "failed": "G2"
+   },
+   {
+    "pass": false,
+    "failed": "G2"
+   },
+   {
+    "pass": false,
+    "failed": "G2"
+   }
+  ]
+ },
+ "other_tasks_same_first_go_to": "24/24",
+ "other_tasks_S1g_spec_goal": "24/24",
+ "pairs": [
+  {
+   "task": "info-desk",
+   "L": 4.0,
+   "rep": 1,
+   "S1g": {
+    "first_go_to": "SM_InformationDesk_A_232",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_InformationDesk_A_232",
+   "same_first_go_to": true
+  },
+  {
+   "task": "info-desk",
+   "L": 4.0,
+   "rep": 2,
+   "S1g": {
+    "first_go_to": "SM_InformationDesk_A_232",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_InformationDesk_A_232",
+   "same_first_go_to": true
+  },
+  {
+   "task": "info-desk",
+   "L": 4.0,
+   "rep": 3,
+   "S1g": {
+    "first_go_to": "SM_InformationDesk_A_232",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_InformationDesk_A_232",
+   "same_first_go_to": true
+  },
+  {
+   "task": "info-desk",
+   "L": 8.0,
+   "rep": 1,
+   "S1g": {
+    "first_go_to": "SM_InformationDesk_A_232",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_InformationDesk_A_232",
+   "same_first_go_to": true
+  },
+  {
+   "task": "info-desk",
+   "L": 8.0,
+   "rep": 2,
+   "S1g": {
+    "first_go_to": "SM_InformationDesk_A_232",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_InformationDesk_A_232",
+   "same_first_go_to": true
+  },
+  {
+   "task": "info-desk",
+   "L": 8.0,
+   "rep": 3,
+   "S1g": {
+    "first_go_to": "SM_InformationDesk_A_232",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_InformationDesk_A_232",
+   "same_first_go_to": true
+  },
+  {
+   "task": "reception-from-c2",
+   "L": 4.0,
+   "rep": 1,
+   "S1g": {
+    "first_go_to": "SM_ReceptionInscription2",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_ReceptionInscription2",
+   "same_first_go_to": true
+  },
+  {
+   "task": "reception-from-c2",
+   "L": 4.0,
+   "rep": 2,
+   "S1g": {
+    "first_go_to": "SM_ReceptionInscription2",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_ReceptionInscription2",
+   "same_first_go_to": true
+  },
+  {
+   "task": "reception-from-c2",
+   "L": 4.0,
+   "rep": 3,
+   "S1g": {
+    "first_go_to": "SM_ReceptionInscription2",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_ReceptionInscription2",
+   "same_first_go_to": true
+  },
+  {
+   "task": "reception-from-c2",
+   "L": 8.0,
+   "rep": 1,
+   "S1g": {
+    "first_go_to": "SM_ReceptionInscription2",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_ReceptionInscription2",
+   "same_first_go_to": true
+  },
+  {
+   "task": "reception-from-c2",
+   "L": 8.0,
+   "rep": 2,
+   "S1g": {
+    "first_go_to": "SM_ReceptionInscription2",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_ReceptionInscription2",
+   "same_first_go_to": true
+  },
+  {
+   "task": "reception-from-c2",
+   "L": 8.0,
+   "rep": 3,
+   "S1g": {
+    "first_go_to": "SM_ReceptionInscription2",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_ReceptionInscription2",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-behind",
+   "L": 4.0,
+   "rep": 1,
+   "S1g": {
+    "first_go_to": "SM_Sofa9_331",
+    "gate": {
+     "pass": false,
+     "failed": "G2"
+    },
+    "spec_goal": false
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa9_331",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-behind",
+   "L": 4.0,
+   "rep": 2,
+   "S1g": {
+    "first_go_to": "SM_Sofa9_331",
+    "gate": {
+     "pass": false,
+     "failed": "G2"
+    },
+    "spec_goal": false
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa9_331",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-behind",
+   "L": 4.0,
+   "rep": 3,
+   "S1g": {
+    "first_go_to": "SM_Sofa9_331",
+    "gate": {
+     "pass": false,
+     "failed": "G2"
+    },
+    "spec_goal": false
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa9_331",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-behind",
+   "L": 8.0,
+   "rep": 1,
+   "S1g": {
+    "first_go_to": "SM_Sofa9_331",
+    "gate": {
+     "pass": false,
+     "failed": "G2"
+    },
+    "spec_goal": false
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa9_331",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-behind",
+   "L": 8.0,
+   "rep": 2,
+   "S1g": {
+    "first_go_to": "SM_Sofa9_331",
+    "gate": {
+     "pass": false,
+     "failed": "G2"
+    },
+    "spec_goal": false
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa9_331",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-behind",
+   "L": 8.0,
+   "rep": 3,
+   "S1g": {
+    "first_go_to": "SM_Sofa9_331",
+    "gate": {
+     "pass": false,
+     "failed": "G2"
+    },
+    "spec_goal": false
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa9_331",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-from-c2",
+   "L": 4.0,
+   "rep": 1,
+   "S1g": {
+    "first_go_to": "SM_Sofa8_330",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa8_330",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-from-c2",
+   "L": 4.0,
+   "rep": 2,
+   "S1g": {
+    "first_go_to": "SM_Sofa8_330",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa8_330",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-from-c2",
+   "L": 4.0,
+   "rep": 3,
+   "S1g": {
+    "first_go_to": "SM_Sofa8_330",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa8_330",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-from-c2",
+   "L": 8.0,
+   "rep": 1,
+   "S1g": {
+    "first_go_to": "SM_Sofa8_330",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa8_330",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-from-c2",
+   "L": 8.0,
+   "rep": 2,
+   "S1g": {
+    "first_go_to": "SM_Sofa8_330",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa8_330",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-from-c2",
+   "L": 8.0,
+   "rep": 3,
+   "S1g": {
+    "first_go_to": "SM_Sofa8_330",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa8_330",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-from-c3",
+   "L": 4.0,
+   "rep": 1,
+   "S1g": {
+    "first_go_to": "SM_Sofa11_333",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa11_333",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-from-c3",
+   "L": 4.0,
+   "rep": 2,
+   "S1g": {
+    "first_go_to": "SM_Sofa11_333",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa11_333",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-from-c3",
+   "L": 4.0,
+   "rep": 3,
+   "S1g": {
+    "first_go_to": "SM_Sofa11_333",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa11_333",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-from-c3",
+   "L": 8.0,
+   "rep": 1,
+   "S1g": {
+    "first_go_to": "SM_Sofa11_333",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa11_333",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-from-c3",
+   "L": 8.0,
+   "rep": 2,
+   "S1g": {
+    "first_go_to": "SM_Sofa11_333",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa11_333",
+   "same_first_go_to": true
+  },
+  {
+   "task": "sofa-from-c3",
+   "L": 8.0,
+   "rep": 3,
+   "S1g": {
+    "first_go_to": "SM_Sofa11_333",
+    "gate": {
+     "pass": true,
+     "failed": null
+    },
+    "spec_goal": true
+   },
+   "S1-v2.2_first_go_to": "SM_Sofa11_333",
+   "same_first_go_to": true
+  }
+ ]
+}
