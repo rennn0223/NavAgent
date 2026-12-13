@@ -1,0 +1,32 @@
+{
+ "v_pooled_median": 0.6,
+ "models": {
+  "Qwen3.5-4B": {
+   "n": 13,
+   "S1_bound_mean": 0.109,
+   "S2_bound_mean": 0.053,
+   "S2_minus_S1_mean": -0.056,
+   "multi_candidate_eps": 11,
+   "multi_S1": 0.115,
+   "multi_S2": 0.049
+  },
+  "Qwen4-35B-A3B": {
+   "n": 18,
+   "S1_bound_mean": 0.136,
+   "S2_bound_mean": 0.055,
+   "S2_minus_S1_mean": -0.081,
+   "multi_candidate_eps": 15,
+   "multi_S1": 0.145,
+   "multi_S2": 0.048
+  },
+  "Qwen3.5-27B": {
+   "n": 18,
+   "S1_bound_mean": 0.279,
+   "S2_bound_mean": 0.063,
+   "S2_minus_S1_mean": -0.217,
+   "multi_candidate_eps": 15,
+   "multi_S1": 0.289,
+   "multi_S2": 0.029
+  }
+ }
+}

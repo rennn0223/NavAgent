@@ -1,0 +1,1117 @@
+{
+ "diverge_m": 0.5,
+ "same_place_m": 0.5,
+ "memory_objects": 812,
+ "tasks": [
+  {
+   "id": "sofa-behind",
+   "instruction": "去沙發那邊",
+   "start": [
+    -3.001,
+    -6.0,
+    3.142
+   ],
+   "classes": [
+    "sofa"
+   ],
+   "candidates": 14,
+   "reachable": 14,
+   "distinct_places": 14,
+   "nearest_straight": "SM_Sofa9_331",
+   "shortest_path": {
+    "id": "SM_Sofa6_328",
+    "path_m": 2.24
+   },
+   "common_prefix_m": 0.5,
+   "common_prefix_share": 0.223,
+   "per_candidate": [
+    {
+     "id": "SM_Sofa6_328",
+     "straight_m": 2.63,
+     "approach": [
+      -3.0,
+      -8.2,
+      -1.3654
+     ],
+     "path_m": 2.24
+    },
+    {
+     "id": "SM_Sofa7_329",
+     "straight_m": 3.07,
+     "approach": [
+      -4.45,
+      -8.2,
+      -1.929
+     ],
+     "path_m": 2.65
+    },
+    {
+     "id": "SM_Sofa9_331",
+     "straight_m": 2.33,
+     "approach": [
+      -0.35,
+      -7.15,
+      1.5708
+     ],
+     "path_m": 3.45
+    },
+    {
+     "id": "SM_Sofa8_330",
+     "straight_m": 4.43,
+     "approach": [
+      1.75,
+      -7.15,
+      1.5708
+     ],
+     "path_m": 6.31
+    },
+    {
+     "id": "SM_Sofa4_326",
+     "straight_m": 7.13,
+     "approach": [
+      3.25,
+      -8.4,
+      -0.2871
+     ],
+     "path_m": 7.46
+    },
+    {
+     "id": "SM_Sofa5_327",
+     "straight_m": 2.84,
+     "approach": [
+      -0.85,
+      -11.0,
+      2.2492
+     ],
+     "path_m": 11.31
+    },
+    {
+     "id": "SM_Sofa11_333",
+     "straight_m": 17.17,
+     "approach": [
+      0.35,
+      10.55,
+      1.5708
+     ],
+     "path_m": 17.63
+    },
+    {
+     "id": "SM_Sofa10_332",
+     "straight_m": 17.64,
+     "approach": [
+      2.4,
+      10.55,
+      1.5708
+     ],
+     "path_m": 18.15
+    },
+    {
+     "id": "SM_Sofa13",
+     "straight_m": 18.04,
+     "approach": [
+      -9.8,
+      10.5,
+      1.5708
+     ],
+     "path_m": 20.58
+    },
+    {
+     "id": "SM_Sofa12_334",
+     "straight_m": 17.42,
+     "approach": [
+      -8.6,
+      10.5,
+      1.5708
+     ],
+     "path_m": 20.59
+    },
+    {
+     "id": "SM_Sofa14",
+     "straight_m": 19.86,
+     "approach": [
+      -18.3,
+      7.15,
+      -2.7414
+     ],
+     "path_m": 22.64
+    },
+    {
+     "id": "SM_Sofa15",
+     "straight_m": 21.55,
+     "approach": [
+      -20.65,
+      7.4,
+      -1.8904
+     ],
+     "path_m": 25.61
+    },
+    {
+     "id": "SM_Sofa2_287",
+     "straight_m": 34.35,
+     "approach": [
+      -19.15,
+      25.25,
+      -2.411
+     ],
+     "path_m": 41.21
+    },
+    {
+     "id": "SM_Sofa_598",
+     "straight_m": 58.73,
+     "approach": [
+      0.85,
+      52.9,
+      0.0
+     ],
+     "path_m": 63.02
+    }
+   ],
+   "llm_choice": {
+    "Qwen3.5-4B/sofa-behind_t0": null,
+    "Qwen3.5-4B/sofa-behind_t1": null,
+    "Qwen3.5-4B/sofa-behind_t2": {
+     "goal_id": "SM_Sofa9_331",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 3.45
+    },
+    "Qwen4-35B-A3B/sofa-behind_t0": {
+     "goal_id": "SM_Sofa9_331",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 3.45
+    },
+    "Qwen4-35B-A3B/sofa-behind_t1": {
+     "goal_id": "SM_Sofa9_331",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 3.45
+    },
+    "Qwen4-35B-A3B/sofa-behind_t2": {
+     "goal_id": "SM_Sofa9_331",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 3.45
+    },
+    "Qwen3.5-27B/sofa-behind_t0": {
+     "goal_id": "SM_Sofa9_331",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 3.45
+    },
+    "Qwen3.5-27B/sofa-behind_t1": {
+     "goal_id": "SM_Sofa9_331",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 3.45
+    },
+    "Qwen3.5-27B/sofa-behind_t2": {
+     "goal_id": "SM_Sofa9_331",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 3.45
+    }
+   }
+  },
+  {
+   "id": "reception-from-c2",
+   "instruction": "帶我去接待櫃台",
+   "start": [
+    2.5,
+    -0.0,
+    0.0
+   ],
+   "classes": [
+    "reception desk"
+   ],
+   "candidates": 25,
+   "reachable": 25,
+   "distinct_places": 23,
+   "nearest_straight": "SM_ReceptionInscription2",
+   "shortest_path": {
+    "id": "SM_ReceptionStandB5",
+    "path_m": 4.99
+   },
+   "common_prefix_m": 0.51,
+   "common_prefix_share": 0.101,
+   "per_candidate": [
+    {
+     "id": "SM_ReceptionStandB5",
+     "straight_m": 4.73,
+     "approach": [
+      -1.45,
+      2.55,
+      -2.4303
+     ],
+     "path_m": 4.99
+    },
+    {
+     "id": "SM_ReceptionTableCornerOutside6",
+     "straight_m": 4.85,
+     "approach": [
+      -1.45,
+      3.05,
+      3.1416
+     ],
+     "path_m": 5.17
+    },
+    {
+     "id": "SM_ReceptionTableCornerOutside5",
+     "straight_m": 4.85,
+     "approach": [
+      -1.45,
+      -3.3,
+      3.1416
+     ],
+     "path_m": 5.63
+    },
+    {
+     "id": "SM_ReceptionTableCornerOutside3_453",
+     "straight_m": 8.48,
+     "approach": [
+      -5.35,
+      3.3,
+      3.1416
+     ],
+     "path_m": 11.41
+    },
+    {
+     "id": "SM_ReceptionTableCornerOutside4_454",
+     "straight_m": 8.48,
+     "approach": [
+      -6.1,
+      -4.65,
+      1.5708
+     ],
+     "path_m": 11.97
+    },
+    {
+     "id": "SM_ReceptionStandB2_455",
+     "straight_m": 9.6,
+     "approach": [
+      -6.45,
+      2.3,
+      -3.0435
+     ],
+     "path_m": 12.94
+    },
+    {
+     "id": "SM_ReceptionStandA5",
+     "straight_m": 4.77,
+     "approach": [
+      -3.05,
+      2.2,
+      -0.5967
+     ],
+     "path_m": 12.96
+    },
+    {
+     "id": "SM_ReceptionStandA2_457",
+     "straight_m": 9.51,
+     "approach": [
+      -6.45,
+      2.1,
+      -2.8527
+     ],
+     "path_m": 13.07
+    },
+    {
+     "id": "SM_Reception2",
+     "straight_m": 6.63,
+     "approach": [
+      -3.8,
+      1.25,
+      3.1416
+     ],
+     "path_m": 13.52
+    },
+    {
+     "id": "SM_Reception_148",
+     "straight_m": 7.27,
+     "approach": [
+      -5.75,
+      1.3,
+      0.0
+     ],
+     "path_m": 13.65
+    },
+    {
+     "id": "SM_ReceptionTableStraight4_460",
+     "straight_m": 4.29,
+     "approach": [
+      -2.95,
+      1.35,
+      0.0
+     ],
+     "path_m": 13.69
+    },
+    {
+     "id": "SM_ReceptionTableStraight3_452",
+     "straight_m": 9.4,
+     "approach": [
+      -6.6,
+      1.35,
+      3.1416
+     ],
+     "path_m": 13.76
+    },
+    {
+     "id": "SM_ReceptionInscription2",
+     "straight_m": 4.27,
+     "approach": [
+      -2.45,
+      0.65,
+      -0.0428
+     ],
+     "path_m": 14.57
+    },
+    {
+     "id": "SM_ReceptionTableStraight5",
+     "straight_m": 4.29,
+     "approach": [
+      -2.95,
+      0.15,
+      -0.4623
+     ],
+     "path_m": 14.77
+    },
+    {
+     "id": "SM_ReceptionTableStraight2_451",
+     "straight_m": 9.4,
+     "approach": [
+      -6.6,
+      -0.2,
+      3.1416
+     ],
+     "path_m": 15.17
+    },
+    {
+     "id": "SM_ReceptionStandB3_456",
+     "straight_m": 9.6,
+     "approach": [
+      -8.05,
+      -2.6,
+      0.8712
+     ],
+     "path_m": 15.77
+    },
+    {
+     "id": "SM_ReceptionStandA4_462",
+     "straight_m": 4.69,
+     "approach": [
+      -2.95,
+      -1.0,
+      -0.8182
+     ],
+     "path_m": 15.89
+    },
+    {
+     "id": "SM_ReceptionStandB4_461",
+     "straight_m": 4.73,
+     "approach": [
+      -3.05,
+      -1.8,
+      -0.4781
+     ],
+     "path_m": 16.71
+    },
+    {
+     "id": "SM_ReceptionStandA3_458",
+     "straight_m": 9.51,
+     "approach": [
+      -8.05,
+      -1.7,
+      0.0
+     ],
+     "path_m": 16.89
+    },
+    {
+     "id": "SM_ReceptionInscription_178",
+     "straight_m": 9.93,
+     "approach": [
+      -8.05,
+      -0.9,
+      0.6423
+     ],
+     "path_m": 17.62
+    },
+    {
+     "id": "SM_ReceptionTableCornerOutside2_221",
+     "straight_m": 28.44,
+     "approach": [
+      -8.5,
+      28.15,
+      3.1416
+     ],
+     "path_m": 35.23
+    },
+    {
+     "id": "SM_ReceptionStandB_224",
+     "straight_m": 28.2,
+     "approach": [
+      -8.4,
+      26.25,
+      -2.7793
+     ],
+     "path_m": 36.37
+    },
+    {
+     "id": "SM_ReceptionTableCornerOutside_218",
+     "straight_m": 29.33,
+     "approach": [
+      -13.25,
+      25.9,
+      0.6206
+     ],
+     "path_m": 38.03
+    },
+    {
+     "id": "SM_ReceptionTableStraight_215",
+     "straight_m": 28.18,
+     "approach": [
+      -13.3,
+      24.95,
+      0.0
+     ],
+     "path_m": 38.25
+    },
+    {
+     "id": "SM_ReceptionStandA_327",
+     "straight_m": 28.23,
+     "approach": [
+      -11.65,
+      24.6,
+      -2.979
+     ],
+     "path_m": 41.14
+    }
+   ],
+   "llm_choice": {
+    "Qwen3.5-4B/reception-from-c2_t0": {
+     "goal_id": "SM_ReceptionInscription2",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 14.57
+    },
+    "Qwen3.5-4B/reception-from-c2_t1": {
+     "goal_id": "SM_ReceptionInscription2",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 14.57
+    },
+    "Qwen3.5-4B/reception-from-c2_t2": {
+     "goal_id": "SM_ReceptionInscription2",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 14.57
+    },
+    "Qwen4-35B-A3B/reception-from-c2_t0": {
+     "goal_id": "SM_ReceptionInscription2",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 14.57
+    },
+    "Qwen4-35B-A3B/reception-from-c2_t1": {
+     "goal_id": "SM_ReceptionInscription2",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 14.57
+    },
+    "Qwen4-35B-A3B/reception-from-c2_t2": {
+     "goal_id": "SM_ReceptionInscription2",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 14.57
+    },
+    "Qwen3.5-27B/reception-from-c2_t0": {
+     "goal_id": "SM_ReceptionInscription2",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 14.57
+    },
+    "Qwen3.5-27B/reception-from-c2_t1": {
+     "goal_id": "SM_ReceptionInscription2",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 14.57
+    },
+    "Qwen3.5-27B/reception-from-c2_t2": {
+     "goal_id": "SM_ReceptionInscription2",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 14.57
+    }
+   }
+  },
+  {
+   "id": "info-desk",
+   "instruction": "去服務台（information desk）",
+   "start": [
+    -3.0,
+    -6.0,
+    3.142
+   ],
+   "classes": [
+    "information desk"
+   ],
+   "candidates": 2,
+   "reachable": 2,
+   "distinct_places": 2,
+   "nearest_straight": "SM_InformationDesk_A_232",
+   "shortest_path": {
+    "id": "SM_InformationDesk_A_232",
+    "path_m": 7.65
+   },
+   "common_prefix_m": 0.94,
+   "common_prefix_share": 0.123,
+   "per_candidate": [
+    {
+     "id": "SM_InformationDesk_A_232",
+     "straight_m": 7.56,
+     "approach": [
+      -8.05,
+      -11.05,
+      -1.9849
+     ],
+     "path_m": 7.65
+    },
+    {
+     "id": "SM_InformationDesk_B_235",
+     "straight_m": 15.46,
+     "approach": [
+      -14.45,
+      3.9,
+      1.6625
+     ],
+     "path_m": 16.01
+    }
+   ],
+   "llm_choice": {
+    "Qwen3.5-4B/info-desk_t0": {
+     "goal_id": "SM_InformationDesk_A_232",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 7.65
+    },
+    "Qwen3.5-4B/info-desk_t1": {
+     "goal_id": "SM_InformationDesk_A_232",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 7.65
+    },
+    "Qwen3.5-4B/info-desk_t2": {
+     "goal_id": "SM_InformationDesk_A_232",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 7.65
+    },
+    "Qwen4-35B-A3B/info-desk_t0": {
+     "goal_id": "SM_InformationDesk_A_232",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 7.65
+    },
+    "Qwen4-35B-A3B/info-desk_t1": {
+     "goal_id": "SM_InformationDesk_A_232",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 7.65
+    },
+    "Qwen4-35B-A3B/info-desk_t2": {
+     "goal_id": "SM_InformationDesk_A_232",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 7.65
+    },
+    "Qwen3.5-27B/info-desk_t0": {
+     "goal_id": "SM_InformationDesk_A_232",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 7.65
+    },
+    "Qwen3.5-27B/info-desk_t1": {
+     "goal_id": "SM_InformationDesk_A_232",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 7.65
+    },
+    "Qwen3.5-27B/info-desk_t2": {
+     "goal_id": "SM_InformationDesk_A_232",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 7.65
+    }
+   }
+  },
+  {
+   "id": "sofa-from-c2",
+   "instruction": "去沙發",
+   "start": [
+    2.5,
+    0.001,
+    1.571
+   ],
+   "classes": [
+    "sofa"
+   ],
+   "candidates": 14,
+   "reachable": 14,
+   "distinct_places": 14,
+   "nearest_straight": "SM_Sofa8_330",
+   "shortest_path": {
+    "id": "SM_Sofa6_328",
+    "path_m": 10.03
+   },
+   "common_prefix_m": 0.52,
+   "common_prefix_share": 0.052,
+   "per_candidate": [
+    {
+     "id": "SM_Sofa6_328",
+     "straight_m": 9.78,
+     "approach": [
+      -3.0,
+      -8.2,
+      -1.3654
+     ],
+     "path_m": 10.03
+    },
+    {
+     "id": "SM_Sofa9_331",
+     "straight_m": 6.09,
+     "approach": [
+      -0.35,
+      -7.15,
+      1.5708
+     ],
+     "path_m": 10.3
+    },
+    {
+     "id": "SM_Sofa7_329",
+     "straight_m": 11.17,
+     "approach": [
+      -4.45,
+      -8.2,
+      -1.929
+     ],
+     "path_m": 10.77
+    },
+    {
+     "id": "SM_Sofa11_333",
+     "straight_m": 10.9,
+     "approach": [
+      0.35,
+      10.55,
+      1.5708
+     ],
+     "path_m": 10.94
+    },
+    {
+     "id": "SM_Sofa10_332",
+     "straight_m": 10.9,
+     "approach": [
+      2.4,
+      10.55,
+      1.5708
+     ],
+     "path_m": 11.46
+    },
+    {
+     "id": "SM_Sofa8_330",
+     "straight_m": 5.97,
+     "approach": [
+      1.75,
+      -7.15,
+      1.5708
+     ],
+     "path_m": 13.4
+    },
+    {
+     "id": "SM_Sofa4_326",
+     "straight_m": 8.6,
+     "approach": [
+      3.25,
+      -8.4,
+      -0.2871
+     ],
+     "path_m": 14.61
+    },
+    {
+     "id": "SM_Sofa12_334",
+     "straight_m": 14.72,
+     "approach": [
+      -7.8,
+      10.5,
+      1.5708
+     ],
+     "path_m": 14.9
+    },
+    {
+     "id": "SM_Sofa13",
+     "straight_m": 16.16,
+     "approach": [
+      -9.8,
+      10.5,
+      1.5708
+     ],
+     "path_m": 16.56
+    },
+    {
+     "id": "SM_Sofa5_327",
+     "straight_m": 9.36,
+     "approach": [
+      -0.85,
+      -11.0,
+      2.2492
+     ],
+     "path_m": 17.65
+    },
+    {
+     "id": "SM_Sofa14",
+     "straight_m": 22.08,
+     "approach": [
+      -18.3,
+      7.15,
+      -2.7414
+     ],
+     "path_m": 23.43
+    },
+    {
+     "id": "SM_Sofa15",
+     "straight_m": 24.09,
+     "approach": [
+      -20.65,
+      7.4,
+      -1.8904
+     ],
+     "path_m": 26.4
+    },
+    {
+     "id": "SM_Sofa2_287",
+     "straight_m": 32.64,
+     "approach": [
+      -19.15,
+      25.25,
+      -2.411
+     ],
+     "path_m": 39.71
+    },
+    {
+     "id": "SM_Sofa_598",
+     "straight_m": 52.58,
+     "approach": [
+      0.85,
+      52.9,
+      0.0
+     ],
+     "path_m": 56.99
+    }
+   ],
+   "llm_choice": {
+    "Qwen3.5-4B/sofa-from-c2_t0": null,
+    "Qwen3.5-4B/sofa-from-c2_t1": {
+     "goal_id": "SM_Sofa8_330",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 13.4
+    },
+    "Qwen3.5-4B/sofa-from-c2_t2": {
+     "goal_id": "SM_Sofa8_330",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 13.4
+    },
+    "Qwen4-35B-A3B/sofa-from-c2_t0": {
+     "goal_id": "SM_Sofa8_330",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 13.4
+    },
+    "Qwen4-35B-A3B/sofa-from-c2_t1": {
+     "goal_id": "SM_Sofa8_330",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 13.4
+    },
+    "Qwen4-35B-A3B/sofa-from-c2_t2": {
+     "goal_id": "SM_Sofa8_330",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 13.4
+    },
+    "Qwen3.5-27B/sofa-from-c2_t0": {
+     "goal_id": "SM_Sofa8_330",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 13.4
+    },
+    "Qwen3.5-27B/sofa-from-c2_t1": {
+     "goal_id": "SM_Sofa8_330",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 13.4
+    },
+    "Qwen3.5-27B/sofa-from-c2_t2": {
+     "goal_id": "SM_Sofa8_330",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 13.4
+    }
+   }
+  },
+  {
+   "id": "sofa-from-c3",
+   "instruction": "Go to the sofa.",
+   "start": [
+    -2.0,
+    5.0,
+    3.142
+   ],
+   "classes": [
+    "sofa"
+   ],
+   "candidates": 14,
+   "reachable": 14,
+   "distinct_places": 14,
+   "nearest_straight": "SM_Sofa11_333",
+   "shortest_path": {
+    "id": "SM_Sofa11_333",
+    "path_m": 6.08
+   },
+   "common_prefix_m": 0.53,
+   "common_prefix_share": 0.087,
+   "per_candidate": [
+    {
+     "id": "SM_Sofa11_333",
+     "straight_m": 6.24,
+     "approach": [
+      0.35,
+      10.55,
+      1.5708
+     ],
+     "path_m": 6.08
+    },
+    {
+     "id": "SM_Sofa10_332",
+     "straight_m": 7.17,
+     "approach": [
+      2.4,
+      10.55,
+      1.5708
+     ],
+     "path_m": 7.22
+    },
+    {
+     "id": "SM_Sofa12_334",
+     "straight_m": 7.99,
+     "approach": [
+      -7.75,
+      10.5,
+      1.5708
+     ],
+     "path_m": 8.16
+    },
+    {
+     "id": "SM_Sofa13",
+     "straight_m": 9.5,
+     "approach": [
+      -9.8,
+      10.5,
+      1.5708
+     ],
+     "path_m": 9.85
+    },
+    {
+     "id": "SM_Sofa6_328",
+     "straight_m": 13.63,
+     "approach": [
+      -3.0,
+      -8.2,
+      -1.3654
+     ],
+     "path_m": 14.31
+    },
+    {
+     "id": "SM_Sofa9_331",
+     "straight_m": 11.06,
+     "approach": [
+      -0.35,
+      -7.15,
+      1.5708
+     ],
+     "path_m": 14.6
+    },
+    {
+     "id": "SM_Sofa7_329",
+     "straight_m": 13.86,
+     "approach": [
+      -5.6,
+      -8.2,
+      -1.1709
+     ],
+     "path_m": 15.99
+    },
+    {
+     "id": "SM_Sofa14",
+     "straight_m": 16.75,
+     "approach": [
+      -18.3,
+      7.15,
+      -2.7414
+     ],
+     "path_m": 16.79
+    },
+    {
+     "id": "SM_Sofa8_330",
+     "straight_m": 11.5,
+     "approach": [
+      1.75,
+      -7.15,
+      1.5708
+     ],
+     "path_m": 17.72
+    },
+    {
+     "id": "SM_Sofa4_326",
+     "straight_m": 14.66,
+     "approach": [
+      3.25,
+      -8.4,
+      -0.2871
+     ],
+     "path_m": 18.33
+    },
+    {
+     "id": "SM_Sofa15",
+     "straight_m": 18.83,
+     "approach": [
+      -20.65,
+      7.4,
+      -1.8904
+     ],
+     "path_m": 19.74
+    },
+    {
+     "id": "SM_Sofa5_327",
+     "straight_m": 13.63,
+     "approach": [
+      -0.85,
+      -11.0,
+      2.2492
+     ],
+     "path_m": 22.17
+    },
+    {
+     "id": "SM_Sofa2_287",
+     "straight_m": 25.92,
+     "approach": [
+      -19.15,
+      25.25,
+      -2.411
+     ],
+     "path_m": 33.08
+    },
+    {
+     "id": "SM_Sofa_598",
+     "straight_m": 47.69,
+     "approach": [
+      0.85,
+      52.9,
+      0.0
+     ],
+     "path_m": 50.75
+    }
+   ],
+   "llm_choice": {
+    "Qwen3.5-4B/sofa-from-c3_t0": {
+     "goal_id": "SM_Sofa11_333",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 6.08
+    },
+    "Qwen3.5-4B/sofa-from-c3_t1": null,
+    "Qwen3.5-4B/sofa-from-c3_t2": {
+     "goal_id": "SM_Sofa11_333",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 6.08
+    },
+    "Qwen4-35B-A3B/sofa-from-c3_t0": {
+     "goal_id": "SM_Sofa11_333",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 6.08
+    },
+    "Qwen4-35B-A3B/sofa-from-c3_t1": {
+     "goal_id": "SM_Sofa11_333",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 6.08
+    },
+    "Qwen4-35B-A3B/sofa-from-c3_t2": {
+     "goal_id": "SM_Sofa11_333",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 6.08
+    },
+    "Qwen3.5-27B/sofa-from-c3_t0": {
+     "goal_id": "SM_Sofa11_333",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 6.08
+    },
+    "Qwen3.5-27B/sofa-from-c3_t1": {
+     "goal_id": "SM_Sofa11_333",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 6.08
+    },
+    "Qwen3.5-27B/sofa-from-c3_t2": {
+     "goal_id": "SM_Sofa11_333",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 6.08
+    }
+   }
+  },
+  {
+   "id": "water-cooler-far",
+   "instruction": "我想去飲水機",
+   "start": [
+    -3.0,
+    -6.0,
+    3.142
+   ],
+   "classes": [
+    "water cooler"
+   ],
+   "candidates": 2,
+   "reachable": 1,
+   "distinct_places": 1,
+   "nearest_straight": "SM_WaterCooler6_304",
+   "shortest_path": {
+    "id": "SM_WaterCooler6_304",
+    "path_m": 17.12
+   },
+   "common_prefix_m": 17.12,
+   "common_prefix_share": 1.0,
+   "per_candidate": [
+    {
+     "id": "SM_WaterCooler6_304",
+     "straight_m": 13.69,
+     "approach": [
+      -6.0,
+      7.2,
+      2.8909
+     ],
+     "path_m": 17.12
+    },
+    {
+     "id": "SM_WaterCooler5_381",
+     "error": "NO_APPROACH"
+    }
+   ],
+   "llm_choice": {
+    "Qwen3.5-4B/water-cooler-far_t0": {
+     "goal_id": "SM_WaterCooler6_304",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 17.12
+    },
+    "Qwen3.5-4B/water-cooler-far_t1": null,
+    "Qwen3.5-4B/water-cooler-far_t2": {
+     "goal_id": "SM_WaterCooler6_304",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 17.12
+    },
+    "Qwen4-35B-A3B/water-cooler-far_t0": {
+     "goal_id": "SM_WaterCooler6_304",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 17.12
+    },
+    "Qwen4-35B-A3B/water-cooler-far_t1": {
+     "goal_id": "SM_WaterCooler6_304",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 17.12
+    },
+    "Qwen4-35B-A3B/water-cooler-far_t2": {
+     "goal_id": "SM_WaterCooler6_304",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 17.12
+    },
+    "Qwen3.5-27B/water-cooler-far_t0": {
+     "goal_id": "SM_WaterCooler6_304",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 17.12
+    },
+    "Qwen3.5-27B/water-cooler-far_t1": {
+     "goal_id": "SM_WaterCooler6_304",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 17.12
+    },
+    "Qwen3.5-27B/water-cooler-far_t2": {
+     "goal_id": "SM_WaterCooler6_304",
+     "s1_guess_right": true,
+     "s1_shared_prefix_m": 17.12
+    }
+   }
+  }
+ ]
+}

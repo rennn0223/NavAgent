@@ -129,6 +129,16 @@ On this single machine, the simulator and the LLM share the GB10 GPU, so the sim
 - The breakdown into LLM / proximity-arrival / Nav2-pause / other stops (`experiments/v2.1_stage3/stop_breakdown.py`) is reported with it.
 - B-3b was analysed both ways **after the fact**; the second set and the means were not pre-registered there.
 
+### B main metric: blocking wait share (fixed in advance from the next experiment; user decision 2026-12-13)
+LLM-stopped time (robot still while the LLM generates) is split by episode phase (`experiments/v2.1_stage3/upper_bound.py`):
+(a) **start**: before the first navigation goal is sent; (b) **mid**: from the first goal to the last arrival event;
+(c) **end**: after the last arrival event (SUCCEEDED or ARRIVED_BY_PROXIMITY) to the episode end.
+- **Blocking wait share** = ((a) + (b)) ÷ episode length. **This is B's main metric.**
+- **Post-arrival confirmation delay** = (c), reported separately in seconds and as a share. It is NOT counted in the blocking wait share.
+- The **total stop share** (above) is still reported, for comparison.
+- All three follow the stop-share rules above: sim time primary with wall time alongside; all episodes and episodes with >= 1 valid action; mean and median.
+- B-3b was recomputed with these definitions **after the fact** (`experiments/v2.1_stage4/CANDIDATES.md`).
+
 ## Model serving (recorded 2026-12-13)
 **Task runs (M1/M2/M3)** use the container `qwen4-vllm`. Its full launch configuration is `experiments/serving/qwen4-vllm.sh`:
 - image `sha256:94aeafe6f680…`, i.e. `vllm/vllm-openai:nightly-b94097132064dde40977bb3fd8d4dc211c30f623`, vLLM `0.35.0rc1.dev807+gb94097132`
