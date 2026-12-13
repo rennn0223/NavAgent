@@ -39,7 +39,8 @@ def main(out_png, *paths):
             med = [v[0] for _, v in pts]
             ax.errorbar(xs, med, yerr=[[v[0] - v[1] for _, v in pts], [v[2] - v[0] for _, v in pts]], color=c, marker=m,
                         ms=7, lw=2, capsize=3, elinewidth=1, label=g, mec="white", mew=1)
-            ax.annotate(g, (xs[-1], med[-1]), xytext=(6, 0), textcoords="offset points", va="center", fontsize=9, color="#333333")
+            if key == "blocking":   # right chart: S1 end points coincide at L = 8; the legend covers it
+                ax.annotate(g, (xs[-1], med[-1]), xytext=(6, 0), textcoords="offset points", va="center", fontsize=9, color="#333333")
         ax.set_xscale("log", base=2)
         ax.set_xticks([1, 2, 4, 8], ["1", "2", "4", "8"])
         ax.set_xlabel("target LLM latency L (s)")

@@ -1,0 +1,713 @@
+{
+ "skipped_no_summary": {
+  "n": 0,
+  "files": []
+ },
+ "cells": {
+  "S0 | info-desk | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "2/3",
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3
+   }
+  },
+  "S0 | info-desk | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "4/6",
+   "go_to_in_ties": "4/6",
+   "go_to_eq_seen_expected": "4/6",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3
+   }
+  },
+  "S0 | reception-from-c2 | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_ReceptionInscription2": 3
+   }
+  },
+  "S0 | reception-from-c2 | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_ReceptionInscription2": 3
+   }
+  },
+  "S0 | sofa-behind | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_Sofa9_331": 3
+   }
+  },
+  "S0 | sofa-behind | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_Sofa9_331": 3
+   }
+  },
+  "S0 | sofa-from-c2 | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_Sofa8_330": 3
+   }
+  },
+  "S0 | sofa-from-c2 | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_Sofa8_330": 3
+   }
+  },
+  "S0 | sofa-from-c3 | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_Sofa11_333": 3
+   }
+  },
+  "S0 | sofa-from-c3 | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_Sofa11_333": 3
+   }
+  },
+  "S1-old | info-desk | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "0/3",
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3
+   }
+  },
+  "S1-old | info-desk | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "4/4",
+   "go_to_in_ties": "4/4",
+   "go_to_eq_seen_expected": "4/4",
+   "shadow_agree": "0/3",
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3
+   }
+  },
+  "S1-old | reception-from-c2 | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "2/3",
+   "first_go_to": {
+    "SM_ReceptionInscription2": 3
+   }
+  },
+  "S1-old | reception-from-c2 | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "1/3",
+   "first_go_to": {
+    "SM_ReceptionInscription2": 3
+   }
+  },
+  "S1-old | sofa-behind | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_Sofa9_331": 3
+   }
+  },
+  "S1-old | sofa-behind | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "1/3",
+   "first_go_to": {
+    "SM_Sofa9_331": 3
+   }
+  },
+  "S1-old | sofa-from-c2 | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_Sofa8_330": 3
+   }
+  },
+  "S1-old | sofa-from-c2 | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "1/3",
+   "first_go_to": {
+    "SM_Sofa8_330": 3
+   }
+  },
+  "S1-old | sofa-from-c3 | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_Sofa11_333": 3
+   }
+  },
+  "S1-old | sofa-from-c3 | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_Sofa11_333": 3
+   }
+  },
+  "S1-v2.2 | info-desk | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "0/3",
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3
+   }
+  },
+  "S1-v2.2 | info-desk | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "0/3",
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3
+   }
+  },
+  "S1-v2.2 | reception-from-c2 | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "2/3",
+   "first_go_to": {
+    "SM_ReceptionInscription2": 3
+   }
+  },
+  "S1-v2.2 | reception-from-c2 | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_ReceptionInscription2": 3
+   }
+  },
+  "S1-v2.2 | sofa-behind | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "2/3",
+   "first_go_to": {
+    "SM_Sofa9_331": 3
+   }
+  },
+  "S1-v2.2 | sofa-behind | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "1/3",
+   "first_go_to": {
+    "SM_Sofa9_331": 3
+   }
+  },
+  "S1-v2.2 | sofa-from-c2 | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_Sofa8_330": 3
+   }
+  },
+  "S1-v2.2 | sofa-from-c2 | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "2/3",
+   "first_go_to": {
+    "SM_Sofa8_330": 3
+   }
+  },
+  "S1-v2.2 | sofa-from-c3 | L=1": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "3/3",
+   "first_go_to": {
+    "SM_Sofa11_333": 3
+   }
+  },
+  "S1-v2.2 | sofa-from-c3 | L=2": {
+   "n": 3,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "3/3",
+   "go_to_in_ties": "3/3",
+   "go_to_eq_seen_expected": "3/3",
+   "shadow_agree": "0/3",
+   "first_go_to": {
+    "SM_Sofa11_333": 3
+   }
+  }
+ },
+ "totals_main": {
+  "S0": {
+   "n": 24,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "24/24",
+   "go_to_in_ties": "24/24",
+   "go_to_eq_seen_expected": "24/24",
+   "shadow_agree": "24/24"
+  },
+  "S1-old": {
+   "n": 24,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "24/24",
+   "go_to_in_ties": "24/24",
+   "go_to_eq_seen_expected": "24/24",
+   "shadow_agree": "17/24"
+  },
+  "S1-v2.2": {
+   "n": 24,
+   "no_go_to": 0,
+   "no_find": 0,
+   "deviation": 0,
+   "deviation_ties": 0,
+   "retargets": 0,
+   "a": 0,
+   "b": 0,
+   "a_ties": 0,
+   "b_ties": 0,
+   "b_spec_not_first": 0,
+   "go_to_eq_expected": "24/24",
+   "go_to_in_ties": "24/24",
+   "go_to_eq_seen_expected": "24/24",
+   "shadow_agree": "16/24"
+  }
+ },
+ "s0_majority": {
+  "info-desk": {
+   "id": "SM_InformationDesk_A_232",
+   "source": "this round S0",
+   "counts": {
+    "SM_InformationDesk_A_232": 6
+   }
+  },
+  "reception-from-c2": {
+   "id": "SM_ReceptionInscription2",
+   "source": "this round S0",
+   "counts": {
+    "SM_ReceptionInscription2": 6
+   }
+  },
+  "sofa-behind": {
+   "id": "SM_Sofa9_331",
+   "source": "this round S0",
+   "counts": {
+    "SM_Sofa9_331": 6
+   }
+  },
+  "sofa-from-c2": {
+   "id": "SM_Sofa8_330",
+   "source": "this round S0",
+   "counts": {
+    "SM_Sofa8_330": 6
+   }
+  },
+  "sofa-from-c3": {
+   "id": "SM_Sofa11_333",
+   "source": "this round S0",
+   "counts": {
+    "SM_Sofa11_333": 6
+   }
+  }
+ },
+ "v22_vs_s0_majority": {
+  "S1-v2.2": {
+   "info-desk | L=1": "3/3",
+   "info-desk | L=2": "3/3",
+   "reception-from-c2 | L=1": "3/3",
+   "reception-from-c2 | L=2": "3/3",
+   "sofa-behind | L=1": "3/3",
+   "sofa-behind | L=2": "3/3",
+   "sofa-from-c2 | L=1": "3/3",
+   "sofa-from-c2 | L=2": "3/3",
+   "sofa-from-c3 | L=1": "3/3",
+   "sofa-from-c3 | L=2": "3/3",
+   "main_total": "24/24"
+  }
+ }
+}
