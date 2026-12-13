@@ -4,7 +4,7 @@ Needs the Nav2 stack up (planner_server + global costmap) but does not move the 
 GoalValidator.approach on the live global costmap (as the agent does), paths from Nav2 ComputePathToPose with
 use_start=True from the B-3b start pose.
 
-Per task: rule-baseline candidates (rule_baseline.py), approach pose and Nav2 path length per candidate,
+Per task: rule-baseline candidates (navagent/rules.py), approach pose and Nav2 path length per candidate,
 pairwise divergence point (first point on a path more than DIVERGE_M from the other path), the common prefix of
 ALL candidates (shortest such prefix over pairs, measured along the shortest path), and its share of the
 shortest path. Also: which object the LLM chose in each B-3b episode (its go_to), and whether S1's guess (the
@@ -77,7 +77,7 @@ def main(argv=None) -> int:
     from navagent.memory import SemanticMemory
     from navagent.ros_backend import RosNav
     from run_m1 import make_validator
-    from rule_baseline import candidates
+    from navagent.rules import candidates
 
     tasks = json.loads((ROOT / "experiments" / "nav2_agent" / "tasks_m1.json").read_text())["tasks"]
     memory = SemanticMemory.from_sim_dump(a.io_dir / "objects.json", exclude_labels=STRUCTURE)

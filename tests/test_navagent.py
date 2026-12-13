@@ -1316,8 +1316,7 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual(prov.git_state(Path("."), run=boom), {"dirty": None, "modified": None, "diff_sha256": None})
 
 
-_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "v2.1_stage4"))
-import rule_baseline as rb  # noqa: E402
+from navagent import rules as rb  # noqa: E402
 
 
 class RuleBaselineTests(unittest.TestCase):

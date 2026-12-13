@@ -2,7 +2,7 @@
 
 用途：S1（直接猜）與 S2（推測式移動）的候選集合（使用者對 `docs/PROPOSAL_latency_axis.md` 的回覆，第 3 點）。目前只用於離線分析（`candidates.py`）；S1／S2 尚未實作，要等使用者看過分析結果才決定。
 
-這套規則在看任何候選數或路徑結果之前寫定，並和程式（`rule_baseline.py`）同一個 commit。之後如有修改，要記錄理由並標成事後修改。
+這套規則在看任何候選數或路徑結果之前寫定（7cffb41）。程式原本在 `experiments/v2.1_stage4/rule_baseline.py`，2026-12-13 S1 實作時原樣搬到 `navagent/rules.py`（比對邏輯與別名表未改），供 S1／S1g 與 Stage 6 規則基準線共用。之後如有修改，要記錄理由並標成事後修改。
 
 ## 輸入與輸出
 
