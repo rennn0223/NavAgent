@@ -173,6 +173,19 @@ DECISION, PERCEPTION, LOCALIZATION, NAVIGATION (includes STUCK), TIMEOUT, NEEDS_
 
 **Known localization limitation (recorded 2026-12-13, user decision):** on the info-desk route, AMCL's heading drifts from about x ≈ −5 onward (to 13–19°, and 0.8–1.0 m of position error at the goal). The drift remains on map v1.3, so the lobby map errors were not its main cause. There will be no further AMCL tuning or map changes. Episodes that fail because of this drift are classified LOCALIZATION. The diagnostic is in `experiments/v1.3_map/loc_diagnostic.{png,json}` and REPORT.md.
 
+**Object visibility (recorded 2026-12-13, user decision):** the oracle object list (`objects.json`) holds objects that the camera never shows.
+- Every non-structure object has a label `visible: true/false` and a `reason`:
+  - `not_covered`: the tour route never had it in view;
+  - `occluded`: something stands in front of it;
+  - `out_of_fov`: too low or too high for the camera;
+  - `too_small`: too small in the image;
+  - `not_rendered`: added by Claude, awaiting the user's confirmation. The object is in the list, but the image shows what lies behind it.
+- The labels are in `experiments/visibility/visibility.json` (method `VISIBILITY.md`, SHA-256 in `VISIBILITY.sha256`). They are fixed and are not changed after any experiment result.
+- No object is deleted. The L1 task set and the oracle memory are unchanged.
+- **From now on, M2 and every camera-memory result is reported twice: "all objects" and "visible objects only".**
+- **The L1 water-cooler-far target SM_WaterCooler6_304 is `not_rendered`.** M2's failure to find the water cooler is therefore provisionally classed **PERCEPTION (object not visible)**, not DECISION.
+- `not_covered` objects are listed in `experiments/visibility/not_covered.md`. That is a tour-coverage question; whether to re-tour is decided later.
+
 ## Task sets
 | File | Version | Status |
 |---|---|---|

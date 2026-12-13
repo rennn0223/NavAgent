@@ -178,3 +178,9 @@ AMCL 誤差第一次超過門檻時，車子的真值位置：
 `classes.md`／`classes.json`（六輪分類）、`amcl_plot.py` 與兩張 SVG、`latency.py`／`latency.json`／`latency.svg`、`res_summary.py`／`resources_summary.json`。兩段閒置量測的原始檔 `resources_perc_{off,on}_idle.jsonl` 和各輪的 `resources.jsonl` 一樣，只留在本機的 `experiments/nav2_agent/runs/`（屬實驗 Log，不推上公開 repo）。
 
 B-1 到 B-3 的「第二台機器」由你向實驗室確認；B-3 尚未開始。
+
+## 補記（2026-12-13）：飲水機在影像中看不到
+
+- 可見性標記（`experiments/visibility/`）顯示，water-cooler-far 的目標 SM_WaterCooler6_304 在巡檢影像中**沒有渲染**（`not_rendered`）。外框內看到的是它後面的景物。
+- 所以 M2 找不到飲水機（上表該列），暫時歸為 **PERCEPTION（物件不可見）**，不是 DECISION。分類結果和上表相同，這裡補上原因。
+- 之後 M2 和相機記憶的結果，一律分「全部物件」和「僅可見物件」兩組報告（`experiments/CONDITIONS.md`）。
