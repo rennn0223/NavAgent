@@ -1,5 +1,18 @@
 # oracle 記憶 v2 的影響（2026-12-13，只列不改）
 
+> **v2 已由 v2.1 取代**（使用者決定，2026-12-13）。
+>
+> - **缺陷**：v2 規則「重疊 > 0.02 m」會把本層比 2 cm 薄的 7 個物件誤排除（見下）。
+> - **v2.1**：改為「z 區間和 0.02–2.98 m 有交集」。邊界確認見 `FLOOR_RULE_v2.1_PROPOSAL.md`。
+> - v2 的檔案和 SHA-256 保留，不刪；v2 不用於任何實驗。
+>
+> **題目決定**（使用者，2026-12-13）：
+>
+> - **water-cooler-far**：從 v2.1 起不再使用。L1 結果照常使用，標註「僅限 v1」。暫不補新題。
+> - **草稿 N2、N3**：保留。
+> - **M3 開發集**：改用 v2.1 的答案，所有變更寫進修改紀錄。等 v2.1 凍結後才做。
+
+
 - 規則：`FLOOR_RULE.md`；程式：`navagent/floors.py`；SHA-256 在 `FLOOR_RULE.sha256`。規則在記錄 SHA-256 之後才套用。
 - 逐題資料在 `affected_tasks.json`（`affected_tasks.py`）；回頭檢查在 `retro_lower_floor.json`（`retro_lower_floor.py`）。
 

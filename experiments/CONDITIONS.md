@@ -207,7 +207,15 @@ DECISION, PERCEPTION, LOCALIZATION, NAVIGATION (includes STUCK), TIMEOUT, NEEDS_
     - The rule is not changed. The amendment is left to the user.
   - Of those, 91 are memory objects (STRUCTURE excluded).
   - All 19 objects that the frozen visibility method wrongly labels `visible` are excluded in v2; the visibility labels themselves are unchanged.
-  - Affected tasks are listed in `experiments/memory_v2/AFFECTED.md`. The user decides whether to drop, re-answer or keep them.
+  - Affected tasks are listed in `experiments/memory_v2/AFFECTED.md`.
+  - **v2 is superseded by v2.1** (user decision 2026-12-13), because of the thin-object defect.
+    - v2.1 keeps an object if its z range intersects 0.02–2.98 m.
+    - It is frozen only after the user confirms the boundary objects (`experiments/memory_v2/FLOOR_RULE_v2.1_PROPOSAL.md`).
+    - The v2 files are kept; v2 is never used in an experiment.
+  - **Task decisions** (user, 2026-12-13):
+    - **water-cooler-far is dropped from v2.1 on.** L1 results with it are used as before, marked "v1 only". No replacement task for now.
+    - Draft N2 and N3 are kept.
+    - The M3 dev set gets v2.1 answers (after the freeze), with a change log.
   - 19 of them are labelled `visible` by the frozen visibility method (doors and barriers with a same-XY object directly above). These are listed as a limitation; the labels are not changed.
 - `not_covered` objects are listed in `experiments/visibility/not_covered.md`. That is a tour-coverage question; whether to re-tour is decided later.
 
