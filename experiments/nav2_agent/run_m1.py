@@ -40,7 +40,7 @@ from navagent.health import HealthFailed, health_gate  # noqa: E402
 from navagent.reset import converge_reset  # noqa: E402
 from memory_versions import DROPPED_TASKS, floor_filter  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
-from provenance import git_state  # noqa: E402
+from provenance import git_state, untracked, vllm_image  # noqa: E402
 from resume import completed_summary, resume_mismatch  # noqa: E402
 import shutdown
 import sim_version  # noqa: E402
@@ -245,7 +245,7 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
 
                 lc0 = len(getattr(llm, "records", []))
                 agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"],
-                              strategy=args.strategy, find_ref=args.find_ref, arrival_during_llm=args.arrival_during_llm)
+                              strategy=args.strategy, find_ref=args.find_ref, arrival_poll=args.arrival_poll)
                 sampler = Sampler(sim, nav, agent)
                 sampler.start()
                 outcome = agent.run(task["instruction"])
@@ -282,6 +282,8 @@ def main(argv=None) -> int:
     ap.add_argument("--tasks", type=Path, default=Path(__file__).with_name("tasks_m1.json"))
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--only", default="", help="comma list of task ids")
+    ap.add_argument("--vllm-container", default="qwen4-vllm",
+                    help="model server container, inspected read-only for the manifest (image digest)")
     ap.add_argument("--endpoint", default=DEFAULT_ENDPOINT, help="env NAVAGENT_LLM_ENDPOINT")
     ap.add_argument("--model", default="Qwen/Qwen4-35B-A3B-FP8")
     ap.add_argument("--out", type=Path, default=Path(__file__).with_name("runs"))
@@ -298,8 +300,8 @@ def main(argv=None) -> int:
     ap.add_argument("--find-ref", choices=("current", "instruction"), default="current",
                     help="v2.2 C4: find ranks/measures from the pose when find runs (default, as before) or from the "
                          "estimated pose at the instruction (S1-v2.2 only; user approval 2026-12-13)")
-    ap.add_argument("--arrival-during-llm", action="store_true",
-                    help="v2.2 C3: check arrival every 0.1 s while an LLM call is in flight (default off, as before)")
+    ap.add_argument("--arrival-poll", action="store_true",
+                    help="v2.2 C3: check arrival every 0.1 s during LLM calls and inside wait (default off, as before)")
     ap.add_argument("--memory-version", choices=("v1", "v2.1"), default="v1",
                     help="v1 (default, all runs so far): every object in objects.json; v2.1: only objects on the robot's "
                          "floor (navagent/floors_v21.py, experiments/memory_v2/FLOOR_RULE_v2.1.md), for oracle memory "
@@ -385,9 +387,9 @@ def main(argv=None) -> int:
     resmon, resmon_cmd = start_resmon(out, "resources.jsonl" if args.resume is None else f"resources_resume{n_resume}.jsonl")
     atexit.register(stop_resmon, resmon)            # also on an uncaught exit (e.g. SIGTERM during setup), 2026-12-13
     probe = Agent(llm, memory, validator, nav, strategy=args.strategy, find_ref=args.find_ref,
-                  arrival_during_llm=args.arrival_during_llm)
+                  arrival_poll=args.arrival_poll)
     spec_rules = speculation_rules()
-    manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+    manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "git_untracked": untracked(ROOT), "vllm_image": vllm_image(args.vllm_container), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),
                 "tasks_version": spec["version"], "trials": args.trials, "success_radius_m": radius,
                 "agent": probe.manifest(), "memory": mem_manifest,

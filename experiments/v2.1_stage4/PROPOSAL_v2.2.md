@@ -59,6 +59,10 @@
 - **影子 log**：每次 find 都記錄 `find_shadow` 事件，三組都記。
   - 內容：兩個位姿（下指令時、當下），以及兩份輸出各自的 ids 順序、`distance_m` 和顯示距離最小者（含並列）。
   - LLM 只看到該組應看的那份。
+- **2026-12-14 修訂**（使用者決定）：
+  - C3 擴大到 `wait` 期間，同樣每 0.1 s 判定一次到達；STUCK 判定的頻率不變。選項改名為 `--arrival-poll`。
+  - S1-v2.2 的推測目標和 C4 參考點用同一次位姿讀取、同一個距離函式與排序（外框距離，相同時依 id）。
+  - manifest 新增 vLLM image（`docker inspect`，只讀）和未追蹤檔案清單。
 - **runner**：manifest 本來就記錄 git commit 和 dirty 狀態；現在有已追蹤檔案未 commit 時拒跑（`run_m1`、`run_m3`）。未追蹤檔案不算。
 - **system prompt**：三組完全相同，沒有改動。
 

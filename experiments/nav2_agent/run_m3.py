@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from provenance import git_state  # noqa: E402
+from provenance import git_state, untracked, vllm_image  # noqa: E402
 import sim_version  # noqa: E402
 from run_m1 import HealthFailed, Sampler, SimIO, git_head, health_gate, make_validator, motion_metrics, sha, start_resmon, stop_resmon  # noqa: E402
 
@@ -235,6 +235,8 @@ def main(argv=None) -> int:
     ap.add_argument("--tasks", type=Path, default=Path(__file__).with_name("tasks_m3.json"))
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--only", default="")
+    ap.add_argument("--vllm-container", default="qwen4-vllm",
+                    help="model server container, inspected read-only for the manifest (image digest)")
     ap.add_argument("--endpoint", default=DEFAULT_ENDPOINT, help="env NAVAGENT_LLM_ENDPOINT")
     ap.add_argument("--model", default="Qwen/Qwen4-35B-A3B-FP8")
     ap.add_argument("--out", type=Path, default=Path(__file__).with_name("runs"))
@@ -318,7 +320,7 @@ def main(argv=None) -> int:
                 agent = Agent(llm, memory, validator, nav, log=emit, max_turns=max_turns, toolset="m3",
                               looker=be.look, explorer=be.explore)
                 if not manifest_written:
-                    manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "condition": "M3",
+                    manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "git_untracked": untracked(ROOT), "vllm_image": vllm_image(args.vllm_container), "condition": "M3",
                                 "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),
                                 "tasks_version": spec["version"], "trials": args.trials, "success_radius_m": radius,

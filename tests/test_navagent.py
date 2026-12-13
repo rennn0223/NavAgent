@@ -1880,7 +1880,7 @@ class V22Tests(unittest.TestCase):
         for on in (False, True):
             nav = StallNav((6.5, 5.6, 0.0))                 # 0.4 m from sofa_1's box; never moves
             llm = SlowLLM([call("go_to", id="sofa_1"), call("ask_user", question="x")], nav)
-            ag, _, _, events = self._agent(None, nav=nav, llm=llm, clock=nav.now, arrival_during_llm=on)
+            ag, _, _, events = self._agent(None, nav=nav, llm=llm, clock=nav.now, arrival_poll=on)
             ag.run("go to the sofa")
             arr = [d for e, d in events if e == "arrival"]
             res[on] = (arr, llm.returned)
@@ -1894,20 +1894,20 @@ class V22Tests(unittest.TestCase):
         """C3 changes nothing when no arrival happens during a call (here Nav2 succeeds inside wait)."""
         calls = {}
         for on in (False, True):
-            ag, _, llm, _ = self._agent(list(self.SCRIPT), arrival_during_llm=on)
+            ag, _, llm, _ = self._agent(list(self.SCRIPT), arrival_poll=on)
             self.assertEqual(ag.run("go to the sofa")["status"], "DONE")
             calls[on] = llm.calls
         self.assertEqual(calls[False], calls[True])
 
     def test_c3_llm_error_propagates(self):
-        ag, _, _, events = self._agent([LLMError("PROVIDER_ERROR")], arrival_during_llm=True)
+        ag, _, _, events = self._agent([LLMError("PROVIDER_ERROR")], arrival_poll=True)
         self.assertEqual(ag.run("go to the sofa")["status"], "LLM_ERROR")
 
     def test_manifest_records_v22_only_when_used(self):
         ag, *_ = self._agent([])
         self.assertNotIn("find_ref", ag.manifest())          # default runs: manifest unchanged
-        ag, *_ = self._agent([], find_ref="instruction", arrival_during_llm=True)
-        self.assertEqual((ag.manifest()["find_ref"], ag.manifest()["arrival_during_llm"]), ("instruction", True))
+        ag, *_ = self._agent([], find_ref="instruction", arrival_poll=True)
+        self.assertEqual((ag.manifest()["find_ref"], ag.manifest()["arrival_poll"]), ("instruction", True))
 
     def test_runner_refuses_dirty_tree_and_passes_flags(self):
         src = (Path(__file__).resolve().parents[1] / "experiments/nav2_agent/run_m1.py").read_text()
@@ -1915,3 +1915,85 @@ class V22Tests(unittest.TestCase):
         self.assertEqual(src.count("find_ref=args.find_ref"), 2)
         self.assertIn('if gs["dirty"] is not False:', (Path(__file__).resolve().parents[1] /
                                                          "experiments/nav2_agent/run_m3.py").read_text())
+
+
+class DriftNav(FakeNav):
+    """Every pose reading differs slightly (AMCL updates between reads)."""
+
+    def pose(self):
+        x, y, yaw = self._pose
+        self._pose = (x + 0.01, y, yaw)
+        return (x, y, yaw)
+
+
+class V22bTests(unittest.TestCase):
+    """agent v2.2 revisions (user decisions 2026-12-14): S1-v2.2 speculation and C4 share one pose reading and the
+    same ordering; C3 arrival also polled inside wait; manifest provenance (vLLM image, untracked files)."""
+
+    TIED = [MemoryObject("sofa_b", "sofa", (6.0, 4.5, 7.0, 5.5)), MemoryObject("sofa_a", "sofa", (3.0, 4.5, 4.0, 5.5)),
+            MemoryObject("sofa_c", "sofa", (4.5, 6.0, 5.5, 7.0))]       # all exactly 1.0 m from (5, 5)
+
+    def _run(self, objects, nav, **kw):
+        llm = FakeLLM([call("find", label="sofa"), call("ask_user", question="x")], nav)
+        events = []
+        ag = Agent(llm, SemanticMemory(list(objects), "test"), GoalValidator(open_room()), nav,
+                   log=lambda e, **d: events.append((e, d)), **kw)
+        ag.run("go to the sofa")
+        return events, json.loads(llm.calls[1][3]["content"])["objects"]
+
+    def test_three_tied_candidates_spec_is_first_of_find(self):
+        events, shown = self._run(self.TIED, FakeNav(pose=(5.0, 5.0, 0.0)), strategy="S1", find_ref="instruction")
+        spec = [d for e, d in events if e == "spec_goal"][0]
+        self.assertEqual([o["distance_m"] for o in shown], [1.0, 1.0, 1.0])
+        self.assertEqual(spec["id"], shown[0]["id"])
+        self.assertEqual(spec["id"], "sofa_a")
+
+    def test_spec_and_find_reference_share_one_pose_reading(self):
+        events, _ = self._run(self.TIED, DriftNav(pose=(5.0, 5.0, 0.0)), strategy="S1", find_ref="instruction")
+        spec = [d for e, d in events if e == "spec_goal"][0]
+        sh = [d for e, d in events if e == "find_shadow"][0]
+        self.assertEqual(spec["start"], sh["instruction_pose"])
+        events, _ = self._run(self.TIED, DriftNav(pose=(5.0, 5.0, 0.0)), strategy="S1")      # S1-old: own reading
+        spec = [d for e, d in events if e == "spec_goal"][0]
+        sh = [d for e, d in events if e == "find_shadow"][0]
+        self.assertNotEqual(spec["start"], sh["instruction_pose"])
+
+    def test_c3_arrival_polled_inside_wait(self):
+        """C3 also inside wait: stalled within PROX_M, arrival within one poll of the rule holding (sim time runs 10x
+        wall here), versus up to a 1 s tick without it."""
+        lags = {}
+        for on in (False, True):
+            nav = StallNav((6.5, 5.6, 0.0))
+
+            def wr(timeout_s, nav=nav):
+                time.sleep(timeout_s)
+                nav.t += 10 * timeout_s
+                return nav.state
+            nav.wait_result = wr
+            llm = FakeLLM([call("go_to", id="sofa_1"), call("wait"), call("ask_user", question="x")], nav)
+            events = []
+            ag = Agent(llm, SemanticMemory([SOFA, SOFA_FAR, DESK], "test"), GoalValidator(open_room()), nav,
+                       log=lambda e, **d: events.append((e, d)), clock=nav.now, arrival_poll=on)
+            ag.run("go to the sofa")
+            arr = [d for e, d in events if e == "arrival"]
+            self.assertEqual(arr[0]["how"], "ARRIVED_BY_PROXIMITY")
+            lags[on] = arr[0]["sim_t"] - 5.0          # first sample at t = 0 (go_to), still since then
+        self.assertLessEqual(lags[True], 1.0 + 1e-6)  # one 0.1 s wall poll = 1 sim s here
+        self.assertGreater(lags[False], lags[True])
+
+    def test_provenance_untracked_and_vllm_image(self):
+        class R:
+            def __init__(self, out, rc=0):
+                self.stdout, self.returncode = out, rc
+        runs = iter([R("sha256:img\t2026-12-13T08:04:03Z\t0\n"), R('["vllm/vllm-openai@sha256:abc"]')])
+        v = prov.vllm_image("c", run=lambda *a, **k: next(runs))
+        self.assertEqual((v["image_id"], v["repo_digests"], v["restart_count"]), ("sha256:img", ["vllm/vllm-openai@sha256:abc"], 0))
+        self.assertEqual(prov.vllm_image("c", run=lambda *a, **k: R("", 1))["error"], "inspect_failed")
+        self.assertEqual(prov.untracked(Path("."), run=lambda *a, **k: R(" M a.py\n?? new.md\n?? d/x.json\n")),
+                         ["d/x.json", "new.md"])
+
+    def test_runners_record_provenance(self):
+        root = Path(__file__).resolve().parents[1] / "experiments/nav2_agent"
+        for name in ("run_m1.py", "run_m3.py"):
+            self.assertIn('"git_untracked": untracked(ROOT), "vllm_image": vllm_image(args.vllm_container)',
+                          (root / name).read_text())

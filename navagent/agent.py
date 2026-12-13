@@ -149,7 +149,7 @@ class Agent:
                  log: Callable[..., None] = lambda event, **data: None, max_turns: int = 20,
                  toolset: str = "m1", looker: Callable | None = None, explorer: Callable | None = None,
                  clock: Callable[[], float] | None = None, strategy: str = "S0", find_ref: str = "current",
-                 arrival_during_llm: bool = False):
+                 arrival_poll: bool = False):
         """toolset "m1": the M1/M2 tools (version 0.1.0). "m3": adds find.near, verify and explore
         (version 0.2.0); ``looker(obj) -> bool`` confirms an object with the camera, ``explorer() -> dict``
         drives to an unexplored viewpoint and looks around; the memory must support ``reject``.
@@ -162,15 +162,18 @@ class Agent:
         when the instruction arrives, before any speculative motion, for every find of the episode. Defined for one
         instruction per episode only; multi-turn dialogue is not covered (to be decided later).
         Every find logs both versions (``find_shadow``); the LLM sees only the one selected by ``find_ref``.
-        ``arrival_during_llm`` (v2.2 C3): while an LLM call is in flight, poll arrival (Nav2 success and proximity,
-        incl. the speculative goal) every ARRIVAL_POLL_S instead of only on agent ticks. STUCK detection is unchanged."""
+        ``arrival_poll`` (v2.2 C3, user decisions 2026-12-13/14): check arrival (Nav2 success and proximity, incl. the
+        speculative goal) every ARRIVAL_POLL_S while an LLM call is in flight and inside `wait`, instead of only on
+        agent ticks (once per LLM call / once per second in `wait`). STUCK detection keeps its old rate.
+        With find_ref="instruction" the speculation uses the same pose reading as the find reference (same distance
+        function and order: box distance, then id)."""
         if toolset not in ("m1", "m3"):
             raise ValueError(toolset)
         if strategy not in ("S0", "S1", "S1g"):
             raise ValueError(strategy)
         if find_ref not in ("current", "instruction"):
             raise ValueError(find_ref)
-        self.find_ref, self.arrival_during_llm = find_ref, arrival_during_llm
+        self.find_ref, self.arrival_poll = find_ref, arrival_poll
         self._ref_pose: tuple[float, float] | None = None   # estimated pose at the instruction (C4)
         self.strategy = strategy
         self._spec: dict | None = None      # speculative goal while not yet adopted or replaced by the LLM
@@ -228,7 +231,7 @@ class Agent:
 
     def _chat(self, messages: list[dict]):
         """The LLM call; with C3 it runs in a worker thread while this thread polls arrival."""
-        if not self.arrival_during_llm:
+        if not self.arrival_poll:
             return self.llm.chat(messages)
         box: dict = {}
 
@@ -276,7 +279,7 @@ class Agent:
         pose. S1g first applies the gate G1/G2; G3 = some candidate has an approach pose."""
         if self.strategy == "S0":
             return
-        x, y, _ = self.nav.pose()
+        x, y = self._ref_pose if self.find_ref == "instruction" and self._ref_pose is not None else self.nav.pose()[:2]
         g = rules.gate(instruction, self.memory.labels()) if self.strategy == "S1g" else None
         if g is not None and not g["pass"]:
             self.log("s1g_gate", **g)
@@ -341,8 +344,8 @@ class Agent:
     def manifest(self) -> dict:
         return {"version": AGENT_VERSION if self.toolset == "m1" else "0.2.0", "toolset": self.toolset,
                 "strategy": self.strategy,
-                **({} if self.find_ref == "current" and not self.arrival_during_llm else
-                   {"find_ref": self.find_ref, "arrival_during_llm": self.arrival_during_llm,
+                **({} if self.find_ref == "current" and not self.arrival_poll else
+                   {"find_ref": self.find_ref, "arrival_poll": self.arrival_poll,
                     "arrival_poll_s": ARRIVAL_POLL_S}),
                 "system_sha256": hashlib.sha256(self.system.encode()).hexdigest(), "done_radius_m": DONE_RADIUS, "wait_timeout_s": WAIT_TIMEOUT_S,
                 "max_turns": self.max_turns, "memory": self.memory.source, "llm": self.llm.manifest(),
@@ -575,11 +578,23 @@ class Agent:
         return {"status": "driving", "to": obj.id, "distance_m": round(math.hypot(pose.x - x, pose.y - y), 1)}
 
     def nav_state_after_wait(self) -> str:
-        """Block up to WAIT_TIMEOUT_S while the drive is active, sampling for arrival and STUCK once per second."""
+        """Block up to WAIT_TIMEOUT_S while the drive is active, sampling for arrival and STUCK once per second
+        (with arrival_poll: arrival every ARRIVAL_POLL_S)."""
         state = self._nav_state()
         t0 = time.monotonic()
         while state == "active" and time.monotonic() - t0 < WAIT_TIMEOUT_S:
-            self.nav.wait_result(min(1.0, WAIT_TIMEOUT_S - (time.monotonic() - t0)))
+            step = min(1.0, WAIT_TIMEOUT_S - (time.monotonic() - t0))
+            if self.arrival_poll:              # C3: arrival every ARRIVAL_POLL_S inside the 1 s tick
+                t1 = time.monotonic()
+                while self._nav_state() == "active":
+                    left = step - (time.monotonic() - t1)
+                    if left <= 0:
+                        break
+                    self.nav.wait_result(min(ARRIVAL_POLL_S, left))
+                    if self._nav_state() == "active":
+                        self._arrival_poll()
+            else:
+                self.nav.wait_result(step)
             if self._tick():
                 break
             state = self._nav_state()
