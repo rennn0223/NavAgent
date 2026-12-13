@@ -1,0 +1,1721 @@
+[
+ {
+  "set": "L1",
+  "task": "sofa-behind",
+  "instruction": "去沙發那邊",
+  "answers": {
+   "v1": [
+    "SM_Sofa10_332",
+    "SM_Sofa11_333",
+    "SM_Sofa12_334",
+    "SM_Sofa13",
+    "SM_Sofa14",
+    "SM_Sofa15",
+    "SM_Sofa2_287",
+    "SM_Sofa4_326",
+    "SM_Sofa5_327",
+    "SM_Sofa6_328",
+    "SM_Sofa7_329",
+    "SM_Sofa8_330",
+    "SM_Sofa9_331",
+    "SM_Sofa_598"
+   ],
+   "v2": [
+    "SM_Sofa10_332",
+    "SM_Sofa11_333",
+    "SM_Sofa12_334",
+    "SM_Sofa13",
+    "SM_Sofa14",
+    "SM_Sofa15",
+    "SM_Sofa2_287",
+    "SM_Sofa4_326",
+    "SM_Sofa5_327",
+    "SM_Sofa6_328",
+    "SM_Sofa7_329",
+    "SM_Sofa8_330",
+    "SM_Sofa9_331",
+    "SM_Sofa_598"
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "sofa": {
+    "v1": [
+     "SM_Sofa9_331",
+     "SM_Sofa6_328",
+     "SM_Sofa5_327",
+     "SM_Sofa7_329",
+     "SM_Sofa8_330"
+    ],
+    "v2": [
+     "SM_Sofa9_331",
+     "SM_Sofa6_328",
+     "SM_Sofa5_327",
+     "SM_Sofa7_329",
+     "SM_Sofa8_330"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [
+    "SM_Sofa9_331",
+    "SM_Sofa6_328",
+    "SM_Sofa5_327"
+   ],
+   "v2": [
+    "SM_Sofa9_331",
+    "SM_Sofa6_328",
+    "SM_Sofa5_327"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ },
+ {
+  "set": "L1",
+  "task": "reception-from-c2",
+  "instruction": "帶我去接待櫃台",
+  "answers": {
+   "v1": [
+    "SM_Reception2",
+    "SM_ReceptionInscription2",
+    "SM_ReceptionInscription_178",
+    "SM_ReceptionStandA2_457",
+    "SM_ReceptionStandA3_458",
+    "SM_ReceptionStandA4_462",
+    "SM_ReceptionStandA5",
+    "SM_ReceptionStandA_327",
+    "SM_ReceptionStandB2_455",
+    "SM_ReceptionStandB3_456",
+    "SM_ReceptionStandB4_461",
+    "SM_ReceptionStandB5",
+    "SM_ReceptionStandB_224",
+    "SM_ReceptionTableCornerOutside2_221",
+    "SM_ReceptionTableCornerOutside3_453",
+    "SM_ReceptionTableCornerOutside4_454",
+    "SM_ReceptionTableCornerOutside5",
+    "SM_ReceptionTableCornerOutside6",
+    "SM_ReceptionTableCornerOutside_218",
+    "SM_ReceptionTableStraight2_451",
+    "SM_ReceptionTableStraight3_452",
+    "SM_ReceptionTableStraight4_460",
+    "SM_ReceptionTableStraight5",
+    "SM_ReceptionTableStraight_215",
+    "SM_Reception_148"
+   ],
+   "v2": [
+    "SM_Reception2",
+    "SM_ReceptionInscription2",
+    "SM_ReceptionInscription_178",
+    "SM_ReceptionStandA2_457",
+    "SM_ReceptionStandA3_458",
+    "SM_ReceptionStandA4_462",
+    "SM_ReceptionStandA5",
+    "SM_ReceptionStandA_327",
+    "SM_ReceptionStandB2_455",
+    "SM_ReceptionStandB3_456",
+    "SM_ReceptionStandB4_461",
+    "SM_ReceptionStandB5",
+    "SM_ReceptionStandB_224",
+    "SM_ReceptionTableCornerOutside2_221",
+    "SM_ReceptionTableCornerOutside3_453",
+    "SM_ReceptionTableCornerOutside4_454",
+    "SM_ReceptionTableCornerOutside5",
+    "SM_ReceptionTableCornerOutside6",
+    "SM_ReceptionTableCornerOutside_218",
+    "SM_ReceptionTableStraight2_451",
+    "SM_ReceptionTableStraight3_452",
+    "SM_ReceptionTableStraight4_460",
+    "SM_ReceptionTableStraight5",
+    "SM_ReceptionTableStraight_215",
+    "SM_Reception_148"
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "reception desk": {
+    "v1": [
+     "SM_ReceptionInscription2",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionTableStraight5",
+     "SM_ReceptionStandA4_462",
+     "SM_ReceptionStandB5"
+    ],
+    "v2": [
+     "SM_ReceptionInscription2",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionTableStraight5",
+     "SM_ReceptionStandA4_462",
+     "SM_ReceptionStandB5"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [
+    "SM_ReceptionInscription2",
+    "SM_ReceptionTableStraight4_460",
+    "SM_ReceptionTableStraight5"
+   ],
+   "v2": [
+    "SM_ReceptionInscription2",
+    "SM_ReceptionTableStraight4_460",
+    "SM_ReceptionTableStraight5"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ },
+ {
+  "set": "L1",
+  "task": "info-desk",
+  "instruction": "去服務台（information desk）",
+  "answers": {
+   "v1": [
+    "SM_InformationDesk_A_232",
+    "SM_InformationDesk_B_235"
+   ],
+   "v2": [
+    "SM_InformationDesk_A_232",
+    "SM_InformationDesk_B_235"
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "information desk": {
+    "v1": [
+     "SM_InformationDesk_A_232",
+     "SM_InformationDesk_B_235"
+    ],
+    "v2": [
+     "SM_InformationDesk_A_232",
+     "SM_InformationDesk_B_235"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [
+    "SM_InformationDesk_A_232",
+    "SM_InformationDesk_B_235"
+   ],
+   "v2": [
+    "SM_InformationDesk_A_232",
+    "SM_InformationDesk_B_235"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ },
+ {
+  "set": "L1",
+  "task": "sofa-from-c2",
+  "instruction": "去沙發",
+  "answers": {
+   "v1": [
+    "SM_Sofa10_332",
+    "SM_Sofa11_333",
+    "SM_Sofa12_334",
+    "SM_Sofa13",
+    "SM_Sofa14",
+    "SM_Sofa15",
+    "SM_Sofa2_287",
+    "SM_Sofa4_326",
+    "SM_Sofa5_327",
+    "SM_Sofa6_328",
+    "SM_Sofa7_329",
+    "SM_Sofa8_330",
+    "SM_Sofa9_331",
+    "SM_Sofa_598"
+   ],
+   "v2": [
+    "SM_Sofa10_332",
+    "SM_Sofa11_333",
+    "SM_Sofa12_334",
+    "SM_Sofa13",
+    "SM_Sofa14",
+    "SM_Sofa15",
+    "SM_Sofa2_287",
+    "SM_Sofa4_326",
+    "SM_Sofa5_327",
+    "SM_Sofa6_328",
+    "SM_Sofa7_329",
+    "SM_Sofa8_330",
+    "SM_Sofa9_331",
+    "SM_Sofa_598"
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "sofa": {
+    "v1": [
+     "SM_Sofa8_330",
+     "SM_Sofa9_331",
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328"
+    ],
+    "v2": [
+     "SM_Sofa8_330",
+     "SM_Sofa9_331",
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [
+    "SM_Sofa8_330",
+    "SM_Sofa9_331",
+    "SM_Sofa4_326"
+   ],
+   "v2": [
+    "SM_Sofa8_330",
+    "SM_Sofa9_331",
+    "SM_Sofa4_326"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ },
+ {
+  "set": "L1",
+  "task": "sofa-from-c3",
+  "instruction": "Go to the sofa.",
+  "answers": {
+   "v1": [
+    "SM_Sofa10_332",
+    "SM_Sofa11_333",
+    "SM_Sofa12_334",
+    "SM_Sofa13",
+    "SM_Sofa14",
+    "SM_Sofa15",
+    "SM_Sofa2_287",
+    "SM_Sofa4_326",
+    "SM_Sofa5_327",
+    "SM_Sofa6_328",
+    "SM_Sofa7_329",
+    "SM_Sofa8_330",
+    "SM_Sofa9_331",
+    "SM_Sofa_598"
+   ],
+   "v2": [
+    "SM_Sofa10_332",
+    "SM_Sofa11_333",
+    "SM_Sofa12_334",
+    "SM_Sofa13",
+    "SM_Sofa14",
+    "SM_Sofa15",
+    "SM_Sofa2_287",
+    "SM_Sofa4_326",
+    "SM_Sofa5_327",
+    "SM_Sofa6_328",
+    "SM_Sofa7_329",
+    "SM_Sofa8_330",
+    "SM_Sofa9_331",
+    "SM_Sofa_598"
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "sofa": {
+    "v1": [
+     "SM_Sofa11_333",
+     "SM_Sofa10_332",
+     "SM_Sofa12_334",
+     "SM_Sofa13",
+     "SM_Sofa9_331"
+    ],
+    "v2": [
+     "SM_Sofa11_333",
+     "SM_Sofa10_332",
+     "SM_Sofa12_334",
+     "SM_Sofa13",
+     "SM_Sofa9_331"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [
+    "SM_Sofa11_333",
+    "SM_Sofa10_332",
+    "SM_Sofa12_334"
+   ],
+   "v2": [
+    "SM_Sofa11_333",
+    "SM_Sofa10_332",
+    "SM_Sofa12_334"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ },
+ {
+  "set": "L1",
+  "task": "water-cooler-far",
+  "instruction": "我想去飲水機",
+  "answers": {
+   "v1": [
+    "SM_WaterCooler5_381",
+    "SM_WaterCooler6_304"
+   ],
+   "v2": [
+    "SM_WaterCooler5_381"
+   ]
+  },
+  "answers_changed": true,
+  "no_answer_v2": false,
+  "find_top5": {
+   "water cooler": {
+    "v1": [
+     "SM_WaterCooler6_304",
+     "SM_WaterCooler5_381"
+    ],
+    "v2": [
+     "SM_WaterCooler5_381"
+    ]
+   }
+  },
+  "find_changed": true,
+  "s1_first3": {
+   "v1": [
+    "SM_WaterCooler6_304",
+    "SM_WaterCooler5_381"
+   ],
+   "v2": [
+    "SM_WaterCooler5_381"
+   ]
+  },
+  "s1_guess_changed": true,
+  "lower_floor_in_v1": [
+   "SM_WaterCooler6_304"
+  ]
+ },
+ {
+  "set": "M3 dev",
+  "task": "l2-plant-by-reception",
+  "instruction": "去接待櫃台旁邊的盆栽",
+  "answers": {
+   "v1": [
+    [
+     "SM_Plant14",
+     "SM_Plant15",
+     "SM_Plant5_29"
+    ]
+   ],
+   "v2": [
+    [
+     "SM_Plant14",
+     "SM_Plant15",
+     "SM_Plant5_29"
+    ]
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "plant": {
+    "v1": [
+     "SM_Plant7_463",
+     "SM_Plant8",
+     "SM_Plant15",
+     "SM_Plant14",
+     "SM_Plant9"
+    ],
+    "v2": [
+     "SM_Plant7_463",
+     "SM_Plant8",
+     "SM_Plant15",
+     "SM_Plant14",
+     "SM_Plant9"
+    ]
+   },
+   "reception desk": {
+    "v1": [
+     "SM_ReceptionInscription2",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionTableStraight5",
+     "SM_ReceptionStandA4_462",
+     "SM_ReceptionStandB5"
+    ],
+    "v2": [
+     "SM_ReceptionInscription2",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionTableStraight5",
+     "SM_ReceptionStandA4_462",
+     "SM_ReceptionStandB5"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [
+    "SM_ReceptionInscription2",
+    "SM_ReceptionTableStraight4_460",
+    "SM_ReceptionTableStraight5"
+   ],
+   "v2": [
+    "SM_ReceptionInscription2",
+    "SM_ReceptionTableStraight4_460",
+    "SM_ReceptionTableStraight5"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ },
+ {
+  "set": "M3 dev",
+  "task": "l2-sofa-by-barrier",
+  "instruction": "Go to a sofa next to the red rope barrier.",
+  "answers": {
+   "v1": [
+    [
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328",
+     "SM_Sofa8_330",
+     "SM_Sofa9_331"
+    ]
+   ],
+   "v2": [
+    [
+     "SM_Sofa4_326",
+     "SM_Sofa8_330",
+     "SM_Sofa9_331"
+    ]
+   ]
+  },
+  "answers_changed": true,
+  "no_answer_v2": false,
+  "find_top5": {
+   "barrier": {
+    "v1": [
+     "SM_Personenleitsystem_A7",
+     "SM_Personenleitsystem_A11",
+     "SM_Personenleitsystem_A10",
+     "SM_Personenleitsystem_A9",
+     "SM_Personenleitsystem_A8"
+    ],
+    "v2": [
+     "SM_Personenleitsystem_A7",
+     "SM_Personenleitsystem_A11",
+     "SM_Personenleitsystem_A10",
+     "SM_Personenleitsystem_A9",
+     "SM_Personenleitsystem_A8"
+    ]
+   },
+   "sofa": {
+    "v1": [
+     "SM_Sofa11_333",
+     "SM_Sofa10_332",
+     "SM_Sofa12_334",
+     "SM_Sofa13",
+     "SM_Sofa9_331"
+    ],
+    "v2": [
+     "SM_Sofa11_333",
+     "SM_Sofa10_332",
+     "SM_Sofa12_334",
+     "SM_Sofa13",
+     "SM_Sofa9_331"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [
+    "SM_Personenleitsystem_A7",
+    "SM_Personenleitsystem_A11",
+    "SM_Personenleitsystem_A10"
+   ],
+   "v2": [
+    "SM_Personenleitsystem_A7",
+    "SM_Personenleitsystem_A11",
+    "SM_Personenleitsystem_A10"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ },
+ {
+  "set": "M3 dev",
+  "task": "l2-plant-by-sofa",
+  "instruction": "帶我去沙發旁邊的植物",
+  "answers": {
+   "v1": [
+    [
+     "SM_Plant02_16",
+     "SM_Plant10",
+     "SM_Plant11",
+     "SM_Plant12",
+     "SM_Plant13",
+     "SM_Plant2_32",
+     "SM_Plant6",
+     "SM_Plant8",
+     "SM_Plant9"
+    ]
+   ],
+   "v2": [
+    [
+     "SM_Plant02_16",
+     "SM_Plant10",
+     "SM_Plant11",
+     "SM_Plant12",
+     "SM_Plant13",
+     "SM_Plant2_32",
+     "SM_Plant6",
+     "SM_Plant8",
+     "SM_Plant9"
+    ]
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "plant": {
+    "v1": [
+     "SM_Plant10",
+     "SM_Plant15",
+     "SM_Plant8",
+     "SM_Plant14",
+     "SM_Plant9"
+    ],
+    "v2": [
+     "SM_Plant10",
+     "SM_Plant15",
+     "SM_Plant8",
+     "SM_Plant14",
+     "SM_Plant9"
+    ]
+   },
+   "sofa": {
+    "v1": [
+     "SM_Sofa9_331",
+     "SM_Sofa6_328",
+     "SM_Sofa5_327",
+     "SM_Sofa7_329",
+     "SM_Sofa8_330"
+    ],
+    "v2": [
+     "SM_Sofa9_331",
+     "SM_Sofa6_328",
+     "SM_Sofa5_327",
+     "SM_Sofa7_329",
+     "SM_Sofa8_330"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [
+    "SM_Sofa9_331",
+    "SM_Sofa6_328",
+    "SM_Sofa5_327"
+   ],
+   "v2": [
+    "SM_Sofa9_331",
+    "SM_Sofa6_328",
+    "SM_Sofa5_327"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ },
+ {
+  "set": "M3 dev",
+  "task": "l3-tired",
+  "instruction": "我走好累，想找個地方坐一下",
+  "answers": {
+   "v1": [
+    [
+     "SM_Chair10_515",
+     "SM_Chair11_518",
+     "SM_Chair12_521",
+     "SM_Chair13_524",
+     "SM_Chair14_527",
+     "SM_Chair15_351",
+     "SM_Chair16",
+     "SM_Chair17",
+     "SM_Chair18",
+     "SM_Chair19",
+     "SM_Chair2",
+     "SM_Chair20",
+     "SM_Chair21",
+     "SM_Chair22",
+     "SM_Chair23",
+     "SM_Chair24",
+     "SM_Chair25",
+     "SM_Chair3_494",
+     "SM_Chair4_497",
+     "SM_Chair5_500",
+     "SM_Chair6_503",
+     "SM_Chair7_506",
+     "SM_Chair8_509",
+     "SM_Chair9_512",
+     "SM_ChairOffice3",
+     "SM_ChairOffice4",
+     "SM_ChairOffice5",
+     "SM_ChairOffice6",
+     "SM_ChairOffice7",
+     "SM_ChairOffice8",
+     "SM_ChairOffice9",
+     "SM_ChairOffice_A31",
+     "SM_ChairOffice_A32",
+     "SM_ChairOffice_A33",
+     "SM_Chair_407",
+     "SM_Sofa10_332",
+     "SM_Sofa11_333",
+     "SM_Sofa12_334",
+     "SM_Sofa13",
+     "SM_Sofa14",
+     "SM_Sofa15",
+     "SM_Sofa2_287",
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328",
+     "SM_Sofa7_329",
+     "SM_Sofa8_330",
+     "SM_Sofa9_331",
+     "SM_Sofa_598"
+    ]
+   ],
+   "v2": [
+    [
+     "SM_Chair10_515",
+     "SM_Chair11_518",
+     "SM_Chair12_521",
+     "SM_Chair13_524",
+     "SM_Chair14_527",
+     "SM_Chair15_351",
+     "SM_Chair16",
+     "SM_Chair17",
+     "SM_Chair18",
+     "SM_Chair19",
+     "SM_Chair2",
+     "SM_Chair20",
+     "SM_Chair21",
+     "SM_Chair22",
+     "SM_Chair23",
+     "SM_Chair24",
+     "SM_Chair25",
+     "SM_Chair3_494",
+     "SM_Chair4_497",
+     "SM_Chair5_500",
+     "SM_Chair6_503",
+     "SM_Chair7_506",
+     "SM_Chair8_509",
+     "SM_Chair9_512",
+     "SM_ChairOffice3",
+     "SM_ChairOffice4",
+     "SM_ChairOffice5",
+     "SM_ChairOffice6",
+     "SM_ChairOffice7",
+     "SM_ChairOffice8",
+     "SM_ChairOffice9",
+     "SM_Chair_407",
+     "SM_Sofa10_332",
+     "SM_Sofa11_333",
+     "SM_Sofa12_334",
+     "SM_Sofa13",
+     "SM_Sofa14",
+     "SM_Sofa15",
+     "SM_Sofa2_287",
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328",
+     "SM_Sofa7_329",
+     "SM_Sofa8_330",
+     "SM_Sofa9_331",
+     "SM_Sofa_598"
+    ]
+   ]
+  },
+  "answers_changed": true,
+  "no_answer_v2": false,
+  "find_top5": {
+   "chair": {
+    "v1": [
+     "SM_ChairOffice_A31",
+     "SM_ChairOffice_A32",
+     "SM_ChairOffice_A33",
+     "SM_Chair22",
+     "SM_Chair21"
+    ],
+    "v2": [
+     "SM_Chair22",
+     "SM_Chair21",
+     "SM_Chair2",
+     "SM_Chair_407",
+     "SM_Chair24"
+    ]
+   },
+   "sofa": {
+    "v1": [
+     "SM_Sofa8_330",
+     "SM_Sofa9_331",
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328"
+    ],
+    "v2": [
+     "SM_Sofa8_330",
+     "SM_Sofa9_331",
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328"
+    ]
+   }
+  },
+  "find_changed": true,
+  "s1_first3": {
+   "v1": [],
+   "v2": []
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": [
+   "SM_ChairOffice_A31",
+   "SM_ChairOffice_A32",
+   "SM_ChairOffice_A33"
+  ]
+ },
+ {
+  "set": "M3 dev",
+  "task": "l3-visitor",
+  "instruction": "我是訪客，要去哪裡登記？帶我過去",
+  "answers": {
+   "v1": [
+    [
+     "SM_Reception2",
+     "SM_ReceptionInscription2",
+     "SM_ReceptionInscription_178",
+     "SM_ReceptionStandA2_457",
+     "SM_ReceptionStandA3_458",
+     "SM_ReceptionStandA4_462",
+     "SM_ReceptionStandA5",
+     "SM_ReceptionStandA_327",
+     "SM_ReceptionStandB2_455",
+     "SM_ReceptionStandB3_456",
+     "SM_ReceptionStandB4_461",
+     "SM_ReceptionStandB5",
+     "SM_ReceptionStandB_224",
+     "SM_ReceptionTableCornerOutside2_221",
+     "SM_ReceptionTableCornerOutside3_453",
+     "SM_ReceptionTableCornerOutside4_454",
+     "SM_ReceptionTableCornerOutside5",
+     "SM_ReceptionTableCornerOutside6",
+     "SM_ReceptionTableCornerOutside_218",
+     "SM_ReceptionTableStraight2_451",
+     "SM_ReceptionTableStraight3_452",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionTableStraight5",
+     "SM_ReceptionTableStraight_215",
+     "SM_Reception_148"
+    ]
+   ],
+   "v2": [
+    [
+     "SM_Reception2",
+     "SM_ReceptionInscription2",
+     "SM_ReceptionInscription_178",
+     "SM_ReceptionStandA2_457",
+     "SM_ReceptionStandA3_458",
+     "SM_ReceptionStandA4_462",
+     "SM_ReceptionStandA5",
+     "SM_ReceptionStandA_327",
+     "SM_ReceptionStandB2_455",
+     "SM_ReceptionStandB3_456",
+     "SM_ReceptionStandB4_461",
+     "SM_ReceptionStandB5",
+     "SM_ReceptionStandB_224",
+     "SM_ReceptionTableCornerOutside2_221",
+     "SM_ReceptionTableCornerOutside3_453",
+     "SM_ReceptionTableCornerOutside4_454",
+     "SM_ReceptionTableCornerOutside5",
+     "SM_ReceptionTableCornerOutside6",
+     "SM_ReceptionTableCornerOutside_218",
+     "SM_ReceptionTableStraight2_451",
+     "SM_ReceptionTableStraight3_452",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionTableStraight5",
+     "SM_ReceptionTableStraight_215",
+     "SM_Reception_148"
+    ]
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "reception desk": {
+    "v1": [
+     "SM_ReceptionTableCornerOutside6",
+     "SM_ReceptionStandB5",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionStandA5",
+     "SM_Reception2"
+    ],
+    "v2": [
+     "SM_ReceptionTableCornerOutside6",
+     "SM_ReceptionStandB5",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionStandA5",
+     "SM_Reception2"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [],
+   "v2": []
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ },
+ {
+  "set": "M3 dev",
+  "task": "l3-thirsty",
+  "instruction": "我口渴了",
+  "answers": {
+   "v1": [
+    [
+     "SM_WaterCooler5_381",
+     "SM_WaterCooler6_304"
+    ]
+   ],
+   "v2": [
+    [
+     "SM_WaterCooler5_381"
+    ]
+   ]
+  },
+  "answers_changed": true,
+  "no_answer_v2": false,
+  "find_top5": {
+   "water cooler": {
+    "v1": [
+     "SM_WaterCooler6_304",
+     "SM_WaterCooler5_381"
+    ],
+    "v2": [
+     "SM_WaterCooler5_381"
+    ]
+   }
+  },
+  "find_changed": true,
+  "s1_first3": {
+   "v1": [],
+   "v2": []
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": [
+   "SM_WaterCooler6_304"
+  ]
+ },
+ {
+  "set": "M3 dev",
+  "task": "l4-reception-then-sofa",
+  "instruction": "先去接待櫃台，再去沙發",
+  "answers": {
+   "v1": [
+    [
+     "SM_Reception2",
+     "SM_ReceptionInscription2",
+     "SM_ReceptionInscription_178",
+     "SM_ReceptionStandA2_457",
+     "SM_ReceptionStandA3_458",
+     "SM_ReceptionStandA4_462",
+     "SM_ReceptionStandA5",
+     "SM_ReceptionStandA_327",
+     "SM_ReceptionStandB2_455",
+     "SM_ReceptionStandB3_456",
+     "SM_ReceptionStandB4_461",
+     "SM_ReceptionStandB5",
+     "SM_ReceptionStandB_224",
+     "SM_ReceptionTableCornerOutside2_221",
+     "SM_ReceptionTableCornerOutside3_453",
+     "SM_ReceptionTableCornerOutside4_454",
+     "SM_ReceptionTableCornerOutside5",
+     "SM_ReceptionTableCornerOutside6",
+     "SM_ReceptionTableCornerOutside_218",
+     "SM_ReceptionTableStraight2_451",
+     "SM_ReceptionTableStraight3_452",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionTableStraight5",
+     "SM_ReceptionTableStraight_215",
+     "SM_Reception_148"
+    ],
+    [
+     "SM_Sofa10_332",
+     "SM_Sofa11_333",
+     "SM_Sofa12_334",
+     "SM_Sofa13",
+     "SM_Sofa14",
+     "SM_Sofa15",
+     "SM_Sofa2_287",
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328",
+     "SM_Sofa7_329",
+     "SM_Sofa8_330",
+     "SM_Sofa9_331",
+     "SM_Sofa_598"
+    ]
+   ],
+   "v2": [
+    [
+     "SM_Reception2",
+     "SM_ReceptionInscription2",
+     "SM_ReceptionInscription_178",
+     "SM_ReceptionStandA2_457",
+     "SM_ReceptionStandA3_458",
+     "SM_ReceptionStandA4_462",
+     "SM_ReceptionStandA5",
+     "SM_ReceptionStandA_327",
+     "SM_ReceptionStandB2_455",
+     "SM_ReceptionStandB3_456",
+     "SM_ReceptionStandB4_461",
+     "SM_ReceptionStandB5",
+     "SM_ReceptionStandB_224",
+     "SM_ReceptionTableCornerOutside2_221",
+     "SM_ReceptionTableCornerOutside3_453",
+     "SM_ReceptionTableCornerOutside4_454",
+     "SM_ReceptionTableCornerOutside5",
+     "SM_ReceptionTableCornerOutside6",
+     "SM_ReceptionTableCornerOutside_218",
+     "SM_ReceptionTableStraight2_451",
+     "SM_ReceptionTableStraight3_452",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionTableStraight5",
+     "SM_ReceptionTableStraight_215",
+     "SM_Reception_148"
+    ],
+    [
+     "SM_Sofa10_332",
+     "SM_Sofa11_333",
+     "SM_Sofa12_334",
+     "SM_Sofa13",
+     "SM_Sofa14",
+     "SM_Sofa15",
+     "SM_Sofa2_287",
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328",
+     "SM_Sofa7_329",
+     "SM_Sofa8_330",
+     "SM_Sofa9_331",
+     "SM_Sofa_598"
+    ]
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "reception desk": {
+    "v1": [
+     "SM_ReceptionInscription2",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionTableStraight5",
+     "SM_ReceptionStandA4_462",
+     "SM_ReceptionStandB5"
+    ],
+    "v2": [
+     "SM_ReceptionInscription2",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionTableStraight5",
+     "SM_ReceptionStandA4_462",
+     "SM_ReceptionStandB5"
+    ]
+   },
+   "sofa": {
+    "v1": [
+     "SM_Sofa8_330",
+     "SM_Sofa9_331",
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328"
+    ],
+    "v2": [
+     "SM_Sofa8_330",
+     "SM_Sofa9_331",
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [
+    "SM_ReceptionInscription2",
+    "SM_ReceptionTableStraight4_460",
+    "SM_ReceptionTableStraight5"
+   ],
+   "v2": [
+    "SM_ReceptionInscription2",
+    "SM_ReceptionTableStraight4_460",
+    "SM_ReceptionTableStraight5"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ },
+ {
+  "set": "M3 dev",
+  "task": "l4-plant-then-reception",
+  "instruction": "Go to a plant first, then to the reception desk.",
+  "answers": {
+   "v1": [
+    [
+     "SM_Plant01_23",
+     "SM_Plant02_16",
+     "SM_Plant03_19",
+     "SM_Plant10",
+     "SM_Plant11",
+     "SM_Plant12",
+     "SM_Plant13",
+     "SM_Plant14",
+     "SM_Plant15",
+     "SM_Plant2_32",
+     "SM_Plant3_26",
+     "SM_Plant4",
+     "SM_Plant5_29",
+     "SM_Plant6",
+     "SM_Plant7_463",
+     "SM_Plant8",
+     "SM_Plant9"
+    ],
+    [
+     "SM_Reception2",
+     "SM_ReceptionInscription2",
+     "SM_ReceptionInscription_178",
+     "SM_ReceptionStandA2_457",
+     "SM_ReceptionStandA3_458",
+     "SM_ReceptionStandA4_462",
+     "SM_ReceptionStandA5",
+     "SM_ReceptionStandA_327",
+     "SM_ReceptionStandB2_455",
+     "SM_ReceptionStandB3_456",
+     "SM_ReceptionStandB4_461",
+     "SM_ReceptionStandB5",
+     "SM_ReceptionStandB_224",
+     "SM_ReceptionTableCornerOutside2_221",
+     "SM_ReceptionTableCornerOutside3_453",
+     "SM_ReceptionTableCornerOutside4_454",
+     "SM_ReceptionTableCornerOutside5",
+     "SM_ReceptionTableCornerOutside6",
+     "SM_ReceptionTableCornerOutside_218",
+     "SM_ReceptionTableStraight2_451",
+     "SM_ReceptionTableStraight3_452",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionTableStraight5",
+     "SM_ReceptionTableStraight_215",
+     "SM_Reception_148"
+    ]
+   ],
+   "v2": [
+    [
+     "SM_Plant01_23",
+     "SM_Plant02_16",
+     "SM_Plant03_19",
+     "SM_Plant10",
+     "SM_Plant11",
+     "SM_Plant12",
+     "SM_Plant13",
+     "SM_Plant14",
+     "SM_Plant15",
+     "SM_Plant2_32",
+     "SM_Plant3_26",
+     "SM_Plant4",
+     "SM_Plant5_29",
+     "SM_Plant6",
+     "SM_Plant7_463",
+     "SM_Plant8",
+     "SM_Plant9"
+    ],
+    [
+     "SM_Reception2",
+     "SM_ReceptionInscription2",
+     "SM_ReceptionInscription_178",
+     "SM_ReceptionStandA2_457",
+     "SM_ReceptionStandA3_458",
+     "SM_ReceptionStandA4_462",
+     "SM_ReceptionStandA5",
+     "SM_ReceptionStandA_327",
+     "SM_ReceptionStandB2_455",
+     "SM_ReceptionStandB3_456",
+     "SM_ReceptionStandB4_461",
+     "SM_ReceptionStandB5",
+     "SM_ReceptionStandB_224",
+     "SM_ReceptionTableCornerOutside2_221",
+     "SM_ReceptionTableCornerOutside3_453",
+     "SM_ReceptionTableCornerOutside4_454",
+     "SM_ReceptionTableCornerOutside5",
+     "SM_ReceptionTableCornerOutside6",
+     "SM_ReceptionTableCornerOutside_218",
+     "SM_ReceptionTableStraight2_451",
+     "SM_ReceptionTableStraight3_452",
+     "SM_ReceptionTableStraight4_460",
+     "SM_ReceptionTableStraight5",
+     "SM_ReceptionTableStraight_215",
+     "SM_Reception_148"
+    ]
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "plant": {
+    "v1": [
+     "SM_Plant10",
+     "SM_Plant15",
+     "SM_Plant8",
+     "SM_Plant14",
+     "SM_Plant9"
+    ],
+    "v2": [
+     "SM_Plant10",
+     "SM_Plant15",
+     "SM_Plant8",
+     "SM_Plant14",
+     "SM_Plant9"
+    ]
+   },
+   "reception desk": {
+    "v1": [
+     "SM_ReceptionTableCornerOutside5",
+     "SM_ReceptionTableCornerOutside4_454",
+     "SM_ReceptionStandB4_461",
+     "SM_ReceptionTableStraight5",
+     "SM_Reception2"
+    ],
+    "v2": [
+     "SM_ReceptionTableCornerOutside5",
+     "SM_ReceptionTableCornerOutside4_454",
+     "SM_ReceptionStandB4_461",
+     "SM_ReceptionTableStraight5",
+     "SM_Reception2"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [
+    "SM_ReceptionTableCornerOutside5",
+    "SM_ReceptionTableCornerOutside4_454",
+    "SM_ReceptionStandB4_461"
+   ],
+   "v2": [
+    "SM_ReceptionTableCornerOutside5",
+    "SM_ReceptionTableCornerOutside4_454",
+    "SM_ReceptionStandB4_461"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ },
+ {
+  "set": "M3 dev",
+  "task": "l5-shelf",
+  "instruction": "幫我找一個書架",
+  "answers": {
+   "v1": [
+    [
+     "SM_Rack10",
+     "SM_Rack11",
+     "SM_Rack12",
+     "SM_Rack13",
+     "SM_Rack14",
+     "SM_Rack15",
+     "SM_Rack1m_20",
+     "SM_Rack2",
+     "SM_Rack3",
+     "SM_Rack4",
+     "SM_Rack5",
+     "SM_Rack6",
+     "SM_Rack7",
+     "SM_Rack8",
+     "SM_Rack9",
+     "SM_RackA2",
+     "SM_RackA_27",
+     "SM_Rack_10"
+    ]
+   ],
+   "v2": [
+    [
+     "SM_Rack10",
+     "SM_Rack11",
+     "SM_Rack12",
+     "SM_Rack13",
+     "SM_Rack14",
+     "SM_Rack15",
+     "SM_Rack2",
+     "SM_Rack3",
+     "SM_Rack4",
+     "SM_Rack5",
+     "SM_Rack6",
+     "SM_Rack7",
+     "SM_Rack8",
+     "SM_Rack9",
+     "SM_Rack_10"
+    ]
+   ]
+  },
+  "answers_changed": true,
+  "no_answer_v2": false,
+  "find_top5": {
+   "shelf": {
+    "v1": [
+     "SM_Rack1m_20",
+     "SM_RackA2",
+     "SM_RackA_27",
+     "SM_Rack9",
+     "SM_Rack8"
+    ],
+    "v2": [
+     "SM_Rack9",
+     "SM_Rack8",
+     "SM_Rack7",
+     "SM_Rack6",
+     "SM_Rack5"
+    ]
+   }
+  },
+  "find_changed": true,
+  "s1_first3": {
+   "v1": [
+    "SM_Rack1m_20",
+    "SM_RackA2",
+    "SM_RackA_27"
+   ],
+   "v2": [
+    "SM_Rack9",
+    "SM_Rack8",
+    "SM_Rack7"
+   ]
+  },
+  "s1_guess_changed": true,
+  "lower_floor_in_v1": [
+   "SM_Rack1m_20",
+   "SM_RackA2",
+   "SM_RackA_27"
+  ]
+ },
+ {
+  "set": "M3 dev",
+  "task": "l5-desk",
+  "instruction": "我要找一張辦公桌",
+  "answers": {
+   "v1": [
+    [
+     "SM_SecretaryDeskA2_164",
+     "SM_SecretaryDeskA_401",
+     "SM_SecretaryDeskB_404",
+     "SM_TableWorkingDouble2",
+     "SM_TableWorkingDouble3",
+     "SM_TableWorkingDouble4",
+     "SM_TableWorkingDouble5",
+     "SM_TableWorkingDouble_52"
+    ]
+   ],
+   "v2": [
+    [
+     "SM_SecretaryDeskA2_164",
+     "SM_SecretaryDeskA_401",
+     "SM_SecretaryDeskB_404",
+     "SM_TableWorkingDouble2",
+     "SM_TableWorkingDouble3",
+     "SM_TableWorkingDouble4",
+     "SM_TableWorkingDouble5",
+     "SM_TableWorkingDouble_52"
+    ]
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "desk": {
+    "v1": [
+     "SM_SecretaryDeskA_401",
+     "SM_SecretaryDeskB_404",
+     "SM_TableWorkingDouble5",
+     "SM_TableWorkingDouble4",
+     "SM_TableWorkingDouble3"
+    ],
+    "v2": [
+     "SM_SecretaryDeskA_401",
+     "SM_SecretaryDeskB_404",
+     "SM_TableWorkingDouble5",
+     "SM_TableWorkingDouble4",
+     "SM_TableWorkingDouble3"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [
+    "SM_SecretaryDeskA_401",
+    "SM_SecretaryDeskB_404",
+    "SM_TableWorkingDouble5"
+   ],
+   "v2": [
+    "SM_SecretaryDeskA_401",
+    "SM_SecretaryDeskB_404",
+    "SM_TableWorkingDouble5"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ },
+ {
+  "set": "draft",
+  "task": "N1",
+  "instruction": "去茶几旁邊的沙發",
+  "answers": {
+   "v1": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ],
+   "v2": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "sofa": {
+    "v1": [
+     "SM_Sofa8_330",
+     "SM_Sofa9_331",
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328"
+    ],
+    "v2": [
+     "SM_Sofa8_330",
+     "SM_Sofa9_331",
+     "SM_Sofa4_326",
+     "SM_Sofa5_327",
+     "SM_Sofa6_328"
+    ]
+   },
+   "table": {
+    "v1": [
+     "SM_TableWorkSecurity7",
+     "SM_TableC6",
+     "SM_TableWorkSecurity8",
+     "SM_TableWorkSecurity9",
+     "SM_TableRound_corner_27"
+    ],
+    "v2": [
+     "SM_TableC6",
+     "SM_TableRound_corner_27",
+     "SM_TableRound_corner4",
+     "SM_TableRound_module8",
+     "SM_TableRound_module4"
+    ]
+   }
+  },
+  "find_changed": true,
+  "s1_first3": {
+   "v1": [
+    "SM_Sofa8_330",
+    "SM_Sofa9_331",
+    "SM_Sofa4_326"
+   ],
+   "v2": [
+    "SM_Sofa8_330",
+    "SM_Sofa9_331",
+    "SM_Sofa4_326"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": [
+   "SM_TableWorkSecurity7",
+   "SM_TableWorkSecurity8",
+   "SM_TableWorkSecurity9"
+  ]
+ },
+ {
+  "set": "draft",
+  "task": "N2",
+  "instruction": "Take me to the plant next to the coffee table.",
+  "answers": {
+   "v1": [
+    "SM_Plant10"
+   ],
+   "v2": [
+    "SM_Plant10"
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "plant": {
+    "v1": [
+     "SM_Plant14",
+     "SM_Plant7_463",
+     "SM_Plant13",
+     "SM_Plant15",
+     "SM_Plant12"
+    ],
+    "v2": [
+     "SM_Plant14",
+     "SM_Plant7_463",
+     "SM_Plant13",
+     "SM_Plant15",
+     "SM_Plant12"
+    ]
+   },
+   "table": {
+    "v1": [
+     "SM_TableWorkSecurity7",
+     "SM_TableWorkSecurity8",
+     "SM_TableWorkSecurity9",
+     "SM_TableRound_corner4",
+     "SM_TableRound_corner_27"
+    ],
+    "v2": [
+     "SM_TableRound_corner4",
+     "SM_TableRound_corner_27",
+     "SM_TableRound_module4",
+     "SM_TableRound_module8",
+     "SM_TableRound_module3"
+    ]
+   }
+  },
+  "find_changed": true,
+  "s1_first3": {
+   "v1": [
+    "SM_TableWorkSecurity7",
+    "SM_Plant14",
+    "SM_Plant7_463"
+   ],
+   "v2": [
+    "SM_Plant14",
+    "SM_Plant7_463",
+    "SM_Plant13"
+   ]
+  },
+  "s1_guess_changed": true,
+  "lower_floor_in_v1": [
+   "SM_TableWorkSecurity7",
+   "SM_TableWorkSecurity8",
+   "SM_TableWorkSecurity9"
+  ]
+ },
+ {
+  "set": "draft",
+  "task": "N3",
+  "instruction": "Take me to the sofa by the coffee table.",
+  "answers": {
+   "v1": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ],
+   "v2": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "sofa": {
+    "v1": [
+     "SM_Sofa11_333",
+     "SM_Sofa10_332",
+     "SM_Sofa12_334",
+     "SM_Sofa13",
+     "SM_Sofa9_331"
+    ],
+    "v2": [
+     "SM_Sofa11_333",
+     "SM_Sofa10_332",
+     "SM_Sofa12_334",
+     "SM_Sofa13",
+     "SM_Sofa9_331"
+    ]
+   },
+   "table": {
+    "v1": [
+     "SM_TableWorkSecurity7",
+     "SM_TableWorkSecurity8",
+     "SM_TableWorkSecurity9",
+     "SM_TableRound_corner4",
+     "SM_TableRound_corner_27"
+    ],
+    "v2": [
+     "SM_TableRound_corner4",
+     "SM_TableRound_corner_27",
+     "SM_TableRound_module4",
+     "SM_TableRound_module8",
+     "SM_TableRound_module3"
+    ]
+   }
+  },
+  "find_changed": true,
+  "s1_first3": {
+   "v1": [
+    "SM_TableWorkSecurity7",
+    "SM_TableWorkSecurity8",
+    "SM_Sofa11_333"
+   ],
+   "v2": [
+    "SM_Sofa11_333",
+    "SM_Sofa10_332",
+    "SM_Sofa12_334"
+   ]
+  },
+  "s1_guess_changed": true,
+  "lower_floor_in_v1": [
+   "SM_TableWorkSecurity7",
+   "SM_TableWorkSecurity8",
+   "SM_TableWorkSecurity9"
+  ]
+ },
+ {
+  "set": "draft",
+  "task": "N4",
+  "instruction": "去圍欄旁邊的盆栽",
+  "answers": {
+   "v1": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "v2": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "barrier": {
+    "v1": [
+     "SM_Personenleitsystem_A_238",
+     "SM_Personenleitsystem_274",
+     "SM_Personenleitsystem_A1_241",
+     "SM_Personenleitsystem_Band2",
+     "SM_Personenleitsystem_Band_279"
+    ],
+    "v2": [
+     "SM_Personenleitsystem_A_238",
+     "SM_Personenleitsystem_A1_241",
+     "SM_Personenleitsystem_A3",
+     "SM_Personenleitsystem_A2_244",
+     "SM_Personenleitsystem_A5"
+    ]
+   },
+   "plant": {
+    "v1": [
+     "SM_Plant10",
+     "SM_Plant15",
+     "SM_Plant8",
+     "SM_Plant14",
+     "SM_Plant9"
+    ],
+    "v2": [
+     "SM_Plant10",
+     "SM_Plant15",
+     "SM_Plant8",
+     "SM_Plant14",
+     "SM_Plant9"
+    ]
+   }
+  },
+  "find_changed": true,
+  "s1_first3": {
+   "v1": [
+    "SM_Personenleitsystem_A_238",
+    "SM_Personenleitsystem_274",
+    "SM_Personenleitsystem_A1_241"
+   ],
+   "v2": [
+    "SM_Personenleitsystem_A_238",
+    "SM_Personenleitsystem_A1_241",
+    "SM_Plant10"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": [
+   "SM_Personenleitsystem_274",
+   "SM_Personenleitsystem_Band2",
+   "SM_Personenleitsystem_Band_279"
+  ]
+ },
+ {
+  "set": "draft",
+  "task": "K1",
+  "instruction": "去圍欄旁邊的盆栽",
+  "answers": {
+   "v1": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "v2": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ]
+  },
+  "answers_changed": false,
+  "no_answer_v2": false,
+  "find_top5": {
+   "barrier": {
+    "v1": [
+     "SM_Personenleitsystem_A2_244",
+     "SM_Personenleitsystem_A3",
+     "SM_Personenleitsystem_A10",
+     "SM_Personenleitsystem_A11",
+     "SM_Personenleitsystem_A5"
+    ],
+    "v2": [
+     "SM_Personenleitsystem_A2_244",
+     "SM_Personenleitsystem_A3",
+     "SM_Personenleitsystem_A10",
+     "SM_Personenleitsystem_A11",
+     "SM_Personenleitsystem_A5"
+    ]
+   },
+   "plant": {
+    "v1": [
+     "SM_Plant7_463",
+     "SM_Plant8",
+     "SM_Plant15",
+     "SM_Plant14",
+     "SM_Plant9"
+    ],
+    "v2": [
+     "SM_Plant7_463",
+     "SM_Plant8",
+     "SM_Plant15",
+     "SM_Plant14",
+     "SM_Plant9"
+    ]
+   }
+  },
+  "find_changed": false,
+  "s1_first3": {
+   "v1": [
+    "SM_Plant7_463",
+    "SM_Plant8",
+    "SM_Personenleitsystem_A2_244"
+   ],
+   "v2": [
+    "SM_Plant7_463",
+    "SM_Plant8",
+    "SM_Personenleitsystem_A2_244"
+   ]
+  },
+  "s1_guess_changed": false,
+  "lower_floor_in_v1": []
+ }
+]

@@ -37,6 +37,7 @@ from navagent.agent import Agent  # noqa: E402
 from navagent.goals import GoalValidator  # noqa: E402
 from navagent.health import HealthFailed, health_gate  # noqa: E402
 from navagent.reset import converge_reset  # noqa: E402
+from navagent.floors import on_robot_floor  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
 from provenance import git_state  # noqa: E402
 from resume import completed_summary, resume_mismatch  # noqa: E402
@@ -63,6 +64,16 @@ def speculation_rules() -> dict:
     if got != want:
         raise SystemExit(f"speculation rule documents changed since they were fixed: {got} != {want}")
     return {"files": got, "rules_py_sha256": sha(ROOT / "navagent" / "rules.py")}
+
+
+def floor_rule() -> dict:
+    """Oracle memory v2 floor rule and its recorded SHA-256 (user decision 2026-12-13); refuse to run if changed."""
+    d = ROOT / "experiments" / "memory_v2"
+    want = dict(reversed(line.split()) for line in (d / "FLOOR_RULE.sha256").read_text().splitlines() if line.strip())
+    got = {name: sha(ROOT / name if "/" in name else d / name) for name in want}
+    if got != want:
+        raise SystemExit(f"floor rule changed since it was fixed: {got} != {want}")
+    return {"files": got}
 
 
 def make_validator(nav: RosNav, keepout: Path = KEEPOUT) -> tuple[GoalValidator, dict]:
@@ -291,6 +302,9 @@ def main(argv=None) -> int:
     ap.add_argument("--target-latency-seed", type=int, default=0)
     ap.add_argument("--strategy", choices=("S0", "S1", "S1g"), default="S0",
                     help="speculation (experiments/v2.1_stage4/S1_RULES.md); default S0 = wait, as before")
+    ap.add_argument("--memory-version", choices=("v1", "v2"), default="v1",
+                    help="v1 (default, all runs so far): every object in objects.json; v2: only objects on the robot's "
+                         "floor (navagent/floors.py, experiments/memory_v2/FLOOR_RULE.md), for oracle memory and scoring")
     ap.add_argument("--reset-mode", choices=("fixed", "converge"), default="fixed",
                     help="episode reset: fixed sleeps (default, all runs so far) or wait for conditions "
                          "(navagent/reset.py; approved 2026-12-13 for new experiments after L1 + S1g smoke)")
@@ -309,7 +323,12 @@ def main(argv=None) -> int:
     radius = spec["defaults"]["success_radius_m"]
     sim = SimIO(args.io_dir)
     dump = json.loads((args.io_dir / "objects.json").read_text())
-    truth = [MemoryObject(o["id"], o["label"], tuple(o["box"]), "truth") for o in dump["objects"]]
+    keep = None
+    if args.memory_version == "v2":                 # user decision 2026-12-13: memory and scoring on the robot's floor
+        rule = floor_rule()
+        keep = lambda o: on_robot_floor(o["z"])  # noqa: E731
+    truth = [MemoryObject(o["id"], o["label"], tuple(o["box"]), "truth") for o in dump["objects"]
+             if keep is None or keep(o)]
     if args.memory:
         snap = json.loads(args.memory.read_text())
         memory = SemanticMemory.from_sim_dump(args.memory, vocab=snap["params"]["labels"])
@@ -319,8 +338,13 @@ def main(argv=None) -> int:
         if snap.get("pose") != "est":
             raise SystemExit("task runs may only use memory built from estimated poses (NTB-6)")
     else:
-        memory = SemanticMemory.from_sim_dump(args.io_dir / "objects.json", exclude_labels=STRUCTURE)
+        memory = SemanticMemory.from_sim_dump(args.io_dir / "objects.json", exclude_labels=STRUCTURE, include=keep)
         mem_manifest = {"condition": "oracle", "objects": len(memory.objects), "excluded_labels": sorted(STRUCTURE)}
+    if keep is not None:                            # absent for v1: manifests of default runs are unchanged
+        mem_manifest["version"] = "v2"
+        mem_manifest["floor_rule"] = rule
+        mem_manifest["truth_objects"] = len(truth)
+        mem_manifest["truth_excluded_by_floor"] = len(dump["objects"]) - len(truth)
     check_memory_condition(memory, mem_manifest["condition"])   # non-oracle conditions never hold truth objects
 
     nav = RosNav("carter1")

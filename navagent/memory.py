@@ -40,12 +40,13 @@ class SemanticMemory:
         self.updated_at = time.time()   # B-2 staleness: a static memory never changes after loading
 
     @classmethod
-    def from_sim_dump(cls, path: Path, exclude_labels=frozenset(), vocab=None) -> "SemanticMemory":
-        """Simulator object dump (oracle) or a saved camera-memory snapshot (its ``source`` is kept)."""
+    def from_sim_dump(cls, path: Path, exclude_labels=frozenset(), vocab=None, include=None) -> "SemanticMemory":
+        """Simulator object dump (oracle) or a saved camera-memory snapshot (its ``source`` is kept).
+        ``include``: optional predicate on the dump entry (oracle memory v2 floor rule, navagent/floors.py)."""
         dump = json.loads(Path(path).read_text())
         source = dump.get("source", "oracle")
         objs = [MemoryObject(o["id"], o["label"], tuple(o["box"]), source, int(o.get("sightings", 0)))
-                for o in dump["objects"] if o["label"] not in exclude_labels]
+                for o in dump["objects"] if o["label"] not in exclude_labels and (include is None or include(o))]
         return cls(objs, source, vocab)
 
     def labels(self) -> list[str]:

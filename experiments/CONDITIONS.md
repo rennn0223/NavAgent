@@ -196,7 +196,18 @@ DECISION, PERCEPTION, LOCALIZATION, NAVIGATION (includes STUCK), TIMEOUT, NEEDS_
 - **The L1 water-cooler-far target SM_WaterCooler6_304 is `not_rendered`; it is on the lower floor (z −3.3 to −2.2 m).**
   - User decision 2026-12-13: M2's failure to find the water cooler is classed **SCENE_MISMATCH** (an object in the ground truth that does not exist in the image). This replaces the earlier provisional PERCEPTION.
   - L1 water-cooler-far runs as planned. Every report marks its target as `not_rendered` / lower floor: an oracle "success" there means reaching the XY point above it.
-- **Objects below the floor:** 121 of the 1097 objects in `objects.json` lie entirely below z = 0. They remain in the oracle memory and in scoring; whether to exclude them is a condition change for the user to decide.
+- **Objects off the robot's floor: oracle memory v2** (user decision 2026-12-13)
+  - **v1** (every run so far, including the stage-4 L1 sweep and the S1g smoke test): every object in `objects.json`.
+  - **v2**: only objects whose z range overlaps [0, 3.0] m by more than 0.02 m.
+    - Rule: `experiments/memory_v2/FLOOR_RULE.md`; code: `navagent/floors.py`; SHA-256 recorded before the rule was applied.
+    - Select it with `run_m1.py --memory-version v2`. It applies to the oracle memory **and** to the scoring truth.
+    - Only for new experiments.
+  - v2 excludes 134 of the 1100 entries: 120 on the lower level, 7 on the upper level, and **7 thin objects on the robot's floor** (round-table overlays and tablet PCs, 2–6 mm thick at z ≈ 0.75 m).
+    - The last 7 are a rule defect, found when the rule was applied.
+    - The rule is not changed. The amendment is left to the user.
+  - Of those, 91 are memory objects (STRUCTURE excluded).
+  - All 19 objects that the frozen visibility method wrongly labels `visible` are excluded in v2; the visibility labels themselves are unchanged.
+  - Affected tasks are listed in `experiments/memory_v2/AFFECTED.md`. The user decides whether to drop, re-answer or keep them.
   - 19 of them are labelled `visible` by the frozen visibility method (doors and barriers with a same-XY object directly above). These are listed as a limitation; the labels are not changed.
 - `not_covered` objects are listed in `experiments/visibility/not_covered.md`. That is a tour-coverage question; whether to re-tour is decided later.
 

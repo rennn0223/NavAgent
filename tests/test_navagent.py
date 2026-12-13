@@ -1564,3 +1564,37 @@ class ConvergeResetTests(unittest.TestCase):
         r = rst.converge_reset(_ResetNav(c, stop_at=99), _Sim(), 0, 0, 0, clock=c, sleep=c.sleep)["reset_wait"]
         self.assertFalse(r["stop_ok"])
         self.assertAlmostEqual(r["stop_s"], rst.CAP["stop"], delta=0.06)
+
+
+import hashlib  # noqa: E402
+from navagent import floors as flr  # noqa: E402
+
+
+class FloorRuleTests(unittest.TestCase):
+    """Oracle memory v2 floor rule (user decision 2026-12-13; experiments/memory_v2/FLOOR_RULE.md)."""
+
+    def test_rule_edges(self):
+        self.assertFalse(flr.on_robot_floor([-3.3, -0.3]))     # lower-level wall
+        self.assertFalse(flr.on_robot_floor([-3.3, 0.0]))      # lower-level shaft wall, top at the floor
+        self.assertTrue(flr.on_robot_floor([0.002, 0.047]))    # box cap lying on the robot's floor
+        self.assertTrue(flr.on_robot_floor([-2.3, 2.3]))       # elevator door spanning both floors
+        self.assertTrue(flr.on_robot_floor([2.023, 2.331]))    # box on a high shelf
+        self.assertFalse(flr.on_robot_floor([3.3, 6.3]))       # upper level
+
+    def test_memory_include(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d, "objects.json")
+            p.write_text(json.dumps({"objects": [
+                {"id": "a", "label": "water cooler", "box": [0, 0, 1, 1], "z": [-3.3, -2.2]},
+                {"id": "b", "label": "water cooler", "box": [5, 0, 6, 1], "z": [0.0, 1.1]}]}))
+            v1 = SemanticMemory.from_sim_dump(p)
+            v2 = SemanticMemory.from_sim_dump(p, include=lambda o: flr.on_robot_floor(o["z"]))
+            self.assertEqual(sorted(v1.objects), ["a", "b"])
+            self.assertEqual(sorted(v2.objects), ["b"])
+
+    def test_recorded_sha_matches(self):
+        d = Path(__file__).resolve().parents[1]
+        want = dict(reversed(l.split()) for l in (d / "experiments/memory_v2/FLOOR_RULE.sha256").read_text().splitlines())
+        for name, h in want.items():
+            p = d / name if "/" in name else d / "experiments/memory_v2" / name
+            self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(), h, name)
