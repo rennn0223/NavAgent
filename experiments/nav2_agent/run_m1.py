@@ -18,6 +18,7 @@ costmap, and the agent ends pinned episodes as STUCK.
 from __future__ import annotations
 
 import argparse
+import atexit
 import datetime as dt
 import hashlib
 import json
@@ -41,6 +42,7 @@ from memory_versions import DROPPED_TASKS, floor_filter  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
 from provenance import git_state  # noqa: E402
 from resume import completed_summary, resume_mismatch  # noqa: E402
+import shutdown  # noqa: E402
 from navagent.latency import DelayedLLM, TargetLatencyLLM, latency_control_summary  # noqa: E402
 from navagent.llm import DEFAULT_ENDPOINT, ChatClient  # noqa: E402
 from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition  # noqa: E402
@@ -343,6 +345,7 @@ def main(argv=None) -> int:
     check_memory_condition(memory, mem_manifest["condition"])   # non-oracle conditions never hold truth objects
 
     nav = RosNav("carter1")
+    shutdown.install()                              # after rclpy.init: SIGTERM ends the run cleanly (2026-12-13)
     if args.reset_mode == "converge":
         nav.enable_amcl_pose()
     nav.wait_ready(120)
@@ -368,6 +371,7 @@ def main(argv=None) -> int:
     params = ROOT / "navagent" / "config" / "nav2_carter1.yaml"
     validator, env = make_validator(nav)
     resmon, resmon_cmd = start_resmon(out, "resources.jsonl" if args.resume is None else f"resources_resume{n_resume}.jsonl")
+    atexit.register(stop_resmon, resmon)            # also on an uncaught exit (e.g. SIGTERM during setup), 2026-12-13
     probe = Agent(llm, memory, validator, nav, strategy=args.strategy)
     spec_rules = speculation_rules()
     manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -393,19 +397,32 @@ def main(argv=None) -> int:
     print(f"run {run_id}: {len(tasks)} tasks x {args.trials} trials", flush=True)
 
     results = []
+    terminated = False
     try:
-        run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, radius, out, results)
-        stopped = None
-    except HealthFailed as e:
-        stopped = str(e)
-    n_ok = sum(r["success"] for r in results)
-    (out / "summary.json").write_text(json.dumps({"run_id": run_id, "success": n_ok, "n": len(results),
-                                                   "stopped_by_health_check": stopped, "llm_served": llm.served_summary(),
-                                                   "latency_control": latency_control_summary(getattr(llm, "records", [])),
-                                                   "results": results}, ensure_ascii=False, indent=1))
-    print(f"success {n_ok}/{len(results)}  -> {out}", flush=True)
-    stop_resmon(resmon)
-    nav.close()
+        try:
+            run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, radius, out, results)
+            stopped = None
+        except HealthFailed as e:
+            stopped = str(e)
+        n_ok = sum(r["success"] for r in results)
+        (out / "summary.json").write_text(json.dumps({"run_id": run_id, "success": n_ok, "n": len(results),
+                                                       "stopped_by_health_check": stopped, "llm_served": llm.served_summary(),
+                                                       "latency_control": latency_control_summary(getattr(llm, "records", [])),
+                                                       "results": results}, ensure_ascii=False, indent=1))
+        print(f"success {n_ok}/{len(results)}  -> {out}", flush=True)
+    except shutdown.Terminated:
+        terminated = True                           # no summary.json: resume.py reruns the unfinished episodes
+        print(f"terminated (SIGTERM) after {len(results)} episodes -> {out}", flush=True)
+    finally:
+        if terminated:
+            try:
+                nav.cancel()
+            except Exception:  # noqa: BLE001 - best effort while exiting
+                pass
+        stop_resmon(resmon)
+        nav.close()
+    if terminated:
+        return shutdown.EXIT_TERMINATED
     return 0 if stopped is None else 3
 
 

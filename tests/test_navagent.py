@@ -1652,3 +1652,49 @@ class FloorRuleV21Tests(unittest.TestCase):
     def test_m3_task_file_uses_v21(self):
         spec = json.loads((Path(__file__).resolve().parents[1] / "experiments/nav2_agent/tasks_m3.json").read_text())
         self.assertEqual((spec["version"], spec["defaults"]["memory_version"]), ("0.2.0", "v2.1"))
+
+
+import shutdown as sd  # noqa: E402  (experiments/nav2_agent)
+import signal as _signal  # noqa: E402
+import subprocess as _subprocess  # noqa: E402
+import os as _os  # noqa: E402
+
+
+class ShutdownTests(unittest.TestCase):
+    """Runner exits on SIGTERM and stops the processes it started (user request 2026-12-13, infrastructure).
+    Regression: rclpy's SIGTERM handler shut ROS down but left the runner and its resource monitor running."""
+
+    SCRIPT = r'''
+import signal, subprocess, sys, time
+sys.path.insert(0, sys.argv[1])
+import shutdown
+signal.signal(signal.SIGTERM, lambda *a: None)       # like rclpy: swallows SIGTERM, process keeps going
+shutdown.install()                                   # installed after it, as in run_m1
+child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(600)"])   # stands in for resmon
+print(child.pid, flush=True)
+rc = 0
+try:
+    try:
+        time.sleep(600)                              # stands in for an episode
+    except shutdown.Terminated:
+        rc = shutdown.EXIT_TERMINATED
+finally:
+    child.terminate(); child.wait(10)
+sys.exit(rc)
+'''
+
+    def test_sigterm_ends_run_and_child(self):
+        d = str(Path(__file__).resolve().parents[1] / "experiments" / "nav2_agent")
+        p = _subprocess.Popen([_sys.executable, "-c", self.SCRIPT, d], stdout=_subprocess.PIPE, text=True)
+        child = int(p.stdout.readline())
+        p.send_signal(_signal.SIGTERM)
+        self.assertEqual(p.wait(timeout=15), sd.EXIT_TERMINATED)
+        time.sleep(0.2)
+        with self.assertRaises(ProcessLookupError):
+            _os.kill(child, 0)                            # the child is gone (reaped by the runner)
+
+    def test_runner_installs_handler_after_rosnav_and_cleans_up(self):
+        src = (Path(__file__).resolve().parents[1] / "experiments/nav2_agent/run_m1.py").read_text()
+        self.assertLess(src.index('nav = RosNav("carter1")'), src.index("shutdown.install()"))
+        self.assertIn("except shutdown.Terminated:", src)
+        self.assertIn("atexit.register(stop_resmon, resmon)", src)
