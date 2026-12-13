@@ -155,6 +155,10 @@ LLM-stopped time (robot still while the LLM generates) is split by episode phase
     - Cause: arrival-detection lag. Proximity arrival is evaluated only on agent ticks, and there are none during LLM calls (`experiments/v2.1_stage4/STOP_L8.md`).
     - Before resuming, the runner was fixed to exit on SIGTERM and stop its resource monitor (infrastructure, no condition change).
     - The sweep then resumed with conditions unchanged (L = 8 s S0, then the S1g smoke test). For the rest of this sweep R1 and R2 only record (`--r1-log-only --r2-log-only`); R3 (errors the rules do not cover) still stops.
+  - **Isaac Sim version record** (user request 2026-12-13):
+    - The install `~/isaacsim-5.1.0` (symlink to `~/gp25/isaacsim-5.1.0`) holds **Isaac Sim 6.2.0-rc.14** (`VERSION` 6.2.0-rc.14+release.52805.02189a84.gl, Kit 110.4.0). It was upgraded in place on 2026-11-17; the 5.1.0-rc.19 install is kept at `~/gp25/cache/backups/isaacsim-5.1.0-before-6.2.0-20261117`. The directory name is not the version.
+    - L1 manifests and logs did not record the Isaac Sim version or path. Every L1 run (2026-12-13 11:54Z onward) ran against the same sim process (PID 176446, started 2026-12-13 08:06:13Z, `~/isaacsim-5.1.0/python.sh scripts/navagent_sim.py`, never restarted), i.e. 6.2.0-rc.14.
+    - From now on `run_m1.py` and `run_m3.py` refuse to start unless exactly one running `navagent_sim.py` and its install `VERSION` can be read, and record the version, Kit version, install path and PID in the manifest (`isaac_sim`) and in every episode's `start` event.
   - **Two blocking measures in the stage-4 report** (user decision 2026-12-13):
     - the registered metric;
     - a post-hoc version with arrival taken from the 10 Hz samples under the same proximity rule (`arrival_lag.py`), computed the same way for S0 and S1 and labelled post hoc.

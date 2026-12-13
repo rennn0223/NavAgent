@@ -42,7 +42,8 @@ from memory_versions import DROPPED_TASKS, floor_filter  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
 from provenance import git_state  # noqa: E402
 from resume import completed_summary, resume_mismatch  # noqa: E402
-import shutdown  # noqa: E402
+import shutdown
+import sim_version  # noqa: E402
 from navagent.latency import DelayedLLM, TargetLatencyLLM, latency_control_summary  # noqa: E402
 from navagent.llm import DEFAULT_ENDPOINT, ChatClient  # noqa: E402
 from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition  # noqa: E402
@@ -239,7 +240,7 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                 targets = [o for o in truth if o.label == task["target_class"]]
                 health_gate(nav, emit, out, f"{task['id']}_t{trial}")
                 extra = {} if reset_wait is None else {"reset_wait": reset_wait}
-                emit("start", task=task, trial=trial, reset=done, est_pose_err_m=round(math.hypot(ex - st["x"], ey - st["y"]), 3),
+                emit("start", task=task, trial=trial, reset=done, isaac_sim=sim_version.isaac_sim(),   # user 2026-12-13 est_pose_err_m=round(math.hypot(ex - st["x"], ey - st["y"]), 3),
                      costmaps_cleared=cleared, start_dist_m=round(min(o.dist(st["x"], st["y"]) for o in targets), 2), **extra)
 
                 lc0 = len(getattr(llm, "records", []))
@@ -344,6 +345,9 @@ def main(argv=None) -> int:
         mem_manifest["tasks_dropped"] = dropped
     check_memory_condition(memory, mem_manifest["condition"])   # non-oracle conditions never hold truth objects
 
+    isaac = sim_version.isaac_sim()                 # user 2026-12-13: every run records which Isaac Sim serves it
+    if not isaac["ok"]:
+        raise SystemExit(f"cannot identify the running Isaac Sim (navagent_sim.py): {isaac}")
     nav = RosNav("carter1")
     shutdown.install()                              # after rclpy.init: SIGTERM ends the run cleanly (2026-12-13)
     if args.reset_mode == "converge":
@@ -379,7 +383,7 @@ def main(argv=None) -> int:
                 "tasks_version": spec["version"], "trials": args.trials, "success_radius_m": radius,
                 "agent": probe.manifest(), "memory": mem_manifest,
                 "nav2_params": str(params.relative_to(ROOT)), "nav2_params_sha256": sha(params),
-                "scene": dump.get("scene"), "stop_thresholds": {"v": STOP_V, "w": STOP_W}, "environment": env,
+                "scene": dump.get("scene"), "isaac_sim": isaac, "stop_thresholds": {"v": STOP_V, "w": STOP_W}, "environment": env,
                 "resmon": resmon_cmd, "speculation_rules": spec_rules}
     if args.reset_mode != "fixed":     # absent for fixed: manifests of default runs are unchanged
         manifest["reset_mode"] = {"mode": args.reset_mode, "criteria": "navagent/reset.py",

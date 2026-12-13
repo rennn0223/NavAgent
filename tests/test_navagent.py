@@ -1737,3 +1737,47 @@ class FindOrderTests(unittest.TestCase):
 
     def test_no_go_to_is_invalid(self):
         self.assertEqual(fo.classify(None)["class"], "invalid")
+
+
+import sim_version  # noqa: E402  (experiments/nav2_agent)
+import tempfile as _tempfile  # noqa: E402
+
+
+class SimVersionTests(unittest.TestCase):
+    """Runs record the Isaac Sim actually serving them (user request 2026-12-13): the install directory name
+    (isaacsim-5.1.0) is not the version (it holds 6.2.0-rc.14)."""
+
+    def _fake(self, root, procs):
+        inst = Path(root) / "isaacsim-5.1.0"
+        (inst / "kit/python/bin").mkdir(parents=True)
+        (inst / "kit/python/bin/python3").write_text("")
+        (inst / "VERSION").write_text("6.2.0-rc.14+release\n")
+        (inst / "kit/kernel/config").mkdir(parents=True)
+        (inst / "kit/kernel/config/kit-core.json").write_text(json.dumps({"app": {"tokens": {"kit_version": "110.4.0"}}}))
+        proc = Path(root) / "proc"
+        for pid, script in procs:
+            d = proc / str(pid)
+            d.mkdir(parents=True)
+            (d / "cmdline").write_bytes(b"\0".join([str(inst / "kit/python/bin/python3").encode(), script.encode()]) + b"\0")
+            _os.symlink(inst / "kit/python/bin/python3", d / "exe")
+        (proc / "self").mkdir()
+        return proc
+
+    def test_reads_version_from_install_not_directory_name(self):
+        with _tempfile.TemporaryDirectory() as t:
+            r = sim_version.isaac_sim(self._fake(t, [(42, "scripts/navagent_sim.py")]))
+            self.assertTrue(r["ok"])
+            self.assertEqual((r["pid"], r["version"], r["kit_version"]), (42, "6.2.0-rc.14+release", "110.4.0"))
+            self.assertTrue(r["install_root"].endswith("isaacsim-5.1.0"))
+
+    def test_none_or_two_sims_is_not_ok(self):
+        with _tempfile.TemporaryDirectory() as t:
+            self.assertFalse(sim_version.isaac_sim(self._fake(t, [(7, "other.py")]))["ok"])
+        with _tempfile.TemporaryDirectory() as t:
+            self.assertFalse(sim_version.isaac_sim(self._fake(t, [(1, "navagent_sim.py"), (2, "navagent_sim.py")]))["ok"])
+
+    def test_runner_refuses_unknown_sim_and_logs_per_episode(self):
+        src = (Path(__file__).resolve().parents[1] / "experiments/nav2_agent/run_m1.py").read_text()
+        self.assertLess(src.index("isaac = sim_version.isaac_sim()"), src.index('nav = RosNav("carter1")'))
+        self.assertIn('"isaac_sim": isaac', src)
+        self.assertIn("isaac_sim=sim_version.isaac_sim()", src)
