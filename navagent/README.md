@@ -69,6 +69,8 @@ The model server is set in one place: `--endpoint`, or the environment variable 
 
 `run_m1.py --target-latency <L>` (or `--target-latency-dist <json> --target-latency-model <m> --target-latency-seed <n>`) fixes each LLM call's latency in simulated time. The reply is held until the simulator clock has advanced L since the request. Replies that arrive later are counted as overruns. See `experiments/CONDITIONS.md`.
 
+`run_m1.py --strategy S0|S1|S1g` chooses the speculation strategy (default S0 = wait, as before). S1 drives to the nearest rule-baseline candidate (`navagent/rules.py`) while the first LLM requests run; S1g does so only if the high-confidence gate passes. The speculation never shows in the LLM's context. Rules: `experiments/v2.1_stage4/S1_RULES.md`; the runner refuses to start if that document or `RULE_BASELINE.md` no longer matches `S1_RULES.sha256`.
+
 Logs go to `experiments/nav2_agent/runs/<run_id>/` (git-ignored).
 
 ## M1 results (oracle memory, Qwen4-35B-A3B, thinking off)

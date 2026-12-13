@@ -17,6 +17,7 @@ from .stuck import ProximityArrival, StuckDetector
 from .goals import GoalError, GoalValidator, Pose
 from .llm import ChatClient, LLMError
 from .memory import SemanticMemory
+from . import rules
 
 AGENT_VERSION = "0.1.0"
 DONE_RADIUS = 1.0      # m; done is rejected if the estimated pose is farther from the object (= success radius)
@@ -137,13 +138,21 @@ class Agent:
     def __init__(self, llm: ChatClient, memory: SemanticMemory, validator: GoalValidator, nav: NavBackend,
                  log: Callable[..., None] = lambda event, **data: None, max_turns: int = 20,
                  toolset: str = "m1", looker: Callable | None = None, explorer: Callable | None = None,
-                 clock: Callable[[], float] | None = None):
+                 clock: Callable[[], float] | None = None, strategy: str = "S0"):
         """toolset "m1": the M1/M2 tools (version 0.1.0). "m3": adds find.near, verify and explore
         (version 0.2.0); ``looker(obj) -> bool`` confirms an object with the camera, ``explorer() -> dict``
         drives to an unexplored viewpoint and looks around; the memory must support ``reject``.
-        ``clock``: simulated seconds for STUCK detection (default: the backend's ``now`` or monotonic time)."""
+        ``clock``: simulated seconds for STUCK detection (default: the backend's ``now`` or monotonic time).
+        ``strategy``: "S0" wait (default), "S1" always speculate, "S1g" speculate only if the high-confidence gate
+        passes (experiments/v2.1_stage4/S1_RULES.md, fixed by the user 2026-12-13). The speculation never shows in
+        the LLM's context (R10): only the pose, which really changes, differs from S0."""
         if toolset not in ("m1", "m3"):
             raise ValueError(toolset)
+        if strategy not in ("S0", "S1", "S1g"):
+            raise ValueError(strategy)
+        self.strategy = strategy
+        self._spec: dict | None = None      # speculative goal while not yet adopted or replaced by the LLM
+        self._last_find_ids: list[str] = []
         if toolset == "m3" and (looker is None or explorer is None):
             raise ValueError("m3 needs looker and explorer")
         self.llm, self.memory, self.validator, self.nav = llm, memory, validator, nav
@@ -177,6 +186,10 @@ class Agent:
         x, y, _ = self.nav.pose()
         state = self._nav_state()
         t = self.clock()
+        if self._spec is not None:
+            self._spec_tick(t, x, y, state)
+            self.stuck.update(t, x, y, self.nav.nav_state() == "active")
+            return self.stuck.reason
         target = self.memory.get(self._target) if self._target else None
         d = target.dist(x, y) if target is not None else None
         if state in ("failed", "succeeded") and self._goal_reported < self._goal_n:
@@ -198,6 +211,63 @@ class Agent:
         self.stuck.update(t, x, y, state == "active")
         return self.stuck.reason
 
+    # ---- speculation (S1 / S1g) ------------------------------------------------------------------------------
+    def _speculate(self, instruction: str) -> None:
+        """R1-R3: before the first LLM request, drive to the nearest rule-baseline candidate with a legal approach
+        pose. S1g first applies the gate G1/G2; G3 = some candidate has an approach pose."""
+        if self.strategy == "S0":
+            return
+        x, y, _ = self.nav.pose()
+        g = rules.gate(instruction, self.memory.labels()) if self.strategy == "S1g" else None
+        if g is not None and not g["pass"]:
+            self.log("s1g_gate", **g)
+            return
+        pose = obj = None
+        for o in rules.candidates(instruction, self.memory, (x, y)):
+            try:
+                pose, obj = self.validator.approach(o, (x, y)), o
+                break
+            except GoalError:
+                continue
+        if obj is None:
+            if g is not None:
+                self.log("s1g_gate", **{**g, "pass": False, "failed": "G3"})
+            else:
+                self.log("spec_none", classes=rules.match_classes(instruction, set(self.memory.labels())))
+            return
+        if g is not None:
+            self.log("s1g_gate", **g)
+        before = self._nav_state()          # what S0 would report to a `wait` now (R10)
+        self.nav.navigate(pose)
+        self.arrival.reset()
+        self._spec = {"id": obj.id, "pose": pose, "arrived": None, "failed": False, "visible_state": before}
+        self.log("spec_goal", id=obj.id, strategy=self.strategy, pose={"x": pose.x, "y": pose.y, "yaw": pose.yaw},
+                 start={"x": round(x, 3), "y": round(y, 3)})
+
+    def _spec_tick(self, t: float, x: float, y: float, state: str) -> None:
+        """R7: arrival (Nav2 success or proximity) or failure of the pending speculative goal; never shown to the LLM."""
+        sp = self._spec
+        if sp["arrived"] or sp["failed"]:
+            return
+        obj = self.memory.get(sp["id"])
+        if state == "succeeded":
+            sp["arrived"] = "SUCCEEDED"
+        elif state in ("failed", "canceled"):
+            sp["failed"] = True
+            self.log("spec_failed", id=sp["id"], state=state)
+            return
+        elif self.arrival.update(t, x, y, state == "active", obj.dist(x, y)):
+            self.nav.cancel()
+            self.arrival.reset()
+            sp["arrived"] = "ARRIVED_BY_PROXIMITY"
+        if sp["arrived"]:
+            self.log("spec_arrival", how=sp["arrived"], id=sp["id"], sim_t=round(t, 2), dist_m=round(obj.dist(x, y), 3))
+
+    def _end_spec(self, why: str, **data) -> None:
+        if self._spec is not None:
+            self.log(why, id=self._spec["id"], arrived=self._spec["arrived"], failed=self._spec["failed"], **data)
+            self._spec = None
+
     def _stuck_outcome(self, turn: int) -> dict:
         x, y, yaw = self.nav.pose()
         err = self.nav.last_error() if hasattr(self.nav, "last_error") else None
@@ -211,6 +281,7 @@ class Agent:
 
     def manifest(self) -> dict:
         return {"version": AGENT_VERSION if self.toolset == "m1" else "0.2.0", "toolset": self.toolset,
+                "strategy": self.strategy,
                 "system_sha256": hashlib.sha256(self.system.encode()).hexdigest(), "done_radius_m": DONE_RADIUS, "wait_timeout_s": WAIT_TIMEOUT_S,
                 "max_turns": self.max_turns, "memory": self.memory.source, "llm": self.llm.manifest(),
                 "stuck": self.stuck.params(), "arrival": self.arrival.params(),
@@ -227,6 +298,7 @@ class Agent:
         try:
             return self._run(instruction, t_instruction)
         finally:
+            self._end_spec("spec_unused")   # the episode ended before the LLM adopted or replaced the speculation
             if hasattr(self.nav, "goal_times"):   # Nav2 accept times arrive asynchronously; logged once at the end
                 self.log("nav_goal_times", goals=self.nav.goal_times()[goals0:])
 
@@ -249,6 +321,7 @@ class Agent:
     def _run(self, instruction: str, t_instruction: float) -> dict:
         messages = [{"role": "system", "content": self.system},
                     {"role": "user", "content": json.dumps(self.observation(instruction), ensure_ascii=False)}]
+        self._speculate(instruction)        # after the observation: the first prompt holds the start pose, as in S0
         errors = 0
         for turn in range(1, self.max_turns + 1):
             t_prompt = time.time()
@@ -320,6 +393,7 @@ class Agent:
                 if not cands:
                     return {"objects": [], "note": f"no known {label} within {NEAR_M} m of {ref_name}"}
             out = []
+            self._last_find_ids = [o.id for o in cands[:5]]
             for o in cands[:5]:
                 item = {"id": o.id, "label": o.label, "distance_m": round(o.dist(x, y), 1)}
                 if refs:
@@ -333,6 +407,14 @@ class Agent:
             obj = self.memory.get(args["id"])
             if obj is None:
                 return {"error": "UNKNOWN_ID"}
+            rank = self._last_find_ids.index(obj.id) + 1 if obj.id in self._last_find_ids else None
+            if self._spec is not None:
+                sp = self._spec
+                self._spec_tick(self.clock(), x, y, self.nav.nav_state())
+                if sp["id"] == obj.id and not sp["failed"]:
+                    return self._adopt(obj, x, y, rank)        # R4
+                self._end_spec("retarget" if sp["id"] != obj.id else "spec_dropped", to=obj.id,
+                               pose={"x": round(x, 3), "y": round(y, 3)})   # R5; R8: no new speculation
             if self._target == obj.id and self._last_result == "failed" and self._goal is not None:
                 self._failed.setdefault(obj.id, []).append(self._goal)
             try:
@@ -347,10 +429,13 @@ class Agent:
             self._stamps["t_nav_sent"] = round(time.time(), 3)
             self.arrival.reset()
             self._goal_n += 1
-            self.log("goal", id=obj.id, pose={"x": pose.x, "y": pose.y, "yaw": pose.yaw})  # log only; not sent to the LLM
+            self.log("goal", id=obj.id, pose={"x": pose.x, "y": pose.y, "yaw": pose.yaw}, find_rank=rank)  # log only
             self._target, self._goal, self._last_result = obj.id, pose, None
             return {"status": "driving", "to": obj.id, "distance_m": round(math.hypot(pose.x - x, pose.y - y), 1)}
         if tool == "wait":
+            if self._spec is not None:     # R10: a pending speculation looks exactly like S0 with no goal
+                self._last_result = self._spec["visible_state"]
+                return {"drive": self._spec["visible_state"]}
             state = self.nav_state_after_wait()
             self._last_result = state
             out = {"drive": state}
@@ -394,6 +479,21 @@ class Agent:
             return {"terminal": "DONE", "id": obj.id}
         self.nav.cancel()
         return {"terminal": TERMINAL[tool]}
+
+    def _adopt(self, obj, x: float, y: float, rank) -> dict:
+        """R4: the LLM chose the speculative target: keep that Nav2 goal (no new approach pose, no resend)."""
+        sp, self._spec = self._spec, None
+        pose = sp["pose"]
+        self._stamps["t_validated"] = round(time.time(), 3)
+        self._stamps["pose_sent"] = (x, y)
+        self._goal_n += 1
+        if sp["arrived"]:
+            self._arrived_goal = self._goal_reported = self._goal_n
+            self.arrivals.append({"how": sp["arrived"], "goal_n": self._goal_n, "target": obj.id, "speculative": True})
+        self.log("goal", id=obj.id, pose={"x": pose.x, "y": pose.y, "yaw": pose.yaw}, find_rank=rank, adopted=True)
+        self.log("spec_adopted", id=obj.id, arrived=sp["arrived"], pose={"x": round(x, 3), "y": round(y, 3)})
+        self._target, self._goal, self._last_result = obj.id, pose, None
+        return {"status": "driving", "to": obj.id, "distance_m": round(math.hypot(pose.x - x, pose.y - y), 1)}
 
     def nav_state_after_wait(self) -> str:
         """Block up to WAIT_TIMEOUT_S while the drive is active, sampling for arrival and STUCK once per second."""

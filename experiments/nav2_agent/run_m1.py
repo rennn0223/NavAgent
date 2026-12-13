@@ -53,6 +53,16 @@ KEEPOUT = ROOT / "navagent" / "config" / "maps" / "keepout_v1.1.yaml"
 KEEPOUT_PROBE = (-6.05, -10.5)  # a keepout cell (sealed door): the live costmap must be lethal there
 
 
+def speculation_rules() -> dict:
+    """S1/S1g rule documents and their recorded SHA-256 (fixed by the user 2026-12-13); refuse to run if changed."""
+    d = ROOT / "experiments" / "v2.1_stage4"
+    want = dict(reversed(line.split()) for line in (d / "S1_RULES.sha256").read_text().splitlines() if line.strip())
+    got = {name: sha(d / name) for name in want}
+    if got != want:
+        raise SystemExit(f"speculation rule documents changed since they were fixed: {got} != {want}")
+    return {"files": got, "rules_py_sha256": sha(ROOT / "navagent" / "rules.py")}
+
+
 def make_validator(nav: RosNav, keepout: Path = KEEPOUT) -> tuple[GoalValidator, dict]:
     """Environment v1.1 goal validator: static map + keepout mask, approach poses on the live global costmap."""
     ref = Grid.from_map_yaml(MAP)
@@ -211,7 +221,8 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                      costmaps_cleared=cleared, start_dist_m=round(min(o.dist(st["x"], st["y"]) for o in targets), 2))
 
                 lc0 = len(getattr(llm, "records", []))
-                agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"])
+                agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"],
+                              strategy=args.strategy)
                 sampler = Sampler(sim, nav, agent)
                 sampler.start()
                 outcome = agent.run(task["instruction"])
@@ -259,6 +270,8 @@ def main(argv=None) -> int:
                     help="JSON {model: [seconds...]} (b3a_latency_dist.json); draw each call's target from one model")
     ap.add_argument("--target-latency-model", default=None, help="key in --target-latency-dist")
     ap.add_argument("--target-latency-seed", type=int, default=0)
+    ap.add_argument("--strategy", choices=("S0", "S1", "S1g"), default="S0",
+                    help="speculation (experiments/v2.1_stage4/S1_RULES.md); default S0 = wait, as before")
     ap.add_argument("--memory", type=Path, default=None,
                     help="camera memory snapshot (build_memory.py); default: oracle memory from the simulator")
     args = ap.parse_args(argv)
@@ -305,14 +318,15 @@ def main(argv=None) -> int:
     params = ROOT / "navagent" / "config" / "nav2_carter1.yaml"
     validator, env = make_validator(nav)
     resmon, resmon_cmd = start_resmon(out)
-    probe = Agent(llm, memory, validator, nav)
+    probe = Agent(llm, memory, validator, nav, strategy=args.strategy)
+    spec_rules = speculation_rules()
     manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),
                 "tasks_version": spec["version"], "trials": args.trials, "success_radius_m": radius,
                 "agent": probe.manifest(), "memory": mem_manifest,
                 "nav2_params": str(params.relative_to(ROOT)), "nav2_params_sha256": sha(params),
                 "scene": dump.get("scene"), "stop_thresholds": {"v": STOP_V, "w": STOP_W}, "environment": env,
-                "resmon": resmon_cmd}
+                "resmon": resmon_cmd, "speculation_rules": spec_rules}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     print(f"run {run_id}: {len(tasks)} tasks x {args.trials} trials", flush=True)
 

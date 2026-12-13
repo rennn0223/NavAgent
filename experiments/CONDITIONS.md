@@ -138,6 +138,10 @@ LLM-stopped time (robot still while the LLM generates) is split by episode phase
 - The **total stop share** (above) is still reported, for comparison.
 - All three follow the stop-share rules above: sim time primary with wall time alongside; all episodes and episodes with >= 1 valid action; mean and median.
 - B-3b was recomputed with these definitions **after the fact** (`experiments/v2.1_stage4/CANDIDATES.md`).
+- **Speculation runs (S1/S1g, fixed before they ran; `experiments/v2.1_stage4/PREDICTIONS.md`):**
+  - The first navigation goal is the earlier of `goal` and `spec_goal`.
+  - Arrival events are the `arrival` events plus the `spec_arrival` of a speculative goal that the LLM later adopted (`spec_adopted`).
+  - A `spec_arrival` that the LLM later replaced (`retarget`) is not an arrival.
 
 ## Model serving (recorded 2026-12-13)
 **Task runs (M1/M2/M3)** use the container `qwen4-vllm`. Its full launch configuration is `experiments/serving/qwen4-vllm.sh`:

@@ -1346,3 +1346,103 @@ class RuleBaselineTests(unittest.TestCase):
                               MemoryObject("near", "sofa", (1, 1, 2, 2), "oracle"),
                               MemoryObject("c", "chair", (0, 0, 1, 1), "oracle")], "oracle")
         self.assertEqual([o.id for o in rb.candidates("去沙發", mem, (0, 0))], ["near", "far"])
+
+
+class InstantNav(FakeNav):
+    """A drive that arrives at once (pose jumps to the goal)."""
+
+    def navigate(self, pose):
+        self.goals.append(pose)
+        self.state = "succeeded"
+        self._pose = (pose.x, pose.y, pose.yaw)
+
+
+class SpeculationTests(unittest.TestCase):
+    """S1/S1g speculation (experiments/v2.1_stage4/S1_RULES.md, fixed by the user 2026-12-13)."""
+
+    def run_both(self, replies, instruction="去沙發", nav_cls=FakeNav):
+        out = {}
+        for strat in ("S0", "S1"):
+            nav = nav_cls()
+            llm = FakeLLM(list(replies), nav)
+            ev = []
+            agent = Agent(llm, SemanticMemory([SOFA, SOFA_FAR, DESK], "test"), GoalValidator(open_room()), nav,
+                          log=lambda e, **d: ev.append((e, d)), strategy=strat)
+            res = agent.run(instruction)
+            out[strat] = (res, nav, llm, ev)
+        return out
+
+    def test_prompts_identical_to_s0_at_same_pose(self):
+        """R10: with the pose unchanged, every prompt S1 sends equals S0's word for word (adopt path)."""
+        o = self.run_both([call("find", label="sofa"), call("go_to", id="sofa_1"), call("wait"), call("done", id="sofa_1")])
+        self.assertEqual(o["S0"][2].calls, o["S1"][2].calls)
+        self.assertEqual(o["S1"][0]["status"], "DONE")
+        self.assertEqual(len(o["S1"][1].goals), 1)              # R4: adopted, not resent
+        self.assertEqual(o["S1"][2].states[0], "active")       # S1 drives during the first LLM call
+        self.assertEqual(o["S0"][2].states[0], "idle")
+
+    def test_wait_before_go_to_hides_speculation(self):
+        """R10: a `wait` while the speculation is pending answers as S0 with no goal and does not block."""
+        o = self.run_both([call("wait"), call("go_to", id="sofa_2"), call("wait"), call("done", id="sofa_2")])
+        self.assertEqual(o["S0"][2].calls, o["S1"][2].calls)
+        first_wait = [d for e, d in o["S1"][3] if e == "turn"][0]["result"]
+        self.assertEqual(first_wait, {"drive": "idle"})
+
+    def test_retarget(self):
+        """R5: the LLM picks another object: a normal go_to, one retarget event, prompts still identical."""
+        o = self.run_both([call("go_to", id="sofa_2"), call("wait"), call("done", id="sofa_2")])
+        self.assertEqual(o["S0"][2].calls, o["S1"][2].calls)
+        ev = [e for e, _ in o["S1"][3]]
+        self.assertIn("retarget", ev)
+        self.assertEqual(len(o["S1"][1].goals), 2)
+
+    def test_arrived_speculation_is_hidden_then_adopted(self):
+        """R7 + R10: an early arrival is not reported; after adoption `wait` reads succeeded."""
+        nav = InstantNav()
+        llm = FakeLLM([call("wait"), call("go_to", id="sofa_1"), call("wait"), call("done", id="sofa_1")], nav)
+        ev = []
+        agent = Agent(llm, SemanticMemory([SOFA, SOFA_FAR, DESK], "test"), GoalValidator(open_room()), nav,
+                      log=lambda e, **d: ev.append((e, d)), strategy="S1")
+        self.assertEqual(agent.run("去沙發")["status"], "DONE")
+        turns = [d["result"] for e, d in ev if e == "turn"]
+        self.assertEqual(turns[0], {"drive": "idle"})
+        self.assertEqual(turns[2]["drive"], "succeeded")
+        self.assertEqual(len(nav.goals), 1)
+        self.assertTrue(any(e == "spec_arrival" for e, _ in ev))
+
+    def test_s1g_gate_blocks_qualified_instruction(self):
+        """G2: a demonstrative ("那邊") keeps S1g from speculating; S1 still speculates."""
+        for strat, n_goals in (("S1g", 0), ("S1", 1)):
+            nav = FakeNav()
+            ev = []
+            agent = Agent(FakeLLM([call("give_up", reason="x")], nav), SemanticMemory([SOFA, SOFA_FAR], "test"),
+                          GoalValidator(open_room()), nav, log=lambda e, **d: ev.append((e, d)), strategy=strat)
+            agent.run("去沙發那邊")
+            self.assertEqual(len(nav.goals), n_goals, strat)
+        gate = [d for e, d in ev if e == "s1g_gate"]
+        self.assertEqual(gate, [])   # S1 never logs the gate
+        nav = FakeNav()
+        ev = []
+        Agent(FakeLLM([call("give_up", reason="x")], nav), SemanticMemory([SOFA], "test"), GoalValidator(open_room()),
+              nav, log=lambda e, **d: ev.append((e, d)), strategy="S1g").run("去沙發那邊")
+        self.assertEqual([d["failed"] for e, d in ev if e == "s1g_gate"], ["G2"])
+
+    def test_s1g_matches_s1_when_gate_passes_and_no_class_means_s0(self):
+        nav1, nav2, nav3 = FakeNav(), FakeNav(), FakeNav()
+        for nav, strat, ins in ((nav1, "S1", "去沙發"), (nav2, "S1g", "去沙發"), (nav3, "S1", "我口渴了")):
+            Agent(FakeLLM([call("give_up", reason="x")], nav), SemanticMemory([SOFA, SOFA_FAR], "test"),
+                  GoalValidator(open_room()), nav, strategy=strat).run(ins)
+        self.assertEqual(nav1.goals, nav2.goals)
+        self.assertEqual(len(nav1.goals), 1)
+        self.assertEqual(nav3.goals, [])             # R1: no candidate -> no speculation
+
+    def test_find_rank_logged(self):
+        """S1_RULES.md section 4: the rank of each go_to target in the last find result (anchoring)."""
+        agent, nav, llm, ev = make_agent([call("find", label="sofa"), call("go_to", id="sofa_2"), call("give_up", reason="x")])
+        agent.run("x")
+        self.assertEqual([d["find_rank"] for e, d in ev if e == "goal"], [2])
+
+    def test_bad_strategy(self):
+        with self.assertRaises(ValueError):
+            make_agent([], log=None)[0].__class__(FakeLLM([]), SemanticMemory([], "t"), GoalValidator(open_room()),
+                                                  FakeNav(), strategy="S2")
