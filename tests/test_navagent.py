@@ -1314,3 +1314,36 @@ class ProvenanceTests(unittest.TestCase):
         def boom(*a, **k):
             raise OSError("no git")
         self.assertEqual(prov.git_state(Path("."), run=boom), {"dirty": None, "modified": None, "diff_sha256": None})
+
+
+_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "v2.1_stage4"))
+import rule_baseline as rb  # noqa: E402
+
+
+class RuleBaselineTests(unittest.TestCase):
+    """Rule baseline candidate classes (experiments/v2.1_stage4/RULE_BASELINE.md; user decision 2026-12-13,
+    reply on docs/PROPOSAL_latency_axis.md item 3)."""
+
+    def test_l1_instructions(self):
+        self.assertEqual(rb.match_classes("去沙發那邊"), ["sofa"])
+        self.assertEqual(rb.match_classes("帶我去接待櫃台"), ["reception desk"])
+        self.assertEqual(rb.match_classes("Go to the sofa."), ["sofa"])
+
+    def test_longest_match_wins(self):
+        # rule 4: "desk" inside "information desk" does not count; "櫃台" inside "接待櫃台" counts once
+        self.assertEqual(rb.match_classes("去服務台（information desk）"), ["information desk"])
+        self.assertEqual(rb.match_classes("go to the reception desk"), ["reception desk"])
+
+    def test_english_whole_word_and_union(self):
+        self.assertEqual(rb.match_classes("the boxer"), [])          # rule 3: whole words only
+        self.assertEqual(rb.match_classes("找椅子或桌子"), ["chair", "table"])  # rule 5: union
+
+    def test_no_match_and_label_filter(self):
+        self.assertEqual(rb.match_classes("我口渴了"), [])           # rule 6: empty -> S0
+        self.assertEqual(rb.match_classes("去沙發", labels={"chair"}), [])
+
+    def test_candidates_nearest_first(self):
+        mem = SemanticMemory([MemoryObject("far", "sofa", (9, 9, 10, 10), "oracle"),
+                              MemoryObject("near", "sofa", (1, 1, 2, 2), "oracle"),
+                              MemoryObject("c", "chair", (0, 0, 1, 1), "oracle")], "oracle")
+        self.assertEqual([o.id for o in rb.candidates("去沙發", mem, (0, 0))], ["near", "far"])
