@@ -240,7 +240,8 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                 targets = [o for o in truth if o.label == task["target_class"]]
                 health_gate(nav, emit, out, f"{task['id']}_t{trial}")
                 extra = {} if reset_wait is None else {"reset_wait": reset_wait}
-                emit("start", task=task, trial=trial, reset=done, isaac_sim=sim_version.isaac_sim(),   # user 2026-12-13 est_pose_err_m=round(math.hypot(ex - st["x"], ey - st["y"]), 3),
+                emit("start", task=task, trial=trial, reset=done, isaac_sim=sim_version.isaac_sim(),   # isaac_sim: user 2026-12-13
+                     est_pose_err_m=round(math.hypot(ex - st["x"], ey - st["y"]), 3),
                      costmaps_cleared=cleared, start_dist_m=round(min(o.dist(st["x"], st["y"]) for o in targets), 2), **extra)
 
                 lc0 = len(getattr(llm, "records", []))

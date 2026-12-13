@@ -1997,3 +1997,22 @@ class V22bTests(unittest.TestCase):
         for name in ("run_m1.py", "run_m3.py"):
             self.assertIn('"git_untracked": untracked(ROOT), "vllm_image": vllm_image(args.vllm_container)',
                           (root / name).read_text())
+
+
+import ast as _ast  # noqa: E402
+
+
+class StartEventFieldsTests(unittest.TestCase):
+    """Regression (dev run 2026-12-14): a trailing comment added with isaac_sim (ca76dda) swallowed
+    est_pose_err_m, the start localisation error that v2.2 must record (PREDICTIONS_v2.2.md, C2)."""
+
+    def test_start_event_keywords(self):
+        root = Path(__file__).resolve().parents[1] / "experiments/nav2_agent"
+        need = {"run_m1.py": {"est_pose_err_m", "isaac_sim", "reset", "costmaps_cleared", "start_dist_m"},
+                "run_m3.py": {"isaac_sim", "reset"}}
+        for name, want in need.items():
+            tree = _ast.parse((root / name).read_text())
+            calls = [n for n in _ast.walk(tree) if isinstance(n, _ast.Call) and getattr(n.func, "id", None) == "emit"
+                     and n.args and isinstance(n.args[0], _ast.Constant) and n.args[0].value == "start"]
+            self.assertEqual(len(calls), 1, name)
+            self.assertLessEqual(want, {k.arg for k in calls[0].keywords}, name)
