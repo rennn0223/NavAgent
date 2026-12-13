@@ -67,6 +67,8 @@ The model server is set in one place: `--endpoint`, or the environment variable 
 
 `run_m1.py --inject-delay <s>` holds every LLM reply back by `<s>` seconds (`navagent/latency.py`), for latency-sweep experiments. The default is 0 (off). The delay is recorded in each reply's metadata and in the manifest.
 
+`run_m1.py --target-latency <L>` (or `--target-latency-dist <json> --target-latency-model <m> --target-latency-seed <n>`) fixes each LLM call's latency in simulated time. The reply is held until the simulator clock has advanced L since the request. Replies that arrive later are counted as overruns. See `experiments/CONDITIONS.md`.
+
 Logs go to `experiments/nav2_agent/runs/<run_id>/` (git-ignored).
 
 ## M1 results (oracle memory, Qwen4-35B-A3B, thinking off)

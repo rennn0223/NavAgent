@@ -100,6 +100,15 @@ The map, keepout, approach algorithm and Nav2 parameters are unchanged from v1.1
    - Each reply's served model is in the `decision` events (`model_served`).
    - The counts per client are in `summary.json` (`llm_served`, `verifier_served`).
 
+### Sim-time latency control (user decision 2026-12-13)
+On this single machine, the simulator and the LLM share the GB10 GPU, so the simulation rate changes while the LLM generates (0.72x -> 0.18x). Latency experiments therefore fix the LLM latency in SIMULATED time:
+- `run_m1.py --target-latency L` (fixed), or `--target-latency-dist experiments/v2.1_stage2/b3a_latency_dist.json --target-latency-model {q35_4b|qwen4|q35_27b} --target-latency-seed N`. The latter draws L per call from that model's B-3a completion times (simulator stopped, 141 values).
+- The clock starts when the request is sent (simulator clock, `/clock`). The real reply is held until the simulator clock has advanced L, then given to the agent (`navagent/latency.py`, `TargetLatencyLLM`).
+- If the simulator clock passed L before the reply arrived, the call is an **overrun**. The reply is released at once, and the overrun count and excess are reported.
+- Each `decision` event records `latency_control`: target L, sim-time latency, wall-time latency, the LLM's own sim and wall time, hold time, and the overrun flag and excess. Episode and run summaries give counts and medians (`latency_control`). The manifest records the mode, source file and hash, and the seed.
+- Off by default. It cannot be combined with `--inject-delay`.
+- All timing results obtained this way are single-machine results with a varying simulation rate. Cross-machine validation is future work (`docs/PLAN_sim_to_5090.md`).
+
 ## Model serving (recorded 2026-12-13)
 **Task runs (M1/M2/M3)** use the container `qwen4-vllm`. Its full launch configuration is `experiments/serving/qwen4-vllm.sh`:
 - image `sha256:94aeafe6f680…`, i.e. `vllm/vllm-openai:nightly-b94097132064dde40977bb3fd8d4dc211c30f623`, vLLM `0.35.0rc1.dev807+gb94097132`

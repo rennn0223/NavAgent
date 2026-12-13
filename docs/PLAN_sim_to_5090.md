@@ -1,6 +1,7 @@
 # 規劃：模擬器搬到 5090（環境版本 v2.0）
 
-2026-12-13 草稿，**還沒動手，等使用者核可**。
+2026-12-13 草稿。**延後到使用者回國後**（2026-12-13 決定：之後的實驗先全部在 DGX 單機做）。§2 的四個決定先不做，也不執行任何步驟。
+分工（模擬器、Nav2、runner 在 5090，Spark 只跑 LLM，跨機只有 HTTP）已經使用者同意。
 
 **目的**：LLM 獨佔 DGX Spark（GB10），模擬器改在 RTX 5090 上跑，消除 GPU 爭用。B-3a 量到：LLM 生成時，模擬速度從 0.72× 掉到 0.18×；同一個 Qwen4 在任務中比單獨量時慢 1.5–1.8 倍。
 **範圍**：一次環境版本變更，把三件事併在一起，只重跑一次基準線：
@@ -9,7 +10,7 @@
 2. Isaac Sim 5.1.0 → 6.2.0（使用者升級）；
 3. 修正電梯廳地圖。
 
-> 使用者說「內容照之前那份要求」。我在本機的對話紀錄、repo 和記憶裡都找不到那份跨機規劃要求，所以這份是依目前已知的條件寫的。**請把原要求貼給我**，我會逐條對照，補上缺的部分。
+> 使用者的原要求有六項，對照在本檔最後的 §9。
 
 ## 1. 架構：只有 LLM 跨機（建議）
 
@@ -65,7 +66,7 @@
 - 檢查車子動力學：同一組 cmd_vel，比較 5 s 內的位移與轉角。
 - 量模擬速度：閒置時、Nav2 開車時。
 
-**3.4 電梯廳地圖修正**（使用者 2026-12-13 決定：修地圖，不限制 AMCL 光達距離）
+**3.4 電梯廳地圖修正**：**已改為在 DGX 單機上先做**（使用者 2026-12-13 決定），成為環境 v1.3，不併入 v2.0。下面保留原規劃，供參考。
 
 - 依據：B-3a 第 5 節的掃描疊圖（`experiments/v2.1_stage2/scan_overlay_lobby.png`）。
 - **補牆**：x ≈ −15.3、y −5 ～ −1 的牆，場景有、地圖沒有。
@@ -140,3 +141,94 @@ v1.2 的結果保留，不和 v2.0 合併計算。v2.0 和 v1.2 的差異來自�
 - 不改任務集和成功半徑。
 - 不實作任何移動策略（等使用者看完 `docs/PROPOSAL_latency_axis.md`）。
 - 不改 vLLM 的 prefix caching 設定。
+
+## 9. 原要求六項對照（使用者 2026-12-13 提供）
+
+### 9.1 哪些程序放哪台，各自的啟動方式怎麼改
+
+| 程序 | 機器 | 現在的啟動方式（Spark） | 改成 |
+|---|---|---|---|
+| Isaac Sim（`navagent_sim.py`） | 5090 | `scripts/navagent_stack.sh` 的 `sim` tmux，`~/isaacsim-5.1.0/python.sh` | 同一個腳本；Isaac Sim 路徑改成參數或環境變數 `ISAACSIM_DIR`（預設不變），指向 6.2.0 |
+| Nav2（`carter1_nav.launch.xml`） | 5090 | 同一腳本的 `nav` tmux | 不變；5090 上要有 `jazzy_ws` |
+| 感知 worker（`navagent_perception.py`） | 5090 | 同一腳本的 `perc` tmux | 不變；VLM 偵測走 `NAVAGENT_LLM_ENDPOINT` 連到 Spark |
+| runner（`run_m1.py`、`run_m3.py`、`tour_m2.py`） | 5090 | 手動執行 | 不變；先設 `NAVAGENT_LLM_ENDPOINT=http://<spark 內網位址>:8001/v1`（位址不寫進 repo） |
+| resmon | 兩台都跑 | runner 自動啟動（本機） | 5090 照舊；Spark 另外手動啟動一份，寫到 Spark 的本機檔案，事後合併 |
+| vLLM（`qwen4-vllm`） | Spark | `experiments/serving/qwen4-vllm.sh` | 只改監聽位址或防火牆（§2 第 1 項，需核可） |
+| 健康檢查 | 5090（runner 內） | 只檢查 Nav2 | 加一項：LLM 端點可連線，且回答的模型和設定相符 |
+
+`navagent_stack.sh` 只需要把 Isaac Sim 路徑參數化，其他不變。
+
+### 9.2 ROS 2 跨機通訊設定（只在之後真的要跨 DDS 時用）
+
+建議的分工不跨 DDS。如果之後要（例如實體車的感知在另一台），設定如下：
+
+- 兩台用相同的 `ROS_DOMAIN_ID`，不要用 0，避免和同網段的其他 ROS 系統互相干擾。`ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET`。
+- 如果要經過 ZeroTier（沒有多播），兩種做法：
+  - Fast DDS discovery server：一台跑 `fastdds discovery`，兩台都設 `ROS_DISCOVERY_SERVER`；
+  - 或 CycloneDDS 設定 unicast peers（`CYCLONEDDS_URI` 列出對方位址）。
+  - 兩台必須用同一種 RMW（`RMW_IMPLEMENTATION`）。Isaac Sim 內建的 bridge 用自己附帶的 Jazzy 函式庫，要確認它支援所選的 RMW。
+- QoS：光達和影像用 best effort，`/clock`、TF、action 用 reliable。跨機時，`/clock` 的延遲會直接影響 `use_sim_time` 的節點，要量 `/clock` 的到達延遲。
+- 防火牆開放 DDS 埠（Fast DDS 預設 UDP 7400 起）。
+- 跨 DDS 會改變導航迴路的時序，屬於實驗條件改變，需要核可並記成新環境版本。
+
+### 9.3 影像頻寬估算，以及不夠時的選項
+
+**估算**（未壓縮）：
+
+| 資料 | 計算 | 頻寬 |
+|---|---|---|
+| RGB 480×640，2 Hz（現行 `--frame-period 0.5` 模擬秒；模擬 0.6× 時約 1.2 Hz 實際） | 921.6 kB × 2 | 1.8 MB/s（約 15 Mbit/s） |
+| Depth float32 480×640，2 Hz | 1.23 MB × 2 | 2.5 MB/s（約 20 Mbit/s） |
+| 光達（現行 2D scan，約 360 點，10–20 Hz） | 約 3 kB × 20 | < 0.1 MB/s |
+| 送給 VLM 的影像（JPEG/base64，每次決策或偵測一張） | 約 50–150 kB／次 | 依呼叫頻率，< 1 MB/s |
+
+- **建議分工下**：只有送給 VLM 的影像跨機（HTTP，在 base64 JSON 裡），1 Gbit 區網綽綽有餘。經過 ZeroTier 跨國就要量，這會直接加到每次偵測的延遲。
+- **跨 DDS 的情況**：RGB 加 depth 約 35 Mbit/s，區網可以，跨國的 ZeroTier 可能不夠。
+
+**不夠時的選項，以及會不會改到實驗條件**
+
+| 選項 | 改到實驗條件？ | 說明 |
+|---|---|---|
+| 無損壓縮（PNG、zstd depth） | 否 | 內容不變，只多了 CPU 時間；延遲要量 |
+| 送給 VLM 的影像改用有損 JPEG（品質變動） | **是**（感知條件） | 偵測結果可能改變；現行做法若已是 JPEG，只有改品質才算 |
+| 降解析度 | **是**（感知條件） | 偵測距離和小物件的召回率會變 |
+| 降頻率（`--frame-period` 加大） | **是**（感知條件） | 記憶更新變慢，會影響 M3 的結果；M1 oracle 不受影響 |
+| 只傳 RGB、depth 在 5090 端先轉成 3D 點 | 否，前提是轉換結果相同 | 需要改程式和驗證 |
+
+### 9.4 兩台的時鐘同步，以及延遲追蹤用哪個時鐘
+
+- **同步**：兩台都跑 chrony，同步到同一個上層來源；或讓 5090 直接同步到 Spark。記錄 `chronyc tracking` 的偏差，預期區網 < 1 ms，ZeroTier 跨國可能到數 ms。
+- **延遲追蹤用哪個時鐘**：
+  - **決策延遲**（送出、第一個 token、完成、放行）：一律用 runner 所在機器（5090）的時鐘量。全在一台機器上，不受同步誤差影響。目前的 `t_send`、`t_done` 就是這樣量的。
+  - **模擬時間**：用模擬器的 `/clock`，也在 5090，跨機不影響。目標延遲模式也是用它。
+  - **伺服器端時間**（vLLM 的排隊、預填、解碼，看 vLLM 的 `/metrics` 或 log）：用 Spark 的時鐘，只拿來看「時間長短」，不和 5090 的時間戳相減。
+  - **resmon**：兩台各自的時間戳；合併時用 chrony 量到的偏差修正，並在報告裡寫出偏差。
+- 跨機時，「網路往返」從 5090 端量，等於「5090 量到的總延遲 − Spark 端 vLLM 自己記錄的處理時間」。
+
+### 9.5 5090 需要安裝什麼（需要 sudo 的標 ★）
+
+| 項目 | sudo | 備註 |
+|---|---|---|
+| NVIDIA 驅動（支援 RTX 5090 與 Isaac Sim 6.2.0 的版本） | ★ | 使用者升級 Isaac Sim 時一併確認 |
+| Isaac Sim 6.2.0 | — | 使用者安裝；放在家目錄就不需要 sudo |
+| ROS 2 Jazzy（apt：`ros-jazzy-desktop` 或 `ros-base`，加上 `navigation2`、`nav2-bringup`、`slam-toolbox` 不需要） | ★ | 加 apt 來源與 key 也要 sudo。不寫進 `.bashrc` |
+| `python3-colcon-common-extensions`、`rosdep` | ★ | 建置 `IsaacSim-ros_workspaces/jazzy_ws` 用；`rosdep init` 要 sudo |
+| `IsaacSim-ros_workspaces` 的 clone 與 `colcon build` | — | 家目錄 |
+| chrony | ★ | 時鐘同步（§9.4） |
+| tmux、git、curl | ★（若未裝） | |
+| NavAgent repo | — | `git clone`，checkout `v2.1-nav-fixes` |
+| Python 套件 | — | 核心只用標準函式庫；分析腳本的 numpy 用 Isaac Sim 內建的 python，或 venv |
+| 防火牆設定（如果要跨 DDS，或 5090 也要被連線） | ★ | 建議分工下 5090 只往外連，不需要開埠 |
+| （Spark 端）防火牆只放行 5090 到 8001 埠 | ★ | §2 第 1 項，需核可 |
+
+### 9.6 搬遷前後的結果能不能比較
+
+- **不能直接合併。** 搬遷同時改了機器、Isaac Sim 版本（5.1.0 → 6.2.0）和 GPU 爭用，所以 v2.0 是新的環境版本，結果和 v1.x 分開報告。
+- **可以比較、也應該比較的部分**：
+  1. **目標延遲模式下的停車占比與成功率**：v1.x 單機用模擬時鐘控制延遲，v2.0 跨機時 LLM 不受爭用。用同樣的目標 L 各跑一次，比較停車占比。差異小，代表單機的模擬時鐘控制是有效的近似；差異大，就要回頭標記單機結果的限制。這是跨機驗證的主要目的。
+  2. **場景一致性**（§3.3）：物件、光達、動力學。只有通過這一步，任務層的差異才可能歸因到延遲，而不是環境。
+  3. **預測鏈**：`docs/MODEL_PREDICTION.md` 的第 3 段（呼叫耗時）在 v2.0 不受爭用，才是乾淨的驗證；v1.x 只能用目標延遲模式繞過。
+- **處理方式**：
+  - 每個 manifest 都記環境版本，報告的表格按版本分欄，不混算信賴區間。
+  - v1.x 的時間類結論都附註「單機、模擬速度不固定、模擬時鐘延遲控制」。
+  - v2.0 重跑同一組（相同任務、seed、目標 L）作為對照。

@@ -1079,7 +1079,7 @@ class DualTimeTests(unittest.TestCase):
         self.assertFalse(c.span(1005.0, 1005.5)["flag"])          # too short to judge (MIN_FLAG_S)
 
 
-from navagent.latency import DelayedLLM  # noqa: E402
+from navagent.latency import DelayedLLM, TargetLatencyLLM, latency_control_summary  # noqa: E402
 
 
 class InjectedLatencyTests(unittest.TestCase):
@@ -1134,3 +1134,126 @@ class InjectedLatencyTests(unittest.TestCase):
         seen.append(agent.thinking)
         th.join()
         self.assertEqual(seen, [True])
+
+
+class FakeClock:
+    """Sim and wall clocks for TargetLatencyLLM: sleeping advances wall time, and sim time at ``rate`` x."""
+
+    def __init__(self, rate=0.5, sim=100.0, wall=1000.0):
+        self.rate, self.s, self.w, self.sleeps = rate, sim, wall, 0
+
+    def sim_now(self):
+        return self.s
+
+    def wall_now(self):
+        return self.w
+
+    def sleep(self, dt):
+        self.sleeps += 1
+        self.w += dt
+        self.s += dt * self.rate
+
+    def advance(self, sim_dt, wall_dt):
+        self.s += sim_dt
+        self.w += wall_dt
+
+
+class TimedLLM:
+    """Fake model whose reply takes (sim_dt, wall_dt) on the fake clock."""
+    model = "m"
+
+    def __init__(self, clock, sim_dt, wall_dt, replies=None):
+        self.clock, self.sim_dt, self.wall_dt, self.replies = clock, sim_dt, wall_dt, list(replies or [])
+
+    def chat(self, messages):
+        t = self.clock.wall_now()
+        self.clock.advance(self.sim_dt, self.wall_dt)
+        r = self.replies.pop(0) if self.replies else {}
+        return json.dumps(r), {"latency_s": self.wall_dt, "t_send": t, "t_done": t + self.wall_dt}
+
+    def manifest(self):
+        return {"model": "m"}
+
+
+class SimTimeLatencyControlTests(unittest.TestCase):
+    """Sim-clock target latency (user decision 2026-12-13; SPEC §25 metric: stop share while a goal is active).
+    The agent gets the reply only when SIM time since send >= target; late replies are overruns."""
+
+    def make(self, sim_dt, wall_dt, rate=0.5, **kw):
+        c = FakeClock(rate=rate)
+        llm = TargetLatencyLLM(TimedLLM(c, sim_dt, wall_dt, kw.pop("replies", None)), c.sim_now, poll_s=0.01,
+                               wall_now=c.wall_now, sleep=c.sleep, **kw)
+        return c, llm
+
+    def test_reply_is_held_until_sim_target(self):
+        c, llm = self.make(sim_dt=0.3, wall_dt=1.5, target_s=1.0)
+        _, meta = llm.chat([])
+        r = meta["latency_control"]
+        self.assertFalse(r["overrun"])
+        self.assertGreaterEqual(r["sim_s"], 1.0)
+        self.assertLess(r["sim_s"], 1.0 + 0.01)
+        self.assertAlmostEqual(r["llm_sim_s"], 0.3, places=3)
+        self.assertAlmostEqual(r["llm_wall_s"], 1.5, places=3)
+        self.assertAlmostEqual(r["hold_wall_s"], 1.4, delta=0.03)      # 0.7 sim s at 0.5x
+        self.assertAlmostEqual(r["wall_s"], 2.9, delta=0.03)
+        self.assertAlmostEqual(meta["t_done"], 1000.0 + r["wall_s"], delta=0.01)   # what the agent experienced
+        self.assertAlmostEqual(meta["latency_s"], r["wall_s"], delta=0.01)
+
+    def test_late_reply_is_an_overrun_released_at_once(self):
+        c, llm = self.make(sim_dt=2.5, wall_dt=5.0, target_s=1.0)
+        _, meta = llm.chat([])
+        r = meta["latency_control"]
+        self.assertEqual((r["overrun"], r["overrun_s"], r["hold_wall_s"], c.sleeps), (True, 1.5, 0.0, 0))
+        self.assertEqual(r["sim_s"], 2.5)
+
+    def test_sampled_targets_are_seeded_and_recorded(self):
+        samples = [0.5, 1.0, 2.0, 4.0]
+        a = self.make(0.1, 0.1, samples=samples, seed=7, source="dist.json:qwen4")[1]
+        b = self.make(0.1, 0.1, samples=samples, seed=7, source="dist.json:qwen4")[1]
+        ta = [a.chat([])[1]["latency_control"]["target_s"] for _ in range(6)]
+        self.assertEqual(ta, [b.chat([])[1]["latency_control"]["target_s"] for _ in range(6)])
+        self.assertTrue(set(ta) <= set(samples))
+        m = a.manifest()["latency_control"]
+        self.assertEqual((m["seed"], m["source"], m["samples_n"], m["mode"]), (7, "dist.json:qwen4", 4, "target_sim"))
+        self.assertEqual(a.manifest()["model"], "m")
+
+    def test_bad_arguments_are_refused(self):
+        c = FakeClock()
+        for kw in ({}, {"target_s": 1.0, "samples": [1.0]}, {"target_s": -1.0}, {"samples": [1.0, -0.5]}):
+            with self.assertRaises(ValueError):
+                TargetLatencyLLM(TimedLLM(c, 0, 0), c.sim_now, **kw)
+
+    def test_stalled_sim_clock_raises_llm_error(self):
+        c, llm = self.make(sim_dt=0.0, wall_dt=0.1, rate=0.0, target_s=1.0)
+        llm.stall_wall_s = 0.5
+        with self.assertRaises(LLMError) as cm:
+            llm.chat([])
+        self.assertEqual(cm.exception.code, "sim_clock_stalled")
+
+    def test_summary_counts_overruns(self):
+        recs = [{"target_s": 1.0, "sim_s": 1.0, "wall_s": 2.0, "llm_wall_s": 1.0, "overrun": False, "overrun_s": 0.0},
+                {"target_s": 1.0, "sim_s": 1.6, "wall_s": 3.0, "llm_wall_s": 3.0, "overrun": True, "overrun_s": 0.6},
+                {"target_s": 2.0, "sim_s": 2.2, "wall_s": 4.0, "llm_wall_s": 4.0, "overrun": True, "overrun_s": 0.2}]
+        s = latency_control_summary(recs)
+        self.assertEqual((s["calls"], s["overruns"], s["overrun_s_total"], s["overrun_s_max"], s["sim_s_median"]),
+                         (3, 2, 0.8, 0.6, 1.6))
+        self.assertIsNone(latency_control_summary([]))
+
+    def test_agent_logs_latency_control_per_decision(self):
+        """B-2 decision records carry target, sim and wall latency and the overrun flag."""
+        c = FakeClock()
+        nav = FakeNav()
+        llm = TargetLatencyLLM(TimedLLM(c, 0.2, 0.4, [call("go_to", id="sofa_1"), call("wait"), call("done", id="sofa_1")]),
+                               c.sim_now, target_s=0.5, wall_now=c.wall_now, sleep=c.sleep)
+        events = []
+        agent = Agent(llm, SemanticMemory([SOFA, SOFA_FAR, DESK], "test"), GoalValidator(open_room()), nav,
+                      log=lambda e, **d: events.append((e, d)))
+        self.assertEqual(agent.run("go to the sofa")["status"], "DONE")
+        recs = [d["latency_control"] for e, d in events if e == "decision"]
+        self.assertEqual(len(recs), 3)
+        self.assertTrue(all(r["target_s"] == 0.5 and not r["overrun"] and r["sim_s"] >= 0.5 for r in recs))
+
+    def test_decisions_without_latency_control_are_unchanged(self):
+        agent, _, _, events = make_agent([call("go_to", id="sofa_1"), call("wait"), call("done", id="sofa_1")])
+        agent.run("x")
+        self.assertTrue(all("latency_control" not in d for e, d in events if e == "decision"))

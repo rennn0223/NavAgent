@@ -240,6 +240,8 @@ class Agent:
                "t_parsed": t_parsed, "t_validated": st.get("t_validated"), "t_nav_sent": st.get("t_nav_sent"),
                "nav_goal_index": st.get("goal_index"),
                "memory_age_s": None if upd is None else round(meta.get("t_send", t_prompt) - upd, 3)}
+        if meta.get("latency_control") is not None:   # TargetLatencyLLM (sim-time latency control) only
+            rec["latency_control"] = meta["latency_control"]
         if "pose_sent" in st and pose_req is not None:
             rec["pose_shift_m"] = round(math.hypot(st["pose_sent"][0] - pose_req[0], st["pose_sent"][1] - pose_req[1]), 3)
         self.log("decision", **rec)

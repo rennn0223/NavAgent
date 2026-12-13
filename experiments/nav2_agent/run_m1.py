@@ -37,7 +37,7 @@ from navagent.agent import Agent  # noqa: E402
 from navagent.goals import GoalValidator  # noqa: E402
 from navagent.health import HealthFailed, health_gate  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
-from navagent.latency import DelayedLLM  # noqa: E402
+from navagent.latency import DelayedLLM, TargetLatencyLLM, latency_control_summary  # noqa: E402
 from navagent.llm import DEFAULT_ENDPOINT, ChatClient  # noqa: E402
 from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition  # noqa: E402
 from navagent.occupancy import Grid  # noqa: E402
@@ -204,6 +204,7 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                 emit("start", task=task, trial=trial, reset=done, est_pose_err_m=round(math.hypot(ex - st["x"], ey - st["y"]), 3),
                      costmaps_cleared=cleared, start_dist_m=round(min(o.dist(st["x"], st["y"]) for o in targets), 2))
 
+                lc0 = len(getattr(llm, "records", []))
                 agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"])
                 sampler = Sampler(sim, nav, agent)
                 sampler.start()
@@ -227,6 +228,8 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                            "chosen_id": (outcome.get("call") or {}).get("args", {}).get("id") or agent._target,
                            "stuck": outcome.get("stuck"), "arrivals": agent.arrivals,
                            **motion_metrics(sampler.samples)}
+                if hasattr(llm, "records"):
+                    summary["latency_control"] = latency_control_summary(llm.records[lc0:])
                 emit("samples", samples=sampler.samples)
                 emit("summary", **summary)
             results.append(summary)
@@ -244,9 +247,19 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=Path(__file__).with_name("runs"))
     ap.add_argument("--inject-delay", type=float, default=0.0,
                     help="extra seconds added to every LLM reply (latency sweep; 0 = off, recorded in the manifest)")
+    ap.add_argument("--target-latency", type=float, default=None,
+                    help="sim-time latency control: hold each reply until the SIM clock has advanced this many s since send")
+    ap.add_argument("--target-latency-dist", type=Path, default=None,
+                    help="JSON {model: [seconds...]} (b3a_latency_dist.json); draw each call's target from one model")
+    ap.add_argument("--target-latency-model", default=None, help="key in --target-latency-dist")
+    ap.add_argument("--target-latency-seed", type=int, default=0)
     ap.add_argument("--memory", type=Path, default=None,
                     help="camera memory snapshot (build_memory.py); default: oracle memory from the simulator")
     args = ap.parse_args(argv)
+    if sum([args.inject_delay > 0, args.target_latency is not None, args.target_latency_dist is not None]) > 1:
+        raise SystemExit("--inject-delay, --target-latency and --target-latency-dist are mutually exclusive")
+    if args.target_latency_dist is not None and not args.target_latency_model:
+        raise SystemExit("--target-latency-dist needs --target-latency-model")
 
     spec = json.loads(args.tasks.read_text())
     tasks = [t for t in spec["tasks"] if not args.only or t["id"] in args.only.split(",")]
@@ -272,6 +285,13 @@ def main(argv=None) -> int:
     llm = ChatClient(args.endpoint, args.model, stream=True)   # stream: B-2 time to first token
     if args.inject_delay > 0:
         llm = DelayedLLM(llm, delay_s=args.inject_delay)
+    elif args.target_latency is not None:
+        llm = TargetLatencyLLM(llm, nav.now, target_s=args.target_latency)
+    elif args.target_latency_dist:
+        dist = json.loads(args.target_latency_dist.read_text())
+        llm = TargetLatencyLLM(llm, nav.now, samples=dist["models"][args.target_latency_model]["completion_s"],
+                               seed=args.target_latency_seed,
+                               source=f"{args.target_latency_dist.name}:{args.target_latency_model}:{sha(args.target_latency_dist)[:12]}")
 
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:8]
     out = args.out / run_id
@@ -298,7 +318,9 @@ def main(argv=None) -> int:
         stopped = str(e)
     n_ok = sum(r["success"] for r in results)
     (out / "summary.json").write_text(json.dumps({"run_id": run_id, "success": n_ok, "n": len(results),
-                                                   "stopped_by_health_check": stopped, "llm_served": llm.served_summary(), "results": results}, ensure_ascii=False, indent=1))
+                                                   "stopped_by_health_check": stopped, "llm_served": llm.served_summary(),
+                                                   "latency_control": latency_control_summary(getattr(llm, "records", [])),
+                                                   "results": results}, ensure_ascii=False, indent=1))
     print(f"success {n_ok}/{len(results)}  -> {out}", flush=True)
     stop_resmon(resmon)
     nav.close()
