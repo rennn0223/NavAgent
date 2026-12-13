@@ -1,0 +1,95 @@
+{
+ "POST_HOC": true,
+ "cells": {
+  "S0 L=4 reception-from-c2": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S0 L=4 sofa-behind": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S0 L=4 sofa-from-c2": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S0 L=4 sofa-from-c3": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S1 L=4 reception-from-c2": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S1 L=4 sofa-behind": {
+   "retarget": 3,
+   "a": 3,
+   "b": 0,
+   "a_ties": 3,
+   "b_ties": 0,
+   "n": 3,
+   "dev": 3,
+   "dev_ties": 3
+  },
+  "S1 L=4 sofa-from-c2": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S1 L=4 sofa-from-c3": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S0 L=8 reception-from-c2": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S0 L=8 sofa-behind": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S0 L=8 sofa-from-c2": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S0 L=8 sofa-from-c3": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S1 L=8 reception-from-c2": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S1 L=8 sofa-behind": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  },
+  "S1 L=8 sofa-from-c2": {
+   "retarget": 3,
+   "a": 3,
+   "b": 0,
+   "a_ties": 3,
+   "b_ties": 0,
+   "n": 3,
+   "dev": 3,
+   "dev_ties": 3
+  },
+  "S1 L=8 sofa-from-c3": {
+   "n": 3,
+   "dev": 0,
+   "dev_ties": 0
+  }
+ }
+}
