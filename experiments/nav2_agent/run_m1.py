@@ -37,6 +37,7 @@ from navagent.agent import Agent  # noqa: E402
 from navagent.goals import GoalValidator  # noqa: E402
 from navagent.health import HealthFailed, health_gate  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
+from provenance import git_state  # noqa: E402
 from navagent.latency import DelayedLLM, TargetLatencyLLM, latency_control_summary  # noqa: E402
 from navagent.llm import DEFAULT_ENDPOINT, ChatClient  # noqa: E402
 from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition  # noqa: E402
@@ -305,7 +306,7 @@ def main(argv=None) -> int:
     validator, env = make_validator(nav)
     resmon, resmon_cmd = start_resmon(out)
     probe = Agent(llm, memory, validator, nav)
-    manifest = {"run_id": run_id, "git_head": git_head(), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+    manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),
                 "tasks_version": spec["version"], "trials": args.trials, "success_radius_m": radius,
                 "agent": probe.manifest(), "memory": mem_manifest,

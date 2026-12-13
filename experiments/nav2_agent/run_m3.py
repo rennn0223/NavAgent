@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from provenance import git_state  # noqa: E402
 from run_m1 import HealthFailed, Sampler, SimIO, git_head, health_gate, make_validator, motion_metrics, sha, start_resmon, stop_resmon  # noqa: E402
 
 from navagent.agent import Agent  # noqa: E402
@@ -304,7 +305,7 @@ def main(argv=None) -> int:
                 agent = Agent(llm, memory, validator, nav, log=emit, max_turns=max_turns, toolset="m3",
                               looker=be.look, explorer=be.explore)
                 if not manifest_written:
-                    manifest = {"run_id": run_id, "git_head": git_head(), "condition": "M3",
+                    manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "condition": "M3",
                                 "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),
                                 "tasks_version": spec["version"], "trials": args.trials, "success_radius_m": radius,

@@ -1284,3 +1284,33 @@ class MapVersionTests(unittest.TestCase):
         self.assertEqual(v13.state(-16.5, -7.5), "occupied")     # behind the recess: unchanged
         changes = json.loads((root / "experiments" / "v1.3_map" / "map_changes.json").read_text())
         self.assertTrue(changes["outside_boxes_unchanged"] and changes["reread_equals_written"])
+
+
+import provenance as prov  # noqa: E402  (experiments/nav2_agent is on sys.path above)
+
+
+class ProvenanceTests(unittest.TestCase):
+    """Run manifests record uncommitted edits (2026-12-13: git_head alone missed the v1.3 map check)."""
+
+    def test_clean_and_dirty_trees(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            git = lambda *a: subprocess.run(["git", "-C", d, *a], capture_output=True, check=True)  # noqa: E731
+            git("init", "-q")
+            git("config", "user.email", "t@example.invalid")
+            git("config", "user.name", "t")
+            (root / "a.py").write_text("x = 1\n")
+            git("add", "a.py")
+            git("commit", "-q", "-m", "init")
+            (root / "run.log").write_text("untracked\n")          # untracked files are ignored
+            self.assertEqual(prov.git_state(root), {"dirty": False, "modified": [], "diff_sha256": None})
+            (root / "a.py").write_text("x = 2\n")
+            s = prov.git_state(root)
+            self.assertEqual((s["dirty"], s["modified"]), (True, ["a.py"]))
+            self.assertEqual(len(s["diff_sha256"]), 64)
+
+    def test_git_unavailable(self):
+        def boom(*a, **k):
+            raise OSError("no git")
+        self.assertEqual(prov.git_state(Path("."), run=boom), {"dirty": None, "modified": None, "diff_sha256": None})

@@ -50,7 +50,7 @@
 | v1.2 與 v1.3 的 manifest 差異 | 只有環境版本、地圖檔與雜湊、launch 雜湊（地圖參數）、git head、resmon 輸出路徑；agent、prompt、工具格式、取樣參數、Nav2 參數、keepout 的雜湊都相同 |
 
 - **流程上真正多出來的只有健康檢查**：每回合開始前送一個測試目標再取消。這發生在重設位置之後、取樣器啟動之前。它會不會影響後續 Nav2 的行為（例如控制器狀態），沒有直接驗證；但 LLM 和 Nav2 停頓都沒有增加，所以沒有跡象顯示有影響。
-- **記錄方式的缺漏**：manifest 的 `git_head` 不包含當時工作目錄中未 commit 的修改。v1.3 基準線跑的時候，地圖檢查等修改還沒 commit（隨後在 b8b8115 commit）；manifest 的 `environment.version = 1.3` 和地圖雜湊可以佐證當時用的是這版程式。之後會改成在 manifest 裡記錄工作目錄是否有未 commit 的修改。
+- **記錄方式的缺漏**：manifest 的 `git_head` 不包含當時工作目錄中未 commit 的修改。v1.3 基準線跑的時候，地圖檢查等修改還沒 commit（隨後在 b8b8115 commit）；manifest 的 `environment.version = 1.3` 和地圖雜湊可以佐證當時用的是這版程式。已補上：`run_m1.py`、`run_m3.py` 的 manifest 新增 `git_state`，記錄是否有未 commit 的修改、改了哪些檔案、以及 diff 的雜湊（`experiments/nav2_agent/provenance.py`）。
 
 ## 3. 對 B-3b 預測的影響
 
