@@ -77,22 +77,36 @@ def episode(path: Path, boxes: dict) -> dict | None:
     return {"lag_sim_s": lag, "blocking": b_reg / T, "blocking_rule": b_rule / T}
 
 
+def summarise(rows: list[dict]) -> dict:
+    """Cell summary; a cell without any logged arrival (e.g. all STUCK) gives n = 0 and None medians."""
+    lags = [e["lag_sim_s"] for e in rows if e["lag_sim_s"] is not None]
+    med = (lambda xs: round(st.median(xs), 3) if xs else None)
+    return {"n": len(rows),
+            "blocking_median_registered_approx": med([e["blocking"] for e in rows]),
+            "blocking_median_rule_at_10hz": med([e["blocking_rule"] for e in rows]),
+            "lag_sim_s_median": round(st.median(lags), 2) if lags else None,
+            "lag_sim_s_max": max(lags) if lags else None, "lag_measured": len(lags),
+            "lag_over_1s": sum(l > 1 for l in lags)}
+
+
 def main(argv=None) -> int:
-    argv = argv or sys.argv[1:]
+    argv = list(argv or sys.argv[1:])
+    dest = Path(__file__).with_name("arrival_lag.json")     # default: the stage-4 result file
+    if "--json" in argv:                                      # other runs (v2.2, dev runs) write elsewhere
+        i = argv.index("--json")
+        dest = Path(argv[i + 1])
+        del argv[i:i + 2]
     boxes = {o["id"]: o["box"] for o in json.loads(Path(argv[0]).read_text())["objects"]}
     out = {}
     for r in map(Path, argv[1:]):
         m = json.loads((r / "manifest.json").read_text())
-        key = f'{m["agent"].get("strategy", "S0")} L={m["agent"]["llm"].get("latency_control", {}).get("target_s")}'
+        ref = {"current": "-old", "instruction": "-v2.2"}.get(m["agent"].get("find_ref"), "")   # v2.2 groups
+        strat = m["agent"].get("strategy", "S0")
+        key = f'{strat}{ref if strat != "S0" else ""} L={m["agent"]["llm"].get("latency_control", {}).get("target_s")}'
         rows = [e for f in sorted(r.glob("*_t?.jsonl")) if (e := episode(f, boxes))]
-        lags = [e["lag_sim_s"] for e in rows if e["lag_sim_s"] is not None]
-        out[key] = {"run": r.name, "n": len(rows),
-                    "blocking_median_registered_approx": round(st.median(e["blocking"] for e in rows), 3),
-                    "blocking_median_rule_at_10hz": round(st.median(e["blocking_rule"] for e in rows), 3),
-                    "lag_sim_s_median": round(st.median(lags), 2) if lags else None,
-                    "lag_sim_s_max": max(lags) if lags else None, "lag_over_1s": sum(l > 1 for l in lags)}
+        out[key] = {"run": r.name, **summarise(rows)}
         print(key, out[key])
-    Path(__file__).with_name("arrival_lag.json").write_text(json.dumps(out, indent=1) + "\n")
+    dest.write_text(json.dumps(out, indent=1) + "\n")
     return 0
 
 

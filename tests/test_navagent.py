@@ -2088,3 +2088,20 @@ class AnalyzeV22Tests(unittest.TestCase):
         self.assertEqual(out["s0_majority"]["sofa-behind"]["id"], "p")                 # 2 of 3 over both L
         self.assertEqual(out["s0_majority"]["info-desk"]["source"], "L1 (no majority)")
         self.assertEqual(out["v22_vs_s0_majority"]["S1-v2.2"]["main_total"], "1/1")
+
+
+_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "v2.1_stage4"))
+import arrival_lag as _al  # noqa: E402
+
+
+class ArrivalLagSummaryTests(unittest.TestCase):
+    """Regression (v2.2 dev run 2026-12-14): a cell without any logged arrival crashed the summary."""
+
+    def test_empty_cell(self):
+        s = _al.summarise([])
+        self.assertEqual((s["n"], s["blocking_median_rule_at_10hz"], s["lag_over_1s"], s["lag_measured"]), (0, None, 0, 0))
+
+    def test_unmeasurable_lag_is_not_counted(self):
+        s = _al.summarise([{"lag_sim_s": None, "blocking": 0.1, "blocking_rule": 0.1},
+                           {"lag_sim_s": 1.5, "blocking": 0.3, "blocking_rule": 0.2}])
+        self.assertEqual((s["lag_measured"], s["lag_over_1s"], s["blocking_median_rule_at_10hz"]), (1, 1, 0.15))
