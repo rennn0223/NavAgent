@@ -3,7 +3,8 @@ import json
 import sys
 from pathlib import Path
 
-WANT = {"S0": ("S0", "current"), "S1-old": ("S1", "current"), "S1-v2.2": ("S1", "instruction")}
+WANT = {"S0": ("S0", "current"), "S1-old": ("S1", "current"), "S1-v2.2": ("S1", "instruction"),
+        "S1g-v2.2": ("S1g", "instruction")}
 
 
 def problems(run: Path, group: str, L: float) -> list[str]:
