@@ -1698,3 +1698,42 @@ sys.exit(rc)
         self.assertLess(src.index('nav = RosNav("carter1")'), src.index("shutdown.install()"))
         self.assertIn("except shutdown.Terminated:", src)
         self.assertIn("atexit.register(stop_resmon, resmon)", src)
+
+
+_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "find_order"))
+import run_find_order as fo  # noqa: E402
+
+
+class FindOrderTests(unittest.TestCase):
+    """Find-order experiment harness (PROPOSAL_find_order.md, approved 2026-12-13): only the shown order and the
+    distance field change; the choice and its class are recorded."""
+
+    def test_shuffles_reproducible_and_never_identity(self):
+        a, rec = fo.shuffles("info-desk", 2)
+        self.assertEqual(a, fo.shuffles("info-desk", 2)[0])
+        self.assertTrue(all(p == [1, 0] for p in a))
+        self.assertTrue(any(not r["used"] for r in rec))      # skipped seeds are recorded
+
+    def _run(self, order, distance, choose):
+        mem = SemanticMemory([SOFA, SOFA_FAR, DESK], "test")
+        llm = FakeLLM([call("find", label="sofa"), choose])
+        ag = fo.RecordingAgent(llm, mem, None, fo.FixedNav(5.0, 5.0, 0.0), order=order, distance=distance,
+                               task_id="t")
+        res = ag.run("go to the sofa")
+        shown = json.loads(llm.calls[1][-1]["content"])["objects"]
+        return res, ag, shown
+
+    def test_reverse_hidden_and_classes(self):
+        res, ag, shown = self._run("R", "hidden", call("go_to", id="sofa_2"))
+        self.assertEqual(res["status"], "GOTO_RECORDED")
+        self.assertEqual([o["id"] for o in shown], ["sofa_2", "sofa_1"])
+        self.assertTrue(all("distance_m" not in o for o in shown))
+        self.assertEqual(fo.classify(ag.choice)["class"], "first")
+        _, ag, shown = self._run("R", "shown", call("go_to", id="sofa_1"))
+        self.assertIn("distance_m", shown[0])
+        self.assertEqual(fo.classify(ag.choice)["class"], "nearest")
+        _, ag, _ = self._run("O", "shown", call("go_to", id="sofa_1"))
+        self.assertEqual(fo.classify(ag.choice)["class"], "first=nearest")
+
+    def test_no_go_to_is_invalid(self):
+        self.assertEqual(fo.classify(None)["class"], "invalid")

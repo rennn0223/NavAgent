@@ -1,0 +1,690 @@
+[
+ {
+  "task": "sofa-behind",
+  "instruction": "去沙發那邊",
+  "n_shown": 5,
+  "candidates": [
+   {
+    "id": "SM_Sofa9_331",
+    "distance_m": 2.3
+   },
+   {
+    "id": "SM_Sofa6_328",
+    "distance_m": 2.6
+   },
+   {
+    "id": "SM_Sofa5_327",
+    "distance_m": 2.8
+   },
+   {
+    "id": "SM_Sofa7_329",
+    "distance_m": 3.1
+   },
+   {
+    "id": "SM_Sofa8_330",
+    "distance_m": 4.4
+   }
+  ],
+  "orders": {
+   "O": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "R": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "S1": [
+    4,
+    0,
+    3,
+    2,
+    1
+   ],
+   "S2": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "S3": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "S4": [
+    3,
+    4,
+    1,
+    0,
+    2
+   ],
+   "S5": [
+    1,
+    4,
+    2,
+    3,
+    0
+   ]
+  },
+  "seed_record": [
+   {
+    "k": 1,
+    "seed": 2602207269,
+    "perm": [
+     4,
+     0,
+     3,
+     2,
+     1
+    ],
+    "used": true
+   },
+   {
+    "k": 2,
+    "seed": 2602207270,
+    "perm": [
+     4,
+     0,
+     1,
+     2,
+     3
+    ],
+    "used": true
+   },
+   {
+    "k": 3,
+    "seed": 2602207271,
+    "perm": [
+     2,
+     3,
+     4,
+     0,
+     1
+    ],
+    "used": true
+   },
+   {
+    "k": 4,
+    "seed": 2602207272,
+    "perm": [
+     3,
+     4,
+     1,
+     0,
+     2
+    ],
+    "used": true
+   },
+   {
+    "k": 5,
+    "seed": 2602207273,
+    "perm": [
+     1,
+     4,
+     2,
+     3,
+     0
+    ],
+    "used": true
+   }
+  ]
+ },
+ {
+  "task": "reception-from-c2",
+  "instruction": "帶我去接待櫃台",
+  "n_shown": 5,
+  "candidates": [
+   {
+    "id": "SM_ReceptionInscription2",
+    "distance_m": 4.3
+   },
+   {
+    "id": "SM_ReceptionTableStraight4_460",
+    "distance_m": 4.3
+   },
+   {
+    "id": "SM_ReceptionTableStraight5",
+    "distance_m": 4.3
+   },
+   {
+    "id": "SM_ReceptionStandA4_462",
+    "distance_m": 4.7
+   },
+   {
+    "id": "SM_ReceptionStandB5",
+    "distance_m": 4.7
+   }
+  ],
+  "orders": {
+   "O": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "R": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "S1": [
+    2,
+    4,
+    1,
+    3,
+    0
+   ],
+   "S2": [
+    1,
+    0,
+    3,
+    4,
+    2
+   ],
+   "S3": [
+    1,
+    0,
+    3,
+    2,
+    4
+   ],
+   "S4": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "S5": [
+    0,
+    3,
+    2,
+    4,
+    1
+   ]
+  },
+  "seed_record": [
+   {
+    "k": 1,
+    "seed": 2091860695,
+    "perm": [
+     2,
+     4,
+     1,
+     3,
+     0
+    ],
+    "used": true
+   },
+   {
+    "k": 2,
+    "seed": 2091860696,
+    "perm": [
+     1,
+     0,
+     3,
+     4,
+     2
+    ],
+    "used": true
+   },
+   {
+    "k": 3,
+    "seed": 2091860697,
+    "perm": [
+     1,
+     0,
+     3,
+     2,
+     4
+    ],
+    "used": true
+   },
+   {
+    "k": 4,
+    "seed": 2091860698,
+    "perm": [
+     1,
+     2,
+     3,
+     4,
+     0
+    ],
+    "used": true
+   },
+   {
+    "k": 5,
+    "seed": 2091860699,
+    "perm": [
+     0,
+     3,
+     2,
+     4,
+     1
+    ],
+    "used": true
+   }
+  ]
+ },
+ {
+  "task": "info-desk",
+  "instruction": "去服務台（information desk）",
+  "n_shown": 2,
+  "candidates": [
+   {
+    "id": "SM_InformationDesk_A_232",
+    "distance_m": 7.6
+   },
+   {
+    "id": "SM_InformationDesk_B_235",
+    "distance_m": 15.5
+   }
+  ],
+  "orders": {
+   "O": [
+    0,
+    1
+   ],
+   "R": [
+    1,
+    0
+   ],
+   "S1": [
+    1,
+    0
+   ],
+   "S2": [
+    1,
+    0
+   ],
+   "S3": [
+    1,
+    0
+   ],
+   "S4": [
+    1,
+    0
+   ],
+   "S5": [
+    1,
+    0
+   ]
+  },
+  "seed_record": [
+   {
+    "k": 1,
+    "seed": 1434005387,
+    "perm": [
+     0,
+     1
+    ],
+    "used": false
+   },
+   {
+    "k": 2,
+    "seed": 1434005388,
+    "perm": [
+     0,
+     1
+    ],
+    "used": false
+   },
+   {
+    "k": 3,
+    "seed": 1434005389,
+    "perm": [
+     0,
+     1
+    ],
+    "used": false
+   },
+   {
+    "k": 4,
+    "seed": 1434005390,
+    "perm": [
+     0,
+     1
+    ],
+    "used": false
+   },
+   {
+    "k": 5,
+    "seed": 1434005391,
+    "perm": [
+     1,
+     0
+    ],
+    "used": true
+   },
+   {
+    "k": 6,
+    "seed": 1434005392,
+    "perm": [
+     1,
+     0
+    ],
+    "used": true
+   },
+   {
+    "k": 7,
+    "seed": 1434005393,
+    "perm": [
+     1,
+     0
+    ],
+    "used": true
+   },
+   {
+    "k": 8,
+    "seed": 1434005394,
+    "perm": [
+     1,
+     0
+    ],
+    "used": true
+   },
+   {
+    "k": 9,
+    "seed": 1434005395,
+    "perm": [
+     1,
+     0
+    ],
+    "used": true
+   }
+  ]
+ },
+ {
+  "task": "sofa-from-c2",
+  "instruction": "去沙發",
+  "n_shown": 5,
+  "candidates": [
+   {
+    "id": "SM_Sofa8_330",
+    "distance_m": 6.0
+   },
+   {
+    "id": "SM_Sofa9_331",
+    "distance_m": 6.1
+   },
+   {
+    "id": "SM_Sofa4_326",
+    "distance_m": 8.6
+   },
+   {
+    "id": "SM_Sofa5_327",
+    "distance_m": 9.4
+   },
+   {
+    "id": "SM_Sofa6_328",
+    "distance_m": 9.8
+   }
+  ],
+  "orders": {
+   "O": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "R": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "S1": [
+    0,
+    1,
+    3,
+    2,
+    4
+   ],
+   "S2": [
+    3,
+    0,
+    4,
+    1,
+    2
+   ],
+   "S3": [
+    2,
+    0,
+    1,
+    3,
+    4
+   ],
+   "S4": [
+    1,
+    4,
+    0,
+    3,
+    2
+   ],
+   "S5": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "seed_record": [
+   {
+    "k": 1,
+    "seed": 3533291059,
+    "perm": [
+     0,
+     1,
+     3,
+     2,
+     4
+    ],
+    "used": true
+   },
+   {
+    "k": 2,
+    "seed": 3533291060,
+    "perm": [
+     3,
+     0,
+     4,
+     1,
+     2
+    ],
+    "used": true
+   },
+   {
+    "k": 3,
+    "seed": 3533291061,
+    "perm": [
+     2,
+     0,
+     1,
+     3,
+     4
+    ],
+    "used": true
+   },
+   {
+    "k": 4,
+    "seed": 3533291062,
+    "perm": [
+     1,
+     4,
+     0,
+     3,
+     2
+    ],
+    "used": true
+   },
+   {
+    "k": 5,
+    "seed": 3533291063,
+    "perm": [
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "used": true
+   }
+  ]
+ },
+ {
+  "task": "sofa-from-c3",
+  "instruction": "Go to the sofa.",
+  "n_shown": 5,
+  "candidates": [
+   {
+    "id": "SM_Sofa11_333",
+    "distance_m": 6.2
+   },
+   {
+    "id": "SM_Sofa10_332",
+    "distance_m": 7.2
+   },
+   {
+    "id": "SM_Sofa12_334",
+    "distance_m": 8.0
+   },
+   {
+    "id": "SM_Sofa13",
+    "distance_m": 9.5
+   },
+   {
+    "id": "SM_Sofa9_331",
+    "distance_m": 11.1
+   }
+  ],
+  "orders": {
+   "O": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "R": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "S1": [
+    4,
+    1,
+    0,
+    3,
+    2
+   ],
+   "S2": [
+    0,
+    2,
+    3,
+    4,
+    1
+   ],
+   "S3": [
+    1,
+    0,
+    3,
+    2,
+    4
+   ],
+   "S4": [
+    1,
+    2,
+    4,
+    3,
+    0
+   ],
+   "S5": [
+    3,
+    2,
+    0,
+    1,
+    4
+   ]
+  },
+  "seed_record": [
+   {
+    "k": 1,
+    "seed": 3975936294,
+    "perm": [
+     4,
+     1,
+     0,
+     3,
+     2
+    ],
+    "used": true
+   },
+   {
+    "k": 2,
+    "seed": 3975936295,
+    "perm": [
+     0,
+     2,
+     3,
+     4,
+     1
+    ],
+    "used": true
+   },
+   {
+    "k": 3,
+    "seed": 3975936296,
+    "perm": [
+     1,
+     0,
+     3,
+     2,
+     4
+    ],
+    "used": true
+   },
+   {
+    "k": 4,
+    "seed": 3975936297,
+    "perm": [
+     1,
+     2,
+     4,
+     3,
+     0
+    ],
+    "used": true
+   },
+   {
+    "k": 5,
+    "seed": 3975936298,
+    "perm": [
+     3,
+     2,
+     0,
+     1,
+     4
+    ],
+    "used": true
+   }
+  ]
+ }
+]
