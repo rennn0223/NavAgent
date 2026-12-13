@@ -1,0 +1,380 @@
+{
+ "off_floor_objects": 126,
+ "episodes": 338,
+ "runs": {
+  "20261212T053406Z_21a68f49": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 12,
+   "final_off_floor": 2,
+   "spec_off_floor": 0,
+   "affected": 2,
+   "off_floor_by_task": {
+    "water-cooler-far": 2
+   }
+  },
+  "20261212T145853Z_cc1b4184": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 2,
+   "final_off_floor": 0,
+   "spec_off_floor": 0,
+   "affected": 0,
+   "off_floor_by_task": {}
+  },
+  "20261212T151050Z_ea3a54f0": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 2,
+   "final_off_floor": 0,
+   "spec_off_floor": 0,
+   "affected": 0,
+   "off_floor_by_task": {}
+  },
+  "20261212T151259Z_52a181e7": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 0,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261212T180114Z_3d70ad97": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 0,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261212T183648Z_d0386faa": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 2,
+   "final_off_floor": 0,
+   "spec_off_floor": 0,
+   "affected": 0,
+   "off_floor_by_task": {}
+  },
+  "20261212T231650Z_e4c6d375": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 0,
+   "final_off_floor": 0,
+   "spec_off_floor": 0,
+   "affected": 0,
+   "off_floor_by_task": {}
+  },
+  "20261212T232436Z_14db5682": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 6,
+   "final_off_floor": 1,
+   "spec_off_floor": 0,
+   "affected": 1,
+   "off_floor_by_task": {
+    "water-cooler-far": 1
+   }
+  },
+  "20261212T232923Z_1efdbf85": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 6,
+   "final_off_floor": 1,
+   "spec_off_floor": 0,
+   "affected": 1,
+   "off_floor_by_task": {
+    "water-cooler-far": 1
+   }
+  },
+  "20261212T233435Z_f68c00d8": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 6,
+   "final_off_floor": 1,
+   "spec_off_floor": 0,
+   "affected": 1,
+   "off_floor_by_task": {
+    "water-cooler-far": 1
+   }
+  },
+  "20261212T234026Z_50aae859": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 6,
+   "final_off_floor": 1,
+   "spec_off_floor": 0,
+   "affected": 1,
+   "off_floor_by_task": {
+    "water-cooler-far": 1
+   }
+  },
+  "20261213T060302Z_b51da2f5": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 0,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261213T063635Z_38f0608f": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 0,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261213T065446Z_6aa145c6": {
+   "model": "Qwen/Qwen3.5-4B",
+   "strategy": "S0",
+   "n": 18,
+   "final_off_floor": 2,
+   "spec_off_floor": 0,
+   "affected": 2,
+   "off_floor_by_task": {
+    "water-cooler-far": 2
+   }
+  },
+  "20261213T071013Z_29638a20": {
+   "model": "Qwen/Qwen3.5-27B-FP8",
+   "strategy": "S0",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 0,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261213T073842Z_3096d14e": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 1,
+   "final_off_floor": 0,
+   "spec_off_floor": 0,
+   "affected": 0,
+   "off_floor_by_task": {}
+  },
+  "20261213T080652Z_ea0d635d": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 1,
+   "final_off_floor": 0,
+   "spec_off_floor": 0,
+   "affected": 0,
+   "off_floor_by_task": {}
+  },
+  "20261213T115453Z_0d6689a7": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 0,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261213T120921Z_b799baf1": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S1",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 3,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261213T123746Z_cf75ee88": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 0,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261213T122322Z_1f64fd1b": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S1",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 3,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261213T125323Z_263d0aab": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 0,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261213T131236Z_214880a7": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S1",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 3,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261213T141639Z_e0f9cdd4": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S0",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 0,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261213T132912Z_deadfc90": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S1",
+   "n": 18,
+   "final_off_floor": 3,
+   "spec_off_floor": 3,
+   "affected": 3,
+   "off_floor_by_task": {
+    "water-cooler-far": 3
+   }
+  },
+  "20261213T145012Z_3a1dd11b": {
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "strategy": "S1g",
+   "n": 6,
+   "final_off_floor": 1,
+   "spec_off_floor": 1,
+   "affected": 1,
+   "off_floor_by_task": {
+    "water-cooler-far": 1
+   }
+  }
+ },
+ "final_off_floor": 54,
+ "final_off_floor_ids": {
+  "SM_WaterCooler6_304": 54
+ },
+ "spec_off_floor": 16,
+ "spec_episodes": 95,
+ "affected_episodes": 54,
+ "affected_by_task": {
+  "water-cooler-far": 54
+ },
+ "find_rank1": {
+  "all": {
+   "every_go_to": {
+    "rank1": 336,
+    "n": 336,
+    "share": 1.0,
+    "rank_counts": {
+     "1": 336
+    }
+   },
+   "first_go_to": {
+    "rank1": 332,
+    "n": 332,
+    "share": 1.0,
+    "rank_counts": {
+     "1": 332
+    }
+   }
+  },
+  "not_affected": {
+   "every_go_to": {
+    "rank1": 282,
+    "n": 282,
+    "share": 1.0,
+    "rank_counts": {
+     "1": 282
+    }
+   },
+   "first_go_to": {
+    "rank1": 278,
+    "n": 278,
+    "share": 1.0,
+    "rank_counts": {
+     "1": 278
+    }
+   }
+  },
+  "by_model_all_first_go_to": {
+   "Qwen/Qwen4-35B-A3B-FP8": {
+    "rank1": 302,
+    "n": 302,
+    "share": 1.0,
+    "rank_counts": {
+     "1": 302
+    }
+   },
+   "Qwen/Qwen3.5-4B": {
+    "rank1": 12,
+    "n": 12,
+    "share": 1.0,
+    "rank_counts": {
+     "1": 12
+    }
+   },
+   "Qwen/Qwen3.5-27B-FP8": {
+    "rank1": 18,
+    "n": 18,
+    "share": 1.0,
+    "rank_counts": {
+     "1": 18
+    }
+   }
+  },
+  "by_model_not_affected_first_go_to": {
+   "Qwen/Qwen4-35B-A3B-FP8": {
+    "rank1": 253,
+    "n": 253,
+    "share": 1.0,
+    "rank_counts": {
+     "1": 253
+    }
+   },
+   "Qwen/Qwen3.5-4B": {
+    "rank1": 10,
+    "n": 10,
+    "share": 1.0,
+    "rank_counts": {
+     "1": 10
+    }
+   },
+   "Qwen/Qwen3.5-27B-FP8": {
+    "rank1": 15,
+    "n": 15,
+    "share": 1.0,
+    "rank_counts": {
+     "1": 15
+    }
+   }
+  }
+ }
+}

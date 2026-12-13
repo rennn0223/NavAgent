@@ -53,6 +53,15 @@
   "lag_sim_s_max": 5.45,
   "lag_over_1s": 6
  },
+ "S0 L=8.0": {
+  "run": "20261213T141639Z_e0f9cdd4",
+  "n": 18,
+  "blocking_median_registered_approx": 0.388,
+  "blocking_median_rule_at_10hz": 0.381,
+  "lag_sim_s_median": 1.3,
+  "lag_sim_s_max": 8.45,
+  "lag_over_1s": 10
+ },
  "S1 L=8.0": {
   "run": "20261213T132912Z_deadfc90",
   "n": 18,
@@ -61,5 +70,14 @@
   "lag_sim_s_median": 7.24,
   "lag_sim_s_max": 8.01,
   "lag_over_1s": 10
+ },
+ "S1g L=4.0": {
+  "run": "20261213T145012Z_3a1dd11b",
+  "n": 6,
+  "blocking_median_registered_approx": 0.045,
+  "blocking_median_rule_at_10hz": 0.045,
+  "lag_sim_s_median": 0.74,
+  "lag_sim_s_max": 1.63,
+  "lag_over_1s": 1
  }
 }

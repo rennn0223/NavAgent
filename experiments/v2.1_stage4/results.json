@@ -1,0 +1,8095 @@
+[
+ {
+  "run": "20261213T115453Z_0d6689a7",
+  "strategy": "S0",
+  "L": 1.0,
+  "success": 17,
+  "n": 18,
+  "false_arrival": 1,
+  "classes": {
+   "LOCALIZATION": 1
+  },
+  "semantic_correct": 18,
+  "calls": 82,
+  "overruns": 2,
+  "all": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.112,
+     "median": 0.127,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 0.961,
+     "median": 1.0,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.046,
+     "median": 0.046,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.29,
+     "median": 0.256,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 22.561,
+     "median": 20.4,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.204,
+     "median": 0.219,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 2.797,
+     "median": 2.829,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.077,
+     "median": 0.075,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.385,
+     "median": 0.365,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 37.916,
+     "median": 34.792,
+     "n": 18
+    }
+   }
+  },
+  "valid": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.112,
+     "median": 0.127,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 0.961,
+     "median": 1.0,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.046,
+     "median": 0.046,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.29,
+     "median": 0.256,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 22.561,
+     "median": 20.4,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.204,
+     "median": 0.219,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 2.797,
+     "median": 2.829,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.077,
+     "median": 0.075,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.385,
+     "median": 0.365,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 37.916,
+     "median": 34.792,
+     "n": 18
+    }
+   }
+  },
+  "speculation": {
+   "episodes_with_spec": 0,
+   "adopted": 0,
+   "retargets": 0,
+   "spec_arrived": 0,
+   "spec_dist_m": null,
+   "drive_m": {
+    "mean": 8.234,
+    "median": 6.665,
+    "n": 18
+   }
+  },
+  "first_go_to_rank1": [
+   18,
+   18
+  ],
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "T": {
+     "wall": 28.26199984550476,
+     "sim": 15.549999999773718
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 6.605999946594238,
+     "sim": 2.099999999969441
+    },
+    "post": {
+     "wall": 2.757999897003174,
+     "sim": 0.9499999999861757
+    },
+    "stopped": {
+     "wall": 10.318999767303467,
+     "sim": 3.699999999946158
+    },
+    "phases": {
+     "a": {
+      "wall": 6.302999973297119,
+      "sim": 2.0499999999701686
+     },
+     "b": {
+      "wall": 0.30299997329711914,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 2.757999897003174,
+      "sim": 0.9499999999861757
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 7.49,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t1",
+    "T": {
+     "wall": 36.95199990272522,
+     "sim": 21.39999999968859
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 8.559999704360962,
+     "sim": 3.0499999999556167
+    },
+    "post": {
+     "wall": 2.503000020980835,
+     "sim": 0.8999999999869033
+    },
+    "stopped": {
+     "wall": 16.32599973678589,
+     "sim": 7.649999999888678
+    },
+    "phases": {
+     "a": {
+      "wall": 5.5959999561309814,
+      "sim": 1.9999999999708962
+     },
+     "b": {
+      "wall": 2.9639997482299805,
+      "sim": 1.0499999999847205
+     },
+     "c": {
+      "wall": 2.503000020980835,
+      "sim": 0.8999999999869033
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 7.53,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t2",
+    "T": {
+     "wall": 34.81100010871887,
+     "sim": 19.899999999710417
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 8.710000038146973,
+     "sim": 3.099999999954889
+    },
+    "post": {
+     "wall": 2.9720001220703125,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 14.741000175476074,
+     "sim": 6.199999999909778
+    },
+    "phases": {
+     "a": {
+      "wall": 5.355999946594238,
+      "sim": 1.9999999999708962
+     },
+     "b": {
+      "wall": 3.3540000915527344,
+      "sim": 1.099999999983993
+     },
+     "c": {
+      "wall": 2.9720001220703125,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 7.53,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "T": {
+     "wall": 27.9060001373291,
+     "sim": 16.24999999976353
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 6.871999979019165,
+     "sim": 2.099999999969441
+    },
+    "post": {
+     "wall": 2.7019999027252197,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 10.544000148773193,
+     "sim": 3.7999999999447027
+    },
+    "phases": {
+     "a": {
+      "wall": 6.516999959945679,
+      "sim": 2.0499999999701686
+     },
+     "b": {
+      "wall": 0.35500001907348633,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 2.7019999027252197,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 4.11,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "T": {
+     "wall": 32.53500008583069,
+     "sim": 20.19999999970605
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 6.61899995803833,
+     "sim": 2.1499999999687134
+    },
+    "post": {
+     "wall": 2.671999931335449,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 16.883000135421753,
+     "sim": 9.199999999866122
+    },
+    "phases": {
+     "a": {
+      "wall": 6.2170000076293945,
+      "sim": 2.0499999999701686
+     },
+     "b": {
+      "wall": 0.40199995040893555,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 2.671999931335449,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 4.0,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "T": {
+     "wall": 37.78200006484985,
+     "sim": 20.499999999701686
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 9.766999959945679,
+     "sim": 2.1499999999687134
+    },
+    "post": {
+     "wall": 3.807000160217285,
+     "sim": 1.099999999983993
+    },
+    "stopped": {
+     "wall": 21.829999923706055,
+     "sim": 9.699999999858846
+    },
+    "phases": {
+     "a": {
+      "wall": 9.236999988555908,
+      "sim": 2.0499999999701686
+     },
+     "b": {
+      "wall": 0.5299999713897705,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 3.807000160217285,
+      "sim": 1.099999999983993
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 4.05,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "T": {
+     "wall": 28.542999982833862,
+     "sim": 16.64999999975771
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 6.459000110626221,
+     "sim": 2.099999999969441
+    },
+    "post": {
+     "wall": 2.7279999256134033,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 10.398999691009521,
+     "sim": 4.049999999941065
+    },
+    "phases": {
+     "a": {
+      "wall": 5.9730000495910645,
+      "sim": 1.9999999999708962
+     },
+     "b": {
+      "wall": 0.48600006103515625,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 2.7279999256134033,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.42,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "T": {
+     "wall": 28.70799994468689,
+     "sim": 16.44999999976062
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 6.9709999561309814,
+     "sim": 2.1499999999687134
+    },
+    "post": {
+     "wall": 1.6429998874664307,
+     "sim": 0.6999999999898137
+    },
+    "stopped": {
+     "wall": 9.992000102996826,
+     "sim": 3.7999999999447027
+    },
+    "phases": {
+     "a": {
+      "wall": 6.453999996185303,
+      "sim": 2.0499999999701686
+     },
+     "b": {
+      "wall": 0.5169999599456787,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 1.6429998874664307,
+      "sim": 0.6999999999898137
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.52,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "T": {
+     "wall": 27.53700017929077,
+     "sim": 16.39999999976135
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 5.763000011444092,
+     "sim": 2.099999999969441
+    },
+    "post": {
+     "wall": 1.562999963760376,
+     "sim": 0.6999999999898137
+    },
+    "stopped": {
+     "wall": 8.45300006866455,
+     "sim": 3.699999999946158
+    },
+    "phases": {
+     "a": {
+      "wall": 5.360000133514404,
+      "sim": 2.0499999999701686
+     },
+     "b": {
+      "wall": 0.4029998779296875,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 1.562999963760376,
+      "sim": 0.6999999999898137
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.43,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "T": {
+     "wall": 45.757999897003174,
+     "sim": 28.549999999584543
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 5.960000038146973,
+     "sim": 2.199999999967986
+    },
+    "post": {
+     "wall": 3.0779998302459717,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 14.291000127792358,
+     "sim": 6.949999999898864
+    },
+    "phases": {
+     "a": {
+      "wall": 5.61299991607666,
+      "sim": 2.099999999969441
+     },
+     "b": {
+      "wall": 0.3470001220703125,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 3.0779998302459717,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 11.94,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "T": {
+     "wall": 46.912999868392944,
+     "sim": 29.249999999574356
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 6.360999584197998,
+     "sim": 2.0499999999701686
+    },
+    "post": {
+     "wall": 2.674999952316284,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 10.774999618530273,
+     "sim": 4.399999999935972
+    },
+    "phases": {
+     "a": {
+      "wall": 6.048999786376953,
+      "sim": 1.9999999999708962
+     },
+     "b": {
+      "wall": 0.3119997978210449,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 2.674999952316284,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 11.78,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "T": {
+     "wall": 44.480000019073486,
+     "sim": 28.29999999958818
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 5.644000053405762,
+     "sim": 2.1499999999687134
+    },
+    "post": {
+     "wall": 2.9189999103546143,
+     "sim": 0.9499999999861757
+    },
+    "stopped": {
+     "wall": 16.19700002670288,
+     "sim": 8.699999999873398
+    },
+    "phases": {
+     "a": {
+      "wall": 5.232000112533569,
+      "sim": 2.0499999999701686
+     },
+     "b": {
+      "wall": 0.4119999408721924,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 2.9189999103546143,
+      "sim": 0.9499999999861757
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 11.88,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "T": {
+     "wall": 34.77300000190735,
+     "sim": 20.299999999704596
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 8.976999998092651,
+     "sim": 3.1499999999541615
+    },
+    "post": {
+     "wall": 2.944000005722046,
+     "sim": 1.0499999999847205
+    },
+    "stopped": {
+     "wall": 18.953999996185303,
+     "sim": 9.249999999865395
+    },
+    "phases": {
+     "a": {
+      "wall": 5.9679999351501465,
+      "sim": 2.0499999999701686
+     },
+     "b": {
+      "wall": 3.009000062942505,
+      "sim": 1.099999999983993
+     },
+     "c": {
+      "wall": 2.944000005722046,
+      "sim": 1.0499999999847205
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 5.84,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "T": {
+     "wall": 26.29199981689453,
+     "sim": 15.3999999997759
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 5.5909998416900635,
+     "sim": 2.0499999999701686
+    },
+    "post": {
+     "wall": 2.9010000228881836,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 9.968999862670898,
+     "sim": 4.199999999938882
+    },
+    "phases": {
+     "a": {
+      "wall": 5.386999845504761,
+      "sim": 1.9999999999708962
+     },
+     "b": {
+      "wall": 0.20399999618530273,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 2.9010000228881836,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 5.84,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "T": {
+     "wall": 34.14100003242493,
+     "sim": 20.549999999700958
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 8.178999662399292,
+     "sim": 3.099999999954889
+    },
+    "post": {
+     "wall": 2.9040000438690186,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 18.207000017166138,
+     "sim": 9.399999999863212
+    },
+    "phases": {
+     "a": {
+      "wall": 5.290999889373779,
+      "sim": 1.9999999999708962
+     },
+     "b": {
+      "wall": 2.8879997730255127,
+      "sim": 1.099999999983993
+     },
+     "c": {
+      "wall": 2.9040000438690186,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 5.79,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "T": {
+     "wall": 49.58200001716614,
+     "sim": 31.39999999954307
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 7.335000038146973,
+     "sim": 2.1499999999687134
+    },
+    "post": {
+     "wall": 2.625999927520752,
+     "sim": 0.9499999999861757
+    },
+    "stopped": {
+     "wall": 11.098999977111816,
+     "sim": 4.049999999941065
+    },
+    "phases": {
+     "a": {
+      "wall": 6.684000015258789,
+      "sim": 1.9999999999708962
+     },
+     "b": {
+      "wall": 0.6510000228881836,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 2.625999927520752,
+      "sim": 0.9499999999861757
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 16.72,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "T": {
+     "wall": 54.610000133514404,
+     "sim": 34.54999999949723
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 7.2260003089904785,
+     "sim": 2.1499999999687134
+    },
+    "post": {
+     "wall": 2.927999973297119,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 18.18600034713745,
+     "sim": 9.249999999865395
+    },
+    "phases": {
+     "a": {
+      "wall": 6.883000135421753,
+      "sim": 2.0499999999701686
+     },
+     "b": {
+      "wall": 0.3430001735687256,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 2.927999973297119,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 16.62,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "T": {
+     "wall": 62.89999985694885,
+     "sim": 34.49999999949796
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 11.565999746322632,
+     "sim": 2.3999999999650754
+    },
+    "post": {
+     "wall": 4.014999866485596,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 18.337000131607056,
+     "sim": 5.549999999919237
+    },
+    "phases": {
+     "a": {
+      "wall": 10.961999893188477,
+      "sim": 2.249999999967258
+     },
+     "b": {
+      "wall": 0.6039998531341553,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 4.014999866485596,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 16.72,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 2
+   }
+  ]
+ },
+ {
+  "run": "20261213T120921Z_b799baf1",
+  "strategy": "S1",
+  "L": 1.0,
+  "success": 16,
+  "n": 18,
+  "false_arrival": 2,
+  "classes": {
+   "LOCALIZATION": 2
+  },
+  "semantic_correct": 18,
+  "calls": 80,
+  "overruns": 5,
+  "all": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.01,
+     "median": 0.006,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 0.972,
+     "median": 1.0,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.049,
+     "median": 0.053,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.257,
+     "median": 0.234,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 21.439,
+     "median": 18.35,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.02,
+     "median": 0.014,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 2.985,
+     "median": 2.99,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.085,
+     "median": 0.089,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.262,
+     "median": 0.242,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 36.843,
+     "median": 32.196,
+     "n": 18
+    }
+   }
+  },
+  "valid": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.01,
+     "median": 0.006,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 0.972,
+     "median": 1.0,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.049,
+     "median": 0.053,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.257,
+     "median": 0.234,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 21.439,
+     "median": 18.35,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.02,
+     "median": 0.014,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 2.985,
+     "median": 2.99,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.085,
+     "median": 0.089,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.262,
+     "median": 0.242,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 36.843,
+     "median": 32.196,
+     "n": 18
+    }
+   }
+  },
+  "speculation": {
+   "episodes_with_spec": 18,
+   "adopted": 18,
+   "retargets": 0,
+   "spec_arrived": 0,
+   "spec_dist_m": {
+    "mean": 0.333,
+    "median": 0.065,
+    "n": 18
+   },
+   "drive_m": {
+    "mean": 8.222,
+    "median": 6.65,
+    "n": 18
+   }
+  },
+  "first_go_to_rank1": [
+   18,
+   18
+  ],
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "T": {
+     "wall": 34.896000146865845,
+     "sim": 19.799999999711872
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 2.993000030517578,
+     "sim": 1.099999999983993
+    },
+    "post": {
+     "wall": 3.0320000648498535,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 13.378000259399414,
+     "sim": 7.299999999893771
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 2.993000030517578,
+      "sim": 1.099999999983993
+     },
+     "c": {
+      "wall": 3.0320000648498535,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 1.32,
+    "drive_m": 7.56,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t1",
+    "T": {
+     "wall": 24.002000093460083,
+     "sim": 13.09999999980937
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.10100007057189941,
+     "sim": 0.0
+    },
+    "post": {
+     "wall": 1.8610000610351562,
+     "sim": 0.7499999999890861
+    },
+    "stopped": {
+     "wall": 3.005000114440918,
+     "sim": 1.4999999999781721
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.10100007057189941,
+      "sim": 0.0
+     },
+     "c": {
+      "wall": 1.8610000610351562,
+      "sim": 0.7499999999890861
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 1.38,
+    "drive_m": 7.48,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t2",
+    "T": {
+     "wall": 34.676000118255615,
+     "sim": 19.849999999711144
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 2.885999917984009,
+     "sim": 1.099999999983993
+    },
+    "post": {
+     "wall": 3.2039999961853027,
+     "sim": 1.0499999999847205
+    },
+    "stopped": {
+     "wall": 13.856000185012817,
+     "sim": 7.499999999890861
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 2.885999917984009,
+      "sim": 1.099999999983993
+     },
+     "c": {
+      "wall": 3.2039999961853027,
+      "sim": 1.0499999999847205
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 1.34,
+    "drive_m": 7.47,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "T": {
+     "wall": 29.312999963760376,
+     "sim": 18.2999999997337
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.40200018882751465,
+     "sim": 0.1499999999978172
+    },
+    "post": {
+     "wall": 2.6630001068115234,
+     "sim": 0.9499999999861757
+    },
+    "stopped": {
+     "wall": 11.069999933242798,
+     "sim": 7.449999999891588
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.40200018882751465,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 2.6630001068115234,
+      "sim": 0.9499999999861757
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.03,
+    "drive_m": 4.09,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "T": {
+     "wall": 34.29100012779236,
+     "sim": 17.999999999738066
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.4890000820159912,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 3.7149999141693115,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 11.83899998664856,
+     "sim": 6.999999999898137
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.4890000820159912,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 3.7149999141693115,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.03,
+    "drive_m": 4.08,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "T": {
+     "wall": 28.625,
+     "sim": 17.599999999743886
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.5769999027252197,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 2.5,
+     "sim": 0.9499999999861757
+    },
+    "stopped": {
+     "wall": 7.599999904632568,
+     "sim": 4.599999999933061
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.5769999027252197,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 2.5,
+      "sim": 0.9499999999861757
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.02,
+    "drive_m": 4.06,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "T": {
+     "wall": 24.664999961853027,
+     "sim": 14.649999999786814
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.4029998779296875,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 2.4790000915527344,
+     "sim": 0.9499999999861757
+    },
+    "stopped": {
+     "wall": 4.229999780654907,
+     "sim": 2.0499999999701686
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.4029998779296875,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 2.4790000915527344,
+      "sim": 0.9499999999861757
+     }
+    },
+    "spec_goal": "SM_Sofa9_331",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.07,
+    "drive_m": 3.44,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "T": {
+     "wall": 27.248000144958496,
+     "sim": 14.199999999793363
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.20199990272521973,
+     "sim": 0.049999999999272404
+    },
+    "post": {
+     "wall": 3.422999858856201,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 4.846999883651733,
+     "sim": 1.9999999999708962
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.20199990272521973,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 3.422999858856201,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": "SM_Sofa9_331",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.06,
+    "drive_m": 3.4,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "T": {
+     "wall": 26.950999975204468,
+     "sim": 15.449999999775173
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.3039999008178711,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 2.42900013923645,
+     "sim": 0.9499999999861757
+    },
+    "stopped": {
+     "wall": 3.813999891281128,
+     "sim": 1.849999999973079
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.3039999008178711,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 2.42900013923645,
+      "sim": 0.9499999999861757
+     }
+    },
+    "spec_goal": "SM_Sofa9_331",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.04,
+    "drive_m": 3.42,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "T": {
+     "wall": 44.855000019073486,
+     "sim": 27.24999999960346
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.6419999599456787,
+     "sim": 0.1499999999978172
+    },
+    "post": {
+     "wall": 2.994999885559082,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 11.16700005531311,
+     "sim": 6.599999999903957
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.6419999599456787,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 2.994999885559082,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.02,
+    "drive_m": 11.92,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "T": {
+     "wall": 44.723000049591064,
+     "sim": 27.04999999960637
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.4030001163482666,
+     "sim": 0.049999999999272404
+    },
+    "post": {
+     "wall": 2.9509999752044678,
+     "sim": 1.0499999999847205
+    },
+    "stopped": {
+     "wall": 10.183000087738037,
+     "sim": 6.099999999911233
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.4030001163482666,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 2.9509999752044678,
+      "sim": 1.0499999999847205
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.02,
+    "drive_m": 11.86,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "T": {
+     "wall": 44.823999881744385,
+     "sim": 27.749999999596184
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.40599989891052246,
+     "sim": 0.049999999999272404
+    },
+    "post": {
+     "wall": 3.007999897003174,
+     "sim": 0.9499999999861757
+    },
+    "stopped": {
+     "wall": 10.531000137329102,
+     "sim": 6.2499999999090505
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.40599989891052246,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 3.007999897003174,
+      "sim": 0.9499999999861757
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.05,
+    "drive_m": 11.89,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "T": {
+     "wall": 29.93999981880188,
+     "sim": 18.049999999737338
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.4049999713897705,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 2.866000175476074,
+     "sim": 1.0499999999847205
+    },
+    "stopped": {
+     "wall": 11.209999799728394,
+     "sim": 6.849999999900319
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.4049999713897705,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 2.866000175476074,
+      "sim": 1.0499999999847205
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.37,
+    "drive_m": 5.83,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "T": {
+     "wall": 30.09999990463257,
+     "sim": 18.399999999732245
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.5080001354217529,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 3.052999973297119,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 11.146000146865845,
+     "sim": 6.949999999898864
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.5080001354217529,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 3.052999973297119,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.41,
+    "drive_m": 5.83,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "T": {
+     "wall": 29.981000185012817,
+     "sim": 18.249999999734428
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.505000114440918,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 2.9119999408721924,
+     "sim": 0.9999999999854481
+    },
+    "stopped": {
+     "wall": 11.41700029373169,
+     "sim": 7.099999999896681
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.505000114440918,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 2.9119999408721924,
+      "sim": 0.9999999999854481
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.38,
+    "drive_m": 5.77,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "T": {
+     "wall": 51.17999982833862,
+     "sim": 32.04999999953361
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.628000020980835,
+     "sim": 0.19999999999708962
+    },
+    "post": {
+     "wall": 2.9860000610351562,
+     "sim": 1.0499999999847205
+    },
+    "stopped": {
+     "wall": 11.107999801635742,
+     "sim": 6.849999999900319
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.628000020980835,
+      "sim": 0.19999999999708962
+     },
+     "c": {
+      "wall": 2.9860000610351562,
+      "sim": 1.0499999999847205
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.03,
+    "drive_m": 16.59,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "T": {
+     "wall": 60.74600005149841,
+     "sim": 32.64999999952488
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.6059999465942383,
+     "sim": 0.1499999999978172
+    },
+    "post": {
+     "wall": 3.881999969482422,
+     "sim": 0.8999999999869033
+    },
+    "stopped": {
+     "wall": 11.680000066757202,
+     "sim": 6.549999999904685
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.6059999465942383,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 3.881999969482422,
+      "sim": 0.8999999999869033
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.16,
+    "drive_m": 16.61,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 3
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "T": {
+     "wall": 62.16599988937378,
+     "sim": 33.49999999951251
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.5720000267028809,
+     "sim": 0.1499999999978172
+    },
+    "post": {
+     "wall": 3.7769999504089355,
+     "sim": 0.8999999999869033
+    },
+    "stopped": {
+     "wall": 5.47599983215332,
+     "sim": 1.9499999999716238
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.5720000267028809,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 3.7769999504089355,
+      "sim": 0.8999999999869033
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.26,
+    "drive_m": 16.69,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 2
+   }
+  ]
+ },
+ {
+  "run": "20261213T123746Z_cf75ee88",
+  "strategy": "S0",
+  "L": 2.0,
+  "success": 16,
+  "n": 18,
+  "false_arrival": 2,
+  "classes": {
+   "LOCALIZATION": 2
+  },
+  "semantic_correct": 18,
+  "calls": 81,
+  "overruns": 0,
+  "all": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.178,
+     "median": 0.18,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 2.006,
+     "median": 2.0,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.08,
+     "median": 0.083,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.397,
+     "median": 0.387,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 26.642,
+     "median": 24.275,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.24,
+     "median": 0.236,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 4.329,
+     "median": 4.416,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.105,
+     "median": 0.109,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.462,
+     "median": 0.473,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 43.045,
+     "median": 40.893,
+     "n": 18
+    }
+   }
+  },
+  "valid": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.178,
+     "median": 0.18,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 2.006,
+     "median": 2.0,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.08,
+     "median": 0.083,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.397,
+     "median": 0.387,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 26.642,
+     "median": 24.275,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.24,
+     "median": 0.236,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 4.329,
+     "median": 4.416,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.105,
+     "median": 0.109,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.462,
+     "median": 0.473,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 43.045,
+     "median": 40.893,
+     "n": 18
+    }
+   }
+  },
+  "speculation": {
+   "episodes_with_spec": 0,
+   "adopted": 0,
+   "retargets": 0,
+   "spec_arrived": 0,
+   "spec_dist_m": null,
+   "drive_m": {
+    "mean": 8.231,
+    "median": 6.695,
+    "n": 18
+   }
+  },
+  "first_go_to_rank1": [
+   18,
+   18
+  ],
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "T": {
+     "wall": 41.97699999809265,
+     "sim": 24.649999999641295
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 13.026999950408936,
+     "sim": 6.099999999911233
+    },
+    "post": {
+     "wall": 4.424999952316284,
+     "sim": 2.0499999999701686
+    },
+    "stopped": {
+     "wall": 22.954999923706055,
+     "sim": 11.949999999826105
+    },
+    "phases": {
+     "a": {
+      "wall": 8.59500002861023,
+      "sim": 4.049999999941065
+     },
+     "b": {
+      "wall": 4.431999921798706,
+      "sim": 2.0499999999701686
+     },
+     "c": {
+      "wall": 4.424999952316284,
+      "sim": 2.0499999999701686
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 7.5,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t1",
+    "T": {
+     "wall": 41.96199989318848,
+     "sim": 25.099999999634747
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 12.77999997138977,
+     "sim": 6.149999999910506
+    },
+    "post": {
+     "wall": 4.628999948501587,
+     "sim": 2.0499999999701686
+    },
+    "stopped": {
+     "wall": 23.228999853134155,
+     "sim": 12.349999999820284
+    },
+    "phases": {
+     "a": {
+      "wall": 8.259999990463257,
+      "sim": 4.049999999941065
+     },
+     "b": {
+      "wall": 4.519999980926514,
+      "sim": 2.099999999969441
+     },
+     "c": {
+      "wall": 4.628999948501587,
+      "sim": 2.0499999999701686
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 7.51,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t2",
+    "T": {
+     "wall": 41.57000017166138,
+     "sim": 24.74999999963984
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 12.647000074386597,
+     "sim": 6.199999999909778
+    },
+    "post": {
+     "wall": 4.450999975204468,
+     "sim": 1.9999999999708962
+    },
+    "stopped": {
+     "wall": 22.73800015449524,
+     "sim": 12.04999999982465
+    },
+    "phases": {
+     "a": {
+      "wall": 8.115000009536743,
+      "sim": 4.099999999940337
+     },
+     "b": {
+      "wall": 4.5320000648498535,
+      "sim": 2.099999999969441
+     },
+     "c": {
+      "wall": 4.450999975204468,
+      "sim": 1.9999999999708962
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 7.62,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "T": {
+     "wall": 36.1470000743866,
+     "sim": 23.89999999965221
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 8.386000156402588,
+     "sim": 4.099999999940337
+    },
+    "post": {
+     "wall": 3.8989999294281006,
+     "sim": 1.9999999999708962
+    },
+    "stopped": {
+     "wall": 20.753000259399414,
+     "sim": 12.749999999814463
+    },
+    "phases": {
+     "a": {
+      "wall": 8.07800006866455,
+      "sim": 4.049999999941065
+     },
+     "b": {
+      "wall": 0.3080000877380371,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 3.8989999294281006,
+      "sim": 1.9999999999708962
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 4.05,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "T": {
+     "wall": 33.9229998588562,
+     "sim": 20.649999999699503
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 9.79200005531311,
+     "sim": 4.099999999940337
+    },
+    "post": {
+     "wall": 3.8309998512268066,
+     "sim": 1.9499999999716238
+    },
+    "stopped": {
+     "wall": 15.471999645233154,
+     "sim": 7.299999999893771
+    },
+    "phases": {
+     "a": {
+      "wall": 9.266999959945679,
+      "sim": 3.9999999999417923
+     },
+     "b": {
+      "wall": 0.5250000953674316,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 3.8309998512268066,
+      "sim": 1.9499999999716238
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 4.09,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "T": {
+     "wall": 40.21499991416931,
+     "sim": 23.49999999965803
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 10.59500002861023,
+     "sim": 4.099999999940337
+    },
+    "post": {
+     "wall": 4.976999998092651,
+     "sim": 2.0499999999701686
+    },
+    "stopped": {
+     "wall": 23.59999990463257,
+     "sim": 12.249999999821739
+    },
+    "phases": {
+     "a": {
+      "wall": 10.283999919891357,
+      "sim": 4.049999999941065
+     },
+     "b": {
+      "wall": 0.31100010871887207,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 4.976999998092651,
+      "sim": 2.0499999999701686
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 4.03,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "T": {
+     "wall": 35.754000186920166,
+     "sim": 20.39999999970314
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 9.684000015258789,
+     "sim": 4.1499999999396096
+    },
+    "post": {
+     "wall": 4.741000175476074,
+     "sim": 1.9999999999708962
+    },
+    "stopped": {
+     "wall": 15.391000270843506,
+     "sim": 6.849999999900319
+    },
+    "phases": {
+     "a": {
+      "wall": 9.381999969482422,
+      "sim": 3.9999999999417923
+     },
+     "b": {
+      "wall": 0.3020000457763672,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 4.741000175476074,
+      "sim": 1.9999999999708962
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.37,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "T": {
+     "wall": 33.605000019073486,
+     "sim": 18.399999999732245
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 10.370999813079834,
+     "sim": 4.099999999940337
+    },
+    "post": {
+     "wall": 4.552999973297119,
+     "sim": 1.9499999999716238
+    },
+    "stopped": {
+     "wall": 16.00499987602234,
+     "sim": 6.749999999901775
+    },
+    "phases": {
+     "a": {
+      "wall": 10.019999980926514,
+      "sim": 3.9999999999417923
+     },
+     "b": {
+      "wall": 0.3509998321533203,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 4.552999973297119,
+      "sim": 1.9499999999716238
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.45,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "T": {
+     "wall": 32.02499985694885,
+     "sim": 18.149999999735883
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 9.569000005722046,
+     "sim": 4.099999999940337
+    },
+    "post": {
+     "wall": 4.465000152587891,
+     "sim": 1.9499999999716238
+    },
+    "stopped": {
+     "wall": 15.054999828338623,
+     "sim": 6.849999999900319
+    },
+    "phases": {
+     "a": {
+      "wall": 9.266000032424927,
+      "sim": 4.049999999941065
+     },
+     "b": {
+      "wall": 0.30299997329711914,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 4.465000152587891,
+      "sim": 1.9499999999716238
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.43,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "T": {
+     "wall": 50.95699977874756,
+     "sim": 32.39999999952852
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 9.656999826431274,
+     "sim": 4.199999999938882
+    },
+    "post": {
+     "wall": 4.102999925613403,
+     "sim": 1.9999999999708962
+    },
+    "stopped": {
+     "wall": 18.870999813079834,
+     "sim": 10.249999999850843
+    },
+    "phases": {
+     "a": {
+      "wall": 9.080999851226807,
+      "sim": 4.049999999941065
+     },
+     "b": {
+      "wall": 0.5759999752044678,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 4.102999925613403,
+      "sim": 1.9999999999708962
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 11.88,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "T": {
+     "wall": 48.82200002670288,
+     "sim": 31.249999999545253
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 9.055999755859375,
+     "sim": 4.099999999940337
+    },
+    "post": {
+     "wall": 4.2230000495910645,
+     "sim": 2.0499999999701686
+    },
+    "stopped": {
+     "wall": 21.01799988746643,
+     "sim": 11.899999999826832
+    },
+    "phases": {
+     "a": {
+      "wall": 8.753999948501587,
+      "sim": 4.049999999941065
+     },
+     "b": {
+      "wall": 0.3019998073577881,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 4.2230000495910645,
+      "sim": 2.0499999999701686
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 11.79,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "T": {
+     "wall": 51.74000000953674,
+     "sim": 31.949999999535066
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 9.846999883651733,
+     "sim": 4.249999999938154
+    },
+    "post": {
+     "wall": 4.480999946594238,
+     "sim": 2.0499999999701686
+    },
+    "stopped": {
+     "wall": 23.425999879837036,
+     "sim": 12.549999999817373
+    },
+    "phases": {
+     "a": {
+      "wall": 9.233999967575073,
+      "sim": 4.099999999940337
+     },
+     "b": {
+      "wall": 0.6129999160766602,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 4.480999946594238,
+      "sim": 2.0499999999701686
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 11.84,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "T": {
+     "wall": 35.85800004005432,
+     "sim": 22.89999999966676
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 8.594000101089478,
+     "sim": 4.249999999938154
+    },
+    "post": {
+     "wall": 4.11899995803833,
+     "sim": 2.0499999999701686
+    },
+    "stopped": {
+     "wall": 19.43600034713745,
+     "sim": 11.349999999834836
+    },
+    "phases": {
+     "a": {
+      "wall": 8.089999914169312,
+      "sim": 4.099999999940337
+     },
+     "b": {
+      "wall": 0.504000186920166,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 4.11899995803833,
+      "sim": 2.0499999999701686
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 5.84,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "T": {
+     "wall": 37.24900007247925,
+     "sim": 23.399999999659485
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 8.569999933242798,
+     "sim": 4.199999999938882
+    },
+    "post": {
+     "wall": 4.434000015258789,
+     "sim": 2.0499999999701686
+    },
+    "stopped": {
+     "wall": 21.128999948501587,
+     "sim": 12.299999999821011
+    },
+    "phases": {
+     "a": {
+      "wall": 8.140000104904175,
+      "sim": 4.099999999940337
+     },
+     "b": {
+      "wall": 0.42999982833862305,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 4.434000015258789,
+      "sim": 2.0499999999701686
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 5.86,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "T": {
+     "wall": 37.25800013542175,
+     "sim": 23.349999999660213
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 8.551000118255615,
+     "sim": 4.199999999938882
+    },
+    "post": {
+     "wall": 4.4079999923706055,
+     "sim": 1.9999999999708962
+    },
+    "stopped": {
+     "wall": 20.70300030708313,
+     "sim": 11.799999999828287
+    },
+    "phases": {
+     "a": {
+      "wall": 8.033999919891357,
+      "sim": 4.049999999941065
+     },
+     "b": {
+      "wall": 0.5170001983642578,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 4.4079999923706055,
+      "sim": 1.9999999999708962
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 5.89,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "T": {
+     "wall": 58.305999994277954,
+     "sim": 38.39999999944121
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 8.907999992370605,
+     "sim": 4.199999999938882
+    },
+    "post": {
+     "wall": 3.884999990463257,
+     "sim": 1.9499999999716238
+    },
+    "stopped": {
+     "wall": 14.609000205993652,
+     "sim": 7.649999999888678
+    },
+    "phases": {
+     "a": {
+      "wall": 8.282999992370605,
+      "sim": 4.099999999940337
+     },
+     "b": {
+      "wall": 0.625,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 3.884999990463257,
+      "sim": 1.9499999999716238
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 16.61,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "T": {
+     "wall": 56.57100009918213,
+     "sim": 36.39999999947031
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 9.460000038146973,
+     "sim": 4.1499999999396096
+    },
+    "post": {
+     "wall": 4.302999973297119,
+     "sim": 1.9499999999716238
+    },
+    "stopped": {
+     "wall": 15.197999954223633,
+     "sim": 7.199999999895226
+    },
+    "phases": {
+     "a": {
+      "wall": 9.128999948501587,
+      "sim": 4.049999999941065
+     },
+     "b": {
+      "wall": 0.33100008964538574,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 4.302999973297119,
+      "sim": 1.9499999999716238
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 16.7,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "T": {
+     "wall": 60.87899994850159,
+     "sim": 39.99999999941792
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 9.52999997138977,
+     "sim": 4.099999999940337
+    },
+    "post": {
+     "wall": 4.0,
+     "sim": 1.9999999999708962
+    },
+    "stopped": {
+     "wall": 14.693000078201294,
+     "sim": 6.999999999898137
+    },
+    "phases": {
+     "a": {
+      "wall": 9.242000102996826,
+      "sim": 4.049999999941065
+     },
+     "b": {
+      "wall": 0.28799986839294434,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 4.0,
+      "sim": 1.9999999999708962
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 16.69,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   }
+  ]
+ },
+ {
+  "run": "20261213T122322Z_1f64fd1b",
+  "strategy": "S1",
+  "L": 2.0,
+  "success": 15,
+  "n": 18,
+  "false_arrival": 3,
+  "classes": {
+   "LOCALIZATION": 3
+  },
+  "semantic_correct": 18,
+  "calls": 78,
+  "overruns": 0,
+  "all": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.013,
+     "median": 0.005,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 1.956,
+     "median": 1.975,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.094,
+     "median": 0.104,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.292,
+     "median": 0.26,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 22.431,
+     "median": 19.275,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.021,
+     "median": 0.012,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 4.239,
+     "median": 4.207,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.118,
+     "median": 0.126,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.285,
+     "median": 0.267,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 37.801,
+     "median": 33.258,
+     "n": 18
+    }
+   }
+  },
+  "valid": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.013,
+     "median": 0.005,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 1.956,
+     "median": 1.975,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.094,
+     "median": 0.104,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.292,
+     "median": 0.26,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 22.431,
+     "median": 19.275,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.021,
+     "median": 0.012,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 4.239,
+     "median": 4.207,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.118,
+     "median": 0.126,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.285,
+     "median": 0.267,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 37.801,
+     "median": 33.258,
+     "n": 18
+    }
+   }
+  },
+  "speculation": {
+   "episodes_with_spec": 18,
+   "adopted": 18,
+   "retargets": 0,
+   "spec_arrived": 0,
+   "spec_dist_m": {
+    "mean": 1.773,
+    "median": 1.645,
+    "n": 18
+   },
+   "drive_m": {
+    "mean": 8.257,
+    "median": 6.675,
+    "n": 18
+   }
+  },
+  "first_go_to_rank1": [
+   18,
+   18
+  ],
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "T": {
+     "wall": 27.110000133514404,
+     "sim": 15.499999999774445
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.3259999752044678,
+     "sim": 0.049999999999272404
+    },
+    "post": {
+     "wall": 3.6039998531341553,
+     "sim": 1.8999999999723514
+    },
+    "stopped": {
+     "wall": 4.943000078201294,
+     "sim": 2.6499999999614374
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.3259999752044678,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 3.6039998531341553,
+      "sim": 1.8999999999723514
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 2.92,
+    "drive_m": 7.54,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t1",
+    "T": {
+     "wall": 35.889999866485596,
+     "sim": 21.299999999690044
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.41899991035461426,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 4.4079999923706055,
+     "sim": 1.9999999999708962
+    },
+    "stopped": {
+     "wall": 14.184999942779541,
+     "sim": 8.499999999876309
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.41899991035461426,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 4.4079999923706055,
+      "sim": 1.9999999999708962
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 2.94,
+    "drive_m": 7.54,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t2",
+    "T": {
+     "wall": 25.342000007629395,
+     "sim": 14.34999999979118
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.09999990463256836,
+     "sim": 0.049999999999272404
+    },
+    "post": {
+     "wall": 3.688999891281128,
+     "sim": 1.849999999973079
+    },
+    "stopped": {
+     "wall": 4.852999925613403,
+     "sim": 2.6499999999614374
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.09999990463256836,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 3.688999891281128,
+      "sim": 1.849999999973079
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 2.96,
+    "drive_m": 7.45,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "T": {
+     "wall": 41.98300004005432,
+     "sim": 18.849999999725696
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.4200000762939453,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 7.138000011444092,
+     "sim": 2.0499999999701686
+    },
+    "stopped": {
+     "wall": 15.125999927520752,
+     "sim": 7.999999999883585
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.4200000762939453,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 7.138000011444092,
+      "sim": 2.0499999999701686
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.69,
+    "drive_m": 4.07,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "T": {
+     "wall": 30.555000066757202,
+     "sim": 18.74999999972715
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.5209999084472656,
+     "sim": 0.1499999999978172
+    },
+    "post": {
+     "wall": 3.953000068664551,
+     "sim": 1.9499999999716238
+    },
+    "stopped": {
+     "wall": 12.15499997138977,
+     "sim": 7.949999999884312
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.5209999084472656,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 3.953000068664551,
+      "sim": 1.9499999999716238
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.74,
+    "drive_m": 4.04,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "T": {
+     "wall": 34.85199999809265,
+     "sim": 18.999999999723514
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.5310001373291016,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 4.950000047683716,
+     "sim": 1.9499999999716238
+    },
+    "stopped": {
+     "wall": 13.671000003814697,
+     "sim": 8.199999999880674
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.5310001373291016,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 4.950000047683716,
+      "sim": 1.9499999999716238
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 0.86,
+    "drive_m": 4.14,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "T": {
+     "wall": 25.07200002670288,
+     "sim": 14.399999999790452
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.21399998664855957,
+     "sim": 0.049999999999272404
+    },
+    "post": {
+     "wall": 3.0290000438690186,
+     "sim": 1.7999999999738066
+    },
+    "stopped": {
+     "wall": 4.273000001907349,
+     "sim": 2.6499999999614374
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.21399998664855957,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 3.0290000438690186,
+      "sim": 1.7999999999738066
+     }
+    },
+    "spec_goal": "SM_Sofa9_331",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 1.67,
+    "drive_m": 3.46,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "T": {
+     "wall": 30.269999980926514,
+     "sim": 17.89999999973952
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.32400012016296387,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 3.7149999141693115,
+     "sim": 1.8999999999723514
+    },
+    "stopped": {
+     "wall": 5.384999990463257,
+     "sim": 2.9999999999563443
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.32400012016296387,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 3.7149999141693115,
+      "sim": 1.8999999999723514
+     }
+    },
+    "spec_goal": "SM_Sofa9_331",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 1.63,
+    "drive_m": 3.44,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "T": {
+     "wall": 29.186000108718872,
+     "sim": 17.149999999750435
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.40600013732910156,
+     "sim": 0.1499999999978172
+    },
+    "post": {
+     "wall": 3.8519999980926514,
+     "sim": 1.8999999999723514
+    },
+    "stopped": {
+     "wall": 5.2829999923706055,
+     "sim": 2.849999999958527
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.40600013732910156,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 3.8519999980926514,
+      "sim": 1.8999999999723514
+     }
+    },
+    "spec_goal": "SM_Sofa9_331",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 1.59,
+    "drive_m": 3.49,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "T": {
+     "wall": 49.2960000038147,
+     "sim": 31.249999999545253
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.6600000858306885,
+     "sim": 0.1499999999978172
+    },
+    "post": {
+     "wall": 4.269999980926514,
+     "sim": 2.0499999999701686
+    },
+    "stopped": {
+     "wall": 13.167999744415283,
+     "sim": 8.149999999881402
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.6600000858306885,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 4.269999980926514,
+      "sim": 2.0499999999701686
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 1.52,
+    "drive_m": 12.0,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "T": {
+     "wall": 44.348000049591064,
+     "sim": 27.799999999595457
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 4.480999946594238,
+     "sim": 2.099999999969441
+    },
+    "post": {
+     "wall": 2.9690001010894775,
+     "sim": 1.7999999999738066
+    },
+    "stopped": {
+     "wall": 11.35200023651123,
+     "sim": 6.749999999901775
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 4.480999946594238,
+      "sim": 2.099999999969441
+     },
+     "c": {
+      "wall": 2.9690001010894775,
+      "sim": 1.7999999999738066
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 1.59,
+    "drive_m": 11.92,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "T": {
+     "wall": 45.99000000953674,
+     "sim": 28.399999999586726
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 4.5879998207092285,
+     "sim": 2.099999999969441
+    },
+    "post": {
+     "wall": 4.187000036239624,
+     "sim": 1.9999999999708962
+    },
+    "stopped": {
+     "wall": 14.555000066757202,
+     "sim": 8.399999999877764
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 4.5879998207092285,
+      "sim": 2.099999999969441
+     },
+     "c": {
+      "wall": 4.187000036239624,
+      "sim": 1.9999999999708962
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 1.66,
+    "drive_m": 11.98,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "T": {
+     "wall": 31.492000102996826,
+     "sim": 19.249999999719876
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.39800000190734863,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 4.226999998092651,
+     "sim": 1.9999999999708962
+    },
+    "stopped": {
+     "wall": 12.0,
+     "sim": 7.649999999888678
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.39800000190734863,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 4.226999998092651,
+      "sim": 1.9999999999708962
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 2.02,
+    "drive_m": 5.85,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "T": {
+     "wall": 31.663000106811523,
+     "sim": 19.299999999719148
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.40799999237060547,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 4.453000068664551,
+     "sim": 2.0499999999701686
+    },
+    "stopped": {
+     "wall": 12.76900029182434,
+     "sim": 8.09999999988213
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.40799999237060547,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 4.453000068664551,
+      "sim": 2.0499999999701686
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 2.14,
+    "drive_m": 5.87,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "T": {
+     "wall": 31.378000020980835,
+     "sim": 19.449999999716965
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.40199995040893555,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 4.2769999504089355,
+     "sim": 2.0499999999701686
+    },
+    "stopped": {
+     "wall": 12.404000043869019,
+     "sim": 8.09999999988213
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.40199995040893555,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 4.2769999504089355,
+      "sim": 2.0499999999701686
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 2.12,
+    "drive_m": 5.9,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "T": {
+     "wall": 59.78999996185303,
+     "sim": 33.24999999951615
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.6210000514984131,
+     "sim": 0.1499999999978172
+    },
+    "post": {
+     "wall": 5.083999872207642,
+     "sim": 1.9999999999708962
+    },
+    "stopped": {
+     "wall": 12.115000009536743,
+     "sim": 6.949999999898864
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.6210000514984131,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 5.083999872207642,
+      "sim": 1.9999999999708962
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 1.58,
+    "drive_m": 16.64,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "T": {
+     "wall": 53.901999950408936,
+     "sim": 33.84999999950742
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.5099999904632568,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 4.400000095367432,
+     "sim": 1.9999999999708962
+    },
+    "stopped": {
+     "wall": 14.34499979019165,
+     "sim": 8.799999999871943
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.5099999904632568,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 4.400000095367432,
+      "sim": 1.9999999999708962
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 1.62,
+    "drive_m": 16.61,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "T": {
+     "wall": 52.30200004577637,
+     "sim": 33.999999999505235
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.40400004386901855,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 4.0920000076293945,
+     "sim": 1.9499999999716238
+    },
+    "stopped": {
+     "wall": 10.187999725341797,
+     "sim": 6.599999999903957
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.40400004386901855,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 4.0920000076293945,
+      "sim": 1.9499999999716238
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 1.67,
+    "drive_m": 16.69,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   }
+  ]
+ },
+ {
+  "run": "20261213T125323Z_263d0aab",
+  "strategy": "S0",
+  "L": 4.0,
+  "success": 17,
+  "n": 18,
+  "false_arrival": 1,
+  "classes": {
+   "LOCALIZATION": 1
+  },
+  "semantic_correct": 18,
+  "calls": 82,
+  "overruns": 0,
+  "all": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.268,
+     "median": 0.276,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 3.961,
+     "median": 3.975,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.119,
+     "median": 0.133,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.52,
+     "median": 0.523,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 35.011,
+     "median": 29.925,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.308,
+     "median": 0.304,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 6.66,
+     "median": 6.557,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.128,
+     "median": 0.142,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.55,
+     "median": 0.55,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 54.582,
+     "median": 47.565,
+     "n": 18
+    }
+   }
+  },
+  "valid": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.268,
+     "median": 0.276,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 3.961,
+     "median": 3.975,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.119,
+     "median": 0.133,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.52,
+     "median": 0.523,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 35.011,
+     "median": 29.925,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.308,
+     "median": 0.304,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 6.66,
+     "median": 6.557,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.128,
+     "median": 0.142,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.55,
+     "median": 0.55,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 54.582,
+     "median": 47.565,
+     "n": 18
+    }
+   }
+  },
+  "speculation": {
+   "episodes_with_spec": 0,
+   "adopted": 0,
+   "retargets": 0,
+   "spec_arrived": 0,
+   "spec_dist_m": null,
+   "drive_m": {
+    "mean": 8.382,
+    "median": 6.665,
+    "n": 18
+   }
+  },
+  "first_go_to_rank1": [
+   18,
+   18
+  ],
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "T": {
+     "wall": 47.41700005531311,
+     "sim": 30.34999999955835
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 14.088000059127808,
+     "sim": 8.199999999880674
+    },
+    "post": {
+     "wall": 7.212000131607056,
+     "sim": 4.099999999940337
+    },
+    "stopped": {
+     "wall": 29.335000038146973,
+     "sim": 17.999999999738066
+    },
+    "phases": {
+     "a": {
+      "wall": 13.577000141143799,
+      "sim": 8.049999999882857
+     },
+     "b": {
+      "wall": 0.5109999179840088,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 7.212000131607056,
+      "sim": 4.099999999940337
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 7.51,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t1",
+    "T": {
+     "wall": 84.98899984359741,
+     "sim": 54.09999999921274
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 32.735000133514404,
+     "sim": 18.399999999732245
+    },
+    "post": {
+     "wall": 6.982000112533569,
+     "sim": 4.049999999941065
+    },
+    "stopped": {
+     "wall": 51.5719997882843,
+     "sim": 31.349999999543797
+    },
+    "phases": {
+     "a": {
+      "wall": 13.293999910354614,
+      "sim": 8.049999999882857
+     },
+     "b": {
+      "wall": 19.44100022315979,
+      "sim": 10.349999999849388
+     },
+     "c": {
+      "wall": 6.982000112533569,
+      "sim": 4.049999999941065
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 9.86,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 8,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t2",
+    "T": {
+     "wall": 47.71300005912781,
+     "sim": 30.099999999561987
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 14.08899998664856,
+     "sim": 8.09999999988213
+    },
+    "post": {
+     "wall": 7.059999942779541,
+     "sim": 3.94999999994252
+    },
+    "stopped": {
+     "wall": 26.86899995803833,
+     "sim": 15.99999999976717
+    },
+    "phases": {
+     "a": {
+      "wall": 13.785000085830688,
+      "sim": 8.049999999882857
+     },
+     "b": {
+      "wall": 0.3039999008178711,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 7.059999942779541,
+      "sim": 3.94999999994252
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 7.46,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "T": {
+     "wall": 51.00499987602234,
+     "sim": 29.649999999568536
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 18.292999744415283,
+     "sim": 8.09999999988213
+    },
+    "post": {
+     "wall": 7.610000133514404,
+     "sim": 4.049999999941065
+    },
+    "stopped": {
+     "wall": 33.82299995422363,
+     "sim": 18.49999999973079
+    },
+    "phases": {
+     "a": {
+      "wall": 17.889999866485596,
+      "sim": 7.999999999883585
+     },
+     "b": {
+      "wall": 0.4029998779296875,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 7.610000133514404,
+      "sim": 4.049999999941065
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 4.01,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "T": {
+     "wall": 43.901999950408936,
+     "sim": 29.399999999572174
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 14.692000150680542,
+     "sim": 8.149999999881402
+    },
+    "post": {
+     "wall": 6.248000144958496,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 28.66600012779236,
+     "sim": 18.2999999997337
+    },
+    "phases": {
+     "a": {
+      "wall": 14.141999959945679,
+      "sim": 8.049999999882857
+     },
+     "b": {
+      "wall": 0.5500001907348633,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 6.248000144958496,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 4.08,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "T": {
+     "wall": 43.92199993133545,
+     "sim": 28.949999999578722
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 14.62600040435791,
+     "sim": 8.09999999988213
+    },
+    "post": {
+     "wall": 6.210000038146973,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 28.47000002861023,
+     "sim": 17.999999999738066
+    },
+    "phases": {
+     "a": {
+      "wall": 14.020000219345093,
+      "sim": 7.949999999884312
+     },
+     "b": {
+      "wall": 0.6060001850128174,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 6.210000038146973,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 4.06,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "T": {
+     "wall": 41.01400017738342,
+     "sim": 26.349999999616557
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 14.231000185012817,
+     "sim": 8.09999999988213
+    },
+    "post": {
+     "wall": 6.270999908447266,
+     "sim": 3.8999999999432475
+    },
+    "stopped": {
+     "wall": 21.59000039100647,
+     "sim": 12.649999999815918
+    },
+    "phases": {
+     "a": {
+      "wall": 13.828999996185303,
+      "sim": 7.999999999883585
+     },
+     "b": {
+      "wall": 0.40200018882751465,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 6.270999908447266,
+      "sim": 3.8999999999432475
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.45,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "T": {
+     "wall": 44.82100009918213,
+     "sim": 29.54999999956999
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 14.180000066757202,
+     "sim": 8.199999999880674
+    },
+    "post": {
+     "wall": 6.263000011444092,
+     "sim": 3.8999999999432475
+    },
+    "stopped": {
+     "wall": 21.841000080108643,
+     "sim": 13.149999999808642
+    },
+    "phases": {
+     "a": {
+      "wall": 13.753999948501587,
+      "sim": 8.09999999988213
+     },
+     "b": {
+      "wall": 0.42600011825561523,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 6.263000011444092,
+      "sim": 3.8999999999432475
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.47,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "T": {
+     "wall": 40.44800019264221,
+     "sim": 24.649999999641295
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 15.02400016784668,
+     "sim": 8.149999999881402
+    },
+    "post": {
+     "wall": 5.773999929428101,
+     "sim": 3.7499999999454303
+    },
+    "stopped": {
+     "wall": 21.707000255584717,
+     "sim": 12.69999999981519
+    },
+    "phases": {
+     "a": {
+      "wall": 14.622000217437744,
+      "sim": 8.049999999882857
+     },
+     "b": {
+      "wall": 0.40199995040893555,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 5.773999929428101,
+      "sim": 3.7499999999454303
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.57,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "T": {
+     "wall": 60.85000014305115,
+     "sim": 41.19999999940046
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 17.578999757766724,
+     "sim": 11.44999999983338
+    },
+    "post": {
+     "wall": 6.021000146865845,
+     "sim": 3.94999999994252
+    },
+    "stopped": {
+     "wall": 26.189000129699707,
+     "sim": 17.24999999974898
+    },
+    "phases": {
+     "a": {
+      "wall": 12.733999967575073,
+      "sim": 8.09999999988213
+     },
+     "b": {
+      "wall": 4.84499979019165,
+      "sim": 3.349999999951251
+     },
+     "c": {
+      "wall": 6.021000146865845,
+      "sim": 3.94999999994252
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 11.94,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "T": {
+     "wall": 65.02900004386902,
+     "sim": 43.19999999937136
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 18.544000148773193,
+     "sim": 11.349999999834836
+    },
+    "post": {
+     "wall": 5.370999813079834,
+     "sim": 3.7499999999454303
+    },
+    "stopped": {
+     "wall": 31.319999933242798,
+     "sim": 20.449999999702413
+    },
+    "phases": {
+     "a": {
+      "wall": 13.775000095367432,
+      "sim": 8.049999999882857
+     },
+     "b": {
+      "wall": 4.769000053405762,
+      "sim": 3.2999999999519787
+     },
+     "c": {
+      "wall": 5.370999813079834,
+      "sim": 3.7499999999454303
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 12.03,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "T": {
+     "wall": 64.14400005340576,
+     "sim": 42.84999999937645
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 17.623000144958496,
+     "sim": 11.149999999837746
+    },
+    "post": {
+     "wall": 6.571999788284302,
+     "sim": 3.94999999994252
+    },
+    "stopped": {
+     "wall": 32.968000411987305,
+     "sim": 21.349999999689317
+    },
+    "phases": {
+     "a": {
+      "wall": 13.07699990272522,
+      "sim": 8.09999999988213
+     },
+     "b": {
+      "wall": 4.546000242233276,
+      "sim": 3.0499999999556167
+     },
+     "c": {
+      "wall": 6.571999788284302,
+      "sim": 3.94999999994252
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 11.89,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "T": {
+     "wall": 44.549999952316284,
+     "sim": 29.74999999956708
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 13.797999858856201,
+     "sim": 8.199999999880674
+    },
+    "post": {
+     "wall": 6.82699990272522,
+     "sim": 4.049999999941065
+    },
+    "stopped": {
+     "wall": 28.81599998474121,
+     "sim": 18.599999999729334
+    },
+    "phases": {
+     "a": {
+      "wall": 13.194000005722046,
+      "sim": 8.049999999882857
+     },
+     "b": {
+      "wall": 0.6039998531341553,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 6.82699990272522,
+      "sim": 4.049999999941065
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 5.83,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "T": {
+     "wall": 43.687000036239624,
+     "sim": 28.799999999580905
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 13.674999952316284,
+     "sim": 8.199999999880674
+    },
+    "post": {
+     "wall": 6.829999923706055,
+     "sim": 4.049999999941065
+    },
+    "stopped": {
+     "wall": 28.096999883651733,
+     "sim": 17.799999999740976
+    },
+    "phases": {
+     "a": {
+      "wall": 13.226999998092651,
+      "sim": 8.09999999988213
+     },
+     "b": {
+      "wall": 0.4479999542236328,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 6.829999923706055,
+      "sim": 4.049999999941065
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 5.84,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "T": {
+     "wall": 44.794999837875366,
+     "sim": 29.199999999575084
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 13.378999948501587,
+     "sim": 8.149999999881402
+    },
+    "post": {
+     "wall": 6.542999982833862,
+     "sim": 3.8999999999432475
+    },
+    "stopped": {
+     "wall": 27.311999797821045,
+     "sim": 17.399999999746797
+    },
+    "phases": {
+     "a": {
+      "wall": 13.059000015258789,
+      "sim": 8.09999999988213
+     },
+     "b": {
+      "wall": 0.31999993324279785,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 6.542999982833862,
+      "sim": 3.8999999999432475
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 5.87,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "T": {
+     "wall": 66.08799982070923,
+     "sim": 43.89999999936117
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 14.724999904632568,
+     "sim": 8.09999999988213
+    },
+    "post": {
+     "wall": 6.355000019073486,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 26.638999938964844,
+     "sim": 16.24999999976353
+    },
+    "phases": {
+     "a": {
+      "wall": 14.32200002670288,
+      "sim": 7.999999999883585
+     },
+     "b": {
+      "wall": 0.4029998779296875,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 6.355000019073486,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 16.69,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "T": {
+     "wall": 75.45000004768372,
+     "sim": 44.199999999356805
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 19.22099995613098,
+     "sim": 8.249999999879947
+    },
+    "post": {
+     "wall": 8.059999942779541,
+     "sim": 3.8999999999432475
+    },
+    "stopped": {
+     "wall": 32.11199903488159,
+     "sim": 15.79999999977008
+    },
+    "phases": {
+     "a": {
+      "wall": 18.638999938964844,
+      "sim": 8.049999999882857
+     },
+     "b": {
+      "wall": 0.5820000171661377,
+      "sim": 0.19999999999708962
+     },
+     "c": {
+      "wall": 8.059999942779541,
+      "sim": 3.8999999999432475
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 16.59,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "T": {
+     "wall": 72.64800000190735,
+     "sim": 43.999999999359716
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 18.322999954223633,
+     "sim": 8.249999999879947
+    },
+    "post": {
+     "wall": 7.669000148773193,
+     "sim": 4.049999999941065
+    },
+    "stopped": {
+     "wall": 32.628000020980835,
+     "sim": 17.349999999747524
+    },
+    "phases": {
+     "a": {
+      "wall": 18.01200008392334,
+      "sim": 8.049999999882857
+     },
+     "b": {
+      "wall": 0.31099987030029297,
+      "sim": 0.19999999999708962
+     },
+     "c": {
+      "wall": 7.669000148773193,
+      "sim": 4.049999999941065
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 16.72,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   }
+  ]
+ },
+ {
+  "run": "20261213T131236Z_214880a7",
+  "strategy": "S1",
+  "L": 4.0,
+  "success": 14,
+  "n": 18,
+  "false_arrival": 3,
+  "classes": {
+   "LOCALIZATION": 3,
+   "NAVIGATION": 1
+  },
+  "semantic_correct": 18,
+  "calls": 78,
+  "overruns": 0,
+  "all": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.051,
+     "median": 0.032,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 3.753,
+     "median": 4.0,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.15,
+     "median": 0.165,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.382,
+     "median": 0.32,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 27.772,
+     "median": 24.35,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.057,
+     "median": 0.038,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 6.51,
+     "median": 6.753,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.159,
+     "median": 0.168,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.367,
+     "median": 0.314,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 44.681,
+     "median": 39.722,
+     "n": 18
+    }
+   }
+  },
+  "valid": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.051,
+     "median": 0.032,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 3.753,
+     "median": 4.0,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.15,
+     "median": 0.165,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.382,
+     "median": 0.32,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 27.772,
+     "median": 24.35,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.057,
+     "median": 0.038,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 6.51,
+     "median": 6.753,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.159,
+     "median": 0.168,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.367,
+     "median": 0.314,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 44.681,
+     "median": 39.722,
+     "n": 18
+    }
+   }
+  },
+  "speculation": {
+   "episodes_with_spec": 18,
+   "adopted": 15,
+   "retargets": 3,
+   "spec_arrived": 0,
+   "spec_dist_m": {
+    "mean": 4.619,
+    "median": 4.75,
+    "n": 18
+   },
+   "drive_m": {
+    "mean": 8.463,
+    "median": 6.69,
+    "n": 18
+   }
+  },
+  "first_go_to_rank1": [
+   18,
+   18
+  ],
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "T": {
+     "wall": 37.294999837875366,
+     "sim": 22.499999999672582
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.20099997520446777,
+     "sim": 0.049999999999272404
+    },
+    "post": {
+     "wall": 7.181999921798706,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 15.592000007629395,
+     "sim": 9.649999999859574
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.20099997520446777,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 7.181999921798706,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 6.16,
+    "drive_m": 7.56,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t1",
+    "T": {
+     "wall": 33.56000018119812,
+     "sim": 20.099999999707507
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.30299997329711914,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 6.236000061035156,
+     "sim": 3.849999999943975
+    },
+    "stopped": {
+     "wall": 10.537000179290771,
+     "sim": 6.699999999902502
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.30299997329711914,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 6.236000061035156,
+      "sim": 3.849999999943975
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 6.13,
+    "drive_m": 7.51,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t2",
+    "T": {
+     "wall": 28.5,
+     "sim": 16.749999999756255
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.9059998989105225,
+     "sim": 0.39999999999417923
+    },
+    "post": {
+     "wall": 6.8420000076293945,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 8.851999998092651,
+     "sim": 5.149999999925058
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.9059998989105225,
+      "sim": 0.39999999999417923
+     },
+     "c": {
+      "wall": 6.8420000076293945,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 6.12,
+    "drive_m": 7.54,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "T": {
+     "wall": 34.45099997520447,
+     "sim": 22.549999999671854
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 1.619999885559082,
+     "sim": 1.1499999999832653
+    },
+    "post": {
+     "wall": 6.478000164031982,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 16.049999952316284,
+     "sim": 11.64999999983047
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 1.619999885559082,
+      "sim": 1.1499999999832653
+     },
+     "c": {
+      "wall": 6.478000164031982,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 3.53,
+    "drive_m": 4.03,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "T": {
+     "wall": 38.20700001716614,
+     "sim": 22.349999999674765
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 1.6679999828338623,
+     "sim": 0.9999999999854481
+    },
+    "post": {
+     "wall": 6.674000024795532,
+     "sim": 3.8999999999432475
+    },
+    "stopped": {
+     "wall": 16.128999948501587,
+     "sim": 11.049999999839201
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 1.6679999828338623,
+      "sim": 0.9999999999854481
+     },
+     "c": {
+      "wall": 6.674000024795532,
+      "sim": 3.8999999999432475
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 3.5,
+    "drive_m": 4.09,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "T": {
+     "wall": 28.920000076293945,
+     "sim": 17.89999999973952
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.6039998531341553,
+     "sim": 0.2999999999956344
+    },
+    "post": {
+     "wall": 6.20799994468689,
+     "sim": 3.94999999994252
+    },
+    "stopped": {
+     "wall": 7.789000034332275,
+     "sim": 5.149999999925058
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.6039998531341553,
+      "sim": 0.2999999999956344
+     },
+     "c": {
+      "wall": 6.20799994468689,
+      "sim": 3.94999999994252
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 3.57,
+    "drive_m": 4.04,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "T": {
+     "wall": 41.23699998855591,
+     "sim": 26.149999999619467
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.4740002155303955,
+     "sim": 0.19999999999708962
+    },
+    "post": {
+     "wall": 6.672999858856201,
+     "sim": 4.049999999941065
+    },
+    "stopped": {
+     "wall": 10.903000116348267,
+     "sim": 6.999999999898137
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.4740002155303955,
+      "sim": 0.19999999999708962
+     },
+     "c": {
+      "wall": 6.672999858856201,
+      "sim": 4.049999999941065
+     }
+    },
+    "spec_goal": "SM_Sofa9_331",
+    "spec_adopted": false,
+    "retargets": 1,
+    "spec_arrived": false,
+    "spec_dist_m": 3.36,
+    "drive_m": 5.63,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa6_328",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "T": {
+     "wall": 62.19800019264221,
+     "sim": 43.19999999937136
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 8.58500051498413,
+     "sim": 5.799999999915599
+    },
+    "post": {
+     "wall": 0.0,
+     "sim": 0.0
+    },
+    "stopped": {
+     "wall": 38.106001138687134,
+     "sim": 28.49999999958527
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 8.58500051498413,
+      "sim": 5.799999999915599
+     },
+     "c": {
+      "wall": 0.0,
+      "sim": 0.0
+     }
+    },
+    "spec_goal": "SM_Sofa9_331",
+    "spec_adopted": false,
+    "retargets": 1,
+    "spec_arrived": false,
+    "spec_dist_m": 3.42,
+    "drive_m": 3.76,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa6_328",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "T": {
+     "wall": 74.80900001525879,
+     "sim": 46.299999999326246
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 18.931999921798706,
+     "sim": 10.999999999839929
+    },
+    "post": {
+     "wall": 7.264999866485596,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 42.54300093650818,
+     "sim": 27.599999999598367
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 18.931999921798706,
+      "sim": 10.999999999839929
+     },
+     "c": {
+      "wall": 7.264999866485596,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": "SM_Sofa9_331",
+    "spec_adopted": false,
+    "retargets": 1,
+    "spec_arrived": false,
+    "spec_dist_m": 3.35,
+    "drive_m": 4.89,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa6_328",
+    "gate": null,
+    "calls": 7,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "T": {
+     "wall": 45.98199987411499,
+     "sim": 29.699999999567808
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.4049999713897705,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 6.644999980926514,
+     "sim": 4.099999999940337
+    },
+    "stopped": {
+     "wall": 13.316999912261963,
+     "sim": 8.699999999873398
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.4049999713897705,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 6.644999980926514,
+      "sim": 4.099999999940337
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 4.72,
+    "drive_m": 11.87,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "T": {
+     "wall": 45.145999908447266,
+     "sim": 29.29999999957363
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.5250000953674316,
+     "sim": 0.1499999999978172
+    },
+    "post": {
+     "wall": 5.634999990463257,
+     "sim": 3.6499999999468855
+    },
+    "stopped": {
+     "wall": 7.480999708175659,
+     "sim": 4.849999999929423
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.5250000953674316,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 5.634999990463257,
+      "sim": 3.6499999999468855
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 4.75,
+    "drive_m": 12.12,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "T": {
+     "wall": 46.45299983024597,
+     "sim": 29.599999999569263
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.4049999713897705,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 7.412999868392944,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 14.563999891281128,
+     "sim": 8.899999999870488
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.4049999713897705,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 7.412999868392944,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 4.81,
+    "drive_m": 11.84,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "T": {
+     "wall": 35.60099983215332,
+     "sim": 22.099999999678403
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 1.7990002632141113,
+     "sim": 1.0499999999847205
+    },
+    "post": {
+     "wall": 7.182999849319458,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 16.782000064849854,
+     "sim": 10.999999999839929
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 1.7990002632141113,
+      "sim": 1.0499999999847205
+     },
+     "c": {
+      "wall": 7.182999849319458,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 5.2,
+    "drive_m": 5.87,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "T": {
+     "wall": 35.21900010108948,
+     "sim": 21.899999999681313
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 1.1470000743865967,
+     "sim": 0.6499999999905413
+    },
+    "post": {
+     "wall": 7.061999797821045,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 16.157999992370605,
+     "sim": 10.549999999846477
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 1.1470000743865967,
+      "sim": 0.6499999999905413
+     },
+     "c": {
+      "wall": 7.061999797821045,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 5.08,
+    "drive_m": 5.85,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "T": {
+     "wall": 34.72199988365173,
+     "sim": 22.149999999677675
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 1.5449998378753662,
+     "sim": 0.8499999999876309
+    },
+    "post": {
+     "wall": 6.83299994468689,
+     "sim": 4.049999999941065
+    },
+    "stopped": {
+     "wall": 16.31499981880188,
+     "sim": 10.999999999839929
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 1.5449998378753662,
+      "sim": 0.8499999999876309
+     },
+     "c": {
+      "wall": 6.83299994468689,
+      "sim": 4.049999999941065
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 5.15,
+    "drive_m": 5.8,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "T": {
+     "wall": 63.73699998855591,
+     "sim": 35.54999999948268
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 8.271000146865845,
+     "sim": 4.199999999938882
+    },
+    "post": {
+     "wall": 8.300999879837036,
+     "sim": 3.94999999994252
+    },
+    "stopped": {
+     "wall": 19.318000078201294,
+     "sim": 10.149999999852298
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 8.271000146865845,
+      "sim": 4.199999999938882
+     },
+     "c": {
+      "wall": 8.300999879837036,
+      "sim": 3.94999999994252
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 4.75,
+    "drive_m": 16.64,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "T": {
+     "wall": 54.37100005149841,
+     "sim": 36.099999999474676
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 2.7159998416900635,
+     "sim": 1.24999999998181
+    },
+    "post": {
+     "wall": 6.611000061035156,
+     "sim": 4.049999999941065
+    },
+    "stopped": {
+     "wall": 10.305999994277954,
+     "sim": 6.149999999910506
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 2.7159998416900635,
+      "sim": 1.24999999998181
+     },
+     "c": {
+      "wall": 6.611000061035156,
+      "sim": 4.049999999941065
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 4.81,
+    "drive_m": 16.64,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "T": {
+     "wall": 63.84699988365173,
+     "sim": 35.6999999994805
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 8.361999988555908,
+     "sim": 4.099999999940337
+    },
+    "post": {
+     "wall": 7.933000087738037,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 18.86199975013733,
+     "sim": 10.149999999852298
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 8.361999988555908,
+      "sim": 4.099999999940337
+     },
+     "c": {
+      "wall": 7.933000087738037,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 4.74,
+    "drive_m": 16.66,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   }
+  ]
+ },
+ {
+  "run": "20261213T141639Z_e0f9cdd4",
+  "strategy": "S0",
+  "L": 8.0,
+  "success": 15,
+  "n": 18,
+  "false_arrival": 3,
+  "classes": {
+   "LOCALIZATION": 3
+  },
+  "semantic_correct": 18,
+  "calls": 78,
+  "overruns": 0,
+  "all": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.38,
+     "median": 0.388,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 7.975,
+     "median": 7.975,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.176,
+     "median": 0.188,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.648,
+     "median": 0.686,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 47.064,
+     "median": 42.35,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.395,
+     "median": 0.402,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 12.152,
+     "median": 12.149,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.179,
+     "median": 0.192,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.659,
+     "median": 0.693,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 70.102,
+     "median": 64.62,
+     "n": 18
+    }
+   }
+  },
+  "valid": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.38,
+     "median": 0.388,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 7.975,
+     "median": 7.975,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.176,
+     "median": 0.188,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.648,
+     "median": 0.686,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 47.064,
+     "median": 42.35,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.395,
+     "median": 0.402,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 12.152,
+     "median": 12.149,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.179,
+     "median": 0.192,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.659,
+     "median": 0.693,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 70.102,
+     "median": 64.62,
+     "n": 18
+    }
+   }
+  },
+  "speculation": {
+   "episodes_with_spec": 0,
+   "adopted": 0,
+   "retargets": 0,
+   "spec_arrived": 0,
+   "spec_dist_m": null,
+   "drive_m": {
+    "mean": 8.262,
+    "median": 6.705,
+    "n": 18
+   }
+  },
+  "first_go_to_rank1": [
+   18,
+   18
+  ],
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "T": {
+     "wall": 65.13899993896484,
+     "sim": 43.149999999372085
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 24.376999855041504,
+     "sim": 16.099999999765714
+    },
+    "post": {
+     "wall": 12.830999851226807,
+     "sim": 7.999999999883585
+    },
+    "stopped": {
+     "wall": 46.424999952316284,
+     "sim": 30.499999999556167
+    },
+    "phases": {
+     "a": {
+      "wall": 24.072999954223633,
+      "sim": 15.99999999976717
+     },
+     "b": {
+      "wall": 0.3039999008178711,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 12.830999851226807,
+      "sim": 7.999999999883585
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 7.56,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t1",
+    "T": {
+     "wall": 65.39800000190735,
+     "sim": 43.09999999937281
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 24.79800009727478,
+     "sim": 16.149999999764987
+    },
+    "post": {
+     "wall": 12.97000002861023,
+     "sim": 7.999999999883585
+    },
+    "stopped": {
+     "wall": 46.91600012779236,
+     "sim": 30.449999999556894
+    },
+    "phases": {
+     "a": {
+      "wall": 24.457000017166138,
+      "sim": 16.04999999976644
+     },
+     "b": {
+      "wall": 0.3410000801086426,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 12.97000002861023,
+      "sim": 7.999999999883585
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 7.52,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t2",
+    "T": {
+     "wall": 61.18600010871887,
+     "sim": 40.09999999941647
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 24.78600001335144,
+     "sim": 16.149999999764987
+    },
+    "post": {
+     "wall": 12.309999942779541,
+     "sim": 7.799999999886495
+    },
+    "stopped": {
+     "wall": 38.80900001525879,
+     "sim": 25.19999999963329
+    },
+    "phases": {
+     "a": {
+      "wall": 24.585000038146973,
+      "sim": 16.099999999765714
+     },
+     "b": {
+      "wall": 0.20099997520446777,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 12.309999942779541,
+      "sim": 7.799999999886495
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 7.51,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "T": {
+     "wall": 58.64900016784668,
+     "sim": 41.59999999939464
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 23.752000093460083,
+     "sim": 16.149999999764987
+    },
+    "post": {
+     "wall": 11.501000165939331,
+     "sim": 7.949999999884312
+    },
+    "stopped": {
+     "wall": 43.74400019645691,
+     "sim": 30.649999999553984
+    },
+    "phases": {
+     "a": {
+      "wall": 23.413000106811523,
+      "sim": 16.04999999976644
+     },
+     "b": {
+      "wall": 0.33899998664855957,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 11.501000165939331,
+      "sim": 7.949999999884312
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 4.09,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "T": {
+     "wall": 64.1010000705719,
+     "sim": 41.54999999939537
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 27.98800015449524,
+     "sim": 16.149999999764987
+    },
+    "post": {
+     "wall": 12.098999977111816,
+     "sim": 8.09999999988213
+    },
+    "stopped": {
+     "wall": 47.96600008010864,
+     "sim": 30.699999999553256
+    },
+    "phases": {
+     "a": {
+      "wall": 27.337000131607056,
+      "sim": 15.99999999976717
+     },
+     "b": {
+      "wall": 0.6510000228881836,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 12.098999977111816,
+      "sim": 8.09999999988213
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 4.05,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "T": {
+     "wall": 61.27900004386902,
+     "sim": 41.34999999939828
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 26.300999879837036,
+     "sim": 16.149999999764987
+    },
+    "post": {
+     "wall": 11.46399998664856,
+     "sim": 8.09999999988213
+    },
+    "stopped": {
+     "wall": 45.859999895095825,
+     "sim": 30.499999999556167
+    },
+    "phases": {
+     "a": {
+      "wall": 26.09599995613098,
+      "sim": 16.04999999976644
+     },
+     "b": {
+      "wall": 0.2049999237060547,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 11.46399998664856,
+      "sim": 8.09999999988213
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 4.09,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "T": {
+     "wall": 57.26199984550476,
+     "sim": 38.64999999943757
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 25.530999660491943,
+     "sim": 16.24999999976353
+    },
+    "post": {
+     "wall": 11.427000045776367,
+     "sim": 7.89999999988504
+    },
+    "stopped": {
+     "wall": 37.95799970626831,
+     "sim": 24.94999999963693
+    },
+    "phases": {
+     "a": {
+      "wall": 24.855000019073486,
+      "sim": 16.04999999976644
+     },
+     "b": {
+      "wall": 0.675999641418457,
+      "sim": 0.19999999999708962
+     },
+     "c": {
+      "wall": 11.427000045776367,
+      "sim": 7.89999999988504
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.45,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "T": {
+     "wall": 53.18400001525879,
+     "sim": 36.34999999947104
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 24.77400016784668,
+     "sim": 16.149999999764987
+    },
+    "post": {
+     "wall": 10.889999866485596,
+     "sim": 7.89999999988504
+    },
+    "stopped": {
+     "wall": 36.60800004005432,
+     "sim": 24.849999999638385
+    },
+    "phases": {
+     "a": {
+      "wall": 24.348000049591064,
+      "sim": 16.04999999976644
+     },
+     "b": {
+      "wall": 0.42600011825561523,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 10.889999866485596,
+      "sim": 7.89999999988504
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.44,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "T": {
+     "wall": 53.01600003242493,
+     "sim": 36.14999999947395
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 24.57100009918213,
+     "sim": 16.149999999764987
+    },
+    "post": {
+     "wall": 11.421000003814697,
+     "sim": 7.999999999883585
+    },
+    "stopped": {
+     "wall": 36.96000003814697,
+     "sim": 24.849999999638385
+    },
+    "phases": {
+     "a": {
+      "wall": 24.243000030517578,
+      "sim": 16.04999999976644
+     },
+     "b": {
+      "wall": 0.3280000686645508,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 11.421000003814697,
+      "sim": 7.999999999883585
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.51,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "T": {
+     "wall": 87.15499997138977,
+     "sim": 60.1499999991247
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 32.00000023841858,
+     "sim": 22.499999999672582
+    },
+    "post": {
+     "wall": 12.460999965667725,
+     "sim": 8.049999999882857
+    },
+    "stopped": {
+     "wall": 55.7790002822876,
+     "sim": 38.549999999439024
+    },
+    "phases": {
+     "a": {
+      "wall": 22.868000030517578,
+      "sim": 16.04999999976644
+     },
+     "b": {
+      "wall": 9.132000207901001,
+      "sim": 6.44999999990614
+     },
+     "c": {
+      "wall": 12.460999965667725,
+      "sim": 8.049999999882857
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 11.85,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "T": {
+     "wall": 81.72200012207031,
+     "sim": 55.29999999919528
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 35.853999853134155,
+     "sim": 24.049999999650026
+    },
+    "post": {
+     "wall": 13.315999984741211,
+     "sim": 8.049999999882857
+    },
+    "stopped": {
+     "wall": 54.610000133514404,
+     "sim": 35.99999999947613
+    },
+    "phases": {
+     "a": {
+      "wall": 23.207000017166138,
+      "sim": 16.04999999976644
+     },
+     "b": {
+      "wall": 12.646999835968018,
+      "sim": 7.999999999883585
+     },
+     "c": {
+      "wall": 13.315999984741211,
+      "sim": 8.049999999882857
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 11.8,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "T": {
+     "wall": 81.26999998092651,
+     "sim": 55.89999999918655
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 33.38000011444092,
+     "sim": 21.64999999968495
+    },
+    "post": {
+     "wall": 11.585000038146973,
+     "sim": 7.949999999884312
+    },
+    "stopped": {
+     "wall": 49.70099997520447,
+     "sim": 33.29999999951542
+    },
+    "phases": {
+     "a": {
+      "wall": 24.194999933242798,
+      "sim": 15.99999999976717
+     },
+     "b": {
+      "wall": 9.18500018119812,
+      "sim": 5.649999999917782
+     },
+     "c": {
+      "wall": 11.585000038146973,
+      "sim": 7.949999999884312
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 11.98,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "T": {
+     "wall": 59.651000022888184,
+     "sim": 41.14999999940119
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 23.799000024795532,
+     "sim": 16.099999999765714
+    },
+    "post": {
+     "wall": 12.198999881744385,
+     "sim": 7.999999999883585
+    },
+    "stopped": {
+     "wall": 43.42899990081787,
+     "sim": 29.74999999956708
+    },
+    "phases": {
+     "a": {
+      "wall": 23.397000074386597,
+      "sim": 15.99999999976717
+     },
+     "b": {
+      "wall": 0.40199995040893555,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 12.198999881744385,
+      "sim": 7.999999999883585
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 5.84,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "T": {
+     "wall": 66.70099997520447,
+     "sim": 45.59999999933643
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 23.97499990463257,
+     "sim": 16.149999999764987
+    },
+    "post": {
+     "wall": 12.295000076293945,
+     "sim": 7.89999999988504
+    },
+    "stopped": {
+     "wall": 48.407999992370605,
+     "sim": 32.7999999995227
+    },
+    "phases": {
+     "a": {
+      "wall": 23.453999996185303,
+      "sim": 16.04999999976644
+     },
+     "b": {
+      "wall": 0.5209999084472656,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 12.295000076293945,
+      "sim": 7.89999999988504
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 5.9,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "T": {
+     "wall": 58.96600008010864,
+     "sim": 41.19999999940046
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 23.519999980926514,
+     "sim": 16.04999999976644
+    },
+    "post": {
+     "wall": 11.72000002861023,
+     "sim": 7.999999999883585
+    },
+    "stopped": {
+     "wall": 42.78800010681152,
+     "sim": 29.899999999564898
+    },
+    "phases": {
+     "a": {
+      "wall": 23.20199990272522,
+      "sim": 15.949999999767897
+     },
+     "b": {
+      "wall": 0.31800007820129395,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 11.72000002861023,
+      "sim": 7.999999999883585
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 5.82,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "T": {
+     "wall": 89.35399985313416,
+     "sim": 61.049999999111606
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 25.880000114440918,
+     "sim": 16.499999999759893
+    },
+    "post": {
+     "wall": 11.906999826431274,
+     "sim": 7.949999999884312
+    },
+    "stopped": {
+     "wall": 39.805999994277954,
+     "sim": 25.749999999625288
+    },
+    "phases": {
+     "a": {
+      "wall": 25.044000148773193,
+      "sim": 16.099999999765714
+     },
+     "b": {
+      "wall": 0.8359999656677246,
+      "sim": 0.39999999999417923
+     },
+     "c": {
+      "wall": 11.906999826431274,
+      "sim": 7.949999999884312
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 16.69,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "T": {
+     "wall": 97.91799998283386,
+     "sim": 61.14999999911015
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 30.130000114440918,
+     "sim": 17.199999999749707
+    },
+    "post": {
+     "wall": 13.210999965667725,
+     "sim": 7.949999999884312
+    },
+    "stopped": {
+     "wall": 46.742000102996826,
+     "sim": 27.84999999959473
+    },
+    "phases": {
+     "a": {
+      "wall": 28.271000146865845,
+      "sim": 16.149999999764987
+     },
+     "b": {
+      "wall": 1.8589999675750732,
+      "sim": 1.0499999999847205
+     },
+     "c": {
+      "wall": 13.210999965667725,
+      "sim": 7.949999999884312
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 16.82,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "T": {
+     "wall": 99.87599992752075,
+     "sim": 63.64999999907377
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 33.65999984741211,
+     "sim": 20.499999999701686
+    },
+    "post": {
+     "wall": 13.125999927520752,
+     "sim": 7.949999999884312
+    },
+    "stopped": {
+     "wall": 47.96799969673157,
+     "sim": 29.399999999572174
+    },
+    "phases": {
+     "a": {
+      "wall": 27.686999797821045,
+      "sim": 16.149999999764987
+     },
+     "b": {
+      "wall": 5.9730000495910645,
+      "sim": 4.349999999936699
+     },
+     "c": {
+      "wall": 13.125999927520752,
+      "sim": 7.949999999884312
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 16.8,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 5,
+    "overruns": 0
+   }
+  ]
+ },
+ {
+  "run": "20261213T132912Z_deadfc90",
+  "strategy": "S1",
+  "L": 8.0,
+  "success": 17,
+  "n": 18,
+  "false_arrival": 1,
+  "classes": {
+   "LOCALIZATION": 1
+  },
+  "semantic_correct": 18,
+  "calls": 72,
+  "overruns": 0,
+  "all": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.204,
+     "median": 0.249,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 8.9,
+     "median": 8.025,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.262,
+     "median": 0.245,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.493,
+     "median": 0.585,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 34.286,
+     "median": 32.825,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.197,
+     "median": 0.227,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 13.379,
+     "median": 11.875,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.261,
+     "median": 0.243,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.481,
+     "median": 0.584,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 51.701,
+     "median": 50.04,
+     "n": 18
+    }
+   }
+  },
+  "valid": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.204,
+     "median": 0.249,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 8.9,
+     "median": 8.025,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.262,
+     "median": 0.245,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.493,
+     "median": 0.585,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 34.286,
+     "median": 32.825,
+     "n": 18
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.197,
+     "median": 0.227,
+     "n": 18
+    },
+    "post_arrival_s": {
+     "mean": 13.379,
+     "median": 11.875,
+     "n": 18
+    },
+    "post_arrival_share": {
+     "mean": 0.261,
+     "median": 0.243,
+     "n": 18
+    },
+    "stop_share": {
+     "mean": 0.481,
+     "median": 0.584,
+     "n": 18
+    },
+    "episode_s": {
+     "mean": 51.701,
+     "median": 50.04,
+     "n": 18
+    }
+   }
+  },
+  "speculation": {
+   "episodes_with_spec": 18,
+   "adopted": 15,
+   "retargets": 3,
+   "spec_arrived": 2,
+   "spec_dist_m": {
+    "mean": 7.207,
+    "median": 6.66,
+    "n": 18
+   },
+   "drive_m": {
+    "mean": 8.341,
+    "median": 6.69,
+    "n": 18
+   }
+  },
+  "first_go_to_rank1": [
+   18,
+   18
+  ],
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "T": {
+     "wall": 52.29100012779236,
+     "sim": 32.69999999952415
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 17.638999938964844,
+     "sim": 11.099999999838474
+    },
+    "post": {
+     "wall": 13.371999979019165,
+     "sim": 7.999999999883585
+    },
+    "stopped": {
+     "wall": 32.068000078201294,
+     "sim": 19.849999999711144
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 17.638999938964844,
+      "sim": 11.099999999838474
+     },
+     "c": {
+      "wall": 13.371999979019165,
+      "sim": 7.999999999883585
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 7.51,
+    "drive_m": 7.53,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t1",
+    "T": {
+     "wall": 50.32800006866455,
+     "sim": 32.749999999523425
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 13.188999891281128,
+     "sim": 8.699999999873398
+    },
+    "post": {
+     "wall": 12.026999950408936,
+     "sim": 8.09999999988213
+    },
+    "stopped": {
+     "wall": 26.118000030517578,
+     "sim": 17.44999999974607
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 13.188999891281128,
+      "sim": 8.699999999873398
+     },
+     "c": {
+      "wall": 12.026999950408936,
+      "sim": 8.09999999988213
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 7.95,
+    "drive_m": 7.97,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "info-desk_t2",
+    "T": {
+     "wall": 52.39800000190735,
+     "sim": 32.69999999952415
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 15.86300015449524,
+     "sim": 9.699999999858846
+    },
+    "post": {
+     "wall": 12.842999935150146,
+     "sim": 7.999999999883585
+    },
+    "stopped": {
+     "wall": 29.75600004196167,
+     "sim": 18.399999999732245
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 15.86300015449524,
+      "sim": 9.699999999858846
+     },
+     "c": {
+      "wall": 12.842999935150146,
+      "sim": 7.999999999883585
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 7.5,
+    "drive_m": 7.53,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "T": {
+     "wall": 48.49600005149841,
+     "sim": 32.7999999995227
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 16.31999969482422,
+     "sim": 11.249999999836291
+    },
+    "post": {
+     "wall": 11.861999988555908,
+     "sim": 8.049999999882857
+    },
+    "stopped": {
+     "wall": 29.180999755859375,
+     "sim": 20.049999999708234
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 16.31999969482422,
+      "sim": 11.249999999836291
+     },
+     "c": {
+      "wall": 11.861999988555908,
+      "sim": 8.049999999882857
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 4.06,
+    "drive_m": 4.08,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t1",
+    "T": {
+     "wall": 48.48900008201599,
+     "sim": 32.84999999952197
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 16.529000282287598,
+     "sim": 11.399999999834108
+    },
+    "post": {
+     "wall": 11.723999977111816,
+     "sim": 8.049999999882857
+    },
+    "stopped": {
+     "wall": 29.25000023841858,
+     "sim": 20.249999999705324
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 16.529000282287598,
+      "sim": 11.399999999834108
+     },
+     "c": {
+      "wall": 11.723999977111816,
+      "sim": 8.049999999882857
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 4.0,
+    "drive_m": 4.04,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t2",
+    "T": {
+     "wall": 47.55400013923645,
+     "sim": 32.7999999995227
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 18.061999797821045,
+     "sim": 13.09999999980937
+    },
+    "post": {
+     "wall": 11.587000131607056,
+     "sim": 8.049999999882857
+    },
+    "stopped": {
+     "wall": 30.59500002861023,
+     "sim": 21.899999999681313
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 18.061999797821045,
+      "sim": 13.09999999980937
+     },
+     "c": {
+      "wall": 11.587000131607056,
+      "sim": 8.049999999882857
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 3.99,
+    "drive_m": 4.0,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "T": {
+     "wall": 52.11800003051758,
+     "sim": 32.84999999952197
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 10.005000591278076,
+     "sim": 7.5999999998894054
+    },
+    "post": {
+     "wall": 12.756999969482422,
+     "sim": 8.049999999882857
+    },
+    "stopped": {
+     "wall": 23.756000518798828,
+     "sim": 16.39999999976135
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 10.005000591278076,
+      "sim": 7.5999999998894054
+     },
+     "c": {
+      "wall": 12.756999969482422,
+      "sim": 8.049999999882857
+     }
+    },
+    "spec_goal": "SM_Sofa9_331",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 3.53,
+    "drive_m": 3.54,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t1",
+    "T": {
+     "wall": 49.128000020980835,
+     "sim": 32.89999999952124
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 5.558000087738037,
+     "sim": 4.099999999940337
+    },
+    "post": {
+     "wall": 23.61400008201599,
+     "sim": 16.04999999976644
+    },
+    "stopped": {
+     "wall": 30.216000080108643,
+     "sim": 21.049999999693682
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 5.558000087738037,
+      "sim": 4.099999999940337
+     },
+     "c": {
+      "wall": 23.61400008201599,
+      "sim": 16.04999999976644
+     }
+    },
+    "spec_goal": "SM_Sofa9_331",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": true,
+    "spec_dist_m": 3.42,
+    "drive_m": 3.42,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t2",
+    "T": {
+     "wall": 51.674999952316284,
+     "sim": 32.799999999524516
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 5.926999807357788,
+     "sim": 4.399999999937791
+    },
+    "post": {
+     "wall": 25.06000018119812,
+     "sim": 16.149999999764987
+    },
+    "stopped": {
+     "wall": 31.841999769210815,
+     "sim": 21.149999999694046
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 5.926999807357788,
+      "sim": 4.399999999937791
+     },
+     "c": {
+      "wall": 25.06000018119812,
+      "sim": 16.149999999764987
+     }
+    },
+    "spec_goal": "SM_Sofa9_331",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": true,
+    "spec_dist_m": 3.5,
+    "drive_m": 3.5,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "T": {
+     "wall": 55.00599980354309,
+     "sim": 37.59999999945285
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.4029996395111084,
+     "sim": 0.1499999999978172
+    },
+    "post": {
+     "wall": 11.536999940872192,
+     "sim": 7.949999999884312
+    },
+    "stopped": {
+     "wall": 12.942999362945557,
+     "sim": 8.94999999986976
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.4029996395111084,
+      "sim": 0.1499999999978172
+     },
+     "c": {
+      "wall": 11.536999940872192,
+      "sim": 7.949999999884312
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": false,
+    "retargets": 1,
+    "spec_arrived": false,
+    "spec_dist_m": 11.05,
+    "drive_m": 13.67,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t1",
+    "T": {
+     "wall": 47.853999853134155,
+     "sim": 32.84999999952197
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 1.9569997787475586,
+     "sim": 1.3999999999796273
+    },
+    "post": {
+     "wall": 11.641000032424927,
+     "sim": 8.049999999882857
+    },
+    "stopped": {
+     "wall": 14.55299973487854,
+     "sim": 10.249999999850843
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 1.9569997787475586,
+      "sim": 1.3999999999796273
+     },
+     "c": {
+      "wall": 11.641000032424927,
+      "sim": 8.049999999882857
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": false,
+    "retargets": 1,
+    "spec_arrived": false,
+    "spec_dist_m": 11.08,
+    "drive_m": 11.66,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t2",
+    "T": {
+     "wall": 48.87299990653992,
+     "sim": 32.99999999951979
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 1.3439998626708984,
+     "sim": 0.9499999999861757
+    },
+    "post": {
+     "wall": 11.371999979019165,
+     "sim": 7.999999999883585
+    },
+    "stopped": {
+     "wall": 13.831999778747559,
+     "sim": 9.899999999855936
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 1.3439998626708984,
+      "sim": 0.9499999999861757
+     },
+     "c": {
+      "wall": 11.371999979019165,
+      "sim": 7.999999999883585
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": false,
+    "retargets": 1,
+    "spec_arrived": false,
+    "spec_dist_m": 11.04,
+    "drive_m": 11.55,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "T": {
+     "wall": 49.751999855041504,
+     "sim": 32.7999999995227
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 18.138999938964844,
+     "sim": 12.399999999819556
+    },
+    "post": {
+     "wall": 12.416000127792358,
+     "sim": 7.999999999883585
+    },
+    "stopped": {
+     "wall": 31.597999811172485,
+     "sim": 21.1999999996915
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 18.138999938964844,
+      "sim": 12.399999999819556
+     },
+     "c": {
+      "wall": 12.416000127792358,
+      "sim": 7.999999999883585
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 5.79,
+    "drive_m": 5.82,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t1",
+    "T": {
+     "wall": 49.04100012779236,
+     "sim": 32.69999999952415
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 18.14299988746643,
+     "sim": 12.549999999817373
+    },
+    "post": {
+     "wall": 12.305000066757202,
+     "sim": 8.049999999882857
+    },
+    "stopped": {
+     "wall": 31.433000087738037,
+     "sim": 21.299999999690044
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 18.14299988746643,
+      "sim": 12.549999999817373
+     },
+     "c": {
+      "wall": 12.305000066757202,
+      "sim": 8.049999999882857
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 5.8,
+    "drive_m": 5.82,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t2",
+    "T": {
+     "wall": 49.21399998664856,
+     "sim": 32.69999999952415
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 16.602999925613403,
+     "sim": 11.299999999835563
+    },
+    "post": {
+     "wall": 11.888000011444092,
+     "sim": 7.949999999884312
+    },
+    "stopped": {
+     "wall": 29.506999969482422,
+     "sim": 19.94999999970969
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 16.602999925613403,
+      "sim": 11.299999999835563
+     },
+     "c": {
+      "wall": 11.888000011444092,
+      "sim": 7.949999999884312
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 5.82,
+    "drive_m": 5.85,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "T": {
+     "wall": 61.18400001525879,
+     "sim": 40.99999999940337
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.4030001163482666,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 11.618000030517578,
+     "sim": 7.89999999988504
+    },
+    "stopped": {
+     "wall": 13.240000009536743,
+     "sim": 8.849999999871216
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.4030001163482666,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 11.618000030517578,
+      "sim": 7.89999999988504
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 11.18,
+    "drive_m": 16.75,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t1",
+    "T": {
+     "wall": 58.847999811172485,
+     "sim": 39.599999999423744
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.4030001163482666,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 11.400000095367432,
+     "sim": 7.8499999998857675
+    },
+    "stopped": {
+     "wall": 15.681999921798706,
+     "sim": 10.949999999840657
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.4030001163482666,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 11.400000095367432,
+      "sim": 7.8499999998857675
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 11.2,
+    "drive_m": 16.65,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t2",
+    "T": {
+     "wall": 58.36999988555908,
+     "sim": 39.74999999942156
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.312000036239624,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 11.804999828338623,
+     "sim": 7.949999999884312
+    },
+    "stopped": {
+     "wall": 14.389999628067017,
+     "sim": 9.799999999857391
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.312000036239624,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 11.804999828338623,
+      "sim": 7.949999999884312
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 11.3,
+    "drive_m": 16.75,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": null,
+    "calls": 4,
+    "overruns": 0
+   }
+  ]
+ },
+ {
+  "run": "20261213T145012Z_3a1dd11b",
+  "strategy": "S1g",
+  "L": 4.0,
+  "success": 5,
+  "n": 6,
+  "false_arrival": 1,
+  "classes": {
+   "LOCALIZATION": 1
+  },
+  "semantic_correct": 6,
+  "calls": 25,
+  "overruns": 0,
+  "all": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.08,
+     "median": 0.045,
+     "n": 6
+    },
+    "post_arrival_s": {
+     "mean": 3.983,
+     "median": 3.975,
+     "n": 6
+    },
+    "post_arrival_share": {
+     "mean": 0.158,
+     "median": 0.17,
+     "n": 6
+    },
+    "stop_share": {
+     "mean": 0.42,
+     "median": 0.462,
+     "n": 6
+    },
+    "episode_s": {
+     "mean": 26.317,
+     "median": 23.4,
+     "n": 6
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.086,
+     "median": 0.041,
+     "n": 6
+    },
+    "post_arrival_s": {
+     "mean": 7.107,
+     "median": 7.141,
+     "n": 6
+    },
+    "post_arrival_share": {
+     "mean": 0.173,
+     "median": 0.182,
+     "n": 6
+    },
+    "stop_share": {
+     "mean": 0.415,
+     "median": 0.441,
+     "n": 6
+    },
+    "episode_s": {
+     "mean": 42.614,
+     "median": 38.829,
+     "n": 6
+    }
+   }
+  },
+  "valid": {
+   "sim": {
+    "blocking_share": {
+     "mean": 0.08,
+     "median": 0.045,
+     "n": 6
+    },
+    "post_arrival_s": {
+     "mean": 3.983,
+     "median": 3.975,
+     "n": 6
+    },
+    "post_arrival_share": {
+     "mean": 0.158,
+     "median": 0.17,
+     "n": 6
+    },
+    "stop_share": {
+     "mean": 0.42,
+     "median": 0.462,
+     "n": 6
+    },
+    "episode_s": {
+     "mean": 26.317,
+     "median": 23.4,
+     "n": 6
+    }
+   },
+   "wall": {
+    "blocking_share": {
+     "mean": 0.086,
+     "median": 0.041,
+     "n": 6
+    },
+    "post_arrival_s": {
+     "mean": 7.107,
+     "median": 7.141,
+     "n": 6
+    },
+    "post_arrival_share": {
+     "mean": 0.173,
+     "median": 0.182,
+     "n": 6
+    },
+    "stop_share": {
+     "mean": 0.415,
+     "median": 0.441,
+     "n": 6
+    },
+    "episode_s": {
+     "mean": 42.614,
+     "median": 38.829,
+     "n": 6
+    }
+   }
+  },
+  "speculation": {
+   "episodes_with_spec": 5,
+   "adopted": 5,
+   "retargets": 0,
+   "spec_arrived": 0,
+   "spec_dist_m": {
+    "mean": 4.598,
+    "median": 4.73,
+    "n": 5
+   },
+   "drive_m": {
+    "mean": 8.268,
+    "median": 6.715,
+    "n": 6
+   }
+  },
+  "first_go_to_rank1": [
+   6,
+   6
+  ],
+  "episodes": [
+   {
+    "episode": "info-desk_t0",
+    "T": {
+     "wall": 37.30200004577637,
+     "sim": 22.549999999671854
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.3020000457763672,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 7.330000162124634,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 15.759000062942505,
+     "sim": 9.949999999855208
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.3020000457763672,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 7.330000162124634,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": "SM_InformationDesk_A_232",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 6.14,
+    "drive_m": 7.59,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_InformationDesk_A_232",
+    "gate": {
+     "pass": true,
+     "failed": null,
+     "qualifiers": []
+    },
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "reception-from-c2_t0",
+    "T": {
+     "wall": 33.7260000705719,
+     "sim": 22.199999999676947
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 1.3289999961853027,
+     "sim": 0.8999999999869033
+    },
+    "post": {
+     "wall": 6.206999778747559,
+     "sim": 3.94999999994252
+    },
+    "stopped": {
+     "wall": 15.594000101089478,
+     "sim": 11.049999999839201
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 1.3289999961853027,
+      "sim": 0.8999999999869033
+     },
+     "c": {
+      "wall": 6.206999778747559,
+      "sim": 3.94999999994252
+     }
+    },
+    "spec_goal": "SM_ReceptionInscription2",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 3.48,
+    "drive_m": 4.07,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_ReceptionInscription2",
+    "gate": {
+     "pass": true,
+     "failed": null,
+     "qualifiers": []
+    },
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-behind_t0",
+    "T": {
+     "wall": 40.35699987411499,
+     "sim": 24.249999999647116
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 14.827000141143799,
+     "sim": 8.09999999988213
+    },
+    "post": {
+     "wall": 7.2829999923706055,
+     "sim": 3.94999999994252
+    },
+    "stopped": {
+     "wall": 23.108999967575073,
+     "sim": 12.799999999813735
+    },
+    "phases": {
+     "a": {
+      "wall": 14.615000009536743,
+      "sim": 8.049999999882857
+     },
+     "b": {
+      "wall": 0.21200013160705566,
+      "sim": 0.049999999999272404
+     },
+     "c": {
+      "wall": 7.2829999923706055,
+      "sim": 3.94999999994252
+     }
+    },
+    "spec_goal": null,
+    "spec_adopted": false,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": null,
+    "drive_m": 3.41,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa9_331",
+    "gate": {
+     "pass": false,
+     "failed": "G2",
+     "qualifiers": [
+      "那邊"
+     ]
+    },
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c2_t0",
+    "T": {
+     "wall": 45.24600005149841,
+     "sim": 29.199999999575084
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 0.48600006103515625,
+     "sim": 0.09999999999854481
+    },
+    "post": {
+     "wall": 6.998999834060669,
+     "sim": 3.94999999994252
+    },
+    "stopped": {
+     "wall": 16.02900004386902,
+     "sim": 10.149999999852298
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 0.48600006103515625,
+      "sim": 0.09999999999854481
+     },
+     "c": {
+      "wall": 6.998999834060669,
+      "sim": 3.94999999994252
+     }
+    },
+    "spec_goal": "SM_Sofa8_330",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 4.73,
+    "drive_m": 11.75,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa8_330",
+    "gate": {
+     "pass": true,
+     "failed": null,
+     "qualifiers": []
+    },
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "sofa-from-c3_t0",
+    "T": {
+     "wall": 34.00500011444092,
+     "sim": 21.299999999690044
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 1.7120001316070557,
+     "sim": 1.0499999999847205
+    },
+    "post": {
+     "wall": 6.921999931335449,
+     "sim": 4.049999999941065
+    },
+    "stopped": {
+     "wall": 15.594000101089478,
+     "sim": 10.299999999850115
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 1.7120001316070557,
+      "sim": 1.0499999999847205
+     },
+     "c": {
+      "wall": 6.921999931335449,
+      "sim": 4.049999999941065
+     }
+    },
+    "spec_goal": "SM_Sofa11_333",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 5.19,
+    "drive_m": 5.84,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_Sofa11_333",
+    "gate": {
+     "pass": true,
+     "failed": null,
+     "qualifiers": []
+    },
+    "calls": 4,
+    "overruns": 0
+   },
+   {
+    "episode": "water-cooler-far_t0",
+    "T": {
+     "wall": 65.04999995231628,
+     "sim": 38.39999999944121
+    },
+    "valid": true,
+    "blocking": {
+     "wall": 2.746999979019165,
+     "sim": 1.8999999999723514
+    },
+    "post": {
+     "wall": 7.901000022888184,
+     "sim": 3.9999999999417923
+    },
+    "stopped": {
+     "wall": 14.134999752044678,
+     "sim": 8.599999999874854
+    },
+    "phases": {
+     "a": {
+      "wall": 0.0,
+      "sim": 0.0
+     },
+     "b": {
+      "wall": 2.746999979019165,
+      "sim": 1.8999999999723514
+     },
+     "c": {
+      "wall": 7.901000022888184,
+      "sim": 3.9999999999417923
+     }
+    },
+    "spec_goal": "SM_WaterCooler6_304",
+    "spec_adopted": true,
+    "retargets": 0,
+    "spec_arrived": false,
+    "spec_dist_m": 3.45,
+    "drive_m": 16.95,
+    "first_go_to_rank": 1,
+    "first_go_to_id": "SM_WaterCooler6_304",
+    "gate": {
+     "pass": true,
+     "failed": null,
+     "qualifiers": []
+    },
+    "calls": 5,
+    "overruns": 0
+   }
+  ]
+ }
+]
