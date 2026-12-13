@@ -1,4 +1,4 @@
-# 相關研究（2026-12-13 新增 8 篇）
+# 相關研究（2026-12-13 新增 8 篇；同日補讀 3 篇）
 
 每篇寫三件事：它做了什麼、我們借了什麼、差在哪。
 
@@ -7,6 +7,7 @@
 | 標記 | 意思 |
 |---|---|
 | **部分全文** | 讀了 arXiv HTML 全文的前約 40% 原文（引言、方法，有的含部分實驗），其餘只看到自動摘要。只靠自動摘要得到的數字標「（摘要級）」。 |
+| **只讀摘要頁** | 只讀到會議或 arXiv 的摘要頁，沒有全文。 |
 | **未讀原文** | 抓取被擋或找不到。這幾篇只寫書目資訊和使用者給的一句定位，不憑摘要推論。 |
 
 引用前都要再讀全文確認。
@@ -30,16 +31,26 @@
   - CPU 任務在 LLM 解碼旁會變慢 1.7–2.5 倍。這和我們量到「LLM 生成時模擬器從 0.72× 掉到 0.18×」是同一種爭用。
 - **差在哪**：它保護 CPU 任務的截止時間，代價是降低 LLM 吞吐；我們不做排程器（使用者已決定）。它沒有「停車等 LLM」這種任務層指標。
 
-**EdgePace: Deadline- and Freshness-Aware LLM Scheduling on Unified-Memory Platforms**（Mei et al., arXiv 2610.37307）〔未讀原文：arXiv 抓取被擋〕
+**EdgePace: Deadline- and Freshness-Aware LLM Scheduling on Unified-Memory Platforms**（Mei, Pei, Wang, Wu, Canini, Xiao；arXiv 2610.37307 v2，2026-12-08）〔部分全文：讀到 §3.3 Algorithm 1 前；§4 以後是摘要級〕
 
-- 使用者給的定位：統一記憶體平台上兼顧截止時間與資料新舊的 LLM 排程，含機器人追蹤案例。
-- 讀到原文前不寫內容。
+- **做了什麼**：在統一記憶體的邊緣裝置上，讓 LLM 推論和有截止時間的前景任務共用頻寬。
+  - 把 prefill 和 decode 切成次層級的小段（平均 2.26 ms），每段之間可以暫停。
+  - 用 CPU 的 PMU 計數器（LLC miss、記憶體停頓）偵測爭用，依此讓 LLM 繼續、放慢或暫停。
+  - 前景任務的截止時間錯失減少 24.1–96.1%，LLM 吞吐保留 64.9–98.5%。機器人案例是 MuJoCo 的 Panda 手臂追蹤，截止時間 40 ms（摘要級）。
+- **借什麼**：「LLM 的輸出有新鮮度期限」這個想法，可用來界定 B 軸裡 LLM 決策過期的門檻。它的硬體表（Jetson Thor 273 GB/s，摘要級）也和我們的 GB10 同頻寬級。
+- **差在哪**：它靠排程器犧牲 LLM 吞吐，來保護前景任務；我們不寫排程器。它沒有從硬體規格預測延遲的公式（原文 Eq. 1 只是爭用指標），也沒有「停車等 LLM」這類任務層指標。
 
-**PLAS**：原清單寫作「Pareto-Optimal On-Device LLMs under Hardware Constraints」（NeurIPS 2026）〔未讀原文〕
+**Dancing in Fetters: Pareto-Optimal On-Device LLMs via Hardware Co-Design（PLAS）**（Sun et al., NeurIPS 2026 poster 151308）〔只讀摘要頁〕
 
-- 搜尋到的完整標題是「Dancing in Fetters: Pareto-Optimal On-Device LLMs under Hardware Constraints」。另有一篇 arXiv 預印本 2602.10377（「Hardware Co-Design Scaling Laws via Roofline Modelling for On-Device LLMs」），搜尋結果說是同一個框架。兩者的關係與發表場合都還沒核對。
-- 使用者給的定位：用 roofline 硬體模型估延遲、探索準確度與延遲的 Pareto 前緣，作為 C 軸的方法參考。
-- 讀到原文前不寫內容。
+- **做了什麼**：PLAS 在延遲與硬體限制下搜尋最佳的裝置端 LLM 架構。
+  - 用 170 個模型（各訓練 10B token）擬合「架構 → loss」。
+  - 用 roofline 硬體模型估延遲，在 Jetson Orin 上評估 1942 個候選架構。
+  - 結果：在和 Qwen2.5-0.5B 相同的實測延遲下，WikiText-2 perplexity 低 19.42%。
+- **借什麼**：「用 roofline 從硬體規格估延遲，再用少量實測校正」和我們 C 軸的做法相同（`docs/MODEL_PREDICTION.md`）。
+- **差在哪**：它設計新架構、優化 perplexity；我們選現成模型，預測的是任務層的停車等待。摘要頁沒有延遲公式，細節要讀全文才能比。
+- **注意**：
+  - 會議頁的標題寫「via Hardware Co-Design」，不是我之前寫的「under Hardware Constraints」，已更正。
+  - arXiv 2602.10377 標題是「Hardware Co-Design Scaling Laws via Roofline Modelling for On-Device LLMs」，摘要的數字完全相同（170 個模型、1942 個架構、Jetson Orin、19.42%）。但作者名單差一人（會議頁有 Jun Wang，arXiv 有 Jian Ying），會議頁也沒連到 arXiv。**兩者是否同一篇：未確認**，不當作同一篇引用。
 
 **Embodied Foundation Models at the Edge: A Survey of Deployment Constraints and Mitigation Strategies**（Grover et al., arXiv 2603.16952）〔部分全文，只讀了相關章節〕
 
@@ -81,12 +92,24 @@
 - **借什麼**：「生成時先動、確認後才算」的流程，以及 top-k 預測。
 - **差在哪**：它的瓶頸是工具延遲；我們的瓶頸是 LLM 本身（go_to 決策中生成占 1.2–1.5 s／2 s）。而且我們先動就無法撤回。
 
-**Slow Brain, Fast Planner**（Peng et al., arXiv 2606.20458）〔未讀原文：arXiv 抓取被擋〕
+**Slow Brain, Fast Planner: Latency-Resilient VLM-Augmented Urban Navigation**（Peng, He, Li, Ma, Zhou；arXiv 2606.20458 v1，2026-06-18）〔部分全文：§1–§4.2 原文，§4.3 實車結果以後是摘要級〕
 
-- 使用者給的定位：延遲實驗設計的參考（橫軸是延遲，對照組是停下來等）。
-- 讀到原文前不寫內容。
+- **做了什麼**：
+  - 快的局部規劃器每個控制週期（5–20 Hz）產生候選軌跡。慢的 VLM 只從編號候選裡選一條，或選「停」。
+  - VLM 以固定頻率（預設 1 Hz）持續送出查詢，不等上一個回覆。車子不停，用最新到達的回覆。
+  - 過期的選擇先用里程計補償位移，再依時間衰減加權融入新候選的評分（Eq. 2–3，τ 3–5 s）。
+  - 閉環模擬（§4.2）用「延遲的 oracle VLM」，延遲 0–5 s：分數融合在 5 s 時仍有 > 80% 成功；「停下來等 VLM」（VLM Hold）在 4 s 時接近 0。
+- **借什麼**：
+  - 實驗設計：用人工延遲的 oracle 當橫軸，和我們 `--inject-delay` 的先導實驗相同。
+  - 「停下來等」當對照組。
+  - 用時間衰減處理過期決策，可以當 B 軸策略 S3 的參考。
+- **差在哪**：
+  - 它的 VLM 選的是幾公尺內的局部軌跡；我們的 LLM 選的是物件目標，Nav2 負責整段路徑。
+  - 它沒有從硬體和模型配置預測延遲（Table 2 只列各模型實測延遲 1.7–22 s）。
+  - 它的主要指標是 ADE 和接管次數，不是停車時間占比。
 
 ## 待辦
 
-- EdgePace、Slow Brain、PLAS：需要換一個可以讀 arXiv 的環境（例如使用者自己的瀏覽器）。
+- EdgePace、Slow Brain：補讀實驗章節的原文（目前是摘要級）。
+- PLAS：讀全文，取得延遲公式；確認是否就是 arXiv 2602.10377。
 - 其他四篇：補讀後半部的實驗章節。

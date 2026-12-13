@@ -1,0 +1,65 @@
+{
+ "bw_eff_GBps": 200.9,
+ "F_eff_TFLOPs_main": 56.4,
+ "variantB": {
+  "t0_s": 0.0375,
+  "F_eff_TFLOPs": 101.4
+ },
+ "calibrated_on": [
+  "q35_4b_pc_off"
+ ],
+ "models": {
+  "Qwen3.5-4B (FP8 at load)": {
+   "configs": [
+    "q35_4b_pc_off"
+   ],
+   "requests": 141,
+   "prompt_tokens_median": 640,
+   "compute_s_median": 0.081,
+   "weight_read_s_median": 0.0241,
+   "bound": "compute",
+   "weights_read_GB": 4.84,
+   "pred_main_s_median": 0.081,
+   "pred_variantB_s_median": 0.0826,
+   "measured_s_median": 0.085,
+   "measured_over_pred_main_median": 1.0,
+   "measured_over_pred_variantB_median": 1.0,
+   "old_v2_pred_s": 0.085
+  },
+  "Qwen3.5-27B-FP8": {
+   "configs": [
+    "q35_27b_pc_off"
+   ],
+   "requests": 141,
+   "prompt_tokens_median": 640,
+   "compute_s_median": 0.5525,
+   "weight_read_s_median": 0.134,
+   "bound": "compute",
+   "weights_read_GB": 26.93,
+   "pred_main_s_median": 0.5525,
+   "pred_variantB_s_median": 0.3449,
+   "measured_s_median": 0.393,
+   "measured_over_pred_main_median": 0.7,
+   "measured_over_pred_variantB_median": 1.13,
+   "old_v2_pred_s": 0.518
+  },
+  "Qwen4-35B-A3B-FP8": {
+   "configs": [
+    "qwen4_pc_off",
+    "qwen4_pc_off_r2"
+   ],
+   "requests": 282,
+   "prompt_tokens_median": 653.0,
+   "compute_s_median": 0.0647,
+   "weight_read_s_median": 0.1832,
+   "bound": "weight read",
+   "weights_read_GB": 36.81,
+   "pred_main_s_median": 0.1832,
+   "pred_variantB_s_median": 0.2208,
+   "measured_s_median": 0.305,
+   "measured_over_pred_main_median": 1.66,
+   "measured_over_pred_variantB_median": 1.38,
+   "old_v2_pred_s": 0.067
+  }
+ }
+}

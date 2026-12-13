@@ -114,7 +114,11 @@ The map, keepout, approach algorithm and Nav2 parameters are unchanged from v1.1
 | Qwen/Qwen3.5-27B-FP8 | `97f5941bf617e31c5e237364a8602ce3f03a551a` | `--reasoning-parser qwen3` | 28.42 GiB | 2816 tokens |
 | Qwen/Qwen4-35B-A3B-FP8 | `96ea0a8503cae69ab63ba4710bce595e50d2998e` | as `qwen4-vllm.sh` (`--attention-config.indexer_kv_dtype fp8`, qwen4 parsers, tool choice) | 36.5 GiB (+ PLE tables on the CPU side) | 2112 tokens |
 
-With these hybrid models, this vLLM caches prefixes only in whole attention blocks of 1920–2112 tokens. The agent's prompts are 450–1224 tokens, so prefix caching gives no hits (hit rate 0 in B-3a).
+With these hybrid models, this vLLM caches prefixes only in whole attention blocks of 1920–2816 tokens. The agent's prompts are 450–1224 tokens, so prefix caching gives no hits (hit rate 0 in B-3a).
+
+**Warm-up before task runs (user decision 2026-12-13).** After every vLLM (re)start, send 5 requests before any task run and discard their results. Use ordinary agent-sized chat requests (for example, the first 5 prompts of `experiments/nav2_agent/runs/b3a/replay.json`, or 5 short chats with `max_tokens` ≥ 64). Record the warm-up time in the run notes.
+- Reason: in B-3a, Qwen4's decode speed rose over the first runs after a restart (probe 27.7 → 33.6 tok/s). The first agent decision after the restart took 22 s.
+- 4B and 27B were stable from the start, but the same rule applies to every model, so the conditions stay identical.
 
 ## Success criterion
 Status DONE, and the shortest distance from the robot's true position (base_link) to the true box of any object of the target class is ≤ 1.0 m. The agent's `done` check uses the same definition against its own estimated pose and memory box.
