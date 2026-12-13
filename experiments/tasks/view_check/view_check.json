@@ -1,0 +1,146 @@
+{
+ "SM_TableC6": {
+  "frame": "00000670.250.npz",
+  "pose_gt": [
+   -3.0648,
+   -5.9203,
+   -1.7703
+  ],
+  "distance_m": 3.56,
+  "depth_at_centre_m": 5.52,
+  "occluded": false,
+  "image": "SM_TableC6.jpg"
+ },
+ "SM_Sofa6_328": {
+  "frame": "00000573.117.npz",
+  "pose_gt": [
+   -9.7066,
+   -4.543,
+   -1.2776
+  ],
+  "distance_m": 6.67,
+  "depth_at_centre_m": 6.3,
+  "occluded": false,
+  "image": "SM_Sofa6_328.jpg"
+ },
+ "SM_Sofa7_329": {
+  "frame": "00000589.650.npz",
+  "pose_gt": [
+   -8.1003,
+   -9.8028,
+   -0.0787
+  ],
+  "distance_m": 2.76,
+  "depth_at_centre_m": 2.38,
+  "occluded": false,
+  "image": "SM_Sofa7_329.jpg"
+ },
+ "SM_Plant10": {
+  "frame": "00000774.617.npz",
+  "pose_gt": [
+   0.5767,
+   -7.5641,
+   -2.1133
+  ],
+  "distance_m": 4.18,
+  "depth_at_centre_m": 5.18,
+  "occluded": false,
+  "image": "SM_Plant10.jpg"
+ },
+ "SM_Plant7_463": {
+  "frame": "00000252.883.npz",
+  "pose_gt": [
+   1.9296,
+   7.9321,
+   -1.1066
+  ],
+  "distance_m": 2.91,
+  "depth_at_centre_m": 4.69,
+  "occluded": false,
+  "image": "SM_Plant7_463.jpg"
+ },
+ "SM_Plant8": {
+  "frame": "00000808.717.npz",
+  "pose_gt": [
+   4.153,
+   -1.7279,
+   -1.7441
+  ],
+  "distance_m": 3.33,
+  "depth_at_centre_m": 3.4,
+  "occluded": false,
+  "image": "SM_Plant8.jpg"
+ },
+ "SM_RackA_27": {
+  "frame": "00000425.350.npz",
+  "pose_gt": [
+   -9.8057,
+   7.5823,
+   2.2157
+  ],
+  "distance_m": 2.36,
+  "depth_at_centre_m": 3.27,
+  "occluded": false,
+  "image": "SM_RackA_27.jpg"
+ },
+ "SM_FileCabinet_15": {
+  "frame": "00000442.917.npz",
+  "pose_gt": [
+   -9.9002,
+   7.6659,
+   0.2393
+  ],
+  "distance_m": 3.2,
+  "depth_at_centre_m": 4.52,
+  "occluded": false,
+  "image": "SM_FileCabinet_15.jpg"
+ },
+ "SM_WaterCooler6_304": {
+  "frame": "00000387.117.npz",
+  "pose_gt": [
+   -2.1143,
+   8.4945,
+   -2.6265
+  ],
+  "distance_m": 4.01,
+  "depth_at_centre_m": 5.68,
+  "occluded": false,
+  "image": "SM_WaterCooler6_304.jpg"
+ },
+ "SM_ChairOffice_A31": {
+  "frame": "00000391.250.npz",
+  "pose_gt": [
+   -4.4469,
+   6.8794,
+   -2.8788
+  ],
+  "distance_m": 2.79,
+  "depth_at_centre_m": 3.92,
+  "occluded": false,
+  "image": "SM_ChairOffice_A31.jpg"
+ },
+ "SM_ReceptionClosets8": {
+  "frame": "00000665.083.npz",
+  "pose_gt": [
+   -3.1711,
+   -5.9673,
+   1.7457
+  ],
+  "distance_m": 5.8,
+  "depth_at_centre_m": 1.47,
+  "occluded": true,
+  "image": "SM_ReceptionClosets8.jpg"
+ },
+ "SM_TableWorkSecurity7": {
+  "frame": "00000410.883.npz",
+  "pose_gt": [
+   -4.8597,
+   6.9092,
+   -2.4056
+  ],
+  "distance_m": 3.08,
+  "depth_at_centre_m": 4.3,
+  "occluded": false,
+  "image": "SM_TableWorkSecurity7.jpg"
+ }
+}

@@ -1,0 +1,1370 @@
+{
+ "SM_Plant02_16": {
+  "label": "plant",
+  "centre": [
+   -0.16,
+   12.96
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 1.0,
+  "behind_median": 0.0,
+  "verdict": "occluded"
+ },
+ "SM_RackA_27": {
+  "label": "shelf",
+  "centre": [
+   -11.27,
+   9.81
+  ],
+  "views": 8,
+  "depth_match_median": 0.02,
+  "nearer_median": 0.0,
+  "behind_median": 0.607,
+  "verdict": "not_rendered"
+ },
+ "SM_RackA2": {
+  "label": "shelf",
+  "centre": [
+   -10.05,
+   9.81
+  ],
+  "views": 8,
+  "depth_match_median": 0.015,
+  "nearer_median": 0.0,
+  "behind_median": 0.49,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxPortableG_31": {
+  "label": "box",
+  "centre": [
+   -11.56,
+   9.77
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.812,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxPortableCapG_34": {
+  "label": "box",
+  "centre": [
+   -11.8,
+   9.79
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.716,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxOpenA_39": {
+  "label": "box",
+  "centre": [
+   -10.89,
+   9.77
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.746,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxPortableH_43": {
+  "label": "box",
+  "centre": [
+   -10.17,
+   9.8
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.753,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxPortableCapH_46": {
+  "label": "box",
+  "centre": [
+   -10.18,
+   9.8
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.715,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxPortableB9": {
+  "label": "box",
+  "centre": [
+   -9.68,
+   9.98
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.614,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxPortableE4": {
+  "label": "box",
+  "centre": [
+   -10.05,
+   9.76
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.644,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxPortableF14": {
+  "label": "box",
+  "centre": [
+   -10.36,
+   9.79
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.786,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxPortableF15": {
+  "label": "box",
+  "centre": [
+   -10.66,
+   9.87
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.771,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBig127": {
+  "label": "box",
+  "centre": [
+   -10.98,
+   9.76
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.78,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBigOpenA_70": {
+  "label": "box",
+  "centre": [
+   -11.72,
+   9.78
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.713,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBigA17": {
+  "label": "box",
+  "centre": [
+   -11.47,
+   9.78
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.793,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBigB_76": {
+  "label": "box",
+  "centre": [
+   -10.79,
+   9.81
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.789,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBigB2": {
+  "label": "box",
+  "centre": [
+   -10.49,
+   9.78
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.803,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBigA18": {
+  "label": "box",
+  "centre": [
+   -10.23,
+   9.78
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.766,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBigA19": {
+  "label": "box",
+  "centre": [
+   -9.98,
+   9.78
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.648,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBigB3": {
+  "label": "box",
+  "centre": [
+   -9.68,
+   9.83
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.522,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBigB4": {
+  "label": "box",
+  "centre": [
+   -11.74,
+   9.77
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.72,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBigB5": {
+  "label": "box",
+  "centre": [
+   -11.49,
+   9.76
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.811,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBigB6": {
+  "label": "box",
+  "centre": [
+   -11.25,
+   9.82
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.803,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBigB7": {
+  "label": "box",
+  "centre": [
+   -10.3,
+   9.77
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.788,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBig128": {
+  "label": "box",
+  "centre": [
+   -9.8,
+   9.79
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.541,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBig129": {
+  "label": "box",
+  "centre": [
+   -10.06,
+   9.75
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.66,
+  "verdict": "not_rendered"
+ },
+ "SM_Box186": {
+  "label": "box",
+  "centre": [
+   -10.98,
+   9.77
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.796,
+  "verdict": "not_rendered"
+ },
+ "SM_Box187": {
+  "label": "box",
+  "centre": [
+   -10.98,
+   9.78
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.796,
+  "verdict": "not_rendered"
+ },
+ "SM_Box188": {
+  "label": "box",
+  "centre": [
+   -10.69,
+   9.78
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.771,
+  "verdict": "not_rendered"
+ },
+ "SM_Box189": {
+  "label": "box",
+  "centre": [
+   -10.7,
+   9.77
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.771,
+  "verdict": "not_rendered"
+ },
+ "SM_Box190": {
+  "label": "box",
+  "centre": [
+   -10.69,
+   9.82
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.752,
+  "verdict": "not_rendered"
+ },
+ "SM_Box191": {
+  "label": "box",
+  "centre": [
+   -10.21,
+   9.81
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.77,
+  "verdict": "not_rendered"
+ },
+ "SM_Box192": {
+  "label": "box",
+  "centre": [
+   -9.92,
+   9.81
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.649,
+  "verdict": "not_rendered"
+ },
+ "SM_Box193": {
+  "label": "box",
+  "centre": [
+   -9.64,
+   9.81
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.537,
+  "verdict": "not_rendered"
+ },
+ "SM_Box194": {
+  "label": "box",
+  "centre": [
+   -9.64,
+   9.81
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.537,
+  "verdict": "not_rendered"
+ },
+ "SM_Box195": {
+  "label": "box",
+  "centre": [
+   -9.92,
+   9.81
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.649,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxA27": {
+  "label": "box",
+  "centre": [
+   -10.49,
+   9.81
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.803,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxA28": {
+  "label": "box",
+  "centre": [
+   -11.44,
+   9.8
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.781,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxA29": {
+  "label": "box",
+  "centre": [
+   -11.73,
+   9.8
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.713,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxA30": {
+  "label": "box",
+  "centre": [
+   -11.73,
+   9.8
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.713,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxA31": {
+  "label": "box",
+  "centre": [
+   -11.44,
+   9.8
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.781,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxOpenA2_110": {
+  "label": "box",
+  "centre": [
+   -10.82,
+   9.8
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.805,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxPortableF16": {
+  "label": "box",
+  "centre": [
+   -6.49,
+   9.12
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.781,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxPortableF17": {
+  "label": "box",
+  "centre": [
+   -6.49,
+   8.79
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.724,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxPortableF18": {
+  "label": "box",
+  "centre": [
+   -6.46,
+   9.42
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.799,
+  "verdict": "not_rendered"
+ },
+ "SM_FileCabinet_15": {
+  "label": "cabinet",
+  "centre": [
+   -6.47,
+   8.37
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.647,
+  "verdict": "not_rendered"
+ },
+ "SM_FileCabinet_16": {
+  "label": "cabinet",
+  "centre": [
+   -6.54,
+   7.98
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.696,
+  "verdict": "not_rendered"
+ },
+ "SM_WaterCooler6_304": {
+  "label": "water cooler",
+  "centre": [
+   -6.5,
+   7.49
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.773,
+  "verdict": "not_rendered"
+ },
+ "SM_TableWorkSecurity7": {
+  "label": "table",
+  "centre": [
+   -7.33,
+   4.6
+  ],
+  "views": 8,
+  "depth_match_median": 0.056,
+  "nearer_median": 0.0,
+  "behind_median": 0.397,
+  "verdict": "rendered"
+ },
+ "SM_TableWorkSecurity8": {
+  "label": "table",
+  "centre": [
+   -9.03,
+   4.6
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.465,
+  "verdict": "not_rendered"
+ },
+ "SM_TableWorkSecurity9": {
+  "label": "table",
+  "centre": [
+   -10.73,
+   4.6
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.561,
+  "verdict": "not_rendered"
+ },
+ "SM_BoxBigOpenA2_251": {
+  "label": "box",
+  "centre": [
+   -6.92,
+   3.44
+  ],
+  "views": 8,
+  "depth_match_median": 0.025,
+  "nearer_median": 0.961,
+  "behind_median": 0.0,
+  "verdict": "occluded"
+ },
+ "SM_BoxBigOpenA3": {
+  "label": "box",
+  "centre": [
+   -6.58,
+   3.46
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 1.0,
+  "behind_median": 0.0,
+  "verdict": "occluded"
+ },
+ "SM_Personenleitsystem_274": {
+  "label": "barrier",
+  "centre": [
+   -2.0,
+   -8.72
+  ],
+  "views": 8,
+  "depth_match_median": 0.404,
+  "nearer_median": 0.0,
+  "behind_median": 0.212,
+  "verdict": "rendered"
+ },
+ "SM_Personenleitsystem_Band_279": {
+  "label": "barrier",
+  "centre": [
+   1.1,
+   -8.72
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.485,
+  "verdict": "not_rendered"
+ },
+ "SM_Personenleitsystem_Band2": {
+  "label": "barrier",
+  "centre": [
+   -0.9,
+   -8.72
+  ],
+  "views": 8,
+  "depth_match_median": 0.223,
+  "nearer_median": 0.0,
+  "behind_median": 0.193,
+  "verdict": "rendered"
+ },
+ "SM_Rack1m_20": {
+  "label": "shelf",
+  "centre": [
+   -6.46,
+   9.2
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.688,
+  "verdict": "not_rendered"
+ },
+ "SM_ChairOffice_A31": {
+  "label": "chair",
+  "centre": [
+   -7.43,
+   6.04
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.737,
+  "verdict": "not_rendered"
+ },
+ "SM_ChairOffice_A32": {
+  "label": "chair",
+  "centre": [
+   -8.98,
+   5.72
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.627,
+  "verdict": "not_rendered"
+ },
+ "SM_ChairOffice_A33": {
+  "label": "chair",
+  "centre": [
+   -10.88,
+   5.66
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.0,
+  "behind_median": 0.716,
+  "verdict": "not_rendered"
+ },
+ "SM_Sofa4_326": {
+  "label": "sofa",
+  "centre": [
+   4.08,
+   -9.54
+  ],
+  "views": 8,
+  "depth_match_median": 0.616,
+  "nearer_median": 0.0,
+  "behind_median": 0.126,
+  "verdict": "rendered"
+ },
+ "SM_Sofa5_327": {
+  "label": "sofa",
+  "centre": [
+   -1.53,
+   -9.65
+  ],
+  "views": 8,
+  "depth_match_median": 0.541,
+  "nearer_median": 0.0,
+  "behind_median": 0.18,
+  "verdict": "rendered"
+ },
+ "SM_Sofa6_328": {
+  "label": "sofa",
+  "centre": [
+   -2.5,
+   -9.65
+  ],
+  "views": 8,
+  "depth_match_median": 0.504,
+  "nearer_median": 0.0,
+  "behind_median": 0.143,
+  "verdict": "rendered"
+ },
+ "SM_Sofa7_329": {
+  "label": "sofa",
+  "centre": [
+   -5.02,
+   -9.63
+  ],
+  "views": 8,
+  "depth_match_median": 0.518,
+  "nearer_median": 0.0,
+  "behind_median": 0.187,
+  "verdict": "rendered"
+ },
+ "SM_Sofa8_330": {
+  "label": "sofa",
+  "centre": [
+   2.45,
+   -6.39
+  ],
+  "views": 8,
+  "depth_match_median": 0.316,
+  "nearer_median": 0.32,
+  "behind_median": 0.138,
+  "verdict": "rendered"
+ },
+ "SM_Sofa9_331": {
+  "label": "sofa",
+  "centre": [
+   0.36,
+   -6.4
+  ],
+  "views": 8,
+  "depth_match_median": 0.546,
+  "nearer_median": 0.0,
+  "behind_median": 0.221,
+  "verdict": "rendered"
+ },
+ "SM_Sofa10_332": {
+  "label": "sofa",
+  "centre": [
+   3.1,
+   11.31
+  ],
+  "views": 8,
+  "depth_match_median": 0.596,
+  "nearer_median": 0.03,
+  "behind_median": 0.064,
+  "verdict": "rendered"
+ },
+ "SM_Sofa11_333": {
+  "label": "sofa",
+  "centre": [
+   1.05,
+   11.31
+  ],
+  "views": 8,
+  "depth_match_median": 0.652,
+  "nearer_median": 0.0,
+  "behind_median": 0.028,
+  "verdict": "rendered"
+ },
+ "SM_Sofa12_334": {
+  "label": "sofa",
+  "centre": [
+   -8.49,
+   11.25
+  ],
+  "views": 8,
+  "depth_match_median": 0.713,
+  "nearer_median": 0.0,
+  "behind_median": 0.02,
+  "verdict": "rendered"
+ },
+ "SM_Sofa13": {
+  "label": "sofa",
+  "centre": [
+   -10.53,
+   11.24
+  ],
+  "views": 8,
+  "depth_match_median": 0.632,
+  "nearer_median": 0.005,
+  "behind_median": 0.053,
+  "verdict": "rendered"
+ },
+ "SM_TableC6": {
+  "label": "table",
+  "centre": [
+   -3.75,
+   -9.72
+  ],
+  "views": 8,
+  "depth_match_median": 0.134,
+  "nearer_median": 0.393,
+  "behind_median": 0.177,
+  "verdict": "rendered"
+ },
+ "SM_InformationDesk_A_232": {
+  "label": "information desk",
+  "centre": [
+   -8.36,
+   -11.63
+  ],
+  "views": 8,
+  "depth_match_median": 0.8,
+  "nearer_median": 0.0,
+  "behind_median": 0.0,
+  "verdict": "rendered"
+ },
+ "SM_InformationDesk_B_235": {
+  "label": "information desk",
+  "centre": [
+   -14.66,
+   4.48
+  ],
+  "views": 8,
+  "depth_match_median": 0.683,
+  "nearer_median": 0.0,
+  "behind_median": 0.213,
+  "verdict": "rendered"
+ },
+ "SM_Reception_148": {
+  "label": "reception desk",
+  "centre": [
+   -5.09,
+   0.0
+  ],
+  "views": 8,
+  "depth_match_median": 0.545,
+  "nearer_median": 0.411,
+  "behind_median": 0.009,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionClosets7": {
+  "label": "cabinet",
+  "centre": [
+   -5.05,
+   0.0
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 1.0,
+  "behind_median": 0.0,
+  "verdict": "occluded"
+ },
+ "SM_ReceptionTableStraight2_451": {
+  "label": "reception desk",
+  "centre": [
+   -7.33,
+   -1.0
+  ],
+  "views": 8,
+  "depth_match_median": 0.696,
+  "nearer_median": 0.043,
+  "behind_median": 0.064,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionTableStraight3_452": {
+  "label": "reception desk",
+  "centre": [
+   -7.33,
+   1.0
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 0.914,
+  "behind_median": 0.025,
+  "verdict": "occluded"
+ },
+ "SM_ReceptionTableCornerOutside3_453": {
+  "label": "reception desk",
+  "centre": [
+   -6.72,
+   3.3
+  ],
+  "views": 8,
+  "depth_match_median": 0.4,
+  "nearer_median": 0.0,
+  "behind_median": 0.367,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionTableCornerOutside4_454": {
+  "label": "reception desk",
+  "centre": [
+   -6.72,
+   -3.3
+  ],
+  "views": 8,
+  "depth_match_median": 0.545,
+  "nearer_median": 0.0,
+  "behind_median": 0.237,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionInscription_178": {
+  "label": "reception desk",
+  "centre": [
+   -7.61,
+   -0.03
+  ],
+  "views": 8,
+  "depth_match_median": 0.556,
+  "nearer_median": 0.293,
+  "behind_median": 0.102,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionStandB2_455": {
+  "label": "reception desk",
+  "centre": [
+   -7.32,
+   2.13
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 1.0,
+  "behind_median": 0.0,
+  "verdict": "occluded"
+ },
+ "SM_ReceptionStandB3_456": {
+  "label": "reception desk",
+  "centre": [
+   -7.32,
+   -2.13
+  ],
+  "views": 8,
+  "depth_match_median": 0.172,
+  "nearer_median": 0.744,
+  "behind_median": 0.038,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionStandA2_457": {
+  "label": "reception desk",
+  "centre": [
+   -7.22,
+   1.79
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 1.0,
+  "behind_median": 0.0,
+  "verdict": "occluded"
+ },
+ "SM_ReceptionStandA3_458": {
+  "label": "reception desk",
+  "centre": [
+   -7.22,
+   -1.79
+  ],
+  "views": 8,
+  "depth_match_median": 0.459,
+  "nearer_median": 0.432,
+  "behind_median": 0.0,
+  "verdict": "rendered"
+ },
+ "SM_Personenleitsystem_A_238": {
+  "label": "barrier",
+  "centre": [
+   -4.65,
+   -4.51
+  ],
+  "views": 8,
+  "depth_match_median": 0.08,
+  "nearer_median": 0.327,
+  "behind_median": 0.396,
+  "verdict": "rendered"
+ },
+ "SM_Personenleitsystem_A1_241": {
+  "label": "barrier",
+  "centre": [
+   -5.52,
+   -4.51
+  ],
+  "views": 8,
+  "depth_match_median": 0.102,
+  "nearer_median": 0.129,
+  "behind_median": 0.569,
+  "verdict": "rendered"
+ },
+ "SM_Personenleitsystem_A2_244": {
+  "label": "barrier",
+  "centre": [
+   3.2,
+   -5.83
+  ],
+  "views": 8,
+  "depth_match_median": 0.302,
+  "nearer_median": 0.091,
+  "behind_median": 0.396,
+  "verdict": "rendered"
+ },
+ "SM_Personenleitsystem_A3": {
+  "label": "barrier",
+  "centre": [
+   2.34,
+   -5.83
+  ],
+  "views": 8,
+  "depth_match_median": 0.092,
+  "nearer_median": 0.75,
+  "behind_median": 0.158,
+  "verdict": "rendered"
+ },
+ "SM_Personenleitsystem_A4": {
+  "label": "barrier",
+  "centre": [
+   4.7,
+   -7.33
+  ],
+  "views": 8,
+  "depth_match_median": 0.226,
+  "nearer_median": 0.0,
+  "behind_median": 0.571,
+  "verdict": "rendered"
+ },
+ "SM_Personenleitsystem_A5": {
+  "label": "barrier",
+  "centre": [
+   3.84,
+   -6.69
+  ],
+  "views": 8,
+  "depth_match_median": 0.119,
+  "nearer_median": 0.239,
+  "behind_median": 0.522,
+  "verdict": "rendered"
+ },
+ "SM_Personenleitsystem_A7": {
+  "label": "barrier",
+  "centre": [
+   -5.52,
+   4.49
+  ],
+  "views": 8,
+  "depth_match_median": 0.435,
+  "nearer_median": 0.0,
+  "behind_median": 0.395,
+  "verdict": "rendered"
+ },
+ "SM_Personenleitsystem_A8": {
+  "label": "barrier",
+  "centre": [
+   3.84,
+   7.49
+  ],
+  "views": 8,
+  "depth_match_median": 0.165,
+  "nearer_median": 0.0,
+  "behind_median": 0.649,
+  "verdict": "rendered"
+ },
+ "SM_Personenleitsystem_A9": {
+  "label": "barrier",
+  "centre": [
+   2.98,
+   6.85
+  ],
+  "views": 8,
+  "depth_match_median": 0.096,
+  "nearer_median": 0.0,
+  "behind_median": 0.751,
+  "verdict": "rendered"
+ },
+ "SM_Personenleitsystem_A10": {
+  "label": "barrier",
+  "centre": [
+   2.34,
+   5.99
+  ],
+  "views": 8,
+  "depth_match_median": 0.073,
+  "nearer_median": 0.0,
+  "behind_median": 0.723,
+  "verdict": "rendered"
+ },
+ "SM_Personenleitsystem_A11": {
+  "label": "barrier",
+  "centre": [
+   1.48,
+   5.99
+  ],
+  "views": 8,
+  "depth_match_median": 0.136,
+  "nearer_median": 0.0,
+  "behind_median": 0.755,
+  "verdict": "rendered"
+ },
+ "SM_Reception2": {
+  "label": "reception desk",
+  "centre": [
+   -4.45,
+   0.0
+  ],
+  "views": 8,
+  "depth_match_median": 0.433,
+  "nearer_median": 0.548,
+  "behind_median": 0.003,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionClosets8": {
+  "label": "cabinet",
+  "centre": [
+   -4.48,
+   0.0
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 1.0,
+  "behind_median": 0.0,
+  "verdict": "occluded"
+ },
+ "SM_ReceptionTableStraight4_460": {
+  "label": "reception desk",
+  "centre": [
+   -2.22,
+   1.0
+  ],
+  "views": 8,
+  "depth_match_median": 0.791,
+  "nearer_median": 0.0,
+  "behind_median": 0.013,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionTableStraight5": {
+  "label": "reception desk",
+  "centre": [
+   -2.22,
+   -1.0
+  ],
+  "views": 8,
+  "depth_match_median": 0.132,
+  "nearer_median": 0.847,
+  "behind_median": 0.001,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionTableCornerOutside5": {
+  "label": "reception desk",
+  "centre": [
+   -2.83,
+   -3.3
+  ],
+  "views": 8,
+  "depth_match_median": 0.478,
+  "nearer_median": 0.0,
+  "behind_median": 0.25,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionTableCornerOutside6": {
+  "label": "reception desk",
+  "centre": [
+   -2.83,
+   3.3
+  ],
+  "views": 8,
+  "depth_match_median": 0.656,
+  "nearer_median": 0.0,
+  "behind_median": 0.143,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionInscription2": {
+  "label": "reception desk",
+  "centre": [
+   -1.95,
+   -0.03
+  ],
+  "views": 8,
+  "depth_match_median": 0.099,
+  "nearer_median": 0.876,
+  "behind_median": 0.0,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionStandB4_461": {
+  "label": "reception desk",
+  "centre": [
+   -2.23,
+   -2.13
+  ],
+  "views": 8,
+  "depth_match_median": 0.056,
+  "nearer_median": 0.891,
+  "behind_median": 0.022,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionStandB5": {
+  "label": "reception desk",
+  "centre": [
+   -2.23,
+   2.13
+  ],
+  "views": 8,
+  "depth_match_median": 0.188,
+  "nearer_median": 0.53,
+  "behind_median": 0.047,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionStandA4_462": {
+  "label": "reception desk",
+  "centre": [
+   -2.37,
+   -1.43
+  ],
+  "views": 8,
+  "depth_match_median": 0.055,
+  "nearer_median": 0.805,
+  "behind_median": 0.0,
+  "verdict": "rendered"
+ },
+ "SM_ReceptionStandA5": {
+  "label": "reception desk",
+  "centre": [
+   -2.34,
+   1.77
+  ],
+  "views": 8,
+  "depth_match_median": 0.353,
+  "nearer_median": 0.518,
+  "behind_median": 0.0,
+  "verdict": "rendered"
+ },
+ "SM_Plant7_463": {
+  "label": "plant",
+  "centre": [
+   3.94,
+   5.34
+  ],
+  "views": 8,
+  "depth_match_median": 0.152,
+  "nearer_median": 0.019,
+  "behind_median": 0.722,
+  "verdict": "rendered"
+ },
+ "SM_Plant8": {
+  "label": "plant",
+  "centre": [
+   4.0,
+   -5.39
+  ],
+  "views": 8,
+  "depth_match_median": 0.156,
+  "nearer_median": 0.326,
+  "behind_median": 0.443,
+  "verdict": "rendered"
+ },
+ "SM_Plant9": {
+  "label": "plant",
+  "centre": [
+   4.29,
+   -11.2
+  ],
+  "views": 8,
+  "depth_match_median": 0.57,
+  "nearer_median": 0.037,
+  "behind_median": 0.223,
+  "verdict": "rendered"
+ },
+ "SM_Plant10": {
+  "label": "plant",
+  "centre": [
+   -2.09,
+   -11.18
+  ],
+  "views": 8,
+  "depth_match_median": 0.276,
+  "nearer_median": 0.444,
+  "behind_median": 0.19,
+  "verdict": "rendered"
+ },
+ "SM_Plant12": {
+  "label": "plant",
+  "centre": [
+   -5.66,
+   10.98
+  ],
+  "views": 8,
+  "depth_match_median": 0.369,
+  "nearer_median": 0.0,
+  "behind_median": 0.489,
+  "verdict": "rendered"
+ },
+ "SM_Plant13": {
+  "label": "plant",
+  "centre": [
+   -0.57,
+   11.06
+  ],
+  "views": 8,
+  "depth_match_median": 0.401,
+  "nearer_median": 0.0,
+  "behind_median": 0.375,
+  "verdict": "rendered"
+ },
+ "SM_Plant14": {
+  "label": "plant",
+  "centre": [
+   -5.13,
+   0.89
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 1.0,
+  "behind_median": 0.0,
+  "verdict": "occluded"
+ },
+ "SM_Plant15": {
+  "label": "plant",
+  "centre": [
+   -4.35,
+   -0.79
+  ],
+  "views": 8,
+  "depth_match_median": 0.0,
+  "nearer_median": 1.0,
+  "behind_median": 0.0,
+  "verdict": "occluded"
+ }
+}
