@@ -257,6 +257,9 @@ def main(argv=None) -> int:
              if keep is None or keep(o)]
     perception = json.loads((args.io_dir / "perception.json").read_text())
 
+    gs = git_state(ROOT)                            # user 2026-12-13: never run from an uncommitted tree
+    if gs["dirty"] is not False:
+        raise SystemExit(f"working tree not clean (tracked changes: {gs['modified']}); commit first")
     isaac = sim_version.isaac_sim()                 # user 2026-12-13: every run records which Isaac Sim serves it
     if not isaac["ok"]:
         raise SystemExit(f"cannot identify the running Isaac Sim (navagent_sim.py): {isaac}")

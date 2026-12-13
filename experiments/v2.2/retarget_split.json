@@ -1,0 +1,372 @@
+{
+ "POST_HOC": true,
+ "by_task": {
+  "sofa-behind S1 L=4.0": {
+   "a": 3,
+   "b": 0,
+   "n": 3
+  },
+  "sofa-from-c2 S1 L=8.0": {
+   "a": 3,
+   "b": 0,
+   "n": 3
+  }
+ },
+ "retargets": [
+  {
+   "episode": "sofa-behind_t0.jsonl",
+   "strategy": "S1",
+   "L": 4.0,
+   "spec": "SM_Sofa9_331",
+   "chosen": "SM_Sofa6_328",
+   "class": "a",
+   "instruction_pose": [
+    -2.999,
+    -6.0
+   ],
+   "at_instruction_pose": [
+    [
+     "SM_Sofa9_331",
+     2.3
+    ],
+    [
+     "SM_Sofa6_328",
+     2.6
+    ],
+    [
+     "SM_Sofa5_327",
+     2.8
+    ],
+    [
+     "SM_Sofa7_329",
+     3.1
+    ],
+    [
+     "SM_Sofa8_330",
+     4.4
+    ]
+   ],
+   "at_find_pose": [
+    [
+     "SM_Sofa6_328",
+     1.4
+    ],
+    [
+     "SM_Sofa5_327",
+     1.4
+    ],
+    [
+     "SM_Sofa9_331",
+     1.8
+    ],
+    [
+     "SM_Sofa7_329",
+     2.6
+    ],
+    [
+     "SM_Sofa8_330",
+     3.9
+    ]
+   ],
+   "find_pose_shown_min": [
+    "SM_Sofa6_328",
+    "SM_Sofa5_327"
+   ]
+  },
+  {
+   "episode": "sofa-behind_t1.jsonl",
+   "strategy": "S1",
+   "L": 4.0,
+   "spec": "SM_Sofa9_331",
+   "chosen": "SM_Sofa6_328",
+   "class": "a",
+   "instruction_pose": [
+    -3.0,
+    -5.999
+   ],
+   "at_instruction_pose": [
+    [
+     "SM_Sofa9_331",
+     2.3
+    ],
+    [
+     "SM_Sofa6_328",
+     2.6
+    ],
+    [
+     "SM_Sofa5_327",
+     2.8
+    ],
+    [
+     "SM_Sofa7_329",
+     3.1
+    ],
+    [
+     "SM_Sofa8_330",
+     4.4
+    ]
+   ],
+   "at_find_pose": [
+    [
+     "SM_Sofa6_328",
+     1.3
+    ],
+    [
+     "SM_Sofa5_327",
+     1.4
+    ],
+    [
+     "SM_Sofa9_331",
+     1.8
+    ],
+    [
+     "SM_Sofa7_329",
+     2.6
+    ],
+    [
+     "SM_Sofa8_330",
+     3.8
+    ]
+   ],
+   "find_pose_shown_min": [
+    "SM_Sofa6_328"
+   ]
+  },
+  {
+   "episode": "sofa-behind_t2.jsonl",
+   "strategy": "S1",
+   "L": 4.0,
+   "spec": "SM_Sofa9_331",
+   "chosen": "SM_Sofa6_328",
+   "class": "a",
+   "instruction_pose": [
+    -2.998,
+    -6.0
+   ],
+   "at_instruction_pose": [
+    [
+     "SM_Sofa9_331",
+     2.3
+    ],
+    [
+     "SM_Sofa6_328",
+     2.6
+    ],
+    [
+     "SM_Sofa5_327",
+     2.8
+    ],
+    [
+     "SM_Sofa7_329",
+     3.1
+    ],
+    [
+     "SM_Sofa8_330",
+     4.4
+    ]
+   ],
+   "at_find_pose": [
+    [
+     "SM_Sofa6_328",
+     1.3
+    ],
+    [
+     "SM_Sofa5_327",
+     1.4
+    ],
+    [
+     "SM_Sofa9_331",
+     1.8
+    ],
+    [
+     "SM_Sofa7_329",
+     2.6
+    ],
+    [
+     "SM_Sofa8_330",
+     3.8
+    ]
+   ],
+   "find_pose_shown_min": [
+    "SM_Sofa6_328"
+   ]
+  },
+  {
+   "episode": "sofa-from-c2_t0.jsonl",
+   "strategy": "S1",
+   "L": 8.0,
+   "spec": "SM_Sofa8_330",
+   "chosen": "SM_Sofa9_331",
+   "class": "a",
+   "instruction_pose": [
+    2.501,
+    0.002
+   ],
+   "at_instruction_pose": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ],
+    [
+     "SM_Sofa5_327",
+     9.4
+    ],
+    [
+     "SM_Sofa6_328",
+     9.8
+    ]
+   ],
+   "at_find_pose": [
+    [
+     "SM_Sofa9_331",
+     2.5
+    ],
+    [
+     "SM_Sofa8_330",
+     3.2
+    ],
+    [
+     "SM_Sofa5_327",
+     5.1
+    ],
+    [
+     "SM_Sofa6_328",
+     5.3
+    ],
+    [
+     "SM_Sofa7_329",
+     6.5
+    ]
+   ],
+   "find_pose_shown_min": [
+    "SM_Sofa9_331"
+   ]
+  },
+  {
+   "episode": "sofa-from-c2_t1.jsonl",
+   "strategy": "S1",
+   "L": 8.0,
+   "spec": "SM_Sofa8_330",
+   "chosen": "SM_Sofa9_331",
+   "class": "a",
+   "instruction_pose": [
+    2.499,
+    -0.001
+   ],
+   "at_instruction_pose": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ],
+    [
+     "SM_Sofa5_327",
+     9.4
+    ],
+    [
+     "SM_Sofa6_328",
+     9.8
+    ]
+   ],
+   "at_find_pose": [
+    [
+     "SM_Sofa9_331",
+     2.5
+    ],
+    [
+     "SM_Sofa8_330",
+     3.2
+    ],
+    [
+     "SM_Sofa5_327",
+     5.2
+    ],
+    [
+     "SM_Sofa6_328",
+     5.3
+    ],
+    [
+     "SM_Sofa7_329",
+     6.5
+    ]
+   ],
+   "find_pose_shown_min": [
+    "SM_Sofa9_331"
+   ]
+  },
+  {
+   "episode": "sofa-from-c2_t2.jsonl",
+   "strategy": "S1",
+   "L": 8.0,
+   "spec": "SM_Sofa8_330",
+   "chosen": "SM_Sofa9_331",
+   "class": "a",
+   "instruction_pose": [
+    2.501,
+    0.001
+   ],
+   "at_instruction_pose": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ],
+    [
+     "SM_Sofa5_327",
+     9.4
+    ],
+    [
+     "SM_Sofa6_328",
+     9.8
+    ]
+   ],
+   "at_find_pose": [
+    [
+     "SM_Sofa9_331",
+     2.4
+    ],
+    [
+     "SM_Sofa8_330",
+     3.1
+    ],
+    [
+     "SM_Sofa5_327",
+     5.1
+    ],
+    [
+     "SM_Sofa6_328",
+     5.3
+    ],
+    [
+     "SM_Sofa7_329",
+     6.5
+    ]
+   ],
+   "find_pose_shown_min": [
+    "SM_Sofa9_331"
+   ]
+  }
+ ]
+}

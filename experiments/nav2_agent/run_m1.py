@@ -245,7 +245,7 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
 
                 lc0 = len(getattr(llm, "records", []))
                 agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"],
-                              strategy=args.strategy)
+                              strategy=args.strategy, find_ref=args.find_ref, arrival_during_llm=args.arrival_during_llm)
                 sampler = Sampler(sim, nav, agent)
                 sampler.start()
                 outcome = agent.run(task["instruction"])
@@ -295,6 +295,11 @@ def main(argv=None) -> int:
     ap.add_argument("--target-latency-seed", type=int, default=0)
     ap.add_argument("--strategy", choices=("S0", "S1", "S1g"), default="S0",
                     help="speculation (experiments/v2.1_stage4/S1_RULES.md); default S0 = wait, as before")
+    ap.add_argument("--find-ref", choices=("current", "instruction"), default="current",
+                    help="v2.2 C4: find ranks/measures from the pose when find runs (default, as before) or from the "
+                         "estimated pose at the instruction (S1-v2.2 only; user approval 2026-12-13)")
+    ap.add_argument("--arrival-during-llm", action="store_true",
+                    help="v2.2 C3: check arrival every 0.1 s while an LLM call is in flight (default off, as before)")
     ap.add_argument("--memory-version", choices=("v1", "v2.1"), default="v1",
                     help="v1 (default, all runs so far): every object in objects.json; v2.1: only objects on the robot's "
                          "floor (navagent/floors_v21.py, experiments/memory_v2/FLOOR_RULE_v2.1.md), for oracle memory "
@@ -345,6 +350,9 @@ def main(argv=None) -> int:
         mem_manifest["tasks_dropped"] = dropped
     check_memory_condition(memory, mem_manifest["condition"])   # non-oracle conditions never hold truth objects
 
+    gs = git_state(ROOT)                            # user 2026-12-13: never run from an uncommitted tree
+    if gs["dirty"] is not False:
+        raise SystemExit(f"working tree not clean (tracked changes: {gs['modified']}); commit first")
     isaac = sim_version.isaac_sim()                 # user 2026-12-13: every run records which Isaac Sim serves it
     if not isaac["ok"]:
         raise SystemExit(f"cannot identify the running Isaac Sim (navagent_sim.py): {isaac}")
@@ -376,7 +384,8 @@ def main(argv=None) -> int:
     validator, env = make_validator(nav)
     resmon, resmon_cmd = start_resmon(out, "resources.jsonl" if args.resume is None else f"resources_resume{n_resume}.jsonl")
     atexit.register(stop_resmon, resmon)            # also on an uncaught exit (e.g. SIGTERM during setup), 2026-12-13
-    probe = Agent(llm, memory, validator, nav, strategy=args.strategy)
+    probe = Agent(llm, memory, validator, nav, strategy=args.strategy, find_ref=args.find_ref,
+                  arrival_during_llm=args.arrival_during_llm)
     spec_rules = speculation_rules()
     manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),

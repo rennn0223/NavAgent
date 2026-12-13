@@ -1781,3 +1781,137 @@ class SimVersionTests(unittest.TestCase):
         self.assertLess(src.index("isaac = sim_version.isaac_sim()"), src.index('nav = RosNav("carter1")'))
         self.assertIn('"isaac_sim": isaac', src)
         self.assertIn("isaac_sim=sim_version.isaac_sim()", src)
+
+
+class StallNav(FakeNav):
+    """Goal stays active and the robot never moves (stalled next to its target); sim clock advanced by the test."""
+
+    def __init__(self, pose):
+        super().__init__(pose, result="active")
+        self.t = 0.0
+
+    def now(self):
+        return self.t
+
+
+class SlowLLM(FakeLLM):
+    """Each call takes ``steps`` x 0.05 wall s while the fake sim clock advances 1 s per step."""
+
+    def __init__(self, replies, nav, steps=8):
+        super().__init__(replies, nav)
+        self.steps, self.returned = steps, []
+
+    def chat(self, messages):
+        for _ in range(self.steps):
+            self.nav.t += 1.0
+            time.sleep(0.05)
+        out = super().chat(messages)
+        self.returned.append(self.nav.t)
+        return out
+
+
+class V22Tests(unittest.TestCase):
+    """agent v2.2 (experiments/v2.2/PROPOSAL, user approval 2026-12-13): C3 arrival during LLM generation,
+    C4 instruction-pose find reference, find shadow log."""
+
+    SCRIPT = [call("find", label="sofa"), call("go_to", id="sofa_1"), call("wait"), call("done", id="sofa_1")]
+
+    def _agent(self, replies, nav=None, llm=None, **kw):
+        nav = nav or FakeNav()
+        llm = llm or FakeLLM(replies, nav)
+        events = []
+        ag = Agent(llm, SemanticMemory([SOFA, SOFA_FAR, DESK], "test"), GoalValidator(open_room()), nav,
+                   log=lambda e, **d: events.append((e, d)), **kw)
+        return ag, nav, llm, events
+
+    def test_c4_s0_prompts_verbatim_identical(self):
+        """C4 does not change S0: the robot has not moved when find runs, so every prompt is identical."""
+        calls = {}
+        for ref in ("current", "instruction"):
+            ag, _, llm, _ = self._agent(list(self.SCRIPT), find_ref=ref)
+            self.assertEqual(ag.run("go to the sofa")["status"], "DONE")
+            calls[ref] = llm.calls
+        self.assertEqual(calls["current"], calls["instruction"])
+
+    def test_c4_instruction_ref_ignores_motion_before_find(self):
+        """Counter-example: the robot moves next to sofa_2 before find; only find_ref=instruction keeps the
+        ranking and distances of the instruction pose."""
+        out = {}
+        for ref in ("current", "instruction"):
+            nav = FakeNav(pose=(6.5, 5.0, 0.0))            # 1.0 m from sofa_1, ~3.6 m from sofa_2
+            llm = FakeLLM([call("find", label="sofa"), call("ask_user", question="x")], nav)
+            orig = llm.chat
+
+            def moving(messages, orig=orig, nav=nav):
+                nav._pose = (1.5, 7.5, 0.0)                 # moved while the LLM was thinking
+                return orig(messages)
+            llm.chat = moving
+            ag, _, _, events = self._agent(None, nav=nav, llm=llm, find_ref=ref)
+            ag.run("go to the sofa")
+            out[ref] = json.loads(llm.calls[1][3]["content"])["objects"]
+            shadow = [d for e, d in events if e == "find_shadow"][0]
+            self.assertEqual(shadow["instruction"]["ids"], ["sofa_1", "sofa_2"])
+            self.assertEqual(shadow["current"]["ids"], ["sofa_2", "sofa_1"])
+            self.assertEqual(shadow["find_ref"], ref)
+        self.assertEqual([o["id"] for o in out["instruction"]], ["sofa_1", "sofa_2"])
+        self.assertEqual(out["instruction"][0]["distance_m"], 1.0)
+        self.assertEqual([o["id"] for o in out["current"]], ["sofa_2", "sofa_1"])
+
+    def test_shadow_logged_in_s0_and_both_outputs_agree(self):
+        """Shadow log in every group; in S0 the robot has not moved, so the two outputs are identical."""
+        ag, _, llm, events = self._agent(list(self.SCRIPT))
+        ag.run("go to the sofa")
+        sh = [d for e, d in events if e == "find_shadow"]
+        self.assertEqual(len(sh), 1)
+        self.assertEqual(sh[0]["instruction"], sh[0]["current"])
+        self.assertEqual(sh[0]["instruction"]["min_displayed"], ["sofa_1"])
+        shown = json.loads(llm.calls[1][3]["content"])["objects"]
+        self.assertEqual([o["id"] for o in shown], sh[0]["current"]["ids"])
+
+    def test_shadow_min_displayed_includes_ties(self):
+        from navagent.agent import _shadow
+        r = {"objects": [{"id": "a", "distance_m": 4.3}, {"id": "b", "distance_m": 4.3}, {"id": "c", "distance_m": 4.7}]}
+        self.assertEqual(_shadow(r)["min_displayed"], ["a", "b"])
+
+    def test_c3_arrival_detected_during_llm_call(self):
+        """C3: stalled within PROX_M of the target with the goal active: arrival is logged while the LLM is still
+        generating (sim time < the call's return), not at the next agent tick."""
+        res = {}
+        for on in (False, True):
+            nav = StallNav((6.5, 5.6, 0.0))                 # 0.4 m from sofa_1's box; never moves
+            llm = SlowLLM([call("go_to", id="sofa_1"), call("ask_user", question="x")], nav)
+            ag, _, _, events = self._agent(None, nav=nav, llm=llm, clock=nav.now, arrival_during_llm=on)
+            ag.run("go to the sofa")
+            arr = [d for e, d in events if e == "arrival"]
+            res[on] = (arr, llm.returned)
+        arr, returned = res[True]
+        self.assertEqual(arr[0]["how"], "ARRIVED_BY_PROXIMITY")
+        self.assertLess(arr[0]["sim_t"], returned[1])     # during the 2nd call
+        arr_off, returned_off = res[False]
+        self.assertEqual(arr_off[0]["sim_t"], returned_off[1])   # tick-based: only when the call returns
+
+    def test_c3_without_arrival_prompts_identical(self):
+        """C3 changes nothing when no arrival happens during a call (here Nav2 succeeds inside wait)."""
+        calls = {}
+        for on in (False, True):
+            ag, _, llm, _ = self._agent(list(self.SCRIPT), arrival_during_llm=on)
+            self.assertEqual(ag.run("go to the sofa")["status"], "DONE")
+            calls[on] = llm.calls
+        self.assertEqual(calls[False], calls[True])
+
+    def test_c3_llm_error_propagates(self):
+        ag, _, _, events = self._agent([LLMError("PROVIDER_ERROR")], arrival_during_llm=True)
+        self.assertEqual(ag.run("go to the sofa")["status"], "LLM_ERROR")
+
+    def test_manifest_records_v22_only_when_used(self):
+        ag, *_ = self._agent([])
+        self.assertNotIn("find_ref", ag.manifest())          # default runs: manifest unchanged
+        ag, *_ = self._agent([], find_ref="instruction", arrival_during_llm=True)
+        self.assertEqual((ag.manifest()["find_ref"], ag.manifest()["arrival_during_llm"]), ("instruction", True))
+
+    def test_runner_refuses_dirty_tree_and_passes_flags(self):
+        src = (Path(__file__).resolve().parents[1] / "experiments/nav2_agent/run_m1.py").read_text()
+        self.assertLess(src.index('if gs["dirty"] is not False:'), src.index('nav = RosNav("carter1")'))
+        self.assertEqual(src.count("find_ref=args.find_ref"), 2)
+        self.assertIn('if gs["dirty"] is not False:', (Path(__file__).resolve().parents[1] /
+                                                         "experiments/nav2_agent/run_m3.py").read_text())

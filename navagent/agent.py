@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import threading
 import time
 from typing import Callable, Protocol
 
@@ -21,6 +22,7 @@ from . import rules
 
 AGENT_VERSION = "0.1.0"
 DONE_RADIUS = 1.0      # m; done is rejected if the estimated pose is farther from the object (= success radius)
+ARRIVAL_POLL_S = 0.1   # C3: arrival poll period (wall s) during an LLM call, same rate as the runner's sampler
 WAIT_TIMEOUT_S = 20.0  # wall seconds one `wait` may block before reporting progress
 MAX_NOTE = 500
 MAX_CONTRACT_ERRORS = 3
@@ -101,6 +103,14 @@ def result_format_sha256(toolset: str) -> str:
     return hashlib.sha256(json.dumps(RESULT_FORMAT[toolset], sort_keys=True).encode()).hexdigest()
 
 
+def _shadow(res: dict) -> dict:
+    """Shadow-log form of one find output: order, displayed distances, the minimum-displayed ids."""
+    objs = res.get("objects") or []
+    d = [o["distance_m"] for o in objs]
+    return {"ids": [o["id"] for o in objs], "distance_m": d,
+            "min_displayed": [o["id"] for o in objs if o["distance_m"] == min(d)]}
+
+
 class NavBackend(Protocol):
     def navigate(self, pose: Pose) -> None: ...
     def wait_result(self, timeout_s: float) -> str: ...  # succeeded|failed|canceled|active|idle
@@ -138,18 +148,30 @@ class Agent:
     def __init__(self, llm: ChatClient, memory: SemanticMemory, validator: GoalValidator, nav: NavBackend,
                  log: Callable[..., None] = lambda event, **data: None, max_turns: int = 20,
                  toolset: str = "m1", looker: Callable | None = None, explorer: Callable | None = None,
-                 clock: Callable[[], float] | None = None, strategy: str = "S0"):
+                 clock: Callable[[], float] | None = None, strategy: str = "S0", find_ref: str = "current",
+                 arrival_during_llm: bool = False):
         """toolset "m1": the M1/M2 tools (version 0.1.0). "m3": adds find.near, verify and explore
         (version 0.2.0); ``looker(obj) -> bool`` confirms an object with the camera, ``explorer() -> dict``
         drives to an unexplored viewpoint and looks around; the memory must support ``reject``.
         ``clock``: simulated seconds for STUCK detection (default: the backend's ``now`` or monotonic time).
         ``strategy``: "S0" wait (default), "S1" always speculate, "S1g" speculate only if the high-confidence gate
         passes (experiments/v2.1_stage4/S1_RULES.md, fixed by the user 2026-12-13). The speculation never shows in
-        the LLM's context (R10): only the pose, which really changes, differs from S0."""
+        the LLM's context (R10): only the pose, which really changes, differs from S0.
+        ``find_ref`` (v2.2 C4, user approval 2026-12-13): "current" (default, all runs up to L1) ranks find and computes
+        its distance_m from the estimated pose when find executes; "instruction" uses the estimated pose captured once
+        when the instruction arrives, before any speculative motion, for every find of the episode. Defined for one
+        instruction per episode only; multi-turn dialogue is not covered (to be decided later).
+        Every find logs both versions (``find_shadow``); the LLM sees only the one selected by ``find_ref``.
+        ``arrival_during_llm`` (v2.2 C3): while an LLM call is in flight, poll arrival (Nav2 success and proximity,
+        incl. the speculative goal) every ARRIVAL_POLL_S instead of only on agent ticks. STUCK detection is unchanged."""
         if toolset not in ("m1", "m3"):
             raise ValueError(toolset)
         if strategy not in ("S0", "S1", "S1g"):
             raise ValueError(strategy)
+        if find_ref not in ("current", "instruction"):
+            raise ValueError(find_ref)
+        self.find_ref, self.arrival_during_llm = find_ref, arrival_during_llm
+        self._ref_pose: tuple[float, float] | None = None   # estimated pose at the instruction (C4)
         self.strategy = strategy
         self._spec: dict | None = None      # speculative goal while not yet adopted or replaced by the LLM
         self._last_find_ids: list[str] = []
@@ -190,6 +212,44 @@ class Agent:
             self._spec_tick(t, x, y, state)
             self.stuck.update(t, x, y, self.nav.nav_state() == "active")
             return self.stuck.reason
+        state = self._arrival_check(t, x, y, state)
+        self.stuck.update(t, x, y, state == "active")
+        return self.stuck.reason
+
+    def _arrival_poll(self) -> None:
+        """C3: the arrival part of a tick (no STUCK update), run while an LLM call is in flight."""
+        x, y, _ = self.nav.pose()
+        state = self._nav_state()
+        t = self.clock()
+        if self._spec is not None:
+            self._spec_tick(t, x, y, state)
+        else:
+            self._arrival_check(t, x, y, state)
+
+    def _chat(self, messages: list[dict]):
+        """The LLM call; with C3 it runs in a worker thread while this thread polls arrival."""
+        if not self.arrival_during_llm:
+            return self.llm.chat(messages)
+        box: dict = {}
+
+        def work():
+            try:
+                box["r"] = self.llm.chat(messages)
+            except BaseException as exc:     # re-raised in the agent thread
+                box["e"] = exc
+        th = threading.Thread(target=work, daemon=True)
+        th.start()
+        while True:
+            th.join(ARRIVAL_POLL_S)
+            if not th.is_alive():
+                break
+            self._arrival_poll()
+        if "e" in box:
+            raise box["e"]
+        return box["r"]
+
+    def _arrival_check(self, t: float, x: float, y: float, state: str) -> str:
+        """Nav2 success and proximity arrival of the current goal; returns the state the agent reports."""
         target = self.memory.get(self._target) if self._target else None
         d = target.dist(x, y) if target is not None else None
         if state in ("failed", "succeeded") and self._goal_reported < self._goal_n:
@@ -208,8 +268,7 @@ class Agent:
                      sim_t=round(t, 2), dist_m=round(d, 3), pose={"x": round(x, 3), "y": round(y, 3)})
             self.arrivals.append({"how": "ARRIVED_BY_PROXIMITY", "goal_n": self._goal_n, "target": self._target})
             state = "succeeded"
-        self.stuck.update(t, x, y, state == "active")
-        return self.stuck.reason
+        return state
 
     # ---- speculation (S1 / S1g) ------------------------------------------------------------------------------
     def _speculate(self, instruction: str) -> None:
@@ -282,6 +341,9 @@ class Agent:
     def manifest(self) -> dict:
         return {"version": AGENT_VERSION if self.toolset == "m1" else "0.2.0", "toolset": self.toolset,
                 "strategy": self.strategy,
+                **({} if self.find_ref == "current" and not self.arrival_during_llm else
+                   {"find_ref": self.find_ref, "arrival_during_llm": self.arrival_during_llm,
+                    "arrival_poll_s": ARRIVAL_POLL_S}),
                 "system_sha256": hashlib.sha256(self.system.encode()).hexdigest(), "done_radius_m": DONE_RADIUS, "wait_timeout_s": WAIT_TIMEOUT_S,
                 "max_turns": self.max_turns, "memory": self.memory.source, "llm": self.llm.manifest(),
                 "stuck": self.stuck.params(), "arrival": self.arrival.params(),
@@ -321,6 +383,8 @@ class Agent:
     def _run(self, instruction: str, t_instruction: float) -> dict:
         messages = [{"role": "system", "content": self.system},
                     {"role": "user", "content": json.dumps(self.observation(instruction), ensure_ascii=False)}]
+        rx, ry, _ = self.nav.pose()         # C4 reference: estimated pose at the instruction, before speculation
+        self._ref_pose = (rx, ry)
         self._speculate(instruction)        # after the observation: the first prompt holds the start pose, as in S0
         errors = 0
         for turn in range(1, self.max_turns + 1):
@@ -329,7 +393,7 @@ class Agent:
             self._stamps = {}
             self.thinking = True
             try:
-                content, meta = self.llm.chat(messages)
+                content, meta = self._chat(messages)
             except LLMError as exc:
                 self.log("llm_error", turn=turn, code=exc.code)
                 return {"status": "LLM_ERROR", "turns": turn}
@@ -369,40 +433,18 @@ class Agent:
         tool, args = call["tool"], call["args"]
         x, y, _ = self.nav.pose()
         if tool == "find":
-            label = args["label"].strip().lower()
-            if label not in self.memory.labels():
-                return {"error": "UNKNOWN_LABEL", "known_labels": self.memory.labels()}
-            near = args.get("near") if self.toolset == "m3" else None
-            refs, ref_name = [], None
-            if isinstance(near, str) and near.strip():
-                ref_name = near.strip()
-                one = self.memory.get(ref_name)
-                if one is not None:
-                    refs = [one]
-                elif ref_name.lower() in self.memory.labels():
-                    refs = self.memory.find(ref_name.lower(), (x, y), limit=10_000)
-                    if not refs:
-                        return {"objects": [], "error": "NO_REFERENCE_OBJECTS", "near": ref_name}
-                else:
-                    return {"error": "UNKNOWN_ID_OR_LABEL", "near": ref_name}
-            cands = self.memory.find(label, (x, y), limit=10_000)
-            if refs:
-                rd = {o.id: min(min(o.dist(*r.center), r.dist(*o.center)) for r in refs if r.id != o.id)
-                      for o in cands if any(r.id != o.id for r in refs)}
-                cands = sorted((o for o in cands if o.id in rd and rd[o.id] <= NEAR_M), key=lambda o: (rd[o.id], o.id))
-                if not cands:
-                    return {"objects": [], "note": f"no known {label} within {NEAR_M} m of {ref_name}"}
-            out = []
-            self._last_find_ids = [o.id for o in cands[:5]]
-            for o in cands[:5]:
-                item = {"id": o.id, "label": o.label, "distance_m": round(o.dist(x, y), 1)}
-                if refs:
-                    item["distance_from_" + ref_name.replace(" ", "_") + "_m"] = round(rd[o.id], 1)
-                if self.toolset == "m3":
-                    item["sightings"] = o.sightings
-                    item["verified"] = o.id in self.verified
-                out.append(item)
-            return {"objects": out}
+            ref = self._ref_pose if self.find_ref == "instruction" and self._ref_pose is not None else (x, y)
+            res, ids = self._find(args, ref)
+            if "objects" in res and not res.get("error"):
+                both = {"instruction": self._find(args, self._ref_pose or (x, y)), "current": self._find(args, (x, y))}
+                self.log("find_shadow", find_ref=self.find_ref, label=args.get("label"), near=args.get("near"),
+                         instruction_pose=None if self._ref_pose is None else
+                         {"x": round(self._ref_pose[0], 3), "y": round(self._ref_pose[1], 3)},
+                         current_pose={"x": round(x, 3), "y": round(y, 3)},
+                         **{k: _shadow(r) for k, (r, _) in both.items()})
+            if ids is not None:
+                self._last_find_ids = ids
+            return res
         if tool == "go_to":
             obj = self.memory.get(args["id"])
             if obj is None:
@@ -479,6 +521,43 @@ class Agent:
             return {"terminal": "DONE", "id": obj.id}
         self.nav.cancel()
         return {"terminal": TERMINAL[tool]}
+
+    def _find(self, args: dict, ref: tuple[float, float]) -> tuple[dict, list[str] | None]:
+        """find ranked and measured from ``ref`` (same result format as before v2.2); also the shown ids."""
+        x, y = ref
+        label = args["label"].strip().lower()
+        if label not in self.memory.labels():
+            return {"error": "UNKNOWN_LABEL", "known_labels": self.memory.labels()}, None
+        near = args.get("near") if self.toolset == "m3" else None
+        refs, ref_name = [], None
+        if isinstance(near, str) and near.strip():
+            ref_name = near.strip()
+            one = self.memory.get(ref_name)
+            if one is not None:
+                refs = [one]
+            elif ref_name.lower() in self.memory.labels():
+                refs = self.memory.find(ref_name.lower(), (x, y), limit=10_000)
+                if not refs:
+                    return {"objects": [], "error": "NO_REFERENCE_OBJECTS", "near": ref_name}, None
+            else:
+                return {"error": "UNKNOWN_ID_OR_LABEL", "near": ref_name}, None
+        cands = self.memory.find(label, (x, y), limit=10_000)
+        if refs:
+            rd = {o.id: min(min(o.dist(*r.center), r.dist(*o.center)) for r in refs if r.id != o.id)
+                  for o in cands if any(r.id != o.id for r in refs)}
+            cands = sorted((o for o in cands if o.id in rd and rd[o.id] <= NEAR_M), key=lambda o: (rd[o.id], o.id))
+            if not cands:
+                return {"objects": [], "note": f"no known {label} within {NEAR_M} m of {ref_name}"}, None
+        out = []
+        for o in cands[:5]:
+            item = {"id": o.id, "label": o.label, "distance_m": round(o.dist(x, y), 1)}
+            if refs:
+                item["distance_from_" + ref_name.replace(" ", "_") + "_m"] = round(rd[o.id], 1)
+            if self.toolset == "m3":
+                item["sightings"] = o.sightings
+                item["verified"] = o.id in self.verified
+            out.append(item)
+        return {"objects": out}, [o.id for o in cands[:5]]
 
     def _adopt(self, obj, x: float, y: float, rank) -> dict:
         """R4: the LLM chose the speculative target: keep that Nav2 goal (no new approach pose, no resend)."""
