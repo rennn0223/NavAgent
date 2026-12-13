@@ -1,0 +1,115 @@
+{
+ "model": "Qwen/Qwen4-35B-A3B-FP8",
+ "endpoint": "http://127.0.0.1:8001/v1",
+ "started": 1797147622.8270144,
+ "gpu_apps_start": [
+  "171664, VLLM::EngineCore, 51176 MiB"
+ ],
+ "client": {
+  "endpoint": "http://127.0.0.1:8001/v1",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "sampling": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 1.5
+  },
+  "max_tokens": 512,
+  "thinking": false,
+  "stream": true,
+  "response_format": "json_object"
+ },
+ "detector": {
+  "kind": "vlm",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "prompt": "Detect every instance of these object classes in the image: barrier, box, cabinet, chair, desk, door, information desk, plant, reception desk, shelf, sofa, table, water cooler. Answer only with JSON: a list of {\"label\": <one of the classes>, \"bbox_2d\": [x1, y1, x2, y2]}. Use an empty list if none is visible.",
+  "vocab": [
+   "barrier",
+   "box",
+   "cabinet",
+   "chair",
+   "desk",
+   "door",
+   "information desk",
+   "plant",
+   "reception desk",
+   "shelf",
+   "sofa",
+   "table",
+   "water cooler"
+  ],
+  "sampling": {
+   "temperature": 0.0
+  },
+  "coords": "qwen 0-1000"
+ },
+ "replay_requests": 47,
+ "rounds": 2,
+ "frames": 40,
+ "det_n": 40,
+ "gpu_apps_end": [
+  "171664, VLLM::EngineCore, 51212 MiB"
+ ],
+ "finished": 1797148340.9136276,
+ "served": {
+  "decision": {
+   "requested": "Qwen/Qwen4-35B-A3B-FP8",
+   "endpoint": "http://127.0.0.1:8001/v1",
+   "served": {
+    "Qwen/Qwen4-35B-A3B-FP8": 284
+   },
+   "mismatch": 0
+  },
+  "detect": {
+   "requested": "Qwen/Qwen4-35B-A3B-FP8",
+   "endpoint": "http://127.0.0.1:8001/v1",
+   "served": {
+    "Qwen/Qwen4-35B-A3B-FP8": 66
+   },
+   "mismatch": 0
+  }
+ },
+ "summary": {
+  "errors": 0,
+  "A1": {
+   "ttft_s": 0.3105,
+   "total_s": 1.2745,
+   "decode_tok_s": 34.6,
+   "completion_tokens": 33.5,
+   "n": 94
+  },
+  "C": {
+   "ttft_s": 0.337,
+   "total_s": 1.619,
+   "decode_tok_s": 27.395,
+   "completion_tokens": 35.0,
+   "n": 94
+  },
+  "A2": {
+   "ttft_s": 0.297,
+   "total_s": 1.223,
+   "decode_tok_s": 34.68,
+   "completion_tokens": 33.0,
+   "n": 94
+  },
+  "detect_D": {
+   "total_s": 3.5445,
+   "prompt_tokens": 411.0,
+   "completion_tokens": 110.5,
+   "n": 40
+  },
+  "detect_C": {
+   "total_s": 3.825,
+   "prompt_tokens": 411,
+   "completion_tokens": 90,
+   "n": 25
+  },
+  "slowdown_vs_alone": {
+   "ttft": 1.11,
+   "completion": 1.3,
+   "decode_tok_s": 0.79,
+   "detect": 1.08
+  }
+ }
+}

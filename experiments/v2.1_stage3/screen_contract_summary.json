@@ -1,0 +1,103 @@
+{
+ "qwen4": {
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "tag": "qwen4",
+  "client": {
+   "endpoint": "http://127.0.0.1:8001/v1",
+   "model": "Qwen/Qwen4-35B-A3B-FP8",
+   "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "max_tokens": 512,
+   "thinking": false,
+   "stream": true,
+   "response_format": "json_object"
+  },
+  "repeats": 5,
+  "threshold": 0.05,
+  "finished": 1797148673.7527974,
+  "served": {
+   "requested": "Qwen/Qwen4-35B-A3B-FP8",
+   "endpoint": "http://127.0.0.1:8001/v1",
+   "served": {
+    "Qwen/Qwen4-35B-A3B-FP8": 235
+   },
+   "mismatch": 0
+  },
+  "groups": {
+   "first_turn": {
+    "prompts": 12,
+    "replies": 60,
+    "invalid_reply_share": 0.0,
+    "prompts_with_3_consecutive_invalid": 0,
+    "episode_error_estimate": 0.0,
+    "errors": {}
+   },
+   "later_turns": {
+    "prompts": 35,
+    "replies": 175,
+    "invalid_reply_share": 0.0,
+    "prompts_with_3_consecutive_invalid": 0,
+    "episode_error_estimate": 0.0,
+    "errors": {}
+   }
+  },
+  "gate1_pass": true
+ },
+ "q35_4b": {
+  "model": "Qwen/Qwen3.5-4B",
+  "tag": "q35_4b",
+  "client": {
+   "endpoint": "http://127.0.0.1:8001/v1",
+   "model": "Qwen/Qwen3.5-4B",
+   "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "max_tokens": 512,
+   "thinking": false,
+   "stream": true,
+   "response_format": "json_object"
+  },
+  "repeats": 5,
+  "threshold": 0.05,
+  "finished": 1797149042.979103,
+  "served": {
+   "requested": "Qwen/Qwen3.5-4B",
+   "endpoint": "http://127.0.0.1:8001/v1",
+   "served": {
+    "Qwen/Qwen3.5-4B": 235
+   },
+   "mismatch": 0
+  },
+  "groups": {
+   "first_turn": {
+    "prompts": 12,
+    "replies": 60,
+    "invalid_reply_share": 0.45,
+    "prompts_with_3_consecutive_invalid": 4,
+    "episode_error_estimate": 0.333,
+    "errors": {
+     "find needs a non-empty string args.label": 25,
+     "args must be an object": 2
+    }
+   },
+   "later_turns": {
+    "prompts": 35,
+    "replies": 175,
+    "invalid_reply_share": 0.0,
+    "prompts_with_3_consecutive_invalid": 0,
+    "episode_error_estimate": 0.0,
+    "errors": {}
+   }
+  },
+  "gate1_pass": false
+ }
+}

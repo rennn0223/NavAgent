@@ -119,6 +119,16 @@ On this single machine, the simulator and the LLM share the GB10 GPU, so the sim
 - Off by default. It cannot be combined with `--inject-delay`.
 - All timing results obtained this way are single-machine results with a varying simulation rate. Cross-machine validation is future work (`docs/PLAN_sim_to_5090.md`).
 
+### Stop-share definition (fixed in advance from the experiment after B-3b; user decision 2026-12-13)
+- **Stopped** = a 10 Hz sample interval with |v| < 0.05 m/s and |w| < 0.05 rad/s (`experiments/nav2_agent/timing.py` `still`).
+- **Stop share of an episode** = stopped time ÷ episode length (first to last sample). It is computed in both simulated time (primary for runs with sim-time latency control) and wall time.
+- **Two episode sets are always reported:**
+  1. **all episodes**;
+  2. **episodes with at least one valid action**: at least one LLM reply passed the tool contract (a `decision` event with a non-null `tool`). This excludes episodes that end in CONTRACT_ERROR before any action, where the robot never moves.
+- **Mean and median are both reported** for each set. The model-screening threshold (gate 1, `docs/MODEL_PREDICTION.md`) is derived with the mean.
+- The breakdown into LLM / proximity-arrival / Nav2-pause / other stops (`experiments/v2.1_stage3/stop_breakdown.py`) is reported with it.
+- B-3b was analysed both ways **after the fact**; the second set and the means were not pre-registered there.
+
 ## Model serving (recorded 2026-12-13)
 **Task runs (M1/M2/M3)** use the container `qwen4-vllm`. Its full launch configuration is `experiments/serving/qwen4-vllm.sh`:
 - image `sha256:94aeafe6f680…`, i.e. `vllm/vllm-openai:nightly-b94097132064dde40977bb3fd8d4dc211c30f623`, vLLM `0.35.0rc1.dev807+gb94097132`

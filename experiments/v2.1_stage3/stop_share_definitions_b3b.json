@@ -1,0 +1,90 @@
+{
+ "v1.3 base (Qwen4, no control)": {
+  "sim_all": {
+   "n": 18,
+   "mean": 0.249,
+   "median": 0.267
+  },
+  "sim_valid": {
+   "n": 18,
+   "mean": 0.249,
+   "median": 0.267
+  },
+  "wall_all": {
+   "n": 18,
+   "mean": 0.363,
+   "median": 0.356
+  },
+  "wall_valid": {
+   "n": 18,
+   "mean": 0.363,
+   "median": 0.356
+  }
+ },
+ "B-3b qwen4": {
+  "sim_all": {
+   "n": 18,
+   "mean": 0.324,
+   "median": 0.319
+  },
+  "sim_valid": {
+   "n": 18,
+   "mean": 0.324,
+   "median": 0.319
+  },
+  "wall_all": {
+   "n": 18,
+   "mean": 0.402,
+   "median": 0.394
+  },
+  "wall_valid": {
+   "n": 18,
+   "mean": 0.402,
+   "median": 0.394
+  }
+ },
+ "B-3b q35_4b": {
+  "sim_all": {
+   "n": 18,
+   "mean": 0.503,
+   "median": 0.433
+  },
+  "sim_valid": {
+   "n": 13,
+   "mean": 0.312,
+   "median": 0.261
+  },
+  "wall_all": {
+   "n": 18,
+   "mean": 0.55,
+   "median": 0.489
+  },
+  "wall_valid": {
+   "n": 13,
+   "mean": 0.376,
+   "median": 0.335
+  }
+ },
+ "B-3b q35_27b": {
+  "sim_all": {
+   "n": 18,
+   "mean": 0.536,
+   "median": 0.55
+  },
+  "sim_valid": {
+   "n": 18,
+   "mean": 0.536,
+   "median": 0.55
+  },
+  "wall_all": {
+   "n": 18,
+   "mean": 0.604,
+   "median": 0.619
+  },
+  "wall_valid": {
+   "n": 18,
+   "mean": 0.604,
+   "median": 0.619
+  }
+ }
+}

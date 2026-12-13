@@ -1,0 +1,1001 @@
+{
+ "20261213T063635Z_38f0608f": {
+  "all": {
+   "episodes": 18,
+   "calls_per_episode": 4.44,
+   "wall": {
+    "episode_s_mean": 39.69,
+    "llm": {
+     "s_per_episode": 11.2,
+     "share_pooled": 0.282
+    },
+    "proximity": {
+     "s_per_episode": 1.8,
+     "share_pooled": 0.045
+    },
+    "nav_pause": {
+     "s_per_episode": 1.61,
+     "share_pooled": 0.04
+    },
+    "other": {
+     "s_per_episode": 0.97,
+     "share_pooled": 0.024
+    },
+    "stopped_share_pooled": 0.392,
+    "stopped_share_median": 0.394
+   },
+   "sim": {
+    "episode_s_mean": 24.05,
+    "llm": {
+     "s_per_episode": 4.37,
+     "share_pooled": 0.182
+    },
+    "proximity": {
+     "s_per_episode": 1.32,
+     "share_pooled": 0.055
+    },
+    "nav_pause": {
+     "s_per_episode": 1.19,
+     "share_pooled": 0.049
+    },
+    "other": {
+     "s_per_episode": 0.75,
+     "share_pooled": 0.031
+    },
+    "stopped_share_pooled": 0.317,
+    "stopped_share_median": 0.319
+   },
+   "stopped_while_active_wall_median": 0.143
+  },
+  "by_task": {
+   "info-desk": {
+    "episodes": 3,
+    "calls_per_episode": 4.67,
+    "wall": {
+     "episode_s_mean": 36.23,
+     "llm": {
+      "s_per_episode": 13.98,
+      "share_pooled": 0.386
+     },
+     "proximity": {
+      "s_per_episode": 3.15,
+      "share_pooled": 0.087
+     },
+     "nav_pause": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "other": {
+      "s_per_episode": 0.9,
+      "share_pooled": 0.025
+     },
+     "stopped_share_pooled": 0.498,
+     "stopped_share_median": 0.54
+    },
+    "sim": {
+     "episode_s_mean": 21.15,
+     "llm": {
+      "s_per_episode": 6.12,
+      "share_pooled": 0.289
+     },
+     "proximity": {
+      "s_per_episode": 2.18,
+      "share_pooled": 0.103
+     },
+     "nav_pause": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "other": {
+      "s_per_episode": 0.67,
+      "share_pooled": 0.032
+     },
+     "stopped_share_pooled": 0.424,
+     "stopped_share_median": 0.466
+    },
+    "stopped_while_active_wall_median": 0.326
+   },
+   "reception-from-c2": {
+    "episodes": 3,
+    "calls_per_episode": 4,
+    "wall": {
+     "episode_s_mean": 31.55,
+     "llm": {
+      "s_per_episode": 10.33,
+      "share_pooled": 0.327
+     },
+     "proximity": {
+      "s_per_episode": 2.17,
+      "share_pooled": 0.069
+     },
+     "nav_pause": {
+      "s_per_episode": 1.34,
+      "share_pooled": 0.042
+     },
+     "other": {
+      "s_per_episode": 1.01,
+      "share_pooled": 0.032
+     },
+     "stopped_share_pooled": 0.471,
+     "stopped_share_median": 0.472
+    },
+    "sim": {
+     "episode_s_mean": 19.87,
+     "llm": {
+      "s_per_episode": 4.23,
+      "share_pooled": 0.213
+     },
+     "proximity": {
+      "s_per_episode": 1.75,
+      "share_pooled": 0.088
+     },
+     "nav_pause": {
+      "s_per_episode": 1.12,
+      "share_pooled": 0.056
+     },
+     "other": {
+      "s_per_episode": 0.82,
+      "share_pooled": 0.041
+     },
+     "stopped_share_pooled": 0.398,
+     "stopped_share_median": 0.391
+    },
+    "stopped_while_active_wall_median": 0.155
+   },
+   "sofa-behind": {
+    "episodes": 3,
+    "calls_per_episode": 4,
+    "wall": {
+     "episode_s_mean": 31.1,
+     "llm": {
+      "s_per_episode": 10.27,
+      "share_pooled": 0.33
+     },
+     "proximity": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "nav_pause": {
+      "s_per_episode": 0.16,
+      "share_pooled": 0.005
+     },
+     "other": {
+      "s_per_episode": 0.92,
+      "share_pooled": 0.03
+     },
+     "stopped_share_pooled": 0.365,
+     "stopped_share_median": 0.374
+    },
+    "sim": {
+     "episode_s_mean": 17.48,
+     "llm": {
+      "s_per_episode": 3.43,
+      "share_pooled": 0.196
+     },
+     "proximity": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "nav_pause": {
+      "s_per_episode": 0.13,
+      "share_pooled": 0.008
+     },
+     "other": {
+      "s_per_episode": 0.73,
+      "share_pooled": 0.042
+     },
+     "stopped_share_pooled": 0.246,
+     "stopped_share_median": 0.267
+    },
+    "stopped_while_active_wall_median": 0.036
+   },
+   "sofa-from-c2": {
+    "episodes": 3,
+    "calls_per_episode": 5,
+    "wall": {
+     "episode_s_mean": 47.83,
+     "llm": {
+      "s_per_episode": 9.11,
+      "share_pooled": 0.191
+     },
+     "proximity": {
+      "s_per_episode": 0.53,
+      "share_pooled": 0.011
+     },
+     "nav_pause": {
+      "s_per_episode": 5.73,
+      "share_pooled": 0.12
+     },
+     "other": {
+      "s_per_episode": 1.0,
+      "share_pooled": 0.021
+     },
+     "stopped_share_pooled": 0.342,
+     "stopped_share_median": 0.356
+    },
+    "sim": {
+     "episode_s_mean": 30.28,
+     "llm": {
+      "s_per_episode": 3.6,
+      "share_pooled": 0.119
+     },
+     "proximity": {
+      "s_per_episode": 0.35,
+      "share_pooled": 0.012
+     },
+     "nav_pause": {
+      "s_per_episode": 4.08,
+      "share_pooled": 0.135
+     },
+     "other": {
+      "s_per_episode": 0.77,
+      "share_pooled": 0.025
+     },
+     "stopped_share_pooled": 0.291,
+     "stopped_share_median": 0.319
+    },
+    "stopped_while_active_wall_median": 0.201
+   },
+   "sofa-from-c3": {
+    "episodes": 3,
+    "calls_per_episode": 4,
+    "wall": {
+     "episode_s_mean": 32.43,
+     "llm": {
+      "s_per_episode": 10.5,
+      "share_pooled": 0.324
+     },
+     "proximity": {
+      "s_per_episode": 2.33,
+      "share_pooled": 0.072
+     },
+     "nav_pause": {
+      "s_per_episode": 1.25,
+      "share_pooled": 0.039
+     },
+     "other": {
+      "s_per_episode": 0.88,
+      "share_pooled": 0.027
+     },
+     "stopped_share_pooled": 0.461,
+     "stopped_share_median": 0.443
+    },
+    "sim": {
+     "episode_s_mean": 19.75,
+     "llm": {
+      "s_per_episode": 4.52,
+      "share_pooled": 0.229
+     },
+     "proximity": {
+      "s_per_episode": 1.73,
+      "share_pooled": 0.088
+     },
+     "nav_pause": {
+      "s_per_episode": 0.87,
+      "share_pooled": 0.044
+     },
+     "other": {
+      "s_per_episode": 0.62,
+      "share_pooled": 0.031
+     },
+     "stopped_share_pooled": 0.392,
+     "stopped_share_median": 0.384
+    },
+    "stopped_while_active_wall_median": 0.176
+   },
+   "water-cooler-far": {
+    "episodes": 3,
+    "calls_per_episode": 5,
+    "wall": {
+     "episode_s_mean": 58.98,
+     "llm": {
+      "s_per_episode": 13.01,
+      "share_pooled": 0.221
+     },
+     "proximity": {
+      "s_per_episode": 2.62,
+      "share_pooled": 0.044
+     },
+     "nav_pause": {
+      "s_per_episode": 1.16,
+      "share_pooled": 0.02
+     },
+     "other": {
+      "s_per_episode": 1.08,
+      "share_pooled": 0.018
+     },
+     "stopped_share_pooled": 0.303,
+     "stopped_share_median": 0.259
+    },
+    "sim": {
+     "episode_s_mean": 35.78,
+     "llm": {
+      "s_per_episode": 4.35,
+      "share_pooled": 0.122
+     },
+     "proximity": {
+      "s_per_episode": 1.9,
+      "share_pooled": 0.053
+     },
+     "nav_pause": {
+      "s_per_episode": 0.93,
+      "share_pooled": 0.026
+     },
+     "other": {
+      "s_per_episode": 0.88,
+      "share_pooled": 0.025
+     },
+     "stopped_share_pooled": 0.225,
+     "stopped_share_median": 0.189
+    },
+    "stopped_while_active_wall_median": 0.066
+   }
+  }
+ },
+ "20261213T065446Z_6aa145c6": {
+  "all": {
+   "episodes": 18,
+   "calls_per_episode": 4.5,
+   "wall": {
+    "episode_s_mean": 28.85,
+    "llm": {
+     "s_per_episode": 8.36,
+     "share_pooled": 0.29
+    },
+    "proximity": {
+     "s_per_episode": 2.01,
+     "share_pooled": 0.07
+    },
+    "nav_pause": {
+     "s_per_episode": 0.51,
+     "share_pooled": 0.018
+    },
+    "other": {
+     "s_per_episode": 0.94,
+     "share_pooled": 0.033
+    },
+    "stopped_share_pooled": 0.409,
+    "stopped_share_median": 0.489
+   },
+   "sim": {
+    "episode_s_mean": 18.19,
+    "llm": {
+     "s_per_episode": 3.54,
+     "share_pooled": 0.195
+    },
+    "proximity": {
+     "s_per_episode": 1.53,
+     "share_pooled": 0.084
+    },
+    "nav_pause": {
+     "s_per_episode": 0.35,
+     "share_pooled": 0.019
+    },
+    "other": {
+     "s_per_episode": 0.71,
+     "share_pooled": 0.039
+    },
+    "stopped_share_pooled": 0.337,
+    "stopped_share_median": 0.433
+   },
+   "stopped_while_active_wall_median": 0.083
+  },
+  "by_task": {
+   "info-desk": {
+    "episodes": 3,
+    "calls_per_episode": 6.33,
+    "wall": {
+     "episode_s_mean": 36.99,
+     "llm": {
+      "s_per_episode": 12.4,
+      "share_pooled": 0.335
+     },
+     "proximity": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "nav_pause": {
+      "s_per_episode": 0.57,
+      "share_pooled": 0.016
+     },
+     "other": {
+      "s_per_episode": 0.92,
+      "share_pooled": 0.025
+     },
+     "stopped_share_pooled": 0.376,
+     "stopped_share_median": 0.335
+    },
+    "sim": {
+     "episode_s_mean": 21.88,
+     "llm": {
+      "s_per_episode": 5.25,
+      "share_pooled": 0.24
+     },
+     "proximity": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "nav_pause": {
+      "s_per_episode": 0.37,
+      "share_pooled": 0.017
+     },
+     "other": {
+      "s_per_episode": 0.62,
+      "share_pooled": 0.028
+     },
+     "stopped_share_pooled": 0.285,
+     "stopped_share_median": 0.246
+    },
+    "stopped_while_active_wall_median": 0.025
+   },
+   "reception-from-c2": {
+    "episodes": 3,
+    "calls_per_episode": 4.33,
+    "wall": {
+     "episode_s_mean": 29.27,
+     "llm": {
+      "s_per_episode": 7.77,
+      "share_pooled": 0.265
+     },
+     "proximity": {
+      "s_per_episode": 4.32,
+      "share_pooled": 0.147
+     },
+     "nav_pause": {
+      "s_per_episode": 0.17,
+      "share_pooled": 0.006
+     },
+     "other": {
+      "s_per_episode": 1.01,
+      "share_pooled": 0.035
+     },
+     "stopped_share_pooled": 0.453,
+     "stopped_share_median": 0.498
+    },
+    "sim": {
+     "episode_s_mean": 19.3,
+     "llm": {
+      "s_per_episode": 3.18,
+      "share_pooled": 0.165
+     },
+     "proximity": {
+      "s_per_episode": 3.4,
+      "share_pooled": 0.176
+     },
+     "nav_pause": {
+      "s_per_episode": 0.13,
+      "share_pooled": 0.007
+     },
+     "other": {
+      "s_per_episode": 0.83,
+      "share_pooled": 0.043
+     },
+     "stopped_share_pooled": 0.391,
+     "stopped_share_median": 0.451
+    },
+    "stopped_while_active_wall_median": 0.323
+   },
+   "sofa-behind": {
+    "episodes": 3,
+    "calls_per_episode": 3.33,
+    "wall": {
+     "episode_s_mean": 13.97,
+     "llm": {
+      "s_per_episode": 6.32,
+      "share_pooled": 0.452
+     },
+     "proximity": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "nav_pause": {
+      "s_per_episode": 0.13,
+      "share_pooled": 0.01
+     },
+     "other": {
+      "s_per_episode": 0.83,
+      "share_pooled": 0.059
+     },
+     "stopped_share_pooled": 0.521,
+     "stopped_share_median": 1.0
+    },
+    "sim": {
+     "episode_s_mean": 8.13,
+     "llm": {
+      "s_per_episode": 2.67,
+      "share_pooled": 0.328
+     },
+     "proximity": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "nav_pause": {
+      "s_per_episode": 0.12,
+      "share_pooled": 0.014
+     },
+     "other": {
+      "s_per_episode": 0.58,
+      "share_pooled": 0.072
+     },
+     "stopped_share_pooled": 0.414,
+     "stopped_share_median": 1.0
+    },
+    "stopped_while_active_wall_median": 0.044
+   },
+   "sofa-from-c2": {
+    "episodes": 3,
+    "calls_per_episode": 5,
+    "wall": {
+     "episode_s_mean": 34.43,
+     "llm": {
+      "s_per_episode": 9.18,
+      "share_pooled": 0.266
+     },
+     "proximity": {
+      "s_per_episode": 0.79,
+      "share_pooled": 0.023
+     },
+     "nav_pause": {
+      "s_per_episode": 2.03,
+      "share_pooled": 0.059
+     },
+     "other": {
+      "s_per_episode": 0.92,
+      "share_pooled": 0.027
+     },
+     "stopped_share_pooled": 0.375,
+     "stopped_share_median": 0.386
+    },
+    "sim": {
+     "episode_s_mean": 22.05,
+     "llm": {
+      "s_per_episode": 4.27,
+      "share_pooled": 0.193
+     },
+     "proximity": {
+      "s_per_episode": 0.55,
+      "share_pooled": 0.025
+     },
+     "nav_pause": {
+      "s_per_episode": 1.38,
+      "share_pooled": 0.063
+     },
+     "other": {
+      "s_per_episode": 0.72,
+      "share_pooled": 0.033
+     },
+     "stopped_share_pooled": 0.314,
+     "stopped_share_median": 0.349
+    },
+    "stopped_while_active_wall_median": 0.128
+   },
+   "sofa-from-c3": {
+    "episodes": 3,
+    "calls_per_episode": 3.67,
+    "wall": {
+     "episode_s_mean": 23.17,
+     "llm": {
+      "s_per_episode": 7.07,
+      "share_pooled": 0.305
+     },
+     "proximity": {
+      "s_per_episode": 4.62,
+      "share_pooled": 0.199
+     },
+     "nav_pause": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "other": {
+      "s_per_episode": 1.02,
+      "share_pooled": 0.044
+     },
+     "stopped_share_pooled": 0.548,
+     "stopped_share_median": 0.501
+    },
+    "sim": {
+     "episode_s_mean": 14.5,
+     "llm": {
+      "s_per_episode": 2.85,
+      "share_pooled": 0.197
+     },
+     "proximity": {
+      "s_per_episode": 3.42,
+      "share_pooled": 0.236
+     },
+     "nav_pause": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "other": {
+      "s_per_episode": 0.77,
+      "share_pooled": 0.053
+     },
+     "stopped_share_pooled": 0.485,
+     "stopped_share_median": 0.44
+    },
+    "stopped_while_active_wall_median": 0.325
+   },
+   "water-cooler-far": {
+    "episodes": 3,
+    "calls_per_episode": 4.33,
+    "wall": {
+     "episode_s_mean": 35.29,
+     "llm": {
+      "s_per_episode": 7.41,
+      "share_pooled": 0.21
+     },
+     "proximity": {
+      "s_per_episode": 2.32,
+      "share_pooled": 0.066
+     },
+     "nav_pause": {
+      "s_per_episode": 0.14,
+      "share_pooled": 0.004
+     },
+     "other": {
+      "s_per_episode": 0.95,
+      "share_pooled": 0.027
+     },
+     "stopped_share_pooled": 0.307,
+     "stopped_share_median": 0.305
+    },
+    "sim": {
+     "episode_s_mean": 23.27,
+     "llm": {
+      "s_per_episode": 3.03,
+      "share_pooled": 0.13
+     },
+     "proximity": {
+      "s_per_episode": 1.8,
+      "share_pooled": 0.077
+     },
+     "nav_pause": {
+      "s_per_episode": 0.1,
+      "share_pooled": 0.004
+     },
+     "other": {
+      "s_per_episode": 0.72,
+      "share_pooled": 0.031
+     },
+     "stopped_share_pooled": 0.243,
+     "stopped_share_median": 0.261
+    },
+    "stopped_while_active_wall_median": 0.099
+   }
+  }
+ },
+ "20261213T071013Z_29638a20": {
+  "all": {
+   "episodes": 18,
+   "calls_per_episode": 4.39,
+   "wall": {
+    "episode_s_mean": 71.92,
+    "llm": {
+     "s_per_episode": 37.86,
+     "share_pooled": 0.526
+    },
+    "proximity": {
+     "s_per_episode": 2.27,
+     "share_pooled": 0.032
+    },
+    "nav_pause": {
+     "s_per_episode": 1.9,
+     "share_pooled": 0.026
+    },
+    "other": {
+     "s_per_episode": 0.96,
+     "share_pooled": 0.013
+    },
+    "stopped_share_pooled": 0.598,
+    "stopped_share_median": 0.619
+   },
+   "sim": {
+    "episode_s_mean": 37.51,
+    "llm": {
+     "s_per_episode": 16.23,
+     "share_pooled": 0.433
+    },
+    "proximity": {
+     "s_per_episode": 1.63,
+     "share_pooled": 0.043
+    },
+    "nav_pause": {
+     "s_per_episode": 1.4,
+     "share_pooled": 0.037
+    },
+    "other": {
+     "s_per_episode": 0.72,
+     "share_pooled": 0.019
+    },
+    "stopped_share_pooled": 0.533,
+    "stopped_share_median": 0.55
+   },
+   "stopped_while_active_wall_median": 0.181
+  },
+  "by_task": {
+   "info-desk": {
+    "episodes": 3,
+    "calls_per_episode": 4,
+    "wall": {
+     "episode_s_mean": 66.01,
+     "llm": {
+      "s_per_episode": 32.37,
+      "share_pooled": 0.49
+     },
+     "proximity": {
+      "s_per_episode": 5.24,
+      "share_pooled": 0.079
+     },
+     "nav_pause": {
+      "s_per_episode": 0.31,
+      "share_pooled": 0.005
+     },
+     "other": {
+      "s_per_episode": 0.91,
+      "share_pooled": 0.014
+     },
+     "stopped_share_pooled": 0.588,
+     "stopped_share_median": 0.648
+    },
+    "sim": {
+     "episode_s_mean": 32.8,
+     "llm": {
+      "s_per_episode": 11.87,
+      "share_pooled": 0.362
+     },
+     "proximity": {
+      "s_per_episode": 3.58,
+      "share_pooled": 0.109
+     },
+     "nav_pause": {
+      "s_per_episode": 0.23,
+      "share_pooled": 0.007
+     },
+     "other": {
+      "s_per_episode": 0.62,
+      "share_pooled": 0.019
+     },
+     "stopped_share_pooled": 0.497,
+     "stopped_share_median": 0.572
+    },
+    "stopped_while_active_wall_median": 0.273
+   },
+   "reception-from-c2": {
+    "episodes": 3,
+    "calls_per_episode": 4,
+    "wall": {
+     "episode_s_mean": 60.18,
+     "llm": {
+      "s_per_episode": 35.7,
+      "share_pooled": 0.593
+     },
+     "proximity": {
+      "s_per_episode": 2.23,
+      "share_pooled": 0.037
+     },
+     "nav_pause": {
+      "s_per_episode": 1.57,
+      "share_pooled": 0.026
+     },
+     "other": {
+      "s_per_episode": 1.01,
+      "share_pooled": 0.017
+     },
+     "stopped_share_pooled": 0.673,
+     "stopped_share_median": 0.691
+    },
+    "sim": {
+     "episode_s_mean": 31.43,
+     "llm": {
+      "s_per_episode": 15.3,
+      "share_pooled": 0.487
+     },
+     "proximity": {
+      "s_per_episode": 1.8,
+      "share_pooled": 0.057
+     },
+     "nav_pause": {
+      "s_per_episode": 1.3,
+      "share_pooled": 0.041
+     },
+     "other": {
+      "s_per_episode": 0.82,
+      "share_pooled": 0.026
+     },
+     "stopped_share_pooled": 0.611,
+     "stopped_share_median": 0.634
+    },
+    "stopped_while_active_wall_median": 0.18
+   },
+   "sofa-behind": {
+    "episodes": 3,
+    "calls_per_episode": 4,
+    "wall": {
+     "episode_s_mean": 57.57,
+     "llm": {
+      "s_per_episode": 33.21,
+      "share_pooled": 0.577
+     },
+     "proximity": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "nav_pause": {
+      "s_per_episode": 0.32,
+      "share_pooled": 0.006
+     },
+     "other": {
+      "s_per_episode": 0.93,
+      "share_pooled": 0.016
+     },
+     "stopped_share_pooled": 0.599,
+     "stopped_share_median": 0.622
+    },
+    "sim": {
+     "episode_s_mean": 27.68,
+     "llm": {
+      "s_per_episode": 12.92,
+      "share_pooled": 0.467
+     },
+     "proximity": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "nav_pause": {
+      "s_per_episode": 0.22,
+      "share_pooled": 0.008
+     },
+     "other": {
+      "s_per_episode": 0.73,
+      "share_pooled": 0.026
+     },
+     "stopped_share_pooled": 0.501,
+     "stopped_share_median": 0.522
+    },
+    "stopped_while_active_wall_median": 0.028
+   },
+   "sofa-from-c2": {
+    "episodes": 3,
+    "calls_per_episode": 5,
+    "wall": {
+     "episode_s_mean": 90.02,
+     "llm": {
+      "s_per_episode": 44.25,
+      "share_pooled": 0.492
+     },
+     "proximity": {
+      "s_per_episode": 3.01,
+      "share_pooled": 0.033
+     },
+     "nav_pause": {
+      "s_per_episode": 3.68,
+      "share_pooled": 0.041
+     },
+     "other": {
+      "s_per_episode": 0.95,
+      "share_pooled": 0.011
+     },
+     "stopped_share_pooled": 0.576,
+     "stopped_share_median": 0.574
+    },
+    "sim": {
+     "episode_s_mean": 49.8,
+     "llm": {
+      "s_per_episode": 22.18,
+      "share_pooled": 0.445
+     },
+     "proximity": {
+      "s_per_episode": 2.05,
+      "share_pooled": 0.041
+     },
+     "nav_pause": {
+      "s_per_episode": 2.58,
+      "share_pooled": 0.052
+     },
+     "other": {
+      "s_per_episode": 0.68,
+      "share_pooled": 0.014
+     },
+     "stopped_share_pooled": 0.552,
+     "stopped_share_median": 0.54
+    },
+    "stopped_while_active_wall_median": 0.209
+   },
+   "sofa-from-c3": {
+    "episodes": 3,
+    "calls_per_episode": 4.33,
+    "wall": {
+     "episode_s_mean": 72.95,
+     "llm": {
+      "s_per_episode": 45.11,
+      "share_pooled": 0.618
+     },
+     "proximity": {
+      "s_per_episode": 3.16,
+      "share_pooled": 0.043
+     },
+     "nav_pause": {
+      "s_per_episode": 3.54,
+      "share_pooled": 0.049
+     },
+     "other": {
+      "s_per_episode": 0.94,
+      "share_pooled": 0.013
+     },
+     "stopped_share_pooled": 0.723,
+     "stopped_share_median": 0.729
+    },
+    "sim": {
+     "episode_s_mean": 37.45,
+     "llm": {
+      "s_per_episode": 19.97,
+      "share_pooled": 0.533
+     },
+     "proximity": {
+      "s_per_episode": 2.33,
+      "share_pooled": 0.062
+     },
+     "nav_pause": {
+      "s_per_episode": 2.53,
+      "share_pooled": 0.068
+     },
+     "other": {
+      "s_per_episode": 0.67,
+      "share_pooled": 0.018
+     },
+     "stopped_share_pooled": 0.681,
+     "stopped_share_median": 0.689
+    },
+    "stopped_while_active_wall_median": 0.272
+   },
+   "water-cooler-far": {
+    "episodes": 3,
+    "calls_per_episode": 5,
+    "wall": {
+     "episode_s_mean": 84.81,
+     "llm": {
+      "s_per_episode": 36.52,
+      "share_pooled": 0.431
+     },
+     "proximity": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "nav_pause": {
+      "s_per_episode": 1.97,
+      "share_pooled": 0.023
+     },
+     "other": {
+      "s_per_episode": 1.03,
+      "share_pooled": 0.012
+     },
+     "stopped_share_pooled": 0.466,
+     "stopped_share_median": 0.474
+    },
+    "sim": {
+     "episode_s_mean": 45.9,
+     "llm": {
+      "s_per_episode": 15.17,
+      "share_pooled": 0.33
+     },
+     "proximity": {
+      "s_per_episode": 0.0,
+      "share_pooled": 0.0
+     },
+     "nav_pause": {
+      "s_per_episode": 1.52,
+      "share_pooled": 0.033
+     },
+     "other": {
+      "s_per_episode": 0.82,
+      "share_pooled": 0.018
+     },
+     "stopped_share_pooled": 0.381,
+     "stopped_share_median": 0.377
+    },
+    "stopped_while_active_wall_median": 0.131
+   }
+  }
+ }
+}
