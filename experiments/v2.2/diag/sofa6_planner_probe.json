@@ -1,0 +1,222 @@
+[
+ {
+  "episode": "20261213T131236Z_214880a7/sofa-behind_t0.jsonl",
+  "status": 4,
+  "from": "retarget_pose",
+  "start": [
+   -0.524,
+   -7.418,
+   0.0
+  ],
+  "goal": [
+   -2.3,
+   -8.2,
+   -1.5708
+  ],
+  "accepted": true,
+  "error_code": 0,
+  "error_msg": null,
+  "path_m": 2.19,
+  "n_poses": 88
+ },
+ {
+  "episode": "20261213T131236Z_214880a7/sofa-behind_t1.jsonl",
+  "status": 4,
+  "from": "retarget_pose",
+  "start": [
+   -0.549,
+   -7.46,
+   0.0
+  ],
+  "goal": [
+   -2.3,
+   -8.2,
+   -1.5708
+  ],
+  "accepted": true,
+  "error_code": 0,
+  "error_msg": null,
+  "path_m": 2.19,
+  "n_poses": 88
+ },
+ {
+  "episode": "20261213T131236Z_214880a7/sofa-behind_t1.jsonl",
+  "status": 4,
+  "from": "stuck_pose",
+  "start": [
+   -0.373,
+   -7.205,
+   -0.911
+  ],
+  "goal": [
+   -2.3,
+   -8.2,
+   -1.5708
+  ],
+  "accepted": true,
+  "error_code": 0,
+  "error_msg": null,
+  "path_m": 2.39,
+  "n_poses": 96
+ },
+ {
+  "episode": "20261213T131236Z_214880a7/sofa-behind_t2.jsonl",
+  "status": 4,
+  "from": "retarget_pose",
+  "start": [
+   -0.579,
+   -7.439,
+   0.0
+  ],
+  "goal": [
+   -2.25,
+   -8.2,
+   -1.5708
+  ],
+  "accepted": true,
+  "error_code": 0,
+  "error_msg": null,
+  "path_m": 2.11,
+  "n_poses": 84
+ },
+ {
+  "episode": "L4_rep1_S1-old/sofa-behind_t0.jsonl",
+  "status": 4,
+  "from": "retarget_pose",
+  "start": [
+   -0.604,
+   -7.443,
+   0.0
+  ],
+  "goal": [
+   -2.25,
+   -8.2,
+   -1.5708
+  ],
+  "accepted": true,
+  "error_code": 0,
+  "error_msg": null,
+  "path_m": 2.06,
+  "n_poses": 82
+ },
+ {
+  "episode": "L4_rep1_S1-old/sofa-behind_t0.jsonl",
+  "status": 4,
+  "from": "stuck_pose",
+  "start": [
+   -0.305,
+   -7.188,
+   -0.948
+  ],
+  "goal": [
+   -2.25,
+   -8.2,
+   -1.5708
+  ],
+  "accepted": true,
+  "error_code": 0,
+  "error_msg": null,
+  "path_m": 2.46,
+  "n_poses": 98
+ },
+ {
+  "episode": "L4_rep2_S1-old/sofa-behind_t0.jsonl",
+  "status": 4,
+  "from": "retarget_pose",
+  "start": [
+   -0.529,
+   -7.397,
+   0.0
+  ],
+  "goal": [
+   -2.25,
+   -8.2,
+   -1.5708
+  ],
+  "accepted": true,
+  "error_code": 0,
+  "error_msg": null,
+  "path_m": 2.18,
+  "n_poses": 87
+ },
+ {
+  "episode": "L4_rep2_S1-old/sofa-behind_t0.jsonl",
+  "status": 4,
+  "from": "stuck_pose",
+  "start": [
+   -0.303,
+   -7.19,
+   -0.977
+  ],
+  "goal": [
+   -2.25,
+   -8.2,
+   -1.5708
+  ],
+  "accepted": true,
+  "error_code": 0,
+  "error_msg": null,
+  "path_m": 2.47,
+  "n_poses": 98
+ },
+ {
+  "episode": "L4_rep3_S1-old/sofa-behind_t0.jsonl",
+  "status": 4,
+  "from": "retarget_pose",
+  "start": [
+   -0.579,
+   -7.426,
+   0.0
+  ],
+  "goal": [
+   -2.25,
+   -8.2,
+   -1.5708
+  ],
+  "accepted": true,
+  "error_code": 0,
+  "error_msg": null,
+  "path_m": 2.11,
+  "n_poses": 84
+ },
+ {
+  "episode": "L4_rep3_S1-old/sofa-behind_t0.jsonl",
+  "status": 4,
+  "from": "stuck_pose",
+  "start": [
+   -0.308,
+   -7.154,
+   -0.931
+  ],
+  "goal": [
+   -2.25,
+   -8.2,
+   -1.5708
+  ],
+  "accepted": true,
+  "error_code": 0,
+  "error_msg": null,
+  "path_m": 2.47,
+  "n_poses": 98
+ },
+ {
+  "episode": "reference",
+  "from": "c1_start",
+  "start": [
+   -3.0,
+   -6.0,
+   3.141592653589793
+  ],
+  "goal": [
+   -2.25,
+   -8.2,
+   -1.5707963267948966
+  ],
+  "accepted": true,
+  "status": 4,
+  "error_code": 0,
+  "error_msg": null,
+  "path_m": 2.4,
+  "n_poses": 94
+ }
+]
