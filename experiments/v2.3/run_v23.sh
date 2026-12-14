@@ -30,8 +30,8 @@ for rep in $REPS; do
         d=$OUT/rep${rep}_L${L}_${g}/$part
         if ls $d/*/summary.json >/dev/null 2>&1; then echo "== rep$rep L=$L $g $part: done"; continue; fi
         mkdir -p $d
-        if [ $part = m1 ]; then TA="--tasks experiments/nav2_agent/tasks_m1.json --only $M1_ONLY"
-        else TA="--tasks experiments/tasks/tasks_nk.json"; fi
+        if [ $part = m1 ]; then TA="--tasks $PWD/experiments/nav2_agent/tasks_m1.json --only $M1_ONLY"
+        else TA="--tasks $PWD/experiments/tasks/tasks_nk.json"; fi
         echo "== rep$rep L=$L $g $part: start $(date -u +%FT%TZ)"
         /usr/bin/python3 experiments/nav2_agent/run_m1.py --io-dir "$IO" $COMMON --target-latency $L $TA \
           ${ARGS[$g]} $EXTRA --out $d > $d/run.log 2>&1

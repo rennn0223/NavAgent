@@ -72,5 +72,17 @@ class ApproachDriveTargetTests(unittest.TestCase):
         self.assertIn(("N4", "SM_Personenleitsystem_A_238", "S1 guess"), [(r["task"], r["object"], r["role"]) for r in rows])
 
 
+class RunScriptTaskPathTests(unittest.TestCase):
+    """Round 7 E2 first cell: run_m1 stores --tasks relative to the repo root (Path.relative_to), which fails for a
+    relative path; the run scripts pass absolute task paths."""
+
+    def test_task_paths_absolute(self):
+        import re
+        for name in ("run_v14_base.sh", "run_v23.sh"):
+            s = (ROOT / "experiments/v2.3" / name).read_text()
+            for m in re.finditer(r"--tasks (\S+)", s):
+                self.assertTrue(m.group(1).startswith("$PWD/"), (name, m.group(1)))
+
+
 if __name__ == "__main__":
     unittest.main()

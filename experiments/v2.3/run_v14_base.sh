@@ -20,7 +20,7 @@ set +u; source /opt/ros/jazzy/setup.bash; set -u
 GROUPS_LIST=(S0 S1-v2.2)
 declare -A ARGS=([S0]="--strategy S0" [S1-v2.2]="--strategy S1 --find-ref instruction")
 if [ "$MODE" = E1 ]; then LS="4 8"; REPS="1 2 3"; COMMON="--memory-version v2.1 --reset-mode converge --arrival-poll --trials 1"
-else LS="4"; REPS="1 2"; COMMON="--memory-version v2.1 --reset-mode converge-sim --arrival-poll --toolset m1n --unstick --trials 1 --tasks experiments/nav2_agent/tasks_m1.json --only sofa-behind,reception-from-c2,sofa-from-c2,sofa-from-c3,info-desk"; fi
+else LS="4"; REPS="1 2"; COMMON="--memory-version v2.1 --reset-mode converge-sim --arrival-poll --toolset m1n --unstick --trials 1 --tasks $PWD/experiments/nav2_agent/tasks_m1.json --only sofa-behind,reception-from-c2,sofa-from-c2,sofa-from-c3,info-desk"; fi
 for L in $LS; do
   for rep in $REPS; do
     for k in 0 1; do
