@@ -117,3 +117,6 @@ Only the v2 results below count.
   these instructions the model often returns a reply without a tool.
 - This set is not the set m1 was screened on in v0 (L1 tasks, m1 pass 0/25 flagged there); the m1 formal tasks (L1)
   are excluded from v2 by design, so this result says how m1 handles relation instructions, not the L1 tasks.
+
+**Scope (user decision round 7, item 2):** v2.3 uses m1n in all three groups; the m1 Gate 1 result applies to
+non-relation instructions only.

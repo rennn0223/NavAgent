@@ -31,5 +31,20 @@ class EnvV15CostmapOrderTests(unittest.TestCase):
         self.assertIn('CONDITION_VERSION = "1.5"', s)
 
 
+class CompareSnapsTests(unittest.TestCase):
+    """Round 7 checks e / f: patch keys are 0.05 m world-grid indices; 'near' is a square neighbourhood."""
+
+    def test_keyset_and_near(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("cs", ROOT / "experiments/v2.3/env_v1.5/compare_snaps.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        p = {"10,-237": 100, "10,-236": 99, "11,-237": 50, "12,-237": 0}
+        self.assertEqual(m.keyset(p, lambda x: x == 100), {(10, -237)})
+        self.assertEqual(m.keyset(p, lambda x: 1 <= x <= 99), {(10, -236), (11, -237)})
+        self.assertTrue(m.near((10, -236), {(10, -237)}, 1))
+        self.assertFalse(m.near((10, -236), {(10, -237)}, 0))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,15 +4,15 @@
 #   MODE=E2: v2.3 conditions (m1n 0.3.0 + F2, --unstick, converge-sim), S0 / S1-v2.2 x L 4 x 2 reps = 20 ep (only after
 #            Gate 1 v2 passed).
 # Order: L ascending; group order rotates by repetition (rep1 S0 S1, rep2 S1 S0, rep3 S0 S1).
-#   experiments/v2.3/run_v14_base.sh IO_DIR    env: MODE (required), EXPECT_FP (default: v1.4 fingerprint), CONTACTS=1, OUT
+#   experiments/v2.3/run_v14_base.sh IO_DIR    env: MODE (required), EXPECT_FP (default: v1.5 fingerprint), CONTACTS=1, OUT
 # Stops on runner exit != 0, a Python traceback or a check failure; one retry of a cell is done by hand after reporting.
 # Never starts or stops the model service or the simulator.
 set -u
 IO=$1
 MODE=${MODE:?MODE=E1 or E2}
-EXPECT_FP=${EXPECT_FP:-a05d6a43d6032ab6ac3ba3a669e2374b904ad952918f86294895ac2d7a98ba20}   # environment v1.4 (CONDITIONS.md)
-export EXPECT_FP EXPECT_ENV=1.4 CONTACTS=${CONTACTS:-1}
-OUT=${OUT:-experiments/nav2_agent/runs/v14_$MODE}
+EXPECT_FP=${EXPECT_FP:-8767e3a0560923c0f31822c420a89c9a9fda583669e427470b1ff063191af586}   # environment v1.5 (CONDITIONS.md)
+export EXPECT_FP EXPECT_ENV=1.5 CONTACTS=${CONTACTS:-1}
+OUT=${OUT:-experiments/nav2_agent/runs/v15_$MODE}   # environment v1.5 (round 7); v1.4 fallback: OUT=.../v14_$MODE
 EXTRA=""
 [ "$CONTACTS" = 1 ] && EXTRA="--contacts"
 cd "$(dirname "$0")/../.."

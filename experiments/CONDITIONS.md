@@ -111,6 +111,24 @@ Map, keepout, approach, Nav2 parameter file, arrival rule, prompts and tool form
 5. Not directly comparable with v1.3 and earlier: anything that depends on localization or the costmap
    (`experiments/v2.3/SENSING_A_20261214.md` A6). Start commands: `experiments/v2.3/env_v1.4/STARTUP.md`.
 
+### v1.5 (approved 2026-12-14 round 7; v1.4 with the local costmap layer order fixed; Nav2 restarted 23:16 Taiwan time)
+Simulator not restarted (same session as v1.4 round 6, `--contacts`). Only the local costmap plugin order changes.
+1. **Local costmap** (`navagent/config/nav2_carter1.yaml`): `[front_3d_lidar_layer, front_2d_lidar_layer,
+   back_2d_lidar_layer, inflation_layer, static_map_layer]` → **`[static_map_layer, front_3d_lidar_layer,
+   front_2d_lidar_layer, back_2d_lidar_layer, inflation_layer]`**. Reason (round 6 check d): with the static layer last
+   (`use_maximum: False`, rolling window) it overwrote the master grid, so v1.0–v1.4 local costmaps showed **no scan
+   marks off the static map and no inflation at all**; only static cells and keepout. Global costmap (static, obstacle,
+   inflation) unchanged.
+2. **Running-parameter fingerprint** `8767e3a0560923c0f31822c420a89c9a9fda583669e427470b1ff063191af586`
+   (v1.4: `a05d6a43…`); the only difference is that plugin list (`experiments/v2.3/env_v1.5/nav2_params_v1.5.json`).
+3. Runner: manifest `environment.version = 1.5`, `condition_version = 1.5`; `check_run` takes `EXPECT_ENV=1.5`.
+4. Not directly comparable with v1.4 and earlier for anything that depends on the local costmap (controller, STUCK,
+   clearance). Checks a–f: `experiments/v2.3/env_v1.5/RESTART_CHECK.md`.
+
+### Gate 1 scope of the m1 result (user decision 2026-12-14 round 7, item 2)
+v2.3 uses m1n in all three groups. The m1 prompt failed Gate 1 on the v2 set (relation instructions; 9/110 flagged,
+`experiments/gate1/README.md`); **the m1 Gate 1 result applies to non-relation instructions only** (v0 set, L1 tasks).
+
 ### Runner checks and time base (2026-12-13; measurement-side, the agent's behaviour does not change)
 1. **Nav2 health check before every episode** (`navagent/health.py`, `RosNav.health_probe`):
    - The 3 lifecycle managers report `is_active`, and 12 core nodes are in state `active`.

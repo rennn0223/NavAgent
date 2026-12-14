@@ -2,7 +2,7 @@
 
     python3 experiments/v2.3/check_run.py RUN_DIR GROUP L PART      PART: m1 | nk
 Env: EXPECT_FP (Nav2 running-parameter fingerprint to require), CONTACTS=1 (contacts must be on),
-     EXPECT_ENV=1.4 (environment version and a 360 deg scan in the manifest; round 5).
+     EXPECT_ENV=1.5 (environment version and a 360 deg scan in the manifest; round 5, v1.5 from round 7).
 """
 import hashlib
 import json

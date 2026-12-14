@@ -1,0 +1,66 @@
+{
+ "plant": "SM_Plant12",
+ "box": [
+  -6.162,
+  10.508,
+  -5.154,
+  11.445
+ ],
+ "z": [
+  -0.0,
+  1.554
+ ],
+ "robot_xy": [
+  -3.854,
+  10.98
+ ],
+ "static_map_cells_in_box": 30,
+ "poses": [
+  {
+   "name": "backing",
+   "yaw_deg": 0.0,
+   "gt": {
+    "sim_time": 5047.083333344036,
+    "x": -3.847031831741333,
+    "y": 10.980023384094238,
+    "yaw": 0.0044015573542053685
+   },
+   "plant_side": "rear",
+   "lethal_cells_in_box": 192,
+   "lethal_cells_in_box_not_static": 124,
+   "costmap_stamp": 5046.55,
+   "voxel_marked_cols_in_box": 20,
+   "voxel_marked_cols_in_box_not_static": 7,
+   "voxel_marked_cols_total": 108,
+   "voxel_msg": true,
+   "scan_beams_ending_in_box": 49,
+   "scan_beam_angles_deg": [
+    -180.0,
+    179.9
+   ]
+  },
+  {
+   "name": "facing",
+   "yaw_deg": 180.0,
+   "gt": {
+    "sim_time": 5055.383333343915,
+    "x": -3.861518144607544,
+    "y": 10.979982376098633,
+    "yaw": -3.1367743103437236
+   },
+   "plant_side": "front",
+   "lethal_cells_in_box": 223,
+   "lethal_cells_in_box_not_static": 155,
+   "costmap_stamp": 5055.066666666,
+   "voxel_marked_cols_in_box": 23,
+   "voxel_marked_cols_in_box_not_static": 12,
+   "voxel_marked_cols_total": 124,
+   "voxel_msg": true,
+   "scan_beams_ending_in_box": 42,
+   "scan_beam_angles_deg": [
+    -12.5,
+    8.4
+   ]
+  }
+ ]
+}

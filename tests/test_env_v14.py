@@ -52,12 +52,17 @@ class V14FingerprintTests(unittest.TestCase):
     """Round 5 step 2: check_run uses the new fingerprint (v1.4) by default in both run scripts."""
 
     def test_run_scripts_default_to_v14_fingerprint(self):
-        fp = "a05d6a43d6032ab6ac3ba3a669e2374b904ad952918f86294895ac2d7a98ba20"
+        """Round 7: the defaults moved to environment v1.5 (fingerprint 8767e3a0..., EXPECT_ENV=1.5); the v1.4
+        fingerprint stays recorded in CONDITIONS.md."""
+        fp14 = "a05d6a43d6032ab6ac3ba3a669e2374b904ad952918f86294895ac2d7a98ba20"
+        fp = "8767e3a0560923c0f31822c420a89c9a9fda583669e427470b1ff063191af586"
         for name in ("run_v14_base.sh", "run_v23.sh"):
             s = (ROOT / "experiments/v2.3" / name).read_text()
             self.assertIn("EXPECT_FP=${EXPECT_FP:-" + fp + "}", s)
-            self.assertIn("EXPECT_ENV=1.4", s)
-        self.assertIn(fp, (ROOT / "experiments/CONDITIONS.md").read_text())
+            self.assertIn("EXPECT_ENV=1.5", s)
+        cond = (ROOT / "experiments/CONDITIONS.md").read_text()
+        self.assertIn(fp14, cond)
+        self.assertIn(fp, cond)
 
 
 class OdomVsAmclTests(unittest.TestCase):
