@@ -355,6 +355,8 @@ def main(argv=None) -> int:
                            "explored_frac": round(cov.explored_frac(), 3), "arrivals": agent.arrivals,
                            "stuck": outcome.get("stuck"), **motion_metrics(sampler.samples)}
                 emit("samples", samples=sampler.samples)
+                if sampler.odom:   # log extension (2026-12-14): wheel odometry vs truth, post-hoc diagnosis only
+                    emit("odom_samples", samples=sampler.odom)
                 emit("summary", **summary)
             results.append(summary)
             print(json.dumps(summary, ensure_ascii=False), flush=True)

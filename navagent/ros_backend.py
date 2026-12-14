@@ -27,7 +27,7 @@ from rclpy.time import Time
 from tf2_ros import Buffer, TransformException, TransformListener
 
 from .goals import Pose
-from .occupancy import Grid
+from .occupancy import Grid, snapshot
 
 # action_msgs/GoalStatus codes
 _STATUS = {4: "succeeded", 5: "canceled", 6: "failed"}
@@ -53,6 +53,9 @@ class RosNav:
         self._costmap_msg = None  # Nav2 global costmap (always_send_full_costmap: True), for goal approach poses
         self.node.create_subscription(OccupancyGrid, f"/{ns}/global_costmap/costmap",
                                       lambda m: setattr(self, "_costmap_msg", m), latched)
+        self._local_msg = None    # log extension (2026-12-14): latest local costmap, only for STUCK snapshots
+        self.node.create_subscription(OccupancyGrid, f"/{ns}/local_costmap/costmap",
+                                      lambda m: setattr(self, "_local_msg", m), 1)
         self.speed = (0.0, 0.0)  # (|v| m/s, |w| rad/s) from wheel odometry
         self.node.create_subscription(Odometry, f"/{ns}/chassis/odom", self._on_odom, 10)
         self.initialpose = self.node.create_publisher(PoseWithCovarianceStamped, f"/{ns}/initialpose", 10)
@@ -64,6 +67,7 @@ class RosNav:
         self._done = threading.Event()
         self._state, self._handle, self._seq = "idle", None, 0
         self._goal_times: list[dict] = []
+        self._goal_fb: list[dict] = []   # log extension: NavigateToPose feedback summary per goal, sending order
         self.executor = MultiThreadedExecutor(num_threads=2)
         self.executor.add_node(self.node)
         self._spin = threading.Thread(target=self.executor.spin, daemon=True)
@@ -78,6 +82,12 @@ class RosNav:
     def _on_odom(self, msg: Odometry):
         t = msg.twist.twist
         self.speed = (math.hypot(t.linear.x, t.linear.y), abs(t.angular.z))
+        p = msg.pose.pose   # log extension (2026-12-14): odometry pose, logged against truth for post-hoc diagnosis
+        self._odom = (p.position.x, p.position.y, _yaw(p.orientation), msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9)
+
+    def odom(self):
+        """Latest wheel-odometry pose (x, y, yaw, stamp s) in the odom frame, or None. Never used by the agent."""
+        return getattr(self, "_odom", None)
 
     def _on_scan(self, msg: LaserScan):
         self.scan = (time.monotonic(), list(msg.ranges), msg.angle_min, msg.angle_increment,
@@ -155,8 +165,42 @@ class RosNav:
             self._done.clear()
             rec = {"t_sent": round(time.time(), 3), "t_accepted": None, "accepted": None}
             self._goal_times.append(rec)
-        fut = self.action.send_goal_async(goal)
+            fb = {"goal": {"x": round(pose.x, 3), "y": round(pose.y, 3)}, "n": 0, "max_recoveries": 0,
+                  "dist_first": None, "dist_min": None, "dist_last": None, "nav_time_last_s": None}
+            self._goal_fb.append(fb)
+        fut = self.action.send_goal_async(goal, feedback_callback=lambda f, r=fb: self._on_feedback(f, r))
         fut.add_done_callback(lambda f: self._on_accepted(f, seq, rec))
+
+    def _on_feedback(self, msg, rec: dict) -> None:
+        f = msg.feedback
+        d = round(float(f.distance_remaining), 3)
+        with self._lock:
+            rec["n"] += 1
+            rec["max_recoveries"] = max(rec["max_recoveries"], int(f.number_of_recoveries))
+            rec["dist_first"] = d if rec["dist_first"] is None else rec["dist_first"]
+            rec["dist_min"] = d if rec["dist_min"] is None else min(rec["dist_min"], d)
+            rec["dist_last"] = d
+            rec["nav_time_last_s"] = round(f.navigation_time.sec + f.navigation_time.nanosec * 1e-9, 2)
+
+    def goal_feedback(self) -> list[dict]:
+        """Log extension: per goal (sending order) the NavigateToPose feedback count, the largest
+        number_of_recoveries, distance_remaining first / min / last, and the last navigation_time."""
+        with self._lock:
+            return [{**r, "goal": dict(r["goal"])} for r in self._goal_fb]
+
+    def costmap_snapshot(self, half_m: float = 3.0) -> dict:
+        """Log extension: the local costmap and a +-half_m square of the global costmap around the estimated pose."""
+        out = {}
+        for name, m in (("local", self._local_msg), ("global_crop", self._costmap_msg)):
+            if m is None:
+                out[name] = None
+                continue
+            i = m.info
+            g = Grid(i.width, i.height, i.resolution, (i.origin.position.x, i.origin.position.y), m.data)
+            stamp = m.header.stamp.sec + m.header.stamp.nanosec * 1e-9
+            p = self._try_pose() if name == "global_crop" else None
+            out[name] = snapshot(g, stamp, None if p is None else p[:2], None if p is None else half_m)
+        return out
 
     def goal_times(self) -> list[dict]:
         """Wall time each goal was sent and accepted by Nav2 (B-2 latency trace), in sending order."""

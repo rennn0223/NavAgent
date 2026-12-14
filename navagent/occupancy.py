@@ -6,6 +6,7 @@ validator can be used offline; at run time the ROS adapter builds the grid from 
 """
 from __future__ import annotations
 
+import base64
 import math
 import struct
 import zlib
@@ -101,6 +102,29 @@ class Grid:
                 p = (255 - gray) / 255.0
                 data[r * w + c] = OCCUPIED if p > occ_t else FREE if p < free_t else UNKNOWN
         return cls(w, h, res, (origin[0], origin[1]), data)
+
+
+def snapshot(grid: Grid, stamp: float | None = None, center: tuple[float, float] | None = None,
+             half_m: float | None = None) -> dict:
+    """Compact log record of a costmap (log extension, user request 2026-12-14 item 3): the whole grid, or a square of
+    +-half_m around ``center``. Cell values as unsigned bytes (-1 unknown -> 255), zlib-compressed, base64."""
+    c0, r0, c1, r1 = 0, 0, grid.w, grid.h
+    if center is not None and half_m is not None:
+        c0 = max(0, math.floor((center[0] - half_m - grid.ox) / grid.res))
+        r0 = max(0, math.floor((center[1] - half_m - grid.oy) / grid.res))
+        c1 = min(grid.w, math.ceil((center[0] + half_m - grid.ox) / grid.res))
+        r1 = min(grid.h, math.ceil((center[1] + half_m - grid.oy) / grid.res))
+    cells = bytes(grid.data[r * grid.w + c] & 0xFF for r in range(r0, r1) for c in range(c0, c1))
+    return {"w": c1 - c0, "h": r1 - r0, "res": round(grid.res, 4),
+            "origin": [round(grid.ox + c0 * grid.res, 3), round(grid.oy + r0 * grid.res, 3)],
+            "stamp": None if stamp is None else round(stamp, 3),
+            "cells_zlib_b64": base64.b64encode(zlib.compress(cells)).decode()}
+
+
+def from_snapshot(snap: dict) -> Grid:
+    """Inverse of ``snapshot`` (values back to -1..100 / 0..254 as signed bytes)."""
+    raw = zlib.decompress(base64.b64decode(snap["cells_zlib_b64"]))
+    return Grid(snap["w"], snap["h"], snap["res"], tuple(snap["origin"]), [v - 256 if v > 127 else v for v in raw])
 
 
 def same_map(live: Grid, ref: Grid, tol: float = 1e-6) -> bool:
