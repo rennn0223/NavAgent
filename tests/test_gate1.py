@@ -54,6 +54,20 @@ class Gate1V2Tests(unittest.TestCase):
         got = hashlib.sha256((ROOT / "experiments/gate1/prompts_m1n_v2.json").read_bytes()).hexdigest()
         self.assertEqual(got, want)
 
+    def test_m1_v2_set_same_grid_as_m1n_with_m1_system_prompt(self):
+        """User decision 2026-12-14 round 6 (item 2): the m1 prompt on the same 110-prompt v2 set, side by side with
+        m1n 0.3.0; frozen by SHA-256; no formal instruction."""
+        import hashlib
+        a = bp.build_v2(LABELS, LABELS, "m1")
+        b = bp.build_v2(LABELS, LABELS)
+        self.assertEqual([p["id"] for p in a], [p["id"] for p in b])
+        self.assertEqual([p["messages"][1] for p in a], [p["messages"][1] for p in b])
+        self.assertTrue(all(p["messages"][0]["content"] == bp.SYSTEM and p["toolset"] == "m1" for p in a))
+        self.assertEqual(bp.formal_overlap(a), [])
+        want = (ROOT / "experiments/gate1/PROMPTS_m1_v2.sha256").read_text().split()[0]
+        got = hashlib.sha256((ROOT / "experiments/gate1/prompts_m1_v2.json").read_bytes()).hexdigest()
+        self.assertEqual(got, want)
+
 
 class Gate1SummaryTests(unittest.TestCase):
     def test_three_consecutive_invalid_flags_prompt_and_wilson(self):

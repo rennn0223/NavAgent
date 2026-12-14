@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "experiments" / "nav2_agent"))
-from navagent.agent import SYSTEM, SYSTEM_M1N, SYSTEM_M3  # noqa: E402
+from navagent.agent import SYSTEM, SYSTEM_M1N, SYSTEM_M3, TOOLSET_VERSION  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
 
 STARTS = {"c1": (-3.0, -6.0), "c2": (2.5, 0.0), "c3": (-2.0, 5.0), "a1": (1.75, -7.15), "a2": (3.1, 4.35)}
@@ -53,9 +53,11 @@ def formal_overlap(prompts: list[dict]) -> list[str]:
     return [p["id"] for p in prompts if _norm(json.loads(p["messages"][1]["content"])["instruction"]) in f]
 
 
-def build_v2(oracle_labels: list[str], camera_labels: list[str]) -> list[dict]:
+def build_v2(oracle_labels: list[str], camera_labels: list[str], toolset: str = "m1n") -> list[dict]:
     """Gate 1 v2 (user decision 2026-12-14 round 5): m1n (prompt 0.3.0) for every task; the M3 development set plus
-    relations_v2.json; the L1 tasks are dropped because they are v2.3 formal instructions."""
+    relations_v2.json; the L1 tasks are dropped because they are v2.3 formal instructions.
+    toolset "m1" (round 6): the same instructions, starts and memories with the m1 system prompt, side by side."""
+    system = {"m1": SYSTEM, "m1n": SYSTEM_M1N}[toolset]
     m3 = json.loads((ROOT / "experiments/nav2_agent/tasks_m3.json").read_text())["tasks"]
     rel = json.loads((ROOT / "experiments/gate1/relations_v2.json").read_text())["tasks"]
     out: dict[str, dict] = {}
@@ -63,12 +65,12 @@ def build_v2(oracle_labels: list[str], camera_labels: list[str]) -> list[dict]:
         for mem, labels in (("oracle_v2.1", oracle_labels), ("camera", camera_labels)):
             for s, (x, y) in STARTS.items():
                 obs = {"instruction": t["instruction"], "known_labels": labels, "robot": {"x": x, "y": y}}
-                msgs = [{"role": "system", "content": SYSTEM_M1N}, {"role": "user", "content": json.dumps(obs, ensure_ascii=False)}]
+                msgs = [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(obs, ensure_ascii=False)}]
                 key = json.dumps(msgs, ensure_ascii=False)
                 if key in out:
                     out[key]["memory"].append(mem)
                 else:
-                    out[key] = {"id": f"{t['id']}|{s}", "task": t["id"], "toolset": "m1n", "memory": [mem], "start": s,
+                    out[key] = {"id": f"{t['id']}|{s}", "task": t["id"], "toolset": toolset, "memory": [mem], "start": s,
                                 "messages": msgs}
     ps = list(out.values())
     bad = formal_overlap(ps)
@@ -115,13 +117,15 @@ def main(argv=None) -> int:
     ap.add_argument("objects", type=Path)
     ap.add_argument("camera_memory", type=Path)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--toolset", choices=("m1n",), default=None, help="every task with this toolset (v1 m1n set)")
+    ap.add_argument("--toolset", choices=("m1", "m1n"), default=None,
+                    help="v0 grid: every task with this toolset (v1 m1n set); --set v2: system prompt (default m1n)")
     ap.add_argument("--set", choices=("v2",), default=None, help="Gate 1 v2 (round 5): M3 dev set + relations_v2, m1n")
     a = ap.parse_args(argv)
     cam = json.loads(a.camera_memory.read_text())["params"]["labels"]
     if a.set == "v2":
-        ps = build_v2(oracle_labels_v21(a.objects), cam)
-        status = "v2 m1n 0.3.0 (M3 dev set + relations_v2; no v2.3 formal instruction)"
+        ts = a.toolset or "m1n"
+        ps = build_v2(oracle_labels_v21(a.objects), cam, ts)
+        status = (f"v2 {ts} {TOOLSET_VERSION[ts]} (M3 dev set + relations_v2; no v2.3 formal instruction)")
     else:
         ps = build(oracle_labels_v21(a.objects), cam, a.toolset)
         status = "v0 待審" if a.toolset is None else f"v1 {a.toolset} (v0 grid, {a.toolset} system prompt)"
