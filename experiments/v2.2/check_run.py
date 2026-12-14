@@ -1,5 +1,6 @@
 """Per-run infrastructure check for run_v22.sh (stdlib). Exit 1 with a reason on any failure."""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -7,9 +8,23 @@ WANT = {"S0": ("S0", "current"), "S1-old": ("S1", "current"), "S1-v2.2": ("S1", 
         "S1g-v2.2": ("S1g", "instruction")}
 
 
-def problems(run: Path, group: str, L: float) -> list[str]:
+def problems(run: Path, group: str, L: float, env=None) -> list[str]:
+    """env (default os.environ), all optional, for the v1.4 E1 baseline (round 5): EXPECT_FP (running Nav2
+    fingerprint), CONTACTS=1 (contacts on), EXPECT_ENV (environment version + 360 deg scan). Unset: v2.2 checks only."""
+    env = os.environ if env is None else env
     out = []
     m = json.loads((run / "manifest.json").read_text())
+    fp = (m.get("nav2_params_running") or {}).get("fingerprint")
+    if env.get("EXPECT_FP") and fp != env["EXPECT_FP"]:
+        out.append(f"nav2 running params {str(fp)[:12]} != {env['EXPECT_FP'][:12]}")
+    if env.get("CONTACTS") == "1" and "contacts" not in m:
+        out.append("contacts off")
+    if env.get("EXPECT_ENV"):   # environment v1.4 runs (round 5): version and 360 deg scan in the manifest
+        e = m.get("environment") or {}
+        if e.get("version") != env["EXPECT_ENV"]:
+            out.append(f"environment {e.get('version')} != {env['EXPECT_ENV']}")
+        if (e.get("scan_sector_deg") or 0) < 359:
+            out.append(f"scan sector {e.get('scan_sector_deg')} deg")
     a = m["agent"]
     if (a.get("strategy"), a.get("find_ref")) != WANT[group] or a.get("arrival_poll") is not True:
         out.append(f"flags {a.get('strategy')}/{a.get('find_ref')}/{a.get('arrival_poll')} != {group}")

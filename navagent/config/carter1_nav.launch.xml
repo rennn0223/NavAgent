@@ -1,4 +1,4 @@
-<!-- NavAgent v2: Nav2 for carter1 only (Office map), no RViz. Uses the stock carter_navigation robot launch
+<!-- NavAgent v2: Nav2 for carter1 only (Office map), no RViz. Uses the robot launch (stock up to v1.3, own copy from v1.4)
      with navagent/config/nav2_carter1.yaml (stock params with AMCL map_topic fixed to /carter1/map). -->
 <launch>
   <arg name="params_file" default="$(dirname)/nav2_carter1.yaml"/>
@@ -10,7 +10,10 @@
   <!-- environment v1.3 map (elevator-lobby fix, experiments/v1.3_map); the stock map gives v1.1/v1.2:
        map:=$(find-pkg-share carter_navigation)/maps/carter_office_navigation.yaml -->
   <arg name="map" default="$(dirname)/maps/office_v1.3.yaml"/>
-  <include file="$(find-pkg-share carter_navigation)/launch/carter_navigation_robot.launch.xml">
+  <!-- environment v1.4 (round 5, R1): own robot launch with a 360 deg pointcloud_to_laserscan. Environment v1.3 and
+       earlier: robot_launch:=$(find-pkg-share carter_navigation)/launch/carter_navigation_robot.launch.xml -->
+  <arg name="robot_launch" default="$(dirname)/carter1_robot_v1.4.launch.xml"/>
+  <include file="$(var robot_launch)">
     <arg name="robot_name" value="carter1"/>
     <arg name="params_file" value="$(var params_file)"/>
     <arg name="map" value="$(var map)"/>

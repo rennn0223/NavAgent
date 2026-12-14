@@ -40,7 +40,7 @@ from navagent.health import HealthFailed, health_gate  # noqa: E402
 from navagent.reset import converge_reset  # noqa: E402
 from memory_versions import DROPPED_TASKS, floor_filter  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
-from provenance import git_state, untracked, vllm_image  # noqa: E402
+from provenance import SCAN_SECTOR_MIN_DEG, git_state, scan_sector_deg, untracked, vllm_image  # noqa: E402
 from resume import completed_summary, resume_mismatch  # noqa: E402
 import shutdown
 import sim_version  # noqa: E402
@@ -54,8 +54,9 @@ from odom_trace import odom_sample  # noqa: E402
 import scoring  # noqa: E402
 
 STOP_V, STOP_W = 0.05, 0.05  # m/s, rad/s: below both counts as stationary
-ENV_VERSION = "1.3"        # map (v1.3 lobby fix), keepout v1.1, approach (CONDITIONS.md)
-CONDITION_VERSION = "1.3"  # environment v1.3 + v1.2 agent-side arrival rule (CONDITIONS.md)
+ENV_VERSION = "1.4"        # v1.3 + 360 deg scan (R1, own robot launch; user decision 2026-12-14 round 5; CONDITIONS.md)
+CONDITION_VERSION = "1.4"  # environment v1.4 + v1.2 agent-side arrival rule (CONDITIONS.md)
+ROBOT_LAUNCH = ROOT / "navagent" / "config" / "carter1_robot_v1.4.launch.xml"
 MAP = ROOT / "navagent" / "config" / "maps" / "office_v1.3.yaml"   # must equal what Nav2 publishes
 KEEPOUT = ROOT / "navagent" / "config" / "maps" / "keepout_v1.1.yaml"
 KEEPOUT_PROBE = (-6.05, -10.5)  # a keepout cell (sealed door): the live costmap must be lethal there
@@ -88,10 +89,20 @@ def make_validator(nav: RosNav, keepout: Path = KEEPOUT) -> tuple[GoalValidator,
     probe = cm.value(*cm.cell(*KEEPOUT_PROBE))
     if probe != 100:
         raise SystemExit(f"keepout filter not active in Nav2 (cost {probe} at {KEEPOUT_PROBE})")
+    sector = None
+    for _ in range(50):
+        sector = scan_sector_deg(nav.scan)
+        if sector is not None:
+            break
+        time.sleep(0.2)
+    if sector is None or sector < SCAN_SECTOR_MIN_DEG:
+        raise SystemExit(f"/carter1/scan covers {sector} deg, environment v{ENV_VERSION} needs 360 (robot_launch:= ?)")
     return GoalValidator(grid, costmap_fn=nav.costmap), {
         "version": ENV_VERSION, "condition_version": CONDITION_VERSION, "keepout": str(Path(keepout).relative_to(ROOT)), "keepout_sha256": sha(keepout),
         "keepout_png_sha256": sha(Path(keepout).with_suffix(".png")), "costmap_probe": {"xy": KEEPOUT_PROBE, "value": probe},
         "launch_sha256": sha(ROOT / "navagent" / "config" / "carter1_nav.launch.xml"),
+        "robot_launch": str(ROBOT_LAUNCH.relative_to(ROOT)), "robot_launch_sha256": sha(ROBOT_LAUNCH),
+        "scan_sector_deg": round(sector, 1),
         "map": str(MAP.relative_to(ROOT)), "map_sha256": sha(MAP), "map_png_sha256": sha(MAP.with_suffix(".png"))}
 
 

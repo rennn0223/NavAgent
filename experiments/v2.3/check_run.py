@@ -1,7 +1,8 @@
 """Per-run check for run_v23.sh (stdlib; PROPOSAL_v2.3 §f, round 4). Exit 1 with reasons on any failure.
 
     python3 experiments/v2.3/check_run.py RUN_DIR GROUP L PART      PART: m1 | nk
-Env: EXPECT_FP (Nav2 running-parameter fingerprint to require), CONTACTS=1 (contacts must be on).
+Env: EXPECT_FP (Nav2 running-parameter fingerprint to require), CONTACTS=1 (contacts must be on),
+     EXPECT_ENV=1.4 (environment version and a 360 deg scan in the manifest; round 5).
 """
 import hashlib
 import json
@@ -47,6 +48,12 @@ def problems(run: Path, group: str, L: float, part: str, env=os.environ) -> list
         out.append(f"nav2 running params changed: {fp[:12]} != {env['EXPECT_FP'][:12]}")
     if env.get("CONTACTS") == "1" and "contacts" not in m:
         out.append("contacts off")
+    if env.get("EXPECT_ENV"):   # environment v1.4 runs (round 5): version and 360 deg scan in the manifest
+        e = m.get("environment") or {}
+        if e.get("version") != env["EXPECT_ENV"]:
+            out.append(f"environment {e.get('version')} != {env['EXPECT_ENV']}")
+        if (e.get("scan_sector_deg") or 0) < 359:
+            out.append(f"scan sector {e.get('scan_sector_deg')} deg")
     s = json.loads((run / "summary.json").read_text())
     if s.get("stopped_by_health_check"):
         out.append(f"stopped: {s['stopped_by_health_check']}")

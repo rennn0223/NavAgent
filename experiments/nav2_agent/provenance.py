@@ -52,3 +52,13 @@ def vllm_image(container: str, run=subprocess.run) -> dict:
                 "started_at": started, "restart_count": int(restarts)}
     except (OSError, subprocess.TimeoutExpired, ValueError):
         return {"container": container, "error": "unavailable"}
+
+
+SCAN_SECTOR_MIN_DEG = 359.0   # environment v1.4 (round 5, R1): /carter1/scan must cover 360 deg
+
+
+def scan_sector_deg(scan) -> float | None:
+    """Angular coverage of a RosNav.scan tuple (t, ranges, angle_min, angle_increment, range_min, range_max)."""
+    if not scan or not scan[1]:
+        return None
+    return (len(scan[1]) - 1) * scan[3] * 180.0 / 3.141592653589793
