@@ -1,6 +1,22 @@
-# 提案：v2.3（2026-12-14，只提案，未實作）
+# Proposal: v2.3 (2026-12-14; updated with the round 3 decisions on the same day)
 
-依使用者 2026-12-14 第二輪指示第 4 項。本文件只列提案與選項；所有「決定」欄位都留給使用者。預測先不寫。
+Written at the user's request (2026-12-14, round 2, item 4).
+
+**Round 3 decisions (user, 2026-12-14)**:
+- log-ext merged.
+- Stuck handling: option a, strengthened first (§d).
+- m1n for every task, NEAR_M kept at 2.5 m.
+- N2 kept and reported separately (MEMORY).
+- C2 caps in simulated seconds: approved.
+- Answer-id scoring: approved.
+- Formal design: 3 groups × 4 L × 10 tasks × 3 repeats = 360 episodes (§f).
+
+**Implementation**: branch `v2.3-prep`, every item opt-in; default runs are unchanged (`tests/test_v23.py`).
+
+**Not decided yet**:
+- the near output format (F1/F2/F3; waiting on the near-choice experiment, `experiments/near_choice/`);
+- the Gate 1 m1n rerun (after the format is fixed);
+- the predictions.
 
 ## a. 新工具組 m1n：m1 加 find 的 near 參數
 
@@ -39,12 +55,12 @@
 
 所以帶 near 時，S1-old 和 S1-v2.2 的列表**順序相同**，只有 `distance_m` 不同。v2.2 的改道機制 (a)（排序隨位置變）在 near 查詢下不存在；但 find-order 實驗顯示 LLM 會選**顯示距離最小**的物件，所以 `distance_m` 仍可能讓 S1-old 改選，影響變小但不是零。
 
-**排序和顯示距離的衝突**（事前計算，`experiments/tasks/nk_v23_near.py`）：NEAR_M = 2.5（m3 現值）時，N1 列表第一個是 Sofa6（答案），但 `distance_m` 最小的是 Sofa5（離茶几 1.8 m，不在答案集合）。NEAR_M = 1.5 時兩種讀法一致。→ **待決定**：NEAR_M 用 2.5（沿用 m3）或 1.5（和答案門檻相同；缺點是工具門檻和評分門檻綁在一起）。
+**排序和顯示距離的衝突**（事前計算，`experiments/tasks/nk_v23_near.py`）：NEAR_M = 2.5（m3 現值）時，N1 列表第一個是 Sofa6（答案），但 `distance_m` 最小的是 Sofa5（離茶几 1.8 m，不在答案集合）。NEAR_M = 1.5 時兩種讀法一致。→ **使用者決定（2026-12-14 第三輪）：NEAR_M 維持 2.5 m。** 輸出格式（F1／F2／F3）待 near 選擇實驗結果後決定。
 
 **版本號**：
 
 - 工具組名稱 `m1n`（m1、m3 不動）；新的 system prompt SHA 與結果格式 SHA 寫進 CONDITIONS.md 與 manifest，同 v2.1 的作法。
-- `AGENT_VERSION` 0.1.0 → 0.2.0（新增工具組）。
+- m1n 的版本 0.2.0（`agent.TOOLSET_VERSION`）。注意：m3 也標 0.2.0；版本號是「工具組內」的版本，manifest 同時記錄 toolset，所以 (m1n, 0.2.0) 和 (m3, 0.2.0) 不會混淆。m1 仍是 0.1.0，prompt 與格式 SHA 不變（測試檢查）。
 - 環境版本不變（除非 d 選 Nav2 設定方案）。
 
 **Gate 1 要重跑的範圍**：
@@ -60,7 +76,8 @@
 - 答案集合 = Y 類中，**看得到**（`experiments/visibility/visibility.json` visible = true）且和任一個看得到的 X 類物件**外框到外框** ≤ 1.5 m 的物件。
 - **和開發集定義不同**：開發集 `relation` 評分用中心到外框（`run_m3.step_targets`），也不過濾可見性。論文中要註明。
 - 評分：**明確答案 id**——`done` 的 id 必須在答案集合裡，且停車位置在成功半徑 1.0 m 內。實作方式同上輪 1c 提案（`run_m1.py:240`、`classify.py:105`、`run_seq_baseline.py:348` + 測試；沒有 `answers` 欄位的題目走原路徑）。
-- 題目檔 `experiments/tasks/tasks_nk.json` v0.2.0，答案 id 直接寫在檔內，SHA-256 在正式執行前 commit。
+- 題目檔 `experiments/tasks/tasks_nk.json` v0.2.0（已建立，SHA-256 `41d82352…`；正式執行前若再改，版本號與 SHA 一起更新）。
+- 起點朝向：草稿沒有寫，暫用 tasks_m1 的慣例（c1 180°、c2 0°、c3 180°）。**待使用者確認**。
 
 **每題（v2.1 記憶，`nk_v21.json`、`nk_v23_near.json`）**：
 
@@ -74,7 +91,7 @@
 
 （N4 的 S1 推測目標 Personenleitsystem_A_238 是圍欄本身（類別 barrier）：S1 開往 X 或 Y 中最近的物件，見 DRAFT.md。）
 
-**N2 的問題**（需要決定）：
+**N2 的問題**（使用者決定 2026-12-14 第三輪：保留，事前宣告分開報告，歸 MEMORY：oracle 記憶含看不到的物件。`tasks_nk.json` 的 `report_separately`）：
 
 - near 列表第一名 Plant2_32 在另一張茶几旁（離車 24.7 m），**看不到**，所以不在答案集合。oracle 記憶不過濾可見性，LLM 選它就會判失敗。
 - Plant10 只有在 NEAR_M 2.5 時才列出（中心到外框 1.5 m，外框到外框 0.94 m）——near 用的距離定義和答案定義不同。
@@ -147,38 +164,135 @@ The first round (3 trials each of A and C under the current setup, `REVIEW_20261
 
 **Options for you**: (1) adopt a; (2) adopt nothing and report this as a known limitation (the C4 fixed reference already removes the trigger in sofa-behind); (3) probe more first (e.g. 10 more trials of a, or a + a fallback).
 
-## e. 條件改動總表
+## d2. Round 3: option a with fallback, implemented and probed
 
-和 v2.2 正式輪相比：
+**Probe**: `experiments/v2.3/diag/unstick_probe.py`, summary in `unstick_summary.py/.json`. No LLM, Nav2 goals only, not part of any experiment. No Nav2 parameter was changed.
+- Goes through the real backend (`RosNav.navigate`, with `nav.unstick` on or off).
+- The current behaviour and option a alternate trial by trial; the order flips each repetition.
+- 10 trials per scenario per arm, 60 in total. Raw data is in the scratchpad and not pushed.
 
-| # | 改動 | 套用對象 | 依據 | 狀態 |
+**Arrived** = Nav2 SUCCEEDED, or the estimated pose within 0.4 m of the goal. **Time** = simulated seconds after the new goal was sent (for a, including the reverse); watch window 40 s.
+
+| Scenario | Arm | Arrived | Median time | Median recovery | Nav2 failure codes | BackUp |
+|---|---|---|---|---|---|---|
+| SA: stopped at Sofa9 → Sofa6 | current | 5/10 | 6.0 s | 16.5 | 208 ×5 | — |
+| | a | **9/10** | 8.1 s | 3.5 | 208 ×1 | triggered 10, completed 10 |
+| SC: moving, 0.3 m from Sofa9 → Sofa6 | current | 4/10 | 23.1 s | 7 | 208 ×3 | — |
+| | a | **8/10** | 9.5 s | 3 | 208 ×1, other ×1 | triggered 9; completed 8; 1 aborted (0.3 m and the 0.15 m fallback both 714) |
+| BA: stopped at barrier A_238 → Plant8 | current | 10/10 | 9.4 s | 1 | — | — |
+| | a | 10/10 | 12.8 s | 1 | — | triggered 9, completed 9 |
+
+**Why BackUp was aborted** (the 4 cases last round and the 1 this round):
+- The behavior server reported **COLLISION_AHEAD (714)** ("Collision Ahead - Exiting DriveOnHeading" in the Nav2 log).
+- This round's case: the local costmap already had **a lethal cell inside the robot's current footprint** (padding 0.03 m), from the sofa beside it. The collision check fails on the first pose, so the robot moved 0.0 m. The 0.15 m fallback fails the same way: **a shorter distance cannot help in this case**.
+- In the 27 completed BackUps, the current footprint held no lethal cell.
+- Last round's 4 aborts:
+  - 2 came within 0.08 s, consistent with the mechanism above;
+  - 2 came after 1.7–2.4 s. Last round's probe did not cancel the old Nav2 goal first, so the controller was still commanding the robot during the BackUp. The implementation now cancels it first, and no such abort happened this round.
+
+**Remaining failures with a** (3 out of 30):
+1. SA: BackUp completed and planning still returned 208 (1). Reversing 0.3 m was not enough to get out of the high-cost area.
+2. SC: the trigger did not fire (the footprint held no lethal cell; base_link cost 93) and planning returned 208 (1). In the current arm, the same situation (footprint lethal = 0, cost 94–95) also failed 2 times.
+3. SC: both BackUps aborted (1).
+
+**Effect on single-goal episodes**:
+- At the three starts, the padded footprint holds 0 lethal cells, so it never triggers.
+- BA (a normal two-step departure): arrival unchanged (10/10), but each departure takes about 3.4 s longer.
+- Arrival position, done distance and success radius are unchanged (a only acts before a goal is sent).
+
+**Options for you** (not implemented):
+- (i) Use it as is: a + the 0.15 m fallback. The fallback never helped in this round's data, but it does no harm either.
+- (ii) Add a second trigger condition: also fire when the base_link cost is ≥ 93. This was derived from these probe data, so it is tuning on the probes and would need fresh validation.
+- (iii) Change the fallback to something that does not depend on the behavior server's collision check, e.g. a short backend-driven reverse at low speed through `cmd_vel_nav`, still passing through the collision monitor. That bypasses the behavior server's safety check and needs separate evaluation; not recommended without your approval.
+
+**Recommendation**: (i), and declare in the predictions that failures with a should be attributed through the `unstick` log.
+
+## e. Condition changes (against the v2.2 formal round; round 3 decisions applied)
+
+| # | Change | Applies to | Basis | Status |
 |---|---|---|---|---|
-| D1 | 工具組 m1 → m1n（find 加 near） | 全部組別（待決定，見下） | 本文件 a | 待決定 |
-| D2 | N/K 題組 v0.2：外框到外框 1.5 m、只取看得到的、明確答案 id 評分 | 只有 N/K 題 | 本文件 b | 待決定 |
-| D3 | C2 上限改模擬秒，記錄子條件 | 全部 | 本文件 c | 待決定 |
-| D4 | 卡住處理（建議 a：從高 cost 位置送新目標前先後退 0.3 m） | 全部組別（只在高 cost 位置觸發） | 本文件 d | 待決定 |
-| D5 | log 擴充：Nav2 feedback 摘要、STUCK 時 costmap 快照、里程計對真值 | 全部（只加記錄） | log-ext 分支 | 待核准併入 |
-| D6 | 四個 L 同一輪 | — | 本文件 f | 待決定 |
+| D1 | Toolset m1 → **m1n** (find gets near; NEAR_M 2.5 m; agent version 0.2.0) | Every group, every task | §a; user 2026-12-14 round 3 | Implemented; **output format (F1/F2/F3) undecided** |
+| D2 | **N/K tasks** v0.2.0 (box-to-box 1.5 m, visible objects only) + **answer-id scoring**; N2 reported separately (MEMORY) | N/K tasks only (original tasks keep the class rule) | §b | Implemented; start yaw to be confirmed |
+| D3 | C2 reset: **caps in simulated seconds** (localise 4 s, costmap 2.5 s), sub-condition values and sim rate recorded (`--reset-mode converge-sim`) | All | §c | Implemented |
+| D4 | **unstick**: before sending a new goal, if the padded footprint covers a lethal cell of the global costmap, back up 0.3 m; if that does not complete, back up 0.15 m once; then send the goal (`--unstick`) | All groups (only fires when sending a goal from next to an obstacle) | §d | Implemented; probe results in §d2 |
+| D5 | Log extension (Nav2 feedback summary, costmap snapshots on STUCK, odometry vs truth) and the manifest Nav2 parameter fingerprint | All (logging only) | log-ext; item 1 of round 3 | Merged / implemented |
+| D6 | **All four L in one round** (1, 2, 4, 8 s); groups S0, S1-v2.2, S1g-v2.2 (**S1-old dropped**) | — | §f | Design to be approved |
+| D7 | **info-desk** back in the task set, declared in advance to be reported separately (LOCALIZATION) | — | §f | Design to be approved |
 
-C1（v2.1 記憶）、C3（到達輪詢）、C4（find 參考點）沿用 v2.2。
+C1 (v2.1 memory), C3 (arrival polling) and C4 (find reference point = position at the instruction; S1 groups) carry over from v2.2.
 
-**哪些 v2.2 結果仍可直接比較**：
+**Which v2.2 results can still be compared directly:**
+- D1 changes the system prompt of every group, so **no v2.2 success count or blocking figure can be compared directly** with v2.3; comparisons are within the v2.3 round only. v2.2 numbers (including L = 1, 2 from block 3 and S1g from block 4) are kept as background.
+- D3 changes only the start state, and D5 only adds logs; neither affects comparability.
+- D4 does not fire in single-goal episodes from a free start (lethal cells in the padded footprint = 0 at all three starts, checked live 2026-12-14). It does change retargets near objects and any new goal sent after arriving next to an object (N/K tasks, retries).
+- **Within the round**, the L = 1, 2 vs L = 4, 8 comparison becomes a same-round comparison for the first time, which addresses the round-labelling note on the thesis figure.
 
-- D5 不改行為，不影響比較。
-- D3 只改起點狀態；單獨存在時，原 4 題仍可和 v2.2 比較（附註）。
-- D1 改了所有組別的 system prompt：**原 4 題的成功數、阻擋等待都不能直接和 v2.2 比較**，只能在 v2.3 輪內比較。若 D1 只套在 N/K 題（原 4 題仍用 m1），原 4 題可和 v2.2 比較，但同一輪內有兩種 prompt。→ **待決定**。
-- D4 選 a：單一目標回合不受影響；但 sofa-behind 的 S1-old 改道與兩步驟題會受影響，這些格子不能直接和 v2.2 比。選 b 或 c：所有題目都不能直接比較。
-- 跨輪比較（L = 1、2 對 L = 4、8）在 v2.3 輪內第一次成為同輪比較；v2.2 的分輪數字保留作參考。
+## f. Formal-round design (draft; predictions written after the format is decided)
 
-## f. 實驗設計草案（預測先不寫）
+**Groups and flags** (shared by every run: `--memory-version v2.1 --reset-mode converge-sim --arrival-poll --toolset m1n --unstick --trials 1 --target-latency L`):
 
-- **組別**：S0、S1-old、S1-v2.2、S1g-v2.2（4 組）。
-- **L**：1、2、4、8 s（同一輪）。
-- **題目**：原 4 題（sofa-behind、reception-from-c2、sofa-from-c2、sofa-from-c3）+ N/K 5 題 = 9 題。info-desk 不列入（LOCALIZATION 已知限制）。
-- **次數**：每格 3 次。
-- **回合數**：4 組 × 4 L × 9 題 × 3 次 = **432 回合**。
-- **時間估計**：v2.2 三輪實測（檔案時間）L = 1、2 約 45 s／回合，L = 4、8 約 60 s／回合 → 216 × 45 + 216 × 60 ≈ 22,700 s ≈ **6.3 小時**，加健康檢查與開發檢查約 7 小時。
-- **縮小選項**：N/K 每格 2 次 → 4 × 4 × (4×3 + 5×2) = 352 回合，約 5.2 小時；或拆成兩晚（同條件、不同日期，要標明）。
-- **順序**：L 與組別交錯（拉丁方），避免時段效應與 L 混在一起；細節待設計核准後再寫。
-- **開發檢查**（不計入）：每組 1 回合，確認 m1n near 的 log、新評分欄位、C2 子條件記錄、D4 方案的行為。
-- **預測**：設計核准後、執行前 commit（SHA）。
+| Group | Flags |
+|---|---|
+| S0 | `--strategy S0` |
+| S1-v2.2 | `--strategy S1 --find-ref instruction` |
+| S1g-v2.2 | `--strategy S1g --find-ref instruction` |
+
+**Tasks**: 10 per cell. Two runner calls per cell (the two task files have different scoring rules and versions):
+- `tasks_m1.json --only sofa-behind,reception-from-c2,sofa-from-c2,sofa-from-c3,info-desk` (5 tasks, class rule; info-desk reported separately as LOCALIZATION);
+- `experiments/tasks/tasks_nk.json` (5 tasks, answer-id rule; N2 reported separately as MEMORY).
+
+**Size**: 3 groups × 4 L × 3 repeats = 36 cells × 10 tasks = **360 episodes**, 72 runner calls.
+
+**Order (Latin square)**:
+- **L order** by repeat (rows of a 4 × 4 Williams square; repeats 1–3 use the first three rows, so every L is in a different position each repeat and immediate predecessors are balanced as far as possible):
+  - rep1: L = 1, 2, 8, 4
+  - rep2: L = 2, 4, 1, 8
+  - rep3: L = 4, 8, 2, 1
+- **Group order** within each (rep, L): rotated by k = (rep − 1 + position of L in that repeat) mod 3, starting from group k in the list (S0, S1-v2.2, S1g-v2.2). Every group thus takes each position about equally often across the 12 (rep, L) combinations.
+- **Within a cell**: the m1 file first, then N/K, tasks in file order.
+
+**Output directories** (one per (group, L, rep), two subdirectories per task file):
+
+```
+experiments/nav2_agent/runs/v23/rep{r}_L{L}_{group}/m1/<run_id>/   # 5 tasks
+experiments/nav2_agent/runs/v23/rep{r}_L{L}_{group}/nk/<run_id>/   # 5 tasks
+```
+
+e.g. `runs/v23/rep2_L4_S1g-v2.2/nk/`. Each run_id directory holds the manifest (including `nav2_params_running` and `unstick`), the running-parameter export, per-episode jsonl and resources.jsonl. Raw logs are not committed to git.
+
+**Run order (36 cells):**
+
+| Order | rep | L | Group order |
+|---|---|---|---|
+| 1–3 | 1 | 1 | S0, S1-v2.2, S1g-v2.2 |
+| 4–6 | 1 | 2 | S1-v2.2, S1g-v2.2, S0 |
+| 7–9 | 1 | 8 | S1g-v2.2, S0, S1-v2.2 |
+| 10–12 | 1 | 4 | S0, S1-v2.2, S1g-v2.2 |
+| 13–15 | 2 | 2 | S1-v2.2, S1g-v2.2, S0 |
+| 16–18 | 2 | 4 | S1g-v2.2, S0, S1-v2.2 |
+| 19–21 | 2 | 1 | S0, S1-v2.2, S1g-v2.2 |
+| 22–24 | 2 | 8 | S1-v2.2, S1g-v2.2, S0 |
+| 25–27 | 3 | 4 | S1g-v2.2, S0, S1-v2.2 |
+| 28–30 | 3 | 8 | S0, S1-v2.2, S1g-v2.2 |
+| 31–33 | 3 | 2 | S1-v2.2, S1g-v2.2, S0 |
+| 34–36 | 3 | 1 | S1g-v2.2, S0, S1-v2.2 |
+
+**Time estimate** (based on the three v2.2 rounds as measured from file times):
+- Wall time per episode, including the reset: about 45 s at L = 1, 2 and about 60 s at L = 4, 8.
+- converge-sim resets add about 0.7 s; unstick adds about 4–8 s when it fires (mostly on N/K tasks and retargets).
+- Episodes: 180 × 46 s + 180 × 62 s ≈ 19,400 s ≈ 5.4 h.
+- Startup per runner call (Nav2 parameter export ~10 s, health check, resource monitor), about 45 s × 72 calls ≈ 0.9 h.
+- **About 6.3 h in total; plan for 7 h.** N/K tasks may need more turns than the original tasks (relation queries), which is the main uncertainty.
+- If one night is not enough, it can be split by repeat (rep1–2, rep3) over two nights, marked in the manifest and the report.
+
+**Before the formal run** (not counted):
+1. Settle the near format (F1/F2/F3) and rerun Gate 1 under m1n.
+2. Development check (outputs to the scratchpad): one N/K task and one original task per group, confirming:
+   - m1n near shows up in the log;
+   - answer-id scoring fields (`scoring`, `chosen_in_answers`);
+   - C2 sub-condition records (`localise_last`, `sim_rate`);
+   - `unstick` events;
+   - `nav2_params_running` in the manifest.
+3. Commit the predictions (SHA) and write `run_v23.sh` plus a v2.3 `check_run` (flag check, dirty tree, served-model check).
+
+**Predictions**: written after the near format is decided, and committed before the run.

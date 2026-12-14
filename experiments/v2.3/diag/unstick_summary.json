@@ -1,0 +1,244 @@
+{
+ "note": "Probe only (no LLM; not part of any experiment). Truth fields for diagnosis only.",
+ "cells": {
+  "SA/current": {
+   "n": 10,
+   "trigger_failed": 0,
+   "arrived": 5,
+   "arrived_s_median": 6.0,
+   "recoveries": [
+    5,
+    14,
+    21,
+    21,
+    12,
+    4,
+    1,
+    21,
+    21,
+    19
+   ],
+   "recoveries_median": 16.5,
+   "nav2_errors": {
+    "208": 5
+   },
+   "footprint_lethal_at_switch": [
+    20,
+    43,
+    39,
+    18,
+    45,
+    21,
+    18,
+    46,
+    11,
+    39
+   ],
+   "unstick_triggered": 0,
+   "backups": {},
+   "fallback_used": 0,
+   "arrived_when_backup_completed": 0,
+   "backup_completed_trials": 0
+  },
+  "SA/a": {
+   "n": 10,
+   "trigger_failed": 0,
+   "arrived": 9,
+   "arrived_s_median": 8.1,
+   "recoveries": [
+    3,
+    21,
+    4,
+    3,
+    1,
+    0,
+    4,
+    4,
+    4,
+    0
+   ],
+   "recoveries_median": 3.5,
+   "nav2_errors": {
+    "208": 1
+   },
+   "footprint_lethal_at_switch": [
+    47,
+    22,
+    15,
+    18,
+    35,
+    36,
+    35,
+    27,
+    9,
+    18
+   ],
+   "unstick_triggered": 10,
+   "backups": {
+    "0.3 succeeded 0": 10
+   },
+   "fallback_used": 0,
+   "arrived_when_backup_completed": 9,
+   "backup_completed_trials": 10
+  },
+  "SC/current": {
+   "n": 10,
+   "trigger_failed": 0,
+   "arrived": 4,
+   "arrived_s_median": 23.1,
+   "recoveries": [
+    22,
+    21,
+    8,
+    6,
+    21,
+    21,
+    5,
+    6,
+    5,
+    4
+   ],
+   "recoveries_median": 7.0,
+   "nav2_errors": {
+    "208": 3
+   },
+   "footprint_lethal_at_switch": [
+    12,
+    0,
+    6,
+    0,
+    1,
+    6,
+    6,
+    0,
+    4,
+    0
+   ],
+   "unstick_triggered": 0,
+   "backups": {},
+   "fallback_used": 0,
+   "arrived_when_backup_completed": 0,
+   "backup_completed_trials": 0
+  },
+  "SC/a": {
+   "n": 10,
+   "trigger_failed": 0,
+   "arrived": 8,
+   "arrived_s_median": 9.5,
+   "recoveries": [
+    1,
+    4,
+    4,
+    3,
+    3,
+    3,
+    22,
+    0,
+    4,
+    3
+   ],
+   "recoveries_median": 3.0,
+   "nav2_errors": {
+    "208": 1,
+    "0": 1
+   },
+   "footprint_lethal_at_switch": [
+    10,
+    1,
+    4,
+    9,
+    1,
+    17,
+    0,
+    4,
+    2,
+    1
+   ],
+   "unstick_triggered": 9,
+   "backups": {
+    "0.3 succeeded 0": 8,
+    "0.3 failed 714": 1,
+    "0.15 failed 714": 1
+   },
+   "fallback_used": 1,
+   "arrived_when_backup_completed": 8,
+   "backup_completed_trials": 8
+  },
+  "BA/current": {
+   "n": 10,
+   "trigger_failed": 0,
+   "arrived": 10,
+   "arrived_s_median": 9.4,
+   "recoveries": [
+    3,
+    0,
+    0,
+    1,
+    1,
+    3,
+    1,
+    0,
+    3,
+    1
+   ],
+   "recoveries_median": 1.0,
+   "nav2_errors": {},
+   "footprint_lethal_at_switch": [
+    13,
+    16,
+    14,
+    13,
+    14,
+    12,
+    13,
+    1,
+    16,
+    13
+   ],
+   "unstick_triggered": 0,
+   "backups": {},
+   "fallback_used": 0,
+   "arrived_when_backup_completed": 0,
+   "backup_completed_trials": 0
+  },
+  "BA/a": {
+   "n": 10,
+   "trigger_failed": 0,
+   "arrived": 10,
+   "arrived_s_median": 12.8,
+   "recoveries": [
+    0,
+    0,
+    3,
+    0,
+    3,
+    3,
+    3,
+    0,
+    1,
+    1
+   ],
+   "recoveries_median": 1.0,
+   "nav2_errors": {},
+   "footprint_lethal_at_switch": [
+    0,
+    12,
+    14,
+    15,
+    13,
+    18,
+    12,
+    12,
+    11,
+    11
+   ],
+   "unstick_triggered": 9,
+   "backups": {
+    "0.3 succeeded 0": 9
+   },
+   "fallback_used": 0,
+   "arrived_when_backup_completed": 9,
+   "backup_completed_trials": 9
+  }
+ }
+}
