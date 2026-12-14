@@ -171,6 +171,22 @@ class UnstickPolicyTests(unittest.TestCase):
         self.assertIn("if not self.unstick:\n            self._send(goal, seq, rec, fb)\n            return", src)
         self.assertIn('if getattr(self.nav, "unstick", False):', (ROOT / "navagent/agent.py").read_text())
 
+    def test_summarize_trigger_and_completion(self):
+        """Round 4 decision 2: each goal's unstick record says triggered / completed (speed, cost kept)."""
+        base = {"goal_index": 0, "speed_at_request": [0.4, 0.1], "cost_at_request": 99}
+        r0 = unstick.summarize({**base, "steps": []})
+        self.assertEqual((r0["triggered"], r0["completed"], r0["n_backups"]), (False, None, 0))
+        r1 = unstick.summarize({**base, "steps": [{"completed": True}]})
+        self.assertEqual((r1["triggered"], r1["completed"]), (True, True))
+        r2 = unstick.summarize({**base, "steps": [{"completed": False}, {"completed": True}]})
+        self.assertEqual((r2["completed"], r2["n_backups"], r2["speed_at_request"]), (False, 2, [0.4, 0.1]))
+
+    def test_agent_logs_every_goal_record(self):
+        """Round 4 decision 2: the unstick event lists every goal, not only those with a BackUp."""
+        src = (ROOT / "navagent/agent.py").read_text()
+        self.assertIn('if r["goal_index"] >= goals0]', src)
+        self.assertIn('"speed_at_request"', (ROOT / "navagent/ros_backend.py").read_text())
+
 
 from navagent import agent as ag  # noqa: E402
 from navagent.goals import GoalValidator  # noqa: E402
@@ -217,7 +233,27 @@ class M1nToolsetTests(unittest.TestCase):
         self.assertEqual({o["id"] for o in res_1["objects"]}, {SOFA.id, SOFA_FAR.id, SOFA_N.id})   # m1 ignores near
         self.assertEqual([o["id"] for o in res_n["objects"]], [SOFA_N.id])
         o = res_n["objects"][0]
-        self.assertEqual(set(o), {"id", "label", "distance_m", f"distance_from_{DESK.id}_m"})   # F1, no m3 fields
+        # format F2 (user decision 2026-12-14 round 4): with near, no distance_m; no m3 fields
+        self.assertEqual(set(o), {"id", "label", f"distance_from_{DESK.id}_m"})
+
+    def test_m1n_f2_only_with_near_and_only_m1n(self):
+        """Round 4 decision 1 (F2): without near m1n keeps distance_m; m3 keeps distance_m with near."""
+        ref = (0.0, 0.0)
+        res, _ = _agent("m1n")._find({"label": "sofa"}, ref)
+        self.assertTrue(all("distance_m" in o for o in res["objects"]))
+        a3 = _agent("m1n")
+        a3.toolset = "m3"
+        res3, _ = a3._find({"label": "sofa", "near": DESK.id}, ref)
+        self.assertTrue(all("distance_m" in o for o in res3["objects"]))
+
+    def test_manifest_toolset_name_and_prompt_sha(self):
+        """Round 4 decision 4: manifest records the toolset name and the prompt SHA separately."""
+        import hashlib
+        for ts, prompt in (("m1", ag.SYSTEM), ("m1n", ag.SYSTEM_M1N)):
+            m = _agent(ts).manifest()
+            self.assertEqual(m["toolset_name"], ts)
+            self.assertEqual(m["prompt_sha256"], hashlib.sha256(prompt.encode()).hexdigest())
+        self.assertNotEqual(_agent("m1").manifest()["prompt_sha256"], _agent("m1n").manifest()["prompt_sha256"])
 
 if __name__ == "__main__":
     unittest.main()

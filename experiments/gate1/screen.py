@@ -62,7 +62,7 @@ def main(argv=None) -> int:
     client = ChatClient(a.endpoint, a.model, stream=True, max_tokens=512, timeout_s=300)
     rows = []
     for p in ps:
-        tools = TOOLS_M3 if p["toolset"] == "m3" else TOOLS
+        tools = TOOLS_M3 if p["toolset"] == "m3" else TOOLS   # m1 and m1n share the M1 tool set
         for k in range(a.repeats):
             try:
                 content, meta = client.chat(p["messages"])
@@ -78,7 +78,7 @@ def main(argv=None) -> int:
            "client": client.manifest(), "served": client.served_summary(), "repeats": a.repeats, "threshold": THRESHOLD,
            "finished": time.time(), "summary": summarise(rows)}
     a.out.mkdir(parents=True, exist_ok=True)
-    (a.out / "screen_gate1_v0.json").write_text(json.dumps({**out, "rows": rows}, ensure_ascii=False, indent=1) + "\n")
+    (a.out / f"screen_gate1_{a.prompts.stem.removeprefix('prompts_')}.json").write_text(json.dumps({**out, "rows": rows}, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps(out["summary"], ensure_ascii=False, indent=1))
     return 0
 

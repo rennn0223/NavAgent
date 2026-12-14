@@ -74,7 +74,8 @@ Rules:
 
 TOOLS = {"find", "go_to", "wait", "done", "ask_user", "give_up"}
 # m1n (v2.3, user decision 2026-12-14 round 3; PROPOSAL_v2.3 §a): m1 with find.near (oracle memory; no verify/explore).
-# Only the find line of SYSTEM differs (format F1: distance_m and distance_from_<ref>_m both shown).
+# Only the find line of SYSTEM differs. Result format F2 (user decision 2026-12-14 round 4, near_choice/RESULTS.md):
+# with "near" the objects carry distance_from_<ref>_m only, no distance_m; without "near" as m1.
 SYSTEM_M1N = SYSTEM.replace(
     '- find {"label": "<one of known_labels>"}: the nearest known objects of that class, with ids and distances.',
     '- find {"label": "<one of known_labels>", "near": "<optional object id or class>"}: the nearest known objects of '
@@ -98,8 +99,8 @@ RESULT_FORMAT = {
            "done": ['terminal', '{"error": "UNKNOWN_ID"}', '{"error": "NOT_THERE", "distance_m"}'],
            "ask_user": ['terminal'], "give_up": ['terminal']},
 }
-RESULT_FORMAT["m1n"] = dict(RESULT_FORMAT["m1"],
-    find=['{"objects": [{"id", "label", "distance_m", "distance_from_<ref>_m"?}]}',
+RESULT_FORMAT["m1n"] = dict(RESULT_FORMAT["m1"],   # format F2: with near, no distance_m (round 4 decision)
+    find=['{"objects": [{"id", "label", "distance_m"}]}', '{"objects": [{"id", "label", "distance_from_<ref>_m"}]}',
           '{"error": "UNKNOWN_LABEL", "known_labels"}', '{"objects": [], "error": "NO_REFERENCE_OBJECTS", "near"}',
           '{"error": "UNKNOWN_ID_OR_LABEL", "near"}', '{"objects": [], "note": "no known <label> within 2.5 m of <ref>"}'])
 RESULT_FORMAT["m3"] = dict(RESULT_FORMAT["m1"],
@@ -360,6 +361,7 @@ class Agent:
 
     def manifest(self) -> dict:
         return {"version": TOOLSET_VERSION[self.toolset], "toolset": self.toolset,
+                "toolset_name": self.toolset, "prompt_sha256": hashlib.sha256(self.system.encode()).hexdigest(),
                 "strategy": self.strategy,
                 **({} if self.find_ref == "current" and not self.arrival_poll else
                    {"find_ref": self.find_ref, "arrival_poll": self.arrival_poll,
@@ -385,8 +387,8 @@ class Agent:
                 self.log("nav_goal_times", goals=self.nav.goal_times()[goals0:])
             if hasattr(self.nav, "goal_feedback"):   # log extension (2026-12-14): Nav2 feedback summary per goal
                 self.log("nav_feedback", goals=self.nav.goal_feedback()[goals0:])
-            if getattr(self.nav, "unstick", False):   # navagent/unstick.py (run_m1 --unstick): only if a BackUp ran
-                recs = [r for r in self.nav.unstick_log() if r["goal_index"] >= goals0 and r["steps"]]
+            if getattr(self.nav, "unstick", False):   # navagent/unstick.py (run_m1 --unstick): every goal, triggered
+                recs = [r for r in self.nav.unstick_log() if r["goal_index"] >= goals0]   # or not (round 4 item 2)
                 if recs:
                     self.log("unstick", goals=recs)
 
@@ -577,6 +579,8 @@ class Agent:
         out = []
         for o in cands[:5]:
             item = {"id": o.id, "label": o.label, "distance_m": round(o.dist(x, y), 1)}
+            if refs and self.toolset == "m1n":   # format F2 (user decision 2026-12-14 round 4; near_choice/RESULTS.md)
+                del item["distance_m"]
             if refs:
                 item["distance_from_" + ref_name.replace(" ", "_") + "_m"] = round(rd[o.id], 1)
             if self.toolset == "m3":

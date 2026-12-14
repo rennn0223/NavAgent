@@ -82,3 +82,12 @@ def next_step(grid, pose, steps_done: list[dict]) -> float | None:
     if not triggered(grid, pose):
         return None
     return STEPS[0]
+
+
+def summarize(rec: dict) -> dict:
+    """Per-goal unstick record for the episode log (user decision 2026-12-14 round 4, item 2): whether the trigger
+    fired, whether every BackUp completed, plus the request-time speed and cost already in the record."""
+    steps = rec.get("steps") or []
+    return {**rec, "steps": [dict(s) for s in steps], "triggered": bool(steps),
+            "completed": None if not steps else all(s.get("completed") for s in steps),
+            "n_backups": len(steps)}

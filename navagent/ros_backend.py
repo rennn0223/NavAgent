@@ -183,7 +183,8 @@ class RosNav:
         ru = {"goal_index": len(self._goal_times) - 1, "steps": [], "t_goal_sent": None,
               "est_at_request": None if p0 is None else [round(v, 3) for v in p0],
               "cost_at_request": None if p0 is None else unstick.cost_at(self.costmap(), *p0[:2]),
-              "footprint_lethal_at_request": unstick.footprint_lethal(self.costmap(), p0)}
+              "footprint_lethal_at_request": unstick.footprint_lethal(self.costmap(), p0),
+              "speed_at_request": [round(v, 3) for v in self.speed]}   # (|v|, |w|) odometry, round 4 item 2
         with self._lock:
             self._unstick_log.append(ru)
         self._unstick_next(goal, seq, rec, fb, ru)
@@ -279,7 +280,7 @@ class RosNav:
     def unstick_log(self) -> list[dict]:
         """Per goal sent with unstick on: the BackUps run in front of it (empty steps = goal sent at once)."""
         with self._lock:
-            return [{**r, "steps": [dict(s) for s in r["steps"]]} for r in self._unstick_log]
+            return [unstick.summarize(r) for r in self._unstick_log]
 
     def _on_feedback(self, msg, rec: dict) -> None:
         f = msg.feedback
