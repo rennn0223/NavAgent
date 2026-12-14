@@ -46,5 +46,31 @@ class CompareSnapsTests(unittest.TestCase):
         self.assertFalse(m.near((10, -236), {(10, -237)}, 0))
 
 
+class ApproachDriveTargetTests(unittest.TestCase):
+    """Round 7 step 5: targets = N/K answers + S1 guesses (tasks_nk.json) and, for L1 tasks, first go_to ids of runs."""
+
+    def test_targets_from_runs_and_nk(self):
+        import importlib.util
+        import json
+        import tempfile
+        spec = importlib.util.spec_from_file_location("ad", ROOT / "experiments/v2.3/env_v1.5/approach_drive.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        with tempfile.TemporaryDirectory() as d:
+            ep = Path(d) / "L4_rep1_S0" / "run1"
+            ep.mkdir(parents=True)
+            lines = [{"event": "start", "task": {"id": "info-desk"}},
+                     {"event": "turn", "call": {"tool": "find", "args": {"label": "information desk"}}},
+                     {"event": "turn", "call": {"tool": "go_to", "args": {"id": "DESK_A"}}},
+                     {"event": "turn", "call": {"tool": "go_to", "args": {"id": "DESK_B"}}}]
+            (ep / "info-desk_t0.jsonl").write_text("\n".join(json.dumps(x) for x in lines) + "\n")
+            rows = m.targets([Path(d)])
+        l1 = [r for r in rows if r["task"] == "info-desk"]
+        self.assertEqual([r["object"] for r in l1], ["DESK_A"])          # first go_to only
+        nk = [(r["task"], r["object"], r["role"]) for r in rows if r["task"] == "K1"]
+        self.assertEqual(nk, [("K1", "SM_Plant7_463", "answer"), ("K1", "SM_Plant8", "answer")])   # guess == answer
+        self.assertIn(("N4", "SM_Personenleitsystem_A_238", "S1 guess"), [(r["task"], r["object"], r["role"]) for r in rows])
+
+
 if __name__ == "__main__":
     unittest.main()

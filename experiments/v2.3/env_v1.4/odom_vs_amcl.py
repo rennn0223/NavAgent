@@ -61,7 +61,7 @@ def episode_series(samples: list[dict], odom: list[dict]) -> list[dict]:
 
 def load(run_root: Path, tasks: set[str]) -> dict[str, list[list[dict]]]:
     eps = defaultdict(list)
-    for f in sorted(run_root.glob("*/*_t*.jsonl")):
+    for f in sorted(run_root.glob("*/*/*_t*.jsonl")):   # <runs>/<cell>/<run id>/<task>_t0.jsonl
         ev = {}
         for line in f.read_text().splitlines():
             if line.strip():
