@@ -10,6 +10,7 @@ set -u
 IO=$1
 OUT=${2:-experiments/nav2_agent/runs/v23}
 REPS=${REPS:-"1 2 3"}
+export EXPECT_FP=${EXPECT_FP:-a05d6a43d6032ab6ac3ba3a669e2374b904ad952918f86294895ac2d7a98ba20} EXPECT_ENV=1.4   # environment v1.4 (CONDITIONS.md)
 EXTRA=""
 [ "${CONTACTS:-0}" = 1 ] && EXTRA="--contacts"
 cd "$(dirname "$0")/../.."

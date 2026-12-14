@@ -98,6 +98,19 @@ The keepout mask (v1.1), approach algorithm, Nav2 parameters, arrival rule (v1.2
 3. **Runner check:** `run_m1.py` / `run_m3.py` refuse to start unless Nav2's `/carter1/map` equals `office_v1.3` cell for cell (`same_map`). The manifest records `environment.version = 1.3`, `condition_version = 1.3`, and the map's file hashes.
 4. **Camera memory:** the M2 baseline keeps the v1.2 snapshot (`memory_vlm_t0_h5_est_v1.1.json`), so only the map changes. That snapshot was built with AMCL poses on the old map.
 
+### v1.4 (approved 2026-12-14 round 5; v1.3 with a 360° scan; restarted 2026-12-14 ~20:00 Taiwan time)
+Map, keepout, approach, Nav2 parameter file, arrival rule, prompts and tool formats are unchanged. Only the scan sector changes.
+1. **Scan** (`navagent/config/carter1_robot_v1.4.launch.xml`, option R1): the stock robot launch with `pointcloud_to_laserscan`
+   angle ±1.5708 → **±3.14159** (723 beams). AMCL, both costmaps and collision_monitor read `/carter1/scan`, so all get 360°.
+   `carter1_nav.launch.xml` includes it via `robot_launch:=`; the stock launch gives v1.3.
+2. **Running-parameter fingerprint** `a05d6a43d6032ab6ac3ba3a669e2374b904ad952918f86294895ac2d7a98ba20`
+   (v1.3: `ba281405…`); the only differences are the two angles (`experiments/v2.3/env_v1.4/nav2_params_v1.4.json`).
+3. **Runner check:** `run_m1.py` refuses to start unless `/carter1/scan` covers ≥ 359°; manifest `environment.version = 1.4`,
+   `condition_version = 1.4`, robot launch SHA, `scan_sector_deg`. `check_run` takes `EXPECT_ENV=1.4` and `EXPECT_FP`.
+4. **Simulator** started with `--contacts` (measurement only; contact events are evaluation data, never shown to the agent).
+5. Not directly comparable with v1.3 and earlier: anything that depends on localization or the costmap
+   (`experiments/v2.3/SENSING_A_20261214.md` A6). Start commands: `experiments/v2.3/env_v1.4/STARTUP.md`.
+
 ### Runner checks and time base (2026-12-13; measurement-side, the agent's behaviour does not change)
 1. **Nav2 health check before every episode** (`navagent/health.py`, `RosNav.health_probe`):
    - The 3 lifecycle managers report `is_active`, and 12 core nodes are in state `active`.

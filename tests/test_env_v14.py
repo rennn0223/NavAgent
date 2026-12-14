@@ -46,3 +46,15 @@ class AnalyzeV14Tests(unittest.TestCase):
         self.assertEqual(av.along_cross(smp, gt, {"x": 3.1, "y": 0.5}), (0.2, 0.5))     # ahead, to the left
         self.assertEqual(av.along_cross(smp, gt, {"x": 2.9, "y": -0.3}), (0.0, -0.3))
         self.assertEqual(av.along_cross(smp[:2], gt, {"x": 0, "y": 0}), (None, None))  # too short a path
+
+
+class V14FingerprintTests(unittest.TestCase):
+    """Round 5 step 2: check_run uses the new fingerprint (v1.4) by default in both run scripts."""
+
+    def test_run_scripts_default_to_v14_fingerprint(self):
+        fp = "a05d6a43d6032ab6ac3ba3a669e2374b904ad952918f86294895ac2d7a98ba20"
+        for name in ("run_v14_base.sh", "run_v23.sh"):
+            s = (ROOT / "experiments/v2.3" / name).read_text()
+            self.assertIn("EXPECT_FP=${EXPECT_FP:-" + fp + "}", s)
+            self.assertIn("EXPECT_ENV=1.4", s)
+        self.assertIn(fp, (ROOT / "experiments/CONDITIONS.md").read_text())
