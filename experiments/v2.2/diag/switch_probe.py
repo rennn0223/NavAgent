@@ -34,6 +34,20 @@ SOFA6 = (-2.25, -8.2, -1.5708)     # approach pose of the v2.2 retargets
 WATCH_S = 40.0                     # > the agent's 30 s NO_PROGRESS window
 SNAP_AFTER_S = 10.0
 TRIGGER = {"B": 2.0, "C": 0.3}
+# Mitigation variants (user request 2026-12-14 round 2, item 3; probes only):
+#   base     as above
+#   backup   at the trigger: cancel the Sofa9 goal, BackUp 0.3 m at 0.1 m/s (behavior server), then send Sofa6
+#   offset   both approach poses 0.2 m farther from their sofa (Sofa9 faces +y, Sofa6 faces -y)
+#   padding  global costmap footprint_padding 0.25 -> 0.03 (set at run time by main(), restored afterwards)
+OFFSET_M = 0.2
+A_NEAR_M = 0.15
+BACKUP_M, BACKUP_SPEED = 0.3, 0.1
+
+
+def goals(variant):
+    if variant == "offset":
+        return (SOFA9[0], SOFA9[1] - OFFSET_M, SOFA9[2]), (SOFA6[0], SOFA6[1] + OFFSET_M, SOFA6[2])
+    return SOFA9, SOFA6
 
 
 def grid_blob(m):
@@ -56,6 +70,8 @@ def crop(m, cx, cy, half=3.0):
 
 
 class Probe:
+    a_near = False
+
     def __init__(self, io_dir: Path):
         from rclpy.action import ActionClient
         from geometry_msgs.msg import Twist
@@ -142,23 +158,64 @@ class Probe:
                 "cm": self.cm_state, **({"fb": dict(self.fb)} if self.fb else {}),
                 "plan_m": None if self.plan_len is None else self.plan_len[0]}
 
-    def trial(self, mode: str) -> dict:
+    def backup(self, rec) -> None:
+        """Cancel the running goal, wait until still (<= 3 s sim), then BackUp BACKUP_M; blocks, sampling."""
+        from nav2_msgs.action import BackUp
+        from rclpy.action import ActionClient
+        for h in self._handles:
+            h.cancel_goal_async()
+        self._handles = []
+        t0 = self.nav.now()
+        while self.nav.now() - t0 < 3.0:
+            rec["samples"].append(self.sample())
+            if self.nav.speed[0] < 0.05 and self.nav.speed[1] < 0.05:
+                break
+            time.sleep(0.1)
+        if not hasattr(self, "_bu"):
+            self._bu = ActionClient(self.nav.node, BackUp, f"/{self.nav.ns}/backup")
+            self._bu.wait_for_server(timeout_sec=10)
+        g = BackUp.Goal()
+        g.target.x, g.speed = BACKUP_M, BACKUP_SPEED
+        g.time_allowance.sec = 10
+        res = {"status": None}
+        t1 = self.nav.now()
+
+        def on_acc(fut):
+            h = fut.result()
+            if h.accepted:
+                h.get_result_async().add_done_callback(lambda f: res.update(status=int(f.result().status)))
+            else:
+                res["status"] = -1
+        self._bu.send_goal_async(g).add_done_callback(on_acc)
+        while res["status"] is None and self.nav.now() - t1 < 15.0:
+            rec["samples"].append(self.sample())
+            time.sleep(0.1)
+        rec["backup"] = {"status": res["status"], "stop_wait_s": round(t1 - t0, 2), "backup_s": round(self.nav.now() - t1, 2)}
+
+    def trial(self, mode: str, variant: str = "base") -> dict:
         from navagent.reset import converge_reset
         r = converge_reset(self.nav, self.sim, *START)
         self.fb, self.bt, self._bt_on = {}, [], True
-        rec = {"mode": mode, "reset_wait": r["reset_wait"], "samples": [], "snapshots": {}}
-        g9 = self.send(SOFA9, "sofa9")
+        sofa9, sofa6 = goals(variant)
+        rec = {"mode": mode, "variant": variant, "a_trigger": "near" if self.a_near else "succeeded", "goals": {"sofa9": sofa9, "sofa6": sofa6},
+               "reset_wait": r["reset_wait"], "samples": [], "snapshots": {}}
+        g9 = self.send(sofa9, "sofa9")
         t_start = self.nav.now()
         still_since, switched, g6, t_sw = None, False, None, None
         while True:
             s = self.sample()
             rec["samples"].append(s)
             now = self.nav.now()
-            d9 = None if s["ex"] is None else math.hypot(s["ex"] - SOFA9[0], s["ey"] - SOFA9[1])
+            d9 = None if s["ex"] is None else math.hypot(s["ex"] - sofa9[0], s["ey"] - sofa9[1])
             if not switched:
                 fire = False
                 if mode == "A":
-                    if g9["status"] == 4 and s["v"] < 0.05 and s["w"] < 0.05:
+                    # A (default): Nav2 reported SUCCEEDED and the robot is still. A_NEAR (--a-near): estimated pose
+                    # within A_NEAR_M of the Sofa9 goal and still, whatever Nav2 reports (the agent's arrival does
+                    # not need Nav2 success either); added 2026-12-14 because under offset/padding the Sofa9 goal
+                    # stayed active for 60 s next to its pose.
+                    reached = (d9 is not None and d9 < A_NEAR_M) if self.a_near else g9["status"] == 4
+                    if reached and s["v"] < 0.05 and s["w"] < 0.05:
                         still_since = still_since or now
                         fire = now - still_since >= 1.0
                     else:
@@ -171,12 +228,18 @@ class Probe:
                                      "sofa9_status_at_switch": g9["status"]}
                     if self.local is not None:
                         rec["snapshots"]["local_at_switch"] = grid_blob(self.local)
-                    g6 = self.send(SOFA6, "sofa6")
+                    if variant == "backup":
+                        self.backup(rec)
+                    g6 = self.send(sofa6, "sofa6")
                     switched, t_sw = True, now
+                    t_done = None
                 elif now - t_start > 60.0:
                     rec["error"] = "trigger never fired within 60 s sim"
                     break
             else:
+                if g6["status"] == 4 and t_done is None:
+                    t_done = now
+                    rec["sofa6_succeeded_after_switch_s"] = round(now - t_sw, 2)
                 if "local_after" not in rec["snapshots"] and now - t_sw >= SNAP_AFTER_S:
                     if self.local is not None:
                         rec["snapshots"]["local_after"] = grid_blob(self.local)
@@ -212,10 +275,22 @@ def summarise(rec):
     disp = None if not post else round(max(math.hypot(s["x"] - post[0]["x"], s["y"] - post[0]["y"]) for s in post), 2)
     return {"sofa6_status": rec["sofa6_goal"]["status"], "sofa6_error": [rec["sofa6_goal"]["error_code"], rec["sofa6_goal"]["error_msg"]],
             "true_path_after_switch_m": round(path, 2), "max_displacement_m": disp, "moved": bool(disp and disp > 0.5),
-            "final_true_dist_to_sofa6_m": None if not last else round(math.hypot(last["x"] - SOFA6[0], last["y"] - SOFA6[1]), 2),
+            "final_true_dist_to_sofa6_m": None if not last else round(math.hypot(last["x"] - rec.get("goals", {}).get("sofa6", SOFA6)[0],
+                                                                                    last["y"] - rec.get("goals", {}).get("sofa6", SOFA6)[1]), 2),
+            "succeeded_after_switch_s": rec.get("sofa6_succeeded_after_switch_s"), "backup": rec.get("backup"),
             "watch_s": None if not last else round(last["sim_t"] - post[0]["sim_t"], 1),
             "max_recoveries": rec_max, "samples_after": len(post), "cmd_nav_nonzero": cmd_nonzero, "cmd_out_nonzero": out_nonzero,
             "collision_monitor_states": sorted({str(s["cm"]) for s in post}), "bt_nodes_after_switch": bt_nodes}
+
+
+def padding(value=None):
+    """Get (and optionally set) the live global costmap footprint_padding via the ros2 CLI."""
+    import subprocess
+    node = "/carter1/global_costmap/global_costmap"
+    if value is not None:
+        subprocess.run(["ros2", "param", "set", node, "footprint_padding", str(value)], check=True, capture_output=True, timeout=30)
+    out = subprocess.run(["ros2", "param", "get", node, "footprint_padding"], check=True, capture_output=True, text=True, timeout=30)
+    return float(out.stdout.strip().split()[-1])
 
 
 def main(argv):
@@ -223,14 +298,31 @@ def main(argv):
     trials = 3
     if "--trials" in argv:
         trials = int(argv[argv.index("--trials") + 1])
+    variants = argv[argv.index("--variants") + 1].split(",") if "--variants" in argv else ["base"]
     modes = [m for m in argv[2:] if m in ("A", "B", "C")] or ["A", "B", "C"]
     out.mkdir(parents=True, exist_ok=True)
     p = Probe(io_dir)
-    for k in range(trials):            # interleaved order: A B C, B C A, C A B
-        for m in modes[k % len(modes):] + modes[:k % len(modes)]:
-            rec = p.trial(m)
-            (out / f"{m}_{k}.json").write_text(json.dumps(rec) + "\n")
-            print(m, k, json.dumps(rec.get("switch", {}).get("d_sofa9_est")), json.dumps(rec["summary"]), flush=True)
+    p.a_near = "--a-near" in argv
+    plain = [v for v in variants if v != "padding"]
+    for k in range(trials):            # interleaved: modes and the non-padding variants rotate every repetition
+        order = [(m, v) for v in plain for m in modes]
+        for m, v in order[k % len(order):] + order[:k % len(order)]:
+            rec = p.trial(m, v)
+            (out / f"{v}_{m}_{k}.json").write_text(json.dumps(rec) + "\n")
+            print(v, m, k, json.dumps(rec.get("switch", {}).get("d_sofa9_est")), json.dumps(rec["summary"]), flush=True)
+    if "padding" in variants:          # one block, then the stock value is restored and checked
+        before = padding()
+        try:
+            rec_set = padding(0.03)
+            print("padding", before, "->", rec_set, flush=True)
+            for k in range(trials):
+                for m in modes[k % len(modes):] + modes[:k % len(modes)]:
+                    rec = p.trial(m, "padding")
+                    rec["footprint_padding"] = rec_set
+                    (out / f"padding_{m}_{k}.json").write_text(json.dumps(rec) + "\n")
+                    print("padding", m, k, json.dumps(rec.get("switch", {}).get("d_sofa9_est")), json.dumps(rec["summary"]), flush=True)
+        finally:
+            print("padding restored:", padding(before), flush=True)
     p.nav.close()
 
 

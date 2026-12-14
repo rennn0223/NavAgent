@@ -152,3 +152,34 @@
 - S1-v2.2 不改道：先抵達 Sofa8 附近，再停著等 LLM 完成後續回合，所以阻擋等待較高。
 - 也就是說，「改道」在這一題反而減少了靜止等待。這不代表改道比較好：同一機制在 L = 4 s 的 sofa-behind 造成 3/3 卡住。
 - 這一段是事後觀察，不是預先登記的比較。
+
+## Addendum: what the sofa-behind failures need (post hoc, 2026-12-14)
+
+**This section is post-hoc analysis, based on probes run after the experiment. No experiment condition was changed.**
+
+The S1-old sofa-behind STUCK at L = 4 s (3/3, plus 1 at L1) requires **both** of the following:
+
+1. **A retarget caused by speculation**.
+   - The speculation takes the robot to Sofa9.
+   - find then ranks from the current pose, which is next to Sofa9. Sofa6 now ranks first, so the LLM switches target (class (a) retarget, see the main text).
+   - Without the retarget there is no problem: in the v2.2 formal round, S0 and S1-v2.2 both went to Sofa9 on this task at L = 4 and 8 s, 12/12 successes. Blocks 3 and 4 had no failures on this task either.
+2. **A new goal planned from a pose right next to an obstacle fails**.
+   - At the retarget the robot is about 0.3 m from Sofa9's approach point, almost against the sofa.
+   - The live obstacle layer marks the sofa. With the global costmap's footprint_padding (0.25 m), the robot's own cell falls in the inscribed zone.
+   - The planner returns NO_VALID_PATH (208), and Nav2 loops on recoveries without moving.
+
+**Probe evidence** (no LLM, Nav2 goals only, not part of any experiment; `diag/REVIEW_20261214.md` §2, `diag/switch_probe_summary.json`):
+
+| Situation when Sofa6 is sent | Reached Sofa6 smoothly |
+|---|---|
+| Stopped next to Sofa9 (A) | 1/3 |
+| Moving, ~2 m from Sofa9 (B) | 3/3 |
+| Moving, 0.28 m from Sofa9 (C, same as the original) | 1/3 |
+
+- Being stopped or moving does not matter; **what matters is whether the start pose is next to the obstacle**.
+- The global costmap at the failures shows cost 99 (inscribed) under the robot.
+- In the original 4 episodes the agent's STUCK (30 s with no displacement) fired first, and Nav2 had not yet reported a failure.
+
+**So**: S1-v2.2's fixed reference point (C4) removes condition 1, which is why S1-v2.2 had no failure on this task.
+
+**Condition 2 remains**: any episode that sends a new goal from right next to an obstacle could hit it. That includes the LLM itself switching targets, and multi-step tasks. Handling options are compared in `PROPOSAL_v2.3.md`.
