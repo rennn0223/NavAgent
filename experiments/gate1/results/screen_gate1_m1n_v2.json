@@ -1,0 +1,3897 @@
+{
+ "model": "Qwen/Qwen4-35B-A3B-FP8",
+ "prompts_file": "experiments/gate1/prompts_m1n_v2.json",
+ "prompts_sha256": "0ebe296c4dd356ea68b25f470254b6a8b15d6d8ff8ebed86da45e740b25ce7f9",
+ "client": {
+  "endpoint": "http://127.0.0.1:8001/v1",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "sampling": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 1.5
+  },
+  "max_tokens": 512,
+  "thinking": false,
+  "stream": true,
+  "response_format": "json_object"
+ },
+ "served": {
+  "requested": "Qwen/Qwen4-35B-A3B-FP8",
+  "endpoint": "http://127.0.0.1:8001/v1",
+  "served": {
+   "Qwen/Qwen4-35B-A3B-FP8": 550
+  },
+  "mismatch": 0
+ },
+ "repeats": 5,
+ "threshold": 0.05,
+ "finished": 1797249437.885156,
+ "summary": {
+  "prompts": 110,
+  "replies": 550,
+  "invalid_replies": 0,
+  "prompts_with_3_consecutive_invalid": 0,
+  "episode_error_rate": 0.0,
+  "wilson95": [
+   0.0,
+   0.0337
+  ],
+  "flagged": [],
+  "errors": {},
+  "gate1_pass_point": true
+ },
+ "rows": [
+  {
+   "id": "l2-plant-by-reception|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-reception|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-sofa-by-barrier|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l2-plant-by-sofa|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-tired|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-visitor|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l3-thirsty|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-reception-then-sofa|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l4-plant-then-reception|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-shelf|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "l5-desk|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-desk-zh|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-reception-en|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-cabinet-by-infodesk|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-plant-by-door|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-shelf-by-door|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-reception|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-box-by-shelf|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-chair-by-infodesk|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-plant|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-desk-by-shelf|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c3",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c3",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c3",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c3",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|c3",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|a1",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|a1",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|a1",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|a1",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|a1",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|a2",
+   "rep": 0,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|a2",
+   "rep": 1,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|a2",
+   "rep": 2,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|a2",
+   "rep": 3,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  },
+  {
+   "id": "r2-sofa-by-barrier-zh|a2",
+   "rep": 4,
+   "valid": true,
+   "error": null,
+   "model_served": "Qwen/Qwen4-35B-A3B-FP8"
+  }
+ ]
+}

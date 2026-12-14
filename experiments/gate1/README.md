@@ -67,3 +67,26 @@
   - At c2 the same prompt gives the correct form 3/3.
   - So the model means the right call (find with near), but the format breaks the contract. The m1n find line, which is longer than m1's, seems to invite copying `find {...}` literally.
   - Under v0 this instruction used the m3 prompt and was valid.
+
+## Result: Gate 1 v2, m1n 0.3.0 (round 5, 2026-12-14, Taiwan time; no simulator work at the same time)
+
+- **Changes** (user decision round 5, item 1):
+  - the m1n find line ends with one standard-format example reply with `near` (cabinet / water cooler, a pair in no Gate 1 or formal instruction); m1n 0.2.0 → 0.3.0;
+  - the parser is unchanged.
+- **Set** `prompts_m1n_v2.json`: M3 development set (10) + `relations_v2.json` (12 new relation instructions, 7 English / 5 Chinese) × 5 starts = 110 prompts.
+  - SHA-256 `0ebe296c…e7f9`, committed before the run (6f18043).
+- **Formal-instruction check** (`build_prompts.formal_overlap`, exact match after case/space/punctuation normalisation against `run_v23.sh` M1_ONLY + `tasks_nk.json`):
+  - v0 and m1n v1 each contained **25 prompts = the 5 L1 tasks, which are v2.3 formal instructions**;
+  - v2 has 0 (the L1 tasks are dropped; the builder refuses to write a set with any).
+- Served model 550/550 matched. Same sampling as v0. Results: `results/screen_gate1_m1n_v2.json`.
+
+| Measure | v0 (m1 / m3) | m1n v1 (0.2.0) | **m1n v2 (0.3.0)** |
+|---|---|---|---|
+| Prompts / replies | 75 / 375 | 75 / 375 | **110 / 550** |
+| Invalid replies | 0 | 10 | **0** |
+| Prompts flagged (≥ 3 consecutive invalid) | 0 | 2 | **0** |
+| Episode-level rate, Wilson 95 % CI | 0.000 [0.000, 0.049] | 0.027 [0.007, 0.092] | **0.000 [0.000, 0.034]** |
+| Gate 1 (point estimate ≤ 0.05) | pass | pass (CI upper above 0.05) | **pass** (CI upper below 0.05 too) |
+
+- The instruction flagged in v1 ("Go to a sofa next to the red rope barrier.", development set) is in v2 at all 5 starts: 25/25 valid.
+- v1 and v2 differ in both the prompt and the set, so the change in rate cannot be attributed to the example alone.
