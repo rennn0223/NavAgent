@@ -93,14 +93,41 @@ def _local_cells(nav):
     return cells, m.header.stamp.sec + m.header.stamp.nanosec * 1e-9
 
 
+def _robot_tf(nav):
+    from rclpy.time import Time
+    t = nav.tf.lookup_transform("odom", "base_link", Time())
+    q, tr = t.transform.rotation, t.transform.translation
+    return tr.x, tr.y, math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+
+
+def _voxel_cols(nav, vg):
+    """Voxel-layer (front_3d_lidar_layer, /carter1/scan only) columns with a marked voxel, in base_link.
+    nav2 voxel grid: per column uint32, marked bits in the high 16, unknown bits in the low 16 (observed: 0x0400FFFF
+    = marked at z index 10 over an otherwise unknown column; 0xFBFF = z index 10 known free)."""
+    ox, oy, th = _robot_tf(nav)
+    out = []
+    for k, v in enumerate(vg.data):
+        if v >> 16:
+            wx = vg.origin.x + (k % vg.size_x + 0.5) * vg.resolutions.x - ox
+            wy = vg.origin.y + (k // vg.size_x + 0.5) * vg.resolutions.y - oy
+            out.append((wx * math.cos(th) + wy * math.sin(th), -wx * math.sin(th) + wy * math.cos(th)))
+    return out
+
+
 def check_d(nav, sim, objs) -> dict:
+    from nav2_msgs.msg import VoxelGrid
+    vgm = {}
+    nav.node.create_subscription(VoxelGrid, f"/{nav.ns}/local_costmap/voxel_grid", lambda m: vgm.__setitem__("m", m), 1)
     plant = next(o for o in objs if o["id"] == PLANT)
     b = plant["box"]
     grid = nav.grid
-    occ = [(grid.origin[0] + (k % grid.width + 0.5) * grid.resolution, grid.origin[1] + (k // grid.width + 0.5) * grid.resolution)
-           for k, v in enumerate(grid.data) if v >= 65
-           and b[0] - 1 < grid.origin[0] + (k % grid.width) * grid.resolution < b[2] + 1
-           and b[1] - 1 < grid.origin[1] + (k // grid.width) * grid.resolution < b[3] + 1]
+    occ = []
+    for k, v in enumerate(grid.data):
+        if v < 65:
+            continue
+        x, y = grid.ox + (k % grid.w + 0.5) * grid.res, grid.oy + (k // grid.w + 0.5) * grid.res
+        if b[0] - 1 < x < b[2] + 1 and b[1] - 1 < y < b[3] + 1:
+            occ.append((x, y))
     res = {"plant": PLANT, "box": b, "z": plant["z"], "robot_xy": PLANT_POS, "static_map_cells_in_box": sum(
         1 for x, y in occ if b[0] <= x <= b[2] and b[1] <= y <= b[3]), "poses": []}
     for yaw_deg, name in ((0.0, "backing"), (180.0, "facing")):
@@ -124,10 +151,26 @@ def check_d(nav, sim, objs) -> dict:
                 inbox += 1
                 if all(math.hypot(wx - ox, wy - oy) > MARGIN for ox, oy in occ):
                     scan_only += 1
+        inside = lambda wx, wy: b[0] - MARGIN <= wx <= b[2] + MARGIN and b[1] - MARGIN <= wy <= b[3] + MARGIN
+        vox = [to_world(px, py) for px, py in _voxel_cols(nav, vgm["m"])] if "m" in vgm else []
+        vox_in = sum(1 for wx, wy in vox if inside(wx, wy))
+        vox_in_ns = sum(1 for wx, wy in vox if inside(wx, wy) and all(math.hypot(wx - ox, wy - oy) > MARGIN for ox, oy in occ))
+        sc = nav.scan   # (stamp, ranges, angle_min, inc, rmin, rmax); scan frame assumed ~ base_link heading
+        hits = []
+        if sc:
+            for k, r in enumerate(sc[1]):
+                if math.isfinite(r) and sc[4] <= r <= sc[5]:
+                    an = sc[2] + k * sc[3]
+                    if inside(*to_world(r * math.cos(an), r * math.sin(an))):
+                        hits.append(an)
         side = "rear" if name == "backing" else "front"
         res["poses"].append({"name": name, "yaw_deg": yaw_deg, "gt": g, "plant_side": side,
-                             "rear_edge_to_box_m": None, "lethal_cells_in_box": inbox,
-                             "lethal_cells_in_box_not_static": scan_only, "costmap_stamp": stamp})
+                             "lethal_cells_in_box": inbox,
+                             "lethal_cells_in_box_not_static": scan_only, "costmap_stamp": stamp,
+                             "voxel_marked_cols_in_box": vox_in, "voxel_marked_cols_in_box_not_static": vox_in_ns,
+                             "voxel_marked_cols_total": len(vox), "voxel_msg": "m" in vgm,
+                             "scan_beams_ending_in_box": len(hits),
+                             "scan_beam_angles_deg": [round(math.degrees(min(hits)), 1), round(math.degrees(max(hits)), 1)] if hits else None})
     return res
 
 
