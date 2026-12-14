@@ -36,6 +36,9 @@ ap.add_argument("--frame-period", type=float, default=0.5, help="sim seconds bet
 ap.add_argument("--dome-intensity", type=float, default=1000.0,
                 help="extra dome light when --camera (vision-nav default; the stock office is too dark)")
 ap.add_argument("--list-graphs", action="store_true", help="print every OmniGraph path and exit")
+ap.add_argument("--contacts", action="store_true",
+                help="report contacts of the robot's rigid bodies to <io-dir>/contacts.jsonl and write a collider census "
+                     "(experiments/nav2_agent/contacts.py; prepared 2026-12-14 round 4, off by default, evaluation only)")
 args = ap.parse_args()
 
 app = SimulationApp({"headless": True, "anti_aliasing": 0})
@@ -158,6 +161,17 @@ if args.camera:
                 "optical_axes": "x right, y down, z forward (depth = distance to image plane)",
                 "dome_intensity": args.dome_intensity}
 
+contact_bodies: list[str] = []
+if args.contacts and io:
+    # Contact report (user decision 2026-12-14 round 4, item 7), applied before play so PhysX registers it. Every rigid
+    # body of carter1 except the wheels/casters (they touch the floor all the time) gets PhysxContactReportAPI
+    # (threshold 0). Untested until the approved restart: check the census line and one deliberate contact first.
+    from pxr import PhysxSchema, Usd, UsdPhysics
+    for _p in Usd.PrimRange(stage.GetPrimAtPath(ROBOT)):
+        if _p.HasAPI(UsdPhysics.RigidBodyAPI) and not any(k in _p.GetName().lower() for k in ("wheel", "caster")):
+            PhysxSchema.PhysxContactReportAPI.Apply(_p).CreateThresholdAttr().Set(0.0)
+            contact_bodies.append(str(_p.GetPath()))
+
 timeline = omni.timeline.get_timeline_interface()
 timeline.play()
 for _ in range(10):
@@ -235,6 +249,44 @@ def serve_io(frame: int) -> None:
     write_json(io / "reset_done.json", {"seq": reset_seq, "x": x, "y": y, "yaw": yaw})
     print(f"[navagent_sim] reset {reset_seq} -> ({x:.2f}, {y:.2f}, {math.degrees(yaw):.0f} deg)", flush=True)
 
+
+contact_sub = None
+if args.contacts and io:
+    # found/lost events appended to contacts.jsonl with the summed impulse; census: which objects.json prims have a
+    # collider at or below them (experiments/nav2_agent/contacts.py).
+    from omni.physx import get_physx_simulation_interface
+    from omni.physx.bindings._physx import ContactEventType
+    from pxr import PhysicsSchemaTools, Usd, UsdPhysics
+    contact_file = io / "contacts.jsonl"
+    contact_file.unlink(missing_ok=True)
+
+    def _on_contacts(headers, data):
+        lines = []
+        for h in headers:
+            if h.type not in (ContactEventType.CONTACT_FOUND, ContactEventType.CONTACT_LOST):
+                continue
+            a0, a1 = str(PhysicsSchemaTools.intToSdfPath(h.actor0)), str(PhysicsSchemaTools.intToSdfPath(h.actor1))
+            body, other = (a0, a1) if a0.startswith(ROBOT) else (a1, a0)
+            pts = [data[i] for i in range(h.contact_data_offset, h.contact_data_offset + h.num_contact_data)]
+            imp = sum(math.sqrt(d.impulse[0] ** 2 + d.impulse[1] ** 2 + d.impulse[2] ** 2) for d in pts)
+            lines.append(json.dumps({"sim_t": round(timeline.get_current_time(), 3),
+                                     "type": "found" if h.type == ContactEventType.CONTACT_FOUND else "lost",
+                                     "body": body, "other": other, "impulse": round(imp, 5), "points": len(pts),
+                                     "min_separation": round(min((d.separation for d in pts), default=0.0), 4)}))
+        if lines:
+            with contact_file.open("a") as f:
+                f.write("\n".join(lines) + "\n")
+
+    contact_sub = get_physx_simulation_interface().subscribe_contact_report_events(_on_contacts)
+    census = {"robot_bodies_reporting": contact_bodies, "objects": {}}
+    if (io / "objects.json").exists():
+        for o in json.loads((io / "objects.json").read_text())["objects"]:
+            prim = stage.GetPrimAtPath(o["prim"])
+            census["objects"][o["id"]] = bool(prim.IsValid()) and any(
+                q.HasAPI(UsdPhysics.CollisionAPI) for q in Usd.PrimRange(prim))
+    write_json(io / "contacts_census.json", census)
+    print(f"[navagent_sim] contact report on {len(contact_bodies)} bodies; objects with collider "
+          f"{sum(census['objects'].values())}/{len(census['objects'])}", flush=True)
 
 frames, last = 0, time.time()
 n = 0

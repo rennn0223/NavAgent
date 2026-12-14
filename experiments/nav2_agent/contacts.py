@@ -1,0 +1,53 @@
+"""Robot-body contact events from the simulator (user decision 2026-12-14 round 4, item 7; PROPOSAL_v2.3 §g).
+Prepared, NOT enabled: the simulator writes events only with navagent_sim.py --contacts, which needs a simulator
+restart (to be approved together with the sensing fix, item A). Simulator truth: evaluation only, never shown to the
+agent (NTB-6). Stdlib.
+
+io/contacts.jsonl, one line per event written by the simulator:
+  {"sim_t", "type": "found"|"lost", "body": <robot prim>, "other": <prim path>, "impulse": <N s, sum over points>,
+   "points": n, "min_separation": <m>}
+io/contacts_census.json, written once at start: which objects.json prims carry a collider (a body without collider
+cannot be touched: the robot drives through it).
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+IGNORE_SUBSTR = ("/World/Nova_Carter_ROS_",)   # the robot's own links (self-contacts are disabled anyway)
+
+
+def read_events(path: Path, t0: float, t1: float) -> list[dict]:
+    """Events with t0 <= sim_t <= t1 (an episode's sim-time window). Missing file: []."""
+    try:
+        lines = path.read_text().splitlines()
+    except OSError:
+        return []
+    out = []
+    for line in lines:
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue                           # a line being written
+        if t0 <= e.get("sim_t", -1) <= t1 and not any(s in e.get("other", "") for s in IGNORE_SUBSTR):
+            out.append(e)
+    return out
+
+
+def summary(events: list[dict]) -> dict:
+    """Per episode: contact events (found), distinct objects touched, total and max impulse, contact time."""
+    found = [e for e in events if e["type"] == "found"]
+    open_t: dict[str, float] = {}
+    dur = 0.0
+    for e in sorted(events, key=lambda e: e["sim_t"]):
+        if e["type"] == "found":
+            open_t.setdefault(e["other"], e["sim_t"])
+        elif e["type"] == "lost" and e["other"] in open_t:
+            dur += e["sim_t"] - open_t.pop(e["other"])
+    if open_t and events:
+        end = max(e["sim_t"] for e in events)
+        dur += sum(end - t for t in open_t.values())
+    return {"contact_events": len(found), "objects": sorted({e["other"] for e in found}),
+            "impulse_sum": round(sum(e.get("impulse", 0.0) for e in events), 4),
+            "impulse_max": round(max((e.get("impulse", 0.0) for e in events), default=0.0), 4),
+            "contact_s": round(dur, 2), "open_at_end": sorted(open_t)}

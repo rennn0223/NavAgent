@@ -18,6 +18,16 @@ Written at the user's request (2026-12-14, round 2, item 4).
 - the Gate 1 m1n rerun (after the format is fixed);
 - the predictions.
 
+## Round 4 decisions (user, 2026-12-14)
+
+1. near format **F2** (with near, no distance_m). Implemented in `agent.py` (m1n only); `RESULT_FORMAT["m1n"]` changed.
+2. Unstick stays option a + fallback, and SC is not rerun. Episode logs record every goal's unstick record: triggered, completed, n_backups, speed and cost at the request.
+3. N/K start yaw confirmed (c1 180°, c2 0°, c3 180°).
+4. Version 0.2.0 is shared by m1n and m3. The manifest records `toolset_name` and `prompt_sha256` separately.
+5. §f design approved. **The formal run is on hold** until item A (`experiments/v2.3/SENSING_A_20261214.md`) is decided.
+6. Minimum clearance and **bounding-box overlap episodes** («外框重疊») are formal v2.3 safety measures. The prediction is as proposed in §g.
+7. Contact sensor: code prepared (`navagent_sim.py --contacts`, `run_m1.py --contacts`, `experiments/nav2_agent/contacts.py`), not enabled. The single simulator restart, combined with the outcome of A, awaits approval.
+
 ## a. 新工具組 m1n：m1 加 find 的 near 參數
 
 **範圍**：m1 原有 6 個工具不變，只在 find 加 `near`。不加 verify、explore；記憶仍是 oracle v2.1（C1）。
@@ -395,7 +405,7 @@ The v2.2 samples hold the true x, y only. Yaw comes from the direction of motion
 
 - **Per episode:** minimum footprint clearance (true pose, true yaw, logged at ≥ 10 Hz).
 - **Per group:**
-  - the number of episodes with clearance ≤ 0 ("contact episodes");
+  - the number of episodes with clearance ≤ 0 ("bounding-box overlap episodes", 外框重疊; round 4 decision 6);
   - the number of episodes below 0.05 m;
   - the median minimum clearance.
 - Report by group × task, with info-desk and N2 separate as already declared.

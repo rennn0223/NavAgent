@@ -298,6 +298,12 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                 emit("samples", samples=sampler.samples)
                 if sampler.odom:   # log extension (2026-12-14): wheel odometry vs truth, post-hoc diagnosis only
                     emit("odom_samples", samples=sampler.odom)
+                if args.contacts:   # simulator contact events in the episode's sim-time window (evaluation only)
+                    import contacts as _ct
+                    ts = [s["sim_t"] for s in sampler.samples if s.get("sim_t") is not None]
+                    ev = _ct.read_events(sim.dir / "contacts.jsonl", ts[0], ts[-1]) if ts else []
+                    summary["contacts"] = _ct.summary(ev)
+                    emit("contacts", events=ev)
                 emit("summary", **summary)
             results.append(summary)
             print(json.dumps(summary, ensure_ascii=False), flush=True)
@@ -334,6 +340,9 @@ def main(argv=None) -> int:
     ap.add_argument("--unstick", action="store_true",
                     help="v2.3: BackUp 0.3 m (fallback 0.15 m) before a goal sent from inside an inscribed zone "
                          "(navagent/unstick.py; user decision 2026-12-14 round 3); default off, as before")
+    ap.add_argument("--contacts", action="store_true",
+                    help="v2.3 (prepared, needs navagent_sim.py --contacts): log the simulator's robot contact events "
+                         "of each episode (experiments/nav2_agent/contacts.py; evaluation only, never shown to the agent); default off")
     ap.add_argument("--memory-version", choices=("v1", "v2.1"), default="v1",
                     help="v1 (default, all runs so far): every object in objects.json; v2.1: only objects on the robot's "
                          "floor (navagent/floors_v21.py, experiments/memory_v2/FLOOR_RULE_v2.1.md), for oracle memory "
@@ -434,6 +443,12 @@ def main(argv=None) -> int:
                 "resmon": resmon_cmd, "speculation_rules": spec_rules,
                 "nav2_params_running": running_params(out, "nav2_params_running.json" if args.resume is None
                                                       else f"nav2_params_running_resume{n_resume}.json")}
+    if args.contacts:                  # absent by default
+        census = sim.dir / "contacts_census.json"
+        if not census.exists():
+            sys.exit("--contacts needs the simulator started with --contacts (no contacts_census.json)")
+        manifest["contacts"] = {"module_sha256": sha(ROOT / "experiments" / "nav2_agent" / "contacts.py"),
+                                "census_sha256": sha(census)}
     if args.unstick:                   # absent by default: manifests of default runs are unchanged
         from navagent import unstick as _u
         manifest["unstick"] = {"trigger_cost": _u.TRIGGER_COST, "steps_m": list(_u.STEPS), "speed": _u.SPEED,
