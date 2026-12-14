@@ -45,3 +45,25 @@
 
 - 75 個 prompt 的 CI 上界剛好低於 0.05。要讓 CI 能明確區分門檻附近的模型，需要更多 prompt。
 - 題組是 v0 待審。
+
+## Result: m1n + F2 (v1 prompt set, 2026-12-14, Taiwan time; no simulator work running at the same time)
+
+- **Set**: `prompts_m1n_v1.json` = the v0 grid (15 tasks × 5 starts = 75 prompts) with the m1n system prompt for every task. v2.3 uses m1n for all tasks.
+  - SHA `289c4023…271d` was committed before the run (680c3df) and matches `PROMPTS_m1n_v1.sha256`.
+  - Rebuilding v0 with the changed script gives the original SHA `0b109675…`.
+- F2 changes only the find **result**, which a first-turn prompt never sees. The second turn under F2 was covered by the near-choice experiment: 81/81 valid.
+- Served model 375/375 matched. Sampling is the same as v0. Results are in `results/screen_gate1_m1n_v1.json`: validity and error class only, no reply text.
+
+| Measure | v0 (m1 / m3 prompts) | **m1n v1** |
+|---|---|---|
+| Invalid replies | 0 / 375 | **10 / 375** |
+| Prompts with ≥ 3 consecutive invalid | 0 | **2** |
+| Episode-level contract-error rate | 0/75 = 0.000, CI [0.000, 0.049] | **2/75 = 0.027, Wilson 95% CI [0.007, 0.092]** |
+| Gate 1 (threshold 0.05) | pass (point and CI) | **point estimate passes; CI upper bound 0.092 is above the threshold** |
+
+- **All 10 invalid replies are one instruction**, "Go to a sofa next to the red rope barrier." (`l2-sofa-by-barrier`): 5/5 invalid at start c1 and 5/5 at start c3. The same instruction is 5/5 valid at c2, a1 and a2. Error class: `unknown tool 'None'`.
+- **Diagnosis**: 6 extra calls; only the JSON key structure was recorded, not the text.
+  - At c1 the reply is `{"find": {"label", "near"}, "note"}`: the tool name is used as the key instead of `{"tool": "find", "args": {...}}`.
+  - At c2 the same prompt gives the correct form 3/3.
+  - So the model means the right call (find with near), but the format breaks the contract. The m1n find line, which is longer than m1's, seems to invite copying `find {...}` literally.
+  - Under v0 this instruction used the m3 prompt and was valid.
