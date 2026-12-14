@@ -174,10 +174,62 @@ def check_d(nav, sim, objs) -> dict:
     return res
 
 
+# Round 7 checks e / f: costmap patches around objects, world frame (truth pose), local and global costmap values.
+SNAP_TARGETS = {   # object id -> robot pose (x, y, yaw_deg): 1.0 m (base_link) from the box, facing it
+    "SM_Sofa6_328": (-2.5, -7.63, 270.0), "SM_Sofa4_326": (2.67, -9.54, 0.0), "SM_Wall_2m5_347": (2.51, -10.69, 270.0),
+    "SM_Plant12": (-3.854, 10.98, 0.0)}   # plant (e): backing onto it, as in check d
+PATCH_M = 1.0
+
+
+def _patch(msg, tf_xyth, gt, box):
+    """{(i, j): value} on a 0.05 m world grid over box +- PATCH_M. tf_xyth: costmap frame -> base_link pose (None =
+    the costmap is in the map frame and taken as world)."""
+    i = msg.info
+    out = {}
+    if tf_xyth is not None:
+        ox, oy, th = tf_xyth
+        c, s = math.cos(gt["yaw"]), math.sin(gt["yaw"])
+    for k, v in enumerate(msg.data):
+        cx = i.origin.position.x + (k % i.width + 0.5) * i.resolution
+        cy = i.origin.position.y + (k // i.width + 0.5) * i.resolution
+        if tf_xyth is not None:
+            dx, dy = cx - ox, cy - oy
+            px, py = dx * math.cos(th) + dy * math.sin(th), -dx * math.sin(th) + dy * math.cos(th)
+            cx, cy = gt["x"] + px * c - py * s, gt["y"] + px * s + py * c
+        if box[0] - PATCH_M <= cx <= box[2] + PATCH_M and box[1] - PATCH_M <= cy <= box[3] + PATCH_M:
+            out[f"{round(cx / 0.05)},{round(cy / 0.05)}"] = int(v)
+    return out
+
+
+def snap(nav, sim, objs) -> dict:
+    res = {}
+    for oid, (x, y, yd) in SNAP_TARGETS.items():
+        box = next(o for o in objs if o["id"] == oid)["box"]
+        sim.reset(x, y, yd)
+        time.sleep(1.0)
+        g = sim.gt()
+        nav.set_initial_pose(g["x"], g["y"], g["yaw"])
+        time.sleep(3.0)
+        nav.clear_costmaps()
+        time.sleep(6.0)
+        g = sim.gt()
+        res[oid] = {"box": box, "pose": [x, y, yd], "gt": g, "amcl": nav._try_pose(),
+                    "local": _patch(nav._local_msg, _robot_tf(nav), g, box),
+                    "global": _patch(nav._costmap_msg, None, g, box)}
+    return res
+
+
+def summarize_patch(p: dict) -> dict:
+    """OccupancyGrid values: 100 lethal, 99 inscribed, 1..98 inflated, 0 free, -1 unknown."""
+    v = list(p.values())
+    return {"cells": len(v), "lethal": sum(x == 100 for x in v), "inscribed": sum(x == 99 for x in v),
+            "inflated": sum(1 <= x <= 98 for x in v), "free": sum(x == 0 for x in v)}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--io", type=Path, required=True)
-    ap.add_argument("check", choices=("c", "d"))
+    ap.add_argument("check", choices=("c", "d", "snap"))
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     from navagent.ros_backend import RosNav
@@ -185,9 +237,16 @@ def main(argv=None) -> int:
     nav, sim = RosNav(), SimIO(a.io)
     nav.wait_ready(60)
     objs = json.loads((a.io / "objects.json").read_text())["objects"]
-    out = check_c(nav, sim, objs, a.io) if a.check == "c" else check_d(nav, sim, objs)
+    out = {"c": lambda: check_c(nav, sim, objs, a.io), "d": lambda: check_d(nav, sim, objs),
+           "snap": lambda: snap(nav, sim, objs)}[a.check]()
     a.out.write_text(json.dumps(out, indent=1, default=str) + "\n")
-    print(json.dumps(out, indent=1, default=str)[:3000])
+    if a.check == "snap":
+        print(json.dumps({k: {m: summarize_patch(v[m]) for m in ("local", "global")} for k, v in out.items()}, indent=1))
+    else:
+        print(json.dumps(out, indent=1, default=str)[:3000])
+    import os
+    sys.stdout.flush()
+    os._exit(0)   # skip rclpy executor teardown (it aborted with a core dump after checks c / d)
     return 0
 
 

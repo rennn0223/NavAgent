@@ -54,8 +54,8 @@ from odom_trace import odom_sample  # noqa: E402
 import scoring  # noqa: E402
 
 STOP_V, STOP_W = 0.05, 0.05  # m/s, rad/s: below both counts as stationary
-ENV_VERSION = "1.4"        # v1.3 + 360 deg scan (R1, own robot launch; user decision 2026-12-14 round 5; CONDITIONS.md)
-CONDITION_VERSION = "1.4"  # environment v1.4 + v1.2 agent-side arrival rule (CONDITIONS.md)
+ENV_VERSION = "1.5"        # v1.4 + local costmap layer order static, scan, inflation (user decision 2026-12-14 round 7; CONDITIONS.md)
+CONDITION_VERSION = "1.5"  # environment v1.5 + v1.2 agent-side arrival rule (CONDITIONS.md)
 ROBOT_LAUNCH = ROOT / "navagent" / "config" / "carter1_robot_v1.4.launch.xml"
 MAP = ROOT / "navagent" / "config" / "maps" / "office_v1.3.yaml"   # must equal what Nav2 publishes
 KEEPOUT = ROOT / "navagent" / "config" / "maps" / "keepout_v1.1.yaml"

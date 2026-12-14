@@ -1,0 +1,35 @@
+"""Environment v1.5 (user decision 2026-12-14 round 7, item 1 (b)): local costmap layer order static, scan, inflation."""
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _plugins(block: str) -> list[str]:
+    import ast
+    y = (ROOT / "navagent/config/nav2_carter1.yaml").read_text()
+    sec = y.split(f"\n{block}:\n")[1]
+    line = next(s for s in sec.splitlines() if s.strip().startswith("plugins:"))
+    return ast.literal_eval(line.split("plugins:")[1].strip())
+
+
+class EnvV15CostmapOrderTests(unittest.TestCase):
+    def test_local_costmap_static_first_scan_middle_inflation_last(self):
+        """Round 6 check d: static_map_layer last (use_maximum False, rolling) overwrote every scan mark and the
+        inflation; v1.5 moves it first and changes nothing else in the list."""
+        p = _plugins("local_costmap")
+        self.assertEqual(p, ["static_map_layer", "front_3d_lidar_layer", "front_2d_lidar_layer", "back_2d_lidar_layer",
+                             "inflation_layer"])
+
+    def test_global_costmap_unchanged(self):
+        """Global costmap already static -> obstacle -> inflation (round 7 step 1): not touched."""
+        self.assertEqual(_plugins("global_costmap"), ["static_layer", "obstacle_layer", "inflation_layer"])
+
+    def test_runner_reports_environment_15(self):
+        s = (ROOT / "experiments/nav2_agent/run_m1.py").read_text()
+        self.assertIn('ENV_VERSION = "1.5"', s)
+        self.assertIn('CONDITION_VERSION = "1.5"', s)
+
+
+if __name__ == "__main__":
+    unittest.main()

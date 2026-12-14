@@ -242,7 +242,9 @@ local_costmap:
       footprint: "[ [0.14, 0.25], [0.14, -0.25], [-0.607, -0.25], [-0.607, 0.25] ]"
       mark_threshold: 2
       always_send_full_costmap: True
-      plugins: ["front_3d_lidar_layer", "front_2d_lidar_layer", "back_2d_lidar_layer", "inflation_layer", "static_map_layer"]
+      # environment v1.5 (user decision 2026-12-14 round 7): static first, scan layers, inflation last. Before (v1.0-v1.4)
+      # static_map_layer was last and, with use_maximum False in a rolling window, overwrote every scan mark off the map.
+      plugins: ["static_map_layer", "front_3d_lidar_layer", "front_2d_lidar_layer", "back_2d_lidar_layer", "inflation_layer"]
       # environment v1.1: same keepout zones as the global costmap
       filters: ["keepout_filter"]
       keepout_filter:
