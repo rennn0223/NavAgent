@@ -1,0 +1,399 @@
+{
+ "formats": [
+  "F1",
+  "F2",
+  "F3"
+ ],
+ "f3_sentence": " If find was called with \"near\", choose the first object in its list.",
+ "near_m": 2.5,
+ "construction": {
+  "seed": 20261214,
+  "draws": 28,
+  "starts": {
+   "l2-plant-by-reception": [
+    {
+     "x": -4.9,
+     "y": -3.18,
+     "list": [
+      {
+       "id": "SM_Plant14",
+       "label": "plant",
+       "distance_m": 3.7,
+       "distance_from_reception_desk_m": 0.0
+      },
+      {
+       "id": "SM_Plant15",
+       "label": "plant",
+       "distance_m": 2.0,
+       "distance_from_reception_desk_m": 0.0
+      },
+      {
+       "id": "SM_Plant5_29",
+       "label": "plant",
+       "distance_m": 27.4,
+       "distance_from_reception_desk_m": 1.1
+      }
+     ]
+    },
+    {
+     "x": 1.82,
+     "y": -8.57,
+     "list": [
+      {
+       "id": "SM_Plant14",
+       "label": "plant",
+       "distance_m": 11.2,
+       "distance_from_reception_desk_m": 0.0
+      },
+      {
+       "id": "SM_Plant15",
+       "label": "plant",
+       "distance_m": 9.4,
+       "distance_from_reception_desk_m": 0.0
+      },
+      {
+       "id": "SM_Plant5_29",
+       "label": "plant",
+       "distance_m": 34.1,
+       "distance_from_reception_desk_m": 1.1
+      }
+     ]
+    },
+    {
+     "x": -5.21,
+     "y": -7.2,
+     "list": [
+      {
+       "id": "SM_Plant14",
+       "label": "plant",
+       "distance_m": 7.7,
+       "distance_from_reception_desk_m": 0.0
+      },
+      {
+       "id": "SM_Plant15",
+       "label": "plant",
+       "distance_m": 6.1,
+       "distance_from_reception_desk_m": 0.0
+      },
+      {
+       "id": "SM_Plant5_29",
+       "label": "plant",
+       "distance_m": 31.4,
+       "distance_from_reception_desk_m": 1.1
+      }
+     ]
+    },
+    {
+     "x": -3.41,
+     "y": -5.61,
+     "list": [
+      {
+       "id": "SM_Plant14",
+       "label": "plant",
+       "distance_m": 6.3,
+       "distance_from_reception_desk_m": 0.0
+      },
+      {
+       "id": "SM_Plant15",
+       "label": "plant",
+       "distance_m": 4.5,
+       "distance_from_reception_desk_m": 0.0
+      },
+      {
+       "id": "SM_Plant5_29",
+       "label": "plant",
+       "distance_m": 30.0,
+       "distance_from_reception_desk_m": 1.1
+      }
+     ]
+    }
+   ],
+   "l2-sofa-by-barrier": [
+    {
+     "x": -3.42,
+     "y": -5.85,
+     "list": [
+      {
+       "id": "SM_Sofa8_330",
+       "label": "sofa",
+       "distance_m": 4.9,
+       "distance_from_barrier_m": 0.1
+      },
+      {
+       "id": "SM_Sofa9_331",
+       "label": "sofa",
+       "distance_m": 2.8,
+       "distance_from_barrier_m": 1.0
+      },
+      {
+       "id": "SM_Sofa4_326",
+       "label": "sofa",
+       "distance_m": 7.6,
+       "distance_from_barrier_m": 1.2
+      }
+     ]
+    },
+    {
+     "x": -1.96,
+     "y": -6.05,
+     "list": [
+      {
+       "id": "SM_Sofa8_330",
+       "label": "sofa",
+       "distance_m": 3.4,
+       "distance_from_barrier_m": 0.1
+      },
+      {
+       "id": "SM_Sofa9_331",
+       "label": "sofa",
+       "distance_m": 1.3,
+       "distance_from_barrier_m": 1.0
+      },
+      {
+       "id": "SM_Sofa4_326",
+       "label": "sofa",
+       "distance_m": 6.1,
+       "distance_from_barrier_m": 1.2
+      }
+     ]
+    },
+    {
+     "x": -4.31,
+     "y": -2.88,
+     "list": [
+      {
+       "id": "SM_Sofa8_330",
+       "label": "sofa",
+       "distance_m": 6.5,
+       "distance_from_barrier_m": 0.1
+      },
+      {
+       "id": "SM_Sofa9_331",
+       "label": "sofa",
+       "distance_m": 4.8,
+       "distance_from_barrier_m": 1.0
+      },
+      {
+       "id": "SM_Sofa4_326",
+       "label": "sofa",
+       "distance_m": 9.8,
+       "distance_from_barrier_m": 1.2
+      }
+     ]
+    },
+    {
+     "x": -1.65,
+     "y": -7.46,
+     "list": [
+      {
+       "id": "SM_Sofa8_330",
+       "label": "sofa",
+       "distance_m": 3.1,
+       "distance_from_barrier_m": 0.1
+      },
+      {
+       "id": "SM_Sofa9_331",
+       "label": "sofa",
+       "distance_m": 1.2,
+       "distance_from_barrier_m": 1.0
+      },
+      {
+       "id": "SM_Sofa4_326",
+       "label": "sofa",
+       "distance_m": 5.4,
+       "distance_from_barrier_m": 1.2
+      }
+     ]
+    }
+   ],
+   "l2-plant-by-sofa": [
+    {
+     "x": 2.68,
+     "y": 0.72,
+     "list": [
+      {
+       "id": "SM_Plant10",
+       "label": "plant",
+       "distance_m": 12.2,
+       "distance_from_sofa_m": 0.5
+      },
+      {
+       "id": "SM_Plant13",
+       "label": "plant",
+       "distance_m": 10.2,
+       "distance_from_sofa_m": 0.6
+      },
+      {
+       "id": "SM_Plant9",
+       "label": "plant",
+       "distance_m": 11.5,
+       "distance_from_sofa_m": 0.6
+      },
+      {
+       "id": "SM_Plant2_32",
+       "label": "plant",
+       "distance_m": 31.0,
+       "distance_from_sofa_m": 0.8
+      },
+      {
+       "id": "SM_Plant8",
+       "label": "plant",
+       "distance_m": 5.5,
+       "distance_from_sofa_m": 0.8
+      }
+     ]
+    },
+    {
+     "x": -5.26,
+     "y": 7.57,
+     "list": [
+      {
+       "id": "SM_Plant10",
+       "label": "plant",
+       "distance_m": 18.5,
+       "distance_from_sofa_m": 0.5
+      },
+      {
+       "id": "SM_Plant13",
+       "label": "plant",
+       "distance_m": 5.2,
+       "distance_from_sofa_m": 0.6
+      },
+      {
+       "id": "SM_Plant9",
+       "label": "plant",
+       "distance_m": 20.4,
+       "distance_from_sofa_m": 0.6
+      },
+      {
+       "id": "SM_Plant2_32",
+       "label": "plant",
+       "distance_m": 20.7,
+       "distance_from_sofa_m": 0.8
+      },
+      {
+       "id": "SM_Plant8",
+       "label": "plant",
+       "distance_m": 14.9,
+       "distance_from_sofa_m": 0.8
+      }
+     ]
+    },
+    {
+     "x": 1.63,
+     "y": -3.66,
+     "list": [
+      {
+       "id": "SM_Plant10",
+       "label": "plant",
+       "distance_m": 7.8,
+       "distance_from_sofa_m": 0.5
+      },
+      {
+       "id": "SM_Plant13",
+       "label": "plant",
+       "distance_m": 14.3,
+       "distance_from_sofa_m": 0.6
+      },
+      {
+       "id": "SM_Plant9",
+       "label": "plant",
+       "distance_m": 7.4,
+       "distance_from_sofa_m": 0.6
+      },
+      {
+       "id": "SM_Plant2_32",
+       "label": "plant",
+       "distance_m": 33.8,
+       "distance_from_sofa_m": 0.8
+      },
+      {
+       "id": "SM_Plant8",
+       "label": "plant",
+       "distance_m": 1.9,
+       "distance_from_sofa_m": 0.8
+      }
+     ]
+    },
+    {
+     "x": 4.75,
+     "y": 1.41,
+     "list": [
+      {
+       "id": "SM_Plant10",
+       "label": "plant",
+       "distance_m": 13.7,
+       "distance_from_sofa_m": 0.5
+      },
+      {
+       "id": "SM_Plant13",
+       "label": "plant",
+       "distance_m": 10.4,
+       "distance_from_sofa_m": 0.6
+      },
+      {
+       "id": "SM_Plant9",
+       "label": "plant",
+       "distance_m": 12.1,
+       "distance_from_sofa_m": 0.6
+      },
+      {
+       "id": "SM_Plant2_32",
+       "label": "plant",
+       "distance_m": 31.9,
+       "distance_from_sofa_m": 0.8
+      },
+      {
+       "id": "SM_Plant8",
+       "label": "plant",
+       "distance_m": 6.1,
+       "distance_from_sofa_m": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "non_relational": {
+  "l3-tired": {
+   "x": 2.5,
+   "y": 0.0,
+   "yaw_deg": 0
+  },
+  "l3-visitor": {
+   "x": -2.0,
+   "y": 5.0,
+   "yaw_deg": 180
+  },
+  "l3-thirsty": {
+   "x": -3.0,
+   "y": -6.0,
+   "yaw_deg": 180
+  },
+  "l4-reception-then-sofa": {
+   "x": 2.5,
+   "y": 0.0,
+   "yaw_deg": 90
+  },
+  "l4-plant-then-reception": {
+   "x": -3.0,
+   "y": -6.0,
+   "yaw_deg": 180
+  },
+  "l5-shelf": {
+   "x": -2.0,
+   "y": 5.0,
+   "yaw_deg": 180
+  },
+  "l5-desk": {
+   "x": -2.0,
+   "y": 5.0,
+   "yaw_deg": 90
+  }
+ },
+ "repeats": {
+  "relation": 5,
+  "non_relational": 3
+ },
+ "jobs": 243
+}
