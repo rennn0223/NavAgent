@@ -337,8 +337,11 @@ class Agent:
                 "target": self._target,
                 "goal": None if self._goal is None else {"x": self._goal.x, "y": self._goal.y, "yaw": self._goal.yaw},
                 "nav_error": err}
+        snap = self.nav.costmap_snapshot() if hasattr(self.nav, "costmap_snapshot") else None   # before cancel
         self.nav.cancel()
         self.log("stuck", turn=turn, **info)
+        if snap is not None:                 # log extension (2026-12-14): costmaps at the moment of STUCK
+            self.log("stuck_costmaps", **snap)
         return {"status": "STUCK", "turns": turn, "stuck": info}
 
     def manifest(self) -> dict:
@@ -366,6 +369,8 @@ class Agent:
             self._end_spec("spec_unused")   # the episode ended before the LLM adopted or replaced the speculation
             if hasattr(self.nav, "goal_times"):   # Nav2 accept times arrive asynchronously; logged once at the end
                 self.log("nav_goal_times", goals=self.nav.goal_times()[goals0:])
+            if hasattr(self.nav, "goal_feedback"):   # log extension (2026-12-14): Nav2 feedback summary per goal
+                self.log("nav_feedback", goals=self.nav.goal_feedback()[goals0:])
 
     def _decision(self, turn: int, t_instruction: float, t_prompt: float, pose_req, meta: dict, t_parsed,
                   tool: str | None) -> None:
