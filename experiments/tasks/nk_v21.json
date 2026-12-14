@@ -1,0 +1,591 @@
+[
+ {
+  "task": "N1",
+  "instruction": "去茶几旁邊的沙發",
+  "start": "c2",
+  "S1_target": {
+   "v2.1": "SM_Sofa8_330",
+   "draft": "SM_Sofa8_330",
+   "same": true,
+   "visible": true,
+   "dist_m": 6.0,
+   "first3": [
+    "SM_Sofa8_330",
+    "SM_Sofa9_331",
+    "SM_Sofa4_326"
+   ]
+  },
+  "answers": {
+   "v2.1_visible": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ],
+   "draft": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ],
+   "same": true,
+   "v2.1_without_visibility_filter": [
+    "SM_Sofa2_287",
+    "SM_Sofa6_328",
+    "SM_Sofa7_329",
+    "SM_Sofa_598"
+   ],
+   "v2.1_visible_box_to_box": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ],
+   "box_to_box_same_as_draft": true,
+   "nearest_answer_dist_m": 9.8
+  },
+  "class": {
+   "v2.1": "N",
+   "v2.1_box_to_box": "N",
+   "draft": "N"
+  },
+  "S0_m1": {
+   "find_Y_from_start": [
+    {
+     "id": "SM_Sofa8_330",
+     "distance_m": 6.0,
+     "answer": false,
+     "visible": true
+    },
+    {
+     "id": "SM_Sofa9_331",
+     "distance_m": 6.1,
+     "answer": false,
+     "visible": true
+    },
+    {
+     "id": "SM_Sofa4_326",
+     "distance_m": 8.6,
+     "answer": false,
+     "visible": true
+    },
+    {
+     "id": "SM_Sofa5_327",
+     "distance_m": 9.4,
+     "answer": false,
+     "visible": true
+    },
+    {
+     "id": "SM_Sofa6_328",
+     "distance_m": 9.8,
+     "answer": true,
+     "visible": true
+    }
+   ],
+   "find_X_from_start": [
+    {
+     "id": "SM_TableC6",
+     "distance_m": 10.9,
+     "visible": true
+    },
+    {
+     "id": "SM_TableRound_corner_27",
+     "distance_m": 14.2,
+     "visible": false
+    },
+    {
+     "id": "SM_TableRound_corner4",
+     "distance_m": 14.2,
+     "visible": false
+    },
+    {
+     "id": "SM_TableRoundOverlay5",
+     "distance_m": 14.9,
+     "visible": false
+    },
+    {
+     "id": "SM_TableRound_module8",
+     "distance_m": 15.5,
+     "visible": false
+    }
+   ],
+   "two_step_find_Y_from_nearest_X": [
+    {
+     "id": "SM_Sofa6_328",
+     "answer": true
+    },
+    {
+     "id": "SM_Sofa7_329",
+     "answer": true
+    },
+    {
+     "id": "SM_Sofa5_327",
+     "answer": false
+    }
+   ]
+  }
+ },
+ {
+  "task": "N2",
+  "instruction": "Take me to the plant next to the coffee table.",
+  "start": "c3",
+  "S1_target": {
+   "v2.1": "SM_Plant14",
+   "draft": "SM_TableWorkSecurity7",
+   "same": false,
+   "visible": false,
+   "dist_m": 4.7,
+   "first3": [
+    "SM_Plant14",
+    "SM_Plant7_463",
+    "SM_Plant13"
+   ]
+  },
+  "answers": {
+   "v2.1_visible": [],
+   "draft": [
+    "SM_Plant10"
+   ],
+   "same": false,
+   "v2.1_without_visibility_filter": [
+    "SM_Plant2_32",
+    "SM_Plant6"
+   ],
+   "v2.1_visible_box_to_box": [
+    "SM_Plant10"
+   ],
+   "box_to_box_same_as_draft": true,
+   "nearest_answer_dist_m": null
+  },
+  "class": {
+   "v2.1": "N",
+   "v2.1_box_to_box": "N",
+   "draft": "N"
+  },
+  "S0_m1": {
+   "find_Y_from_start": [
+    {
+     "id": "SM_Plant14",
+     "distance_m": 4.7,
+     "answer": false,
+     "visible": false
+    },
+    {
+     "id": "SM_Plant7_463",
+     "distance_m": 5.2,
+     "answer": false,
+     "visible": true
+    },
+    {
+     "id": "SM_Plant13",
+     "distance_m": 5.7,
+     "answer": false,
+     "visible": true
+    },
+    {
+     "id": "SM_Plant15",
+     "distance_m": 5.8,
+     "answer": false,
+     "visible": false
+    },
+    {
+     "id": "SM_Plant12",
+     "distance_m": 6.3,
+     "answer": false,
+     "visible": true
+    }
+   ],
+   "find_X_from_start": [
+    {
+     "id": "SM_TableRound_corner4",
+     "distance_m": 9.7,
+     "visible": false
+    },
+    {
+     "id": "SM_TableRound_corner_27",
+     "distance_m": 10.2,
+     "visible": false
+    },
+    {
+     "id": "SM_TableRoundOverlay5",
+     "distance_m": 10.7,
+     "visible": false
+    },
+    {
+     "id": "SM_TableRound_module4",
+     "distance_m": 10.9,
+     "visible": false
+    },
+    {
+     "id": "SM_TableRound_module8",
+     "distance_m": 11.3,
+     "visible": false
+    }
+   ],
+   "two_step_find_Y_from_nearest_X": [
+    {
+     "id": "SM_Plant02_16",
+     "answer": false
+    },
+    {
+     "id": "SM_Plant13",
+     "answer": false
+    },
+    {
+     "id": "SM_Plant12",
+     "answer": false
+    }
+   ]
+  }
+ },
+ {
+  "task": "N3",
+  "instruction": "Take me to the sofa by the coffee table.",
+  "start": "c3",
+  "S1_target": {
+   "v2.1": "SM_Sofa11_333",
+   "draft": "SM_TableWorkSecurity7",
+   "same": false,
+   "visible": true,
+   "dist_m": 6.2,
+   "first3": [
+    "SM_Sofa11_333",
+    "SM_Sofa10_332",
+    "SM_Sofa12_334"
+   ]
+  },
+  "answers": {
+   "v2.1_visible": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ],
+   "draft": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ],
+   "same": true,
+   "v2.1_without_visibility_filter": [
+    "SM_Sofa2_287",
+    "SM_Sofa6_328",
+    "SM_Sofa7_329",
+    "SM_Sofa_598"
+   ],
+   "v2.1_visible_box_to_box": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ],
+   "box_to_box_same_as_draft": true,
+   "nearest_answer_dist_m": 13.6
+  },
+  "class": {
+   "v2.1": "N",
+   "v2.1_box_to_box": "N",
+   "draft": "N"
+  },
+  "S0_m1": {
+   "find_Y_from_start": [
+    {
+     "id": "SM_Sofa11_333",
+     "distance_m": 6.2,
+     "answer": false,
+     "visible": true
+    },
+    {
+     "id": "SM_Sofa10_332",
+     "distance_m": 7.2,
+     "answer": false,
+     "visible": true
+    },
+    {
+     "id": "SM_Sofa12_334",
+     "distance_m": 8.0,
+     "answer": false,
+     "visible": true
+    },
+    {
+     "id": "SM_Sofa13",
+     "distance_m": 9.5,
+     "answer": false,
+     "visible": true
+    },
+    {
+     "id": "SM_Sofa9_331",
+     "distance_m": 11.1,
+     "answer": false,
+     "visible": true
+    }
+   ],
+   "find_X_from_start": [
+    {
+     "id": "SM_TableRound_corner4",
+     "distance_m": 9.7,
+     "visible": false
+    },
+    {
+     "id": "SM_TableRound_corner_27",
+     "distance_m": 10.2,
+     "visible": false
+    },
+    {
+     "id": "SM_TableRoundOverlay5",
+     "distance_m": 10.7,
+     "visible": false
+    },
+    {
+     "id": "SM_TableRound_module4",
+     "distance_m": 10.9,
+     "visible": false
+    },
+    {
+     "id": "SM_TableRound_module8",
+     "distance_m": 11.3,
+     "visible": false
+    }
+   ],
+   "two_step_find_Y_from_nearest_X": [
+    {
+     "id": "SM_Sofa11_333",
+     "answer": false
+    },
+    {
+     "id": "SM_Sofa10_332",
+     "answer": false
+    },
+    {
+     "id": "SM_Sofa12_334",
+     "answer": false
+    }
+   ]
+  }
+ },
+ {
+  "task": "N4",
+  "instruction": "去圍欄旁邊的盆栽",
+  "start": "c1",
+  "S1_target": {
+   "v2.1": "SM_Personenleitsystem_A_238",
+   "draft": "SM_Personenleitsystem_A_238",
+   "same": true,
+   "visible": true,
+   "dist_m": 1.6,
+   "first3": [
+    "SM_Personenleitsystem_A_238",
+    "SM_Personenleitsystem_A1_241",
+    "SM_Plant10"
+   ]
+  },
+  "answers": {
+   "v2.1_visible": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "draft": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "same": true,
+   "v2.1_without_visibility_filter": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "v2.1_visible_box_to_box": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "box_to_box_same_as_draft": true,
+   "nearest_answer_dist_m": 6.2
+  },
+  "class": {
+   "v2.1": "N",
+   "v2.1_box_to_box": "N",
+   "draft": "N"
+  },
+  "S0_m1": {
+   "find_Y_from_start": [
+    {
+     "id": "SM_Plant10",
+     "distance_m": 4.7,
+     "answer": false,
+     "visible": true
+    },
+    {
+     "id": "SM_Plant15",
+     "distance_m": 4.9,
+     "answer": false,
+     "visible": false
+    },
+    {
+     "id": "SM_Plant8",
+     "distance_m": 6.2,
+     "answer": true,
+     "visible": true
+    },
+    {
+     "id": "SM_Plant14",
+     "distance_m": 6.8,
+     "answer": false,
+     "visible": false
+    },
+    {
+     "id": "SM_Plant9",
+     "distance_m": 8.3,
+     "answer": false,
+     "visible": true
+    }
+   ],
+   "find_X_from_start": [
+    {
+     "id": "SM_Personenleitsystem_A_238",
+     "distance_m": 1.6,
+     "visible": true
+    },
+    {
+     "id": "SM_Personenleitsystem_A1_241",
+     "distance_m": 2.7,
+     "visible": true
+    },
+    {
+     "id": "SM_Personenleitsystem_A3",
+     "distance_m": 5.2,
+     "visible": true
+    },
+    {
+     "id": "SM_Personenleitsystem_A2_244",
+     "distance_m": 5.4,
+     "visible": true
+    },
+    {
+     "id": "SM_Personenleitsystem_A5",
+     "distance_m": 6.7,
+     "visible": true
+    }
+   ],
+   "two_step_find_Y_from_nearest_X": [
+    {
+     "id": "SM_Plant15",
+     "answer": false
+    },
+    {
+     "id": "SM_Plant14",
+     "answer": false
+    },
+    {
+     "id": "SM_Plant10",
+     "answer": false
+    }
+   ]
+  }
+ },
+ {
+  "task": "K1",
+  "instruction": "去圍欄旁邊的盆栽",
+  "start": "c2",
+  "S1_target": {
+   "v2.1": "SM_Plant7_463",
+   "draft": "SM_Plant7_463",
+   "same": true,
+   "visible": true,
+   "dist_m": 4.7,
+   "first3": [
+    "SM_Plant7_463",
+    "SM_Plant8",
+    "SM_Personenleitsystem_A2_244"
+   ]
+  },
+  "answers": {
+   "v2.1_visible": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "draft": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "same": true,
+   "v2.1_without_visibility_filter": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "v2.1_visible_box_to_box": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "box_to_box_same_as_draft": true,
+   "nearest_answer_dist_m": 4.7
+  },
+  "class": {
+   "v2.1": "K",
+   "v2.1_box_to_box": "K",
+   "draft": "K"
+  },
+  "S0_m1": {
+   "find_Y_from_start": [
+    {
+     "id": "SM_Plant7_463",
+     "distance_m": 4.7,
+     "answer": true,
+     "visible": true
+    },
+    {
+     "id": "SM_Plant8",
+     "distance_m": 4.8,
+     "answer": true,
+     "visible": true
+    },
+    {
+     "id": "SM_Plant15",
+     "distance_m": 6.5,
+     "answer": false,
+     "visible": false
+    },
+    {
+     "id": "SM_Plant14",
+     "distance_m": 7.3,
+     "answer": false,
+     "visible": false
+    },
+    {
+     "id": "SM_Plant9",
+     "distance_m": 10.8,
+     "answer": false,
+     "visible": true
+    }
+   ],
+   "find_X_from_start": [
+    {
+     "id": "SM_Personenleitsystem_A2_244",
+     "distance_m": 5.7,
+     "visible": true
+    },
+    {
+     "id": "SM_Personenleitsystem_A3",
+     "distance_m": 5.7,
+     "visible": true
+    },
+    {
+     "id": "SM_Personenleitsystem_A10",
+     "distance_m": 5.8,
+     "visible": false
+    },
+    {
+     "id": "SM_Personenleitsystem_A11",
+     "distance_m": 5.9,
+     "visible": true
+    },
+    {
+     "id": "SM_Personenleitsystem_A5",
+     "distance_m": 6.0,
+     "visible": true
+    }
+   ],
+   "two_step_find_Y_from_nearest_X": [
+    {
+     "id": "SM_Plant8",
+     "answer": true
+    },
+    {
+     "id": "SM_Plant9",
+     "answer": false
+    },
+    {
+     "id": "SM_Plant10",
+     "answer": false
+    }
+   ]
+  }
+ }
+]

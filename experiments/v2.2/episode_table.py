@@ -1,7 +1,7 @@
 """Per-episode summary table of v2.2-style sweeps (one run dir per L/rep/group). Stdlib; logs only.
 
 Columns: group, task, L, rep, status, success, false_arrival, episode_sim_s, blocking (registered), first_go_to,
-expected (instruction-pose expected choice), retarget_class, est_pose_err_m, localise_ok, costmap_ok, final_amcl_err_m.
+expected (instruction-pose expected choice), retarget_class, est_pose_err_m, localise_ok, costmap_ok, final_amcl_err_m, turns (LLM decisions).
 false_arrival comes from classify.py (scoring truth, as in all reports); final_amcl_err_m is the summary's est_err_m
 (estimate vs truth at the end, an evaluation field).
 
@@ -25,7 +25,7 @@ import analyze_v22 as av  # noqa: E402
 import classify  # noqa: E402
 
 COLS = ["group", "task", "L", "rep", "status", "success", "false_arrival", "episode_sim_s", "blocking", "first_go_to",
-        "expected", "retarget_class", "est_pose_err_m", "localise_ok", "costmap_ok", "final_amcl_err_m"]
+        "expected", "retarget_class", "est_pose_err_m", "localise_ok", "costmap_ok", "final_amcl_err_m", "turns"]
 
 
 def rows(objects: Path, sweep: Path) -> list[dict]:
@@ -51,7 +51,8 @@ def rows(objects: Path, sweep: Path) -> list[dict]:
                         "first_go_to": d["first_go_to"], "expected": d["first_expected"],
                         "retarget_class": ",".join(r["cls"] or "?" for r in d["retargets"]),
                         "est_pose_err_m": st.get("est_pose_err_m"), "localise_ok": rw.get("localise_ok"),
-                        "costmap_ok": rw.get("costmap_ok"), "final_amcl_err_m": s.get("est_err_m")})
+                        "costmap_ok": rw.get("costmap_ok"), "final_amcl_err_m": s.get("est_err_m"),
+                        "turns": s.get("turns")})
     return out
 
 
