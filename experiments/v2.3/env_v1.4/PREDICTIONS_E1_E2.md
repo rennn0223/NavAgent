@@ -34,3 +34,15 @@ matches best, so P1 tests whether the rear half helps while moving.
 - Order: L ascending; within an L, repetitions 1..n; group order rotates by repetition. One directory per cell.
 - Stop: infrastructure errors or errors outside the rules stop the segment for a report; at most one retry. R1 / R2 recorded only.
 - No N/K tasks, no 360-episode formal round.
+
+## Amendment (user decision 2026-12-14 round 7, step 3; made before the first E1 episode)
+
+- **Environment changed to v1.5** before any E1/E2 episode: local costmap layer order fixed (static first, scan layers,
+  inflation last), because round 6 check d showed the v1.0–v1.4 local costmap erased every scan mark off the static
+  map and all inflation (`experiments/CONDITIONS.md` v1.5; `env_v1.5/RESTART_CHECK.md`). Nav2 fingerprint `8767e3a0…`.
+- **Prediction numbers P1–P4 are unchanged.**
+- **E1 vs v2.2 now differs in two things at once: the 360° scan (v1.4) and the local costmap layer fix (v1.5).**
+  Differences cannot be attributed to either one alone.
+- Runs: `run_v14_base.sh` with EXPECT_ENV=1.5, output `runs/v15_E1`, `runs/v15_E2`.
+- SHA-256 of this file before the amendment: `b175e3bffd675ebdd51a76ffd54a755aadfeb372fd970f136b2da4a276a4ba2d`
+  (round 5); after: in `PREDICTIONS_E1_E2.sha256` (the old line is kept there).
