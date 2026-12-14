@@ -169,7 +169,7 @@ class Sampler(threading.Thread):
             est = self.nav._try_pose()   # AMCL (map -> base_link); None while TF is missing
             self.samples.append({"t": round(time.monotonic() - t0, 2), "tw": round(time.time(), 3),
                                  "sim_t": g.get("sim_time"), "x": g.get("x"),
-                                 "y": g.get("y"), "ex": None if est is None else round(est[0], 3),
+                                 "y": g.get("y"), "yaw": g.get("yaw"), "ex": None if est is None else round(est[0], 3),
                                  "ey": None if est is None else round(est[1], 3),
                                  "v": round(v, 3), "w": round(w, 3), "nav": self.nav.nav_state(),
                                  "thinking": self.agent.thinking})

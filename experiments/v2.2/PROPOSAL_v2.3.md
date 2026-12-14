@@ -207,6 +207,23 @@ The first round (3 trials each of A and C under the current setup, `REVIEW_20261
 
 **Recommendation**: (i), and declare in the predictions that failures with a should be attributed through the `unstick` log.
 
+### d2.1 Second probe run (2026-12-14, item 6; true pose with yaw logged at 10 Hz)
+
+Same script and scenarios, 10 trials each, interleaved. The only change: true x, y, yaw are logged. Summary in `diag/unstick_summary_run2.json`.
+
+| Scenario | current, run 1 → run 2 | a, run 1 → run 2 | Pooled (20 each) | Fisher one-sided p |
+|---|---|---|---|---|
+| SA | 5 → 3 | 9 → 10 | 8 vs 19 | 0.0002 |
+| SC | 4 → 2 | 8 → **3** | 6 vs 11 | 0.10 |
+| BA | 10 → 10 | 10 → 10 | 20 vs 20 | — |
+
+- **SA**: the benefit of option a replicates.
+- **SC** (robot still moving at the switch): it does not. Run 1's 8/10 for a was not reproduced; run 1 vs run 2 for a gives p = 0.035.
+- In SC run 2, all 10 BackUps completed (0.3 m), yet 7 trials still ended in 208 / 104.
+- In SC the true footprint already overlaps the Sofa9 / Sofa5 bounding box at or after the switch (see §g), so a 0.3 m reverse is not enough to leave the zone.
+- **Clearance during BackUp (true yaw)**: 25 BackUps; minimum 0.039 m, median 0.10–0.25 m by scenario; none ≤ 0. Reversing did not bring the body closer to objects than it already was.
+- Sensor note: `/carter1/front_2d_lidar/scan` and `/carter1/back_2d_lidar/scan` publish nothing in this simulation. Only `/carter1/scan` (the 3D lidar, front 180°) reaches the costmaps. Behind the robot, BackUp's collision check therefore sees only the static map and earlier observations.
+
 ## e. Condition changes (against the v2.2 formal round; round 3 decisions applied)
 
 | # | Change | Applies to | Basis | Status |
@@ -296,3 +313,94 @@ e.g. `runs/v23/rep2_L4_S1g-v2.2/nk/`. Each run_id directory holds the manifest (
 3. Commit the predictions (SHA) and write `run_v23.sh` plus a v2.3 `check_run` (flag check, dirty tree, served-model check).
 
 **Predictions**: written after the near format is decided, and committed before the run.
+
+## g. Safety measures: minimum clearance and contact episodes (proposal, round 3 item 6)
+
+**事後分析**, using simulator truth for evaluation only. The agent never reads it (NTB-6).
+
+- Tools: `experiments/v2.3/diag/clearance.py`, `clearance_v22.py`, `clearance_probe.py`.
+- Results: `clearance_v22.json` and `clearance_probe.json`.
+
+### Definition
+
+- **Body**: the Nav2 footprint `[-0.607, 0.14] × [-0.25, 0.25]` in base_link, without padding, placed at the true pose.
+- **Objects**: objects.json boxes that are on the robot's floor (floor rule v2.1) and start below 0.8 m. That is 708 objects.
+  - The boxes are world-axis-aligned 2D bounds, so rotated objects are over-sized.
+- **Clearance**: the exact distance between the rectangle and each box. When they overlap, it is minus the penetration depth.
+- **"≤ 0" means the footprint overlaps an object's bounding box.** It is not proof of physical contact: the footprint and boxes are approximations at the scale of a few cm.
+
+### Yaw in the v2.2 data
+
+The v2.2 samples hold the true x, y only. Yaw comes from the direction of motion; at each stop it is swept from the heading before the stop to the heading after it. Limitations:
+
+- The method assumes forward motion and the shorter turn.
+- Reversing during BackUp is not seen.
+- Its error is measured on the probe trials, which record the true yaw (see below).
+
+### Results (post-hoc analysis)
+
+**Method check on the probe** (60 trials with true yaw), comparing the estimated minimum clearance with the true-yaw value:
+- Swept-yaw estimate: median −0.041 m, range −0.37 to +0.08; 29/60 differ by more than 0.05 m.
+- Heading-only estimate: median +0.014 m, range −0.32 to +0.22; 19/60 differ by more than 0.05 m.
+- **So the v2.2 numbers below are reliable only to about ±5 cm, and "≤ 0" / "< 0.05" counts on v2.2 are not trustworthy.** v2.2 cannot be scored for contact without true yaw.
+
+**v2.2, 240 episodes** (swept estimate; info-desk excluded from the group rows; `clearance_v22.json`):
+
+| Group | n | Median min clearance | ≤ 0 | < 0.05 |
+|---|---|---|---|---|
+| S0 | 48 | 0.200 | 1 | 2 |
+| S1-old | 48 | 0.206 | 4 | 4 |
+| S1-v2.2 | 72 | 0.225 | 0 | 4 |
+| S1g-v2.2 | 24 | 0.198 | 0 | 2 |
+
+- Nearly all low values are at Sofa9 in sofa-behind.
+  - Three of S1-old's four ≤ 0 episodes are STUCK episodes. With heading-only yaw they are +0.09 to +0.13 m, so the swept estimate is likely too low there.
+- One S1-v2.2 info-desk episode is at −0.028 m (information desk).
+- Per-task medians: reception and sofa-from-c2 about 0.33–0.40 m; sofa-behind and sofa-from-c3 about 0.08–0.09 m. These are close to Nav2's local footprint padding of 0.03 m plus the inflation behaviour; the robot is in tight spaces by design of those tasks.
+- No group difference is visible at this resolution.
+
+**Probe, true yaw, after the switch:**
+
+| Scenario | ≤ 0, current | ≤ 0, a | Objects |
+|---|---|---|---|
+| SA | 4/10 | 0/10 | Sofa9 |
+| SC | 10/10 | 5/10 | Sofa9 / Sofa5 |
+| BA | 2/10 | 0/10 | ReceptionTableCornerOutside5 |
+
+- Penetrations of up to 0.13 m.
+- **Caveat**: these are overlaps with axis-aligned bounding boxes. ReceptionTableCornerOutside is an L-shaped corner piece, whose box contains empty floor; a sofa's box includes armrests. The Nav2 footprint is also larger than the chassis at the rear. So these are upper bounds on contact, not observed contacts.
+
+### Which objects the local costmap may not see
+
+- **Sensor coverage**:
+  - only the 3D lidar's laser scan reaches the costmap (`pointcloud_to_laserscan`, lidar at z = 0.526 m, slice −0.4 to +1.5 m relative to the lidar, i.e. about 0.13–2.0 m above the floor, front ±90°);
+  - obstacle height filter 0–2 m;
+  - the 2D lidars (z = 0.418 m) are silent.
+- **Below the scan slice** (top < 0.13 m): 3 boxes (SM_Box32/33 at 0.117 m, SM_BoxPortableCapC2_467 at 0.047 m). They are invisible to the costmap and are in the static map only if mapped.
+- **Behind the robot**: there is no live sensing, which matters for reversing (BackUp) and turning on the spot.
+- **Glass**: 59 glass walls and 8 glass doors on this floor.
+  - Whether the simulated RTX lidar returns on glass was not tested.
+  - 48 of 59 glass walls are in the static map (≥ 20% of their box cells occupied; a heuristic), so the global and local costmaps (which both have a static layer) know them regardless.
+- **Not in the static map, so seen only by the lidar** (same heuristic): most plants (12/14), both information desks, desks 7/8, tables 36/61, reception desk parts 13/23, barriers 7/13.
+  - For tables and desks the lidar sees legs and the top edge, not an overhanging top below 0.13 m. None of these was below the slice.
+
+### Contact events from the simulator (proposal only)
+
+- Isaac Sim 5.1 has `isaacsim.sensors.experimental.physics` (Contact sensor). It requires `PhysxContactReportAPI` on the robot's rigid bodies.
+- It could be added in `scripts/navagent_sim.py` at start-up: write contact events (other prim, impulse, sim time) to the io directory, and have the runner copy them into the episode log.
+- This needs a simulator restart and a change to the simulator script. Not done; it needs the user's approval.
+- Until then, clearance from truth is the measure.
+
+### Proposed formal measures for v2.3
+
+- **Per episode:** minimum footprint clearance (true pose, true yaw, logged at ≥ 10 Hz).
+- **Per group:**
+  - the number of episodes with clearance ≤ 0 ("contact episodes");
+  - the number of episodes below 0.05 m;
+  - the median minimum clearance.
+- Report by group × task, with info-desk and N2 separate as already declared.
+- **Prediction to pre-register:**
+  - S1-v2.2 and S1g-v2.2 have no more contact episodes than S0, with an exact test, one-sided at α = 0.05 for "worse";
+  - median minimum clearance does not differ by more than 0.05 m.
+- **Requirement:** the runner logs true yaw in the samples (v2.2 has x, y only). This is a log-only change and does not alter behaviour. **Done on v2.3-prep** (`run_m1.py` Sampler `yaw`; test in `tests/test_clearance.py`).
+- **Recommendation:** because bounding boxes over-size non-convex objects, the contact count should come from the simulator's contact sensor (above). Box clearance would then be a secondary measure. Without the contact sensor, "≤ 0" should be named "bounding-box overlap" in the thesis, not "contact".

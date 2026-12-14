@@ -1,0 +1,1605 @@
+{
+ "note": "POST-HOC ANALYSIS; probe only; truth for evaluation only.",
+ "cells": {
+  "SA/current": {
+   "n": 10,
+   "after_switch_min": -0.111,
+   "after_switch_median": 0.167,
+   "after_switch_le0": 4,
+   "after_switch_lt0.05": 4,
+   "backup_n": 0,
+   "backup_min": null,
+   "backup_median": null,
+   "backup_le0": 0,
+   "backup_lt0.05": 0
+  },
+  "SA/a": {
+   "n": 10,
+   "after_switch_min": 0.043,
+   "after_switch_median": 0.106,
+   "after_switch_le0": 0,
+   "after_switch_lt0.05": 1,
+   "backup_n": 10,
+   "backup_min": 0.197,
+   "backup_median": 0.241,
+   "backup_le0": 0,
+   "backup_lt0.05": 0
+  },
+  "SC/current": {
+   "n": 10,
+   "after_switch_min": -0.116,
+   "after_switch_median": -0.097,
+   "after_switch_le0": 10,
+   "after_switch_lt0.05": 10,
+   "backup_n": 0,
+   "backup_min": null,
+   "backup_median": null,
+   "backup_le0": 0,
+   "backup_lt0.05": 0
+  },
+  "SC/a": {
+   "n": 10,
+   "after_switch_min": -0.131,
+   "after_switch_median": -0.002,
+   "after_switch_le0": 5,
+   "after_switch_lt0.05": 8,
+   "backup_n": 10,
+   "backup_min": 0.039,
+   "backup_median": 0.1,
+   "backup_le0": 0,
+   "backup_lt0.05": 1
+  },
+  "BA/current": {
+   "n": 10,
+   "after_switch_min": -0.122,
+   "after_switch_median": 0.126,
+   "after_switch_le0": 2,
+   "after_switch_lt0.05": 2,
+   "backup_n": 0,
+   "backup_min": null,
+   "backup_median": null,
+   "backup_le0": 0,
+   "backup_lt0.05": 0
+  },
+  "BA/a": {
+   "n": 10,
+   "after_switch_min": 0.037,
+   "after_switch_median": 0.132,
+   "after_switch_le0": 0,
+   "after_switch_lt0.05": 1,
+   "backup_n": 5,
+   "backup_min": 0.246,
+   "backup_median": 0.247,
+   "backup_le0": 0,
+   "backup_lt0.05": 0
+  }
+ },
+ "method_check": {
+  "swept_minus_true": {
+   "median": -0.041,
+   "min": -0.37,
+   "max": 0.079,
+   "abs_gt_0.05": 29,
+   "n": 60
+  },
+  "heading_minus_true": {
+   "median": 0.014,
+   "min": -0.317,
+   "max": 0.224,
+   "abs_gt_0.05": 19,
+   "n": 60
+  }
+ },
+ "trials": [
+  {
+   "file": "BA_a_0.json",
+   "scenario": "BA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.037,
+    "t": 61658.233,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.163,
+     -4.74,
+     0.348
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.037,
+   "whole_swept_est": 0.023,
+   "whole_heading_est": 0.057
+  },
+  {
+   "file": "BA_a_1.json",
+   "scenario": "BA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.086,
+    "t": 61866.633,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.18,
+     -4.782,
+     0.377
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.086,
+   "whole_swept_est": 0.039,
+   "whole_heading_est": 0.094
+  },
+  {
+   "file": "BA_a_2.json",
+   "scenario": "BA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.228,
+    "t": 62127.433,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.156,
+     -5.076,
+     0.126
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.261,
+    "t": 62123.333,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.643,
+     -5.168,
+     0.61
+    ]
+   },
+   "whole_true": 0.228,
+   "whole_swept_est": -0.053,
+   "whole_heading_est": 0.236
+  },
+  {
+   "file": "BA_a_3.json",
+   "scenario": "BA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.175,
+    "t": 62301.533,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.152,
+     -5.004,
+     0.153
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.246,
+    "t": 62296.633,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.642,
+     -5.174,
+     0.817
+    ]
+   },
+   "whole_true": 0.175,
+   "whole_swept_est": -0.085,
+   "whole_heading_est": 0.194
+  },
+  {
+   "file": "BA_a_4.json",
+   "scenario": "BA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.08,
+    "t": 62592.133,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.142,
+     -4.849,
+     0.23
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.08,
+   "whole_swept_est": 0.066,
+   "whole_heading_est": 0.105
+  },
+  {
+   "file": "BA_a_5.json",
+   "scenario": "BA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.179,
+    "t": 62785.183,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.159,
+     -5.005,
+     0.162
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.247,
+    "t": 62780.383,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.641,
+     -5.175,
+     0.819
+    ]
+   },
+   "whole_true": 0.179,
+   "whole_swept_est": -0.08,
+   "whole_heading_est": 0.2
+  },
+  {
+   "file": "BA_a_6.json",
+   "scenario": "BA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.23,
+    "t": 63041.433,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.191,
+     -5.077,
+     0.138
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.257,
+    "t": 63037.233,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.642,
+     -5.177,
+     0.712
+    ]
+   },
+   "whole_true": 0.23,
+   "whole_swept_est": 0.019,
+   "whole_heading_est": 0.244
+  },
+  {
+   "file": "BA_a_7.json",
+   "scenario": "BA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.238,
+    "t": 63270.433,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.183,
+     -5.096,
+     0.117
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.246,
+    "t": 63265.933,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.648,
+     -5.178,
+     0.87
+    ]
+   },
+   "whole_true": 0.238,
+   "whole_swept_est": 0.062,
+   "whole_heading_est": 0.204
+  },
+  {
+   "file": "BA_a_8.json",
+   "scenario": "BA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.089,
+    "t": 63554.983,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.122,
+     -4.817,
+     0.277
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.089,
+   "whole_swept_est": 0.076,
+   "whole_heading_est": 0.115
+  },
+  {
+   "file": "BA_a_9.json",
+   "scenario": "BA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.06,
+    "t": 63746.633,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.165,
+     -4.79,
+     0.313
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.06,
+   "whole_swept_est": 0.032,
+   "whole_heading_est": 0.083
+  },
+  {
+   "file": "BA_current_0.json",
+   "scenario": "BA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.116,
+    "t": 61632.633,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.191,
+     -4.884,
+     0.266
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.116,
+   "whole_swept_est": 0.083,
+   "whole_heading_est": 0.133
+  },
+  {
+   "file": "BA_current_1.json",
+   "scenario": "BA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": -0.122,
+    "t": 61899.433,
+    "id": "SM_ReceptionTableCornerOutside5",
+    "label": "reception desk",
+    "pose": [
+     -2.353,
+     -4.559,
+     -0.154
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.122,
+   "whole_swept_est": -0.133,
+   "whole_heading_est": -0.115
+  },
+  {
+   "file": "BA_current_2.json",
+   "scenario": "BA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.115,
+    "t": 62084.333,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.167,
+     -4.822,
+     0.353
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.115,
+   "whole_swept_est": 0.071,
+   "whole_heading_est": 0.138
+  },
+  {
+   "file": "BA_current_3.json",
+   "scenario": "BA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.148,
+    "t": 62347.433,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.112,
+     -4.951,
+     0.161
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.148,
+   "whole_swept_est": 0.139,
+   "whole_heading_est": 0.162
+  },
+  {
+   "file": "BA_current_4.json",
+   "scenario": "BA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.111,
+    "t": 62544.033,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.147,
+     -4.912,
+     0.188
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.111,
+   "whole_swept_est": 0.089,
+   "whole_heading_est": 0.133
+  },
+  {
+   "file": "BA_current_5.json",
+   "scenario": "BA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": -0.102,
+    "t": 62835.733,
+    "id": "SM_ReceptionTableCornerOutside5",
+    "label": "reception desk",
+    "pose": [
+     -2.476,
+     -4.569,
+     -0.138
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.102,
+   "whole_swept_est": -0.108,
+   "whole_heading_est": -0.097
+  },
+  {
+   "file": "BA_current_6.json",
+   "scenario": "BA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.174,
+    "t": 62987.533,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.194,
+     -5.036,
+     0.113
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.174,
+   "whole_swept_est": 0.164,
+   "whole_heading_est": 0.185
+  },
+  {
+   "file": "BA_current_7.json",
+   "scenario": "BA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.177,
+    "t": 63304.083,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.057,
+     -4.899,
+     0.235
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.177,
+   "whole_swept_est": 0.164,
+   "whole_heading_est": 0.194
+  },
+  {
+   "file": "BA_current_8.json",
+   "scenario": "BA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.142,
+    "t": 63511.033,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.112,
+     -4.96,
+     0.126
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.142,
+   "whole_swept_est": 0.134,
+   "whole_heading_est": 0.154
+  },
+  {
+   "file": "BA_current_9.json",
+   "scenario": "BA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.136,
+    "t": 63784.733,
+    "id": "SM_Personenleitsystem_A_238",
+    "label": "barrier",
+    "pose": [
+     -3.171,
+     -4.913,
+     0.243
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.136,
+   "whole_swept_est": 0.104,
+   "whole_heading_est": 0.162
+  },
+  {
+   "file": "SA_a_0.json",
+   "scenario": "SA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.143,
+    "t": 61514.983,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.377,
+     -7.161,
+     3.135
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.217,
+    "t": 61509.333,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.663,
+     -7.189,
+     1.283
+    ]
+   },
+   "whole_true": 0.069,
+   "whole_swept_est": -0.213,
+   "whole_heading_est": -0.162
+  },
+  {
+   "file": "SA_a_1.json",
+   "scenario": "SA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.159,
+    "t": 61700.633,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.33,
+     -7.125,
+     2.986
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.247,
+    "t": 61695.283,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.709,
+     -7.205,
+     1.312
+    ]
+   },
+   "whole_true": -0.014,
+   "whole_swept_est": -0.284,
+   "whole_heading_est": -0.233
+  },
+  {
+   "file": "SA_a_2.json",
+   "scenario": "SA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.104,
+    "t": 61982.083,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.329,
+     -7.127,
+     3.087
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.242,
+    "t": 61975.133,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.614,
+     -7.218,
+     1.358
+    ]
+   },
+   "whole_true": 0.096,
+   "whole_swept_est": -0.24,
+   "whole_heading_est": -0.179
+  },
+  {
+   "file": "SA_a_3.json",
+   "scenario": "SA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.182,
+    "t": 62185.983,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.395,
+     -7.14,
+     3.011
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.282,
+    "t": 62180.483,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.737,
+     -7.235,
+     1.292
+    ]
+   },
+   "whole_true": 0.117,
+   "whole_swept_est": -0.22,
+   "whole_heading_est": -0.168
+  },
+  {
+   "file": "SA_a_4.json",
+   "scenario": "SA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.108,
+    "t": 62425.783,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.285,
+     -7.173,
+     -3.141
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.288,
+    "t": 62420.383,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.581,
+     -7.256,
+     1.46
+    ]
+   },
+   "whole_true": 0.065,
+   "whole_swept_est": -0.238,
+   "whole_heading_est": -0.187
+  },
+  {
+   "file": "SA_a_5.json",
+   "scenario": "SA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.102,
+    "t": 62632.433,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.287,
+     -7.186,
+     -3.108
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.241,
+    "t": 62626.833,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.519,
+     -7.253,
+     1.298
+    ]
+   },
+   "whole_true": 0.006,
+   "whole_swept_est": -0.237,
+   "whole_heading_est": -0.17
+  },
+  {
+   "file": "SA_a_6.json",
+   "scenario": "SA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.072,
+    "t": 62921.983,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.304,
+     -7.109,
+     3.099
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.197,
+    "t": 62916.533,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.597,
+     -7.186,
+     1.296
+    ]
+   },
+   "whole_true": 0.022,
+   "whole_swept_est": -0.28,
+   "whole_heading_est": -0.22
+  },
+  {
+   "file": "SA_a_7.json",
+   "scenario": "SA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.116,
+    "t": 63084.933,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.294,
+     -7.148,
+     3.086
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.214,
+    "t": 63079.433,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.605,
+     -7.203,
+     1.285
+    ]
+   },
+   "whole_true": 0.082,
+   "whole_swept_est": -0.288,
+   "whole_heading_est": -0.235
+  },
+  {
+   "file": "SA_a_8.json",
+   "scenario": "SA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.078,
+    "t": 63385.483,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.269,
+     -7.153,
+     -3.127
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.246,
+    "t": 63379.283,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.506,
+     -7.237,
+     1.394
+    ]
+   },
+   "whole_true": 0.078,
+   "whole_swept_est": -0.245,
+   "whole_heading_est": -0.161
+  },
+  {
+   "file": "SA_a_9.json",
+   "scenario": "SA",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.043,
+    "t": 63591.733,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.243,
+     -7.116,
+     -3.13
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.205,
+    "t": 63586.233,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.472,
+     -7.207,
+     1.37
+    ]
+   },
+   "whole_true": 0.043,
+   "whole_swept_est": -0.281,
+   "whole_heading_est": -0.225
+  },
+  {
+   "file": "SA_current_0.json",
+   "scenario": "SA",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": 0.188,
+    "t": 61490.183,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.549,
+     -7.236,
+     2.003
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.093,
+   "whole_swept_est": 0.091,
+   "whole_heading_est": 0.085
+  },
+  {
+   "file": "SA_current_1.json",
+   "scenario": "SA",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": 0.169,
+    "t": 61771.283,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.565,
+     -7.257,
+     2.309
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.035,
+   "whole_swept_est": 0.006,
+   "whole_heading_est": 0.006
+  },
+  {
+   "file": "SA_current_2.json",
+   "scenario": "SA",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": 0.174,
+    "t": 61952.583,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.551,
+     -7.248,
+     2.181
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.11,
+   "whole_swept_est": 0.116,
+   "whole_heading_est": 0.131
+  },
+  {
+   "file": "SA_current_3.json",
+   "scenario": "SA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": -0.097,
+    "t": 62211.933,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.185,
+     -6.944,
+     3.105
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.097,
+   "whole_swept_est": -0.091,
+   "whole_heading_est": -0.086
+  },
+  {
+   "file": "SA_current_4.json",
+   "scenario": "SA",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": 0.165,
+    "t": 62396.083,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.577,
+     -7.189,
+     1.874
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.048,
+   "whole_swept_est": 0.054,
+   "whole_heading_est": 0.073
+  },
+  {
+   "file": "SA_current_5.json",
+   "scenario": "SA",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": -0.111,
+    "t": 62685.733,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.596,
+     -7.339,
+     -1.171
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.111,
+   "whole_swept_est": -0.11,
+   "whole_heading_est": -0.106
+  },
+  {
+   "file": "SA_current_6.json",
+   "scenario": "SA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": -0.024,
+    "t": 62885.383,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.246,
+     -7.024,
+     -3.127
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.024,
+   "whole_swept_est": -0.204,
+   "whole_heading_est": -0.156
+  },
+  {
+   "file": "SA_current_7.json",
+   "scenario": "SA",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": -0.058,
+    "t": 63135.333,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.2,
+     -7.04,
+     -3.072
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.058,
+   "whole_swept_est": -0.27,
+   "whole_heading_est": -0.049
+  },
+  {
+   "file": "SA_current_8.json",
+   "scenario": "SA",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": 0.173,
+    "t": 63359.733,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.571,
+     -7.25,
+     2.207
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.109,
+   "whole_swept_est": 0.113,
+   "whole_heading_est": 0.13
+  },
+  {
+   "file": "SA_current_9.json",
+   "scenario": "SA",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": 0.168,
+    "t": 63639.983,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.546,
+     -7.235,
+     2.127
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.094,
+   "whole_swept_est": 0.103,
+   "whole_heading_est": 0.119
+  },
+  {
+   "file": "SC_a_0.json",
+   "scenario": "SC",
+   "arm": "a",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": 0.069,
+    "t": 61556.683,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.619,
+     -7.145,
+     0.079
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.069,
+    "t": 61556.683,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.619,
+     -7.145,
+     0.079
+    ]
+   },
+   "whole_true": 0.046,
+   "whole_swept_est": 0.046,
+   "whole_heading_est": 0.063
+  },
+  {
+   "file": "SC_a_1.json",
+   "scenario": "SC",
+   "arm": "a",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": -0.038,
+    "t": 61827.283,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.799,
+     -7.344,
+     -1.418
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.107,
+    "t": 61825.433,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.855,
+     -7.118,
+     -0.573
+    ]
+   },
+   "whole_true": -0.038,
+   "whole_swept_est": -0.266,
+   "whole_heading_est": -0.018
+  },
+  {
+   "file": "SC_a_2.json",
+   "scenario": "SC",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": -0.131,
+    "t": 62012.783,
+    "id": "SM_Sofa5_327",
+    "label": "sofa",
+    "pose": [
+     -2.006,
+     -8.15,
+     2.335
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.077,
+    "t": 62003.533,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.633,
+     -7.169,
+     0.241
+    ]
+   },
+   "whole_true": -0.131,
+   "whole_swept_est": -0.29,
+   "whole_heading_est": -0.0
+  },
+  {
+   "file": "SC_a_3.json",
+   "scenario": "SC",
+   "arm": "a",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": 0.033,
+    "t": 62263.283,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.889,
+     -7.45,
+     -1.475
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.124,
+    "t": 62257.533,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.637,
+     -7.211,
+     0.178
+    ]
+   },
+   "whole_true": 0.033,
+   "whole_swept_est": -0.135,
+   "whole_heading_est": 0.069
+  },
+  {
+   "file": "SC_a_4.json",
+   "scenario": "SC",
+   "arm": "a",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": -0.069,
+    "t": 62477.483,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.775,
+     -7.369,
+     -1.439
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.098,
+    "t": 62475.583,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.831,
+     -7.123,
+     -0.472
+    ]
+   },
+   "whole_true": -0.069,
+   "whole_swept_est": -0.266,
+   "whole_heading_est": -0.036
+  },
+  {
+   "file": "SC_a_5.json",
+   "scenario": "SC",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": -0.127,
+    "t": 62764.683,
+    "id": "SM_Sofa5_327",
+    "label": "sofa",
+    "pose": [
+     -2.061,
+     -8.136,
+     2.292
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.039,
+    "t": 62754.783,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.685,
+     -7.128,
+     0.193
+    ]
+   },
+   "whole_true": -0.127,
+   "whole_swept_est": -0.322,
+   "whole_heading_est": -0.071
+  },
+  {
+   "file": "SC_a_6.json",
+   "scenario": "SC",
+   "arm": "a",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": -0.005,
+    "t": 62944.833,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.892,
+     -7.412,
+     -1.539
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.16,
+    "t": 62939.383,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.63,
+     -7.246,
+     -0.237
+    ]
+   },
+   "whole_true": -0.005,
+   "whole_swept_est": -0.187,
+   "whole_heading_est": 0.031
+  },
+  {
+   "file": "SC_a_7.json",
+   "scenario": "SC",
+   "arm": "a",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": 0.101,
+    "t": 63230.433,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.483,
+     -7.188,
+     0.172
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.101,
+    "t": 63230.433,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.483,
+     -7.188,
+     0.172
+    ]
+   },
+   "whole_true": 0.085,
+   "whole_swept_est": 0.051,
+   "whole_heading_est": 0.058
+  },
+  {
+   "file": "SC_a_8.json",
+   "scenario": "SC",
+   "arm": "a",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": 0.001,
+    "t": 63436.733,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.788,
+     -7.455,
+     -1.414
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.097,
+    "t": 63430.383,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.537,
+     -7.191,
+     0.269
+    ]
+   },
+   "whole_true": 0.001,
+   "whole_swept_est": -0.279,
+   "whole_heading_est": -0.041
+  },
+  {
+   "file": "SC_a_9.json",
+   "scenario": "SC",
+   "arm": "a",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": 0.02,
+    "t": 63705.783,
+    "id": "SM_Sofa5_327",
+    "label": "sofa",
+    "pose": [
+     -1.827,
+     -8.202,
+     2.861
+    ]
+   },
+   "min_during_backup": {
+    "clearance_m": 0.113,
+    "t": 63696.133,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.623,
+     -7.21,
+     0.321
+    ]
+   },
+   "whole_true": 0.02,
+   "whole_swept_est": -0.238,
+   "whole_heading_est": 0.044
+  },
+  {
+   "file": "SC_current_0.json",
+   "scenario": "SC",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": -0.095,
+    "t": 61616.933,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.864,
+     -7.056,
+     -2.997
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.095,
+   "whole_swept_est": -0.095,
+   "whole_heading_est": 0.02
+  },
+  {
+   "file": "SC_current_1.json",
+   "scenario": "SC",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": -0.087,
+    "t": 61790.383,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.436,
+     -7.128,
+     -0.503
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.087,
+   "whole_swept_est": -0.05,
+   "whole_heading_est": 0.034
+  },
+  {
+   "file": "SC_current_2.json",
+   "scenario": "SC",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": -0.108,
+    "t": 62068.883,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.503,
+     -7.294,
+     -0.957
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.108,
+   "whole_swept_est": -0.274,
+   "whole_heading_est": -0.183
+  },
+  {
+   "file": "SC_current_3.json",
+   "scenario": "SC",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": -0.109,
+    "t": 62242.083,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.639,
+     -7.361,
+     -1.266
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.109,
+   "whole_swept_est": -0.107,
+   "whole_heading_est": -0.101
+  },
+  {
+   "file": "SC_current_4.json",
+   "scenario": "SC",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": -0.113,
+    "t": 62518.783,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.577,
+     -7.352,
+     -1.151
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.113,
+   "whole_swept_est": -0.175,
+   "whole_heading_est": -0.099
+  },
+  {
+   "file": "SC_current_5.json",
+   "scenario": "SC",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": -0.077,
+    "t": 62720.783,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.564,
+     -7.117,
+     -0.67
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.077,
+   "whole_swept_est": -0.032,
+   "whole_heading_est": -0.001
+  },
+  {
+   "file": "SC_current_6.json",
+   "scenario": "SC",
+   "arm": "current",
+   "arrived": true,
+   "min_after_switch": {
+    "clearance_m": 0.0,
+    "t": 62966.883,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -1.153,
+     -7.021,
+     3.047
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": 0.0,
+   "whole_swept_est": -0.038,
+   "whole_heading_est": -0.007
+  },
+  {
+   "file": "SC_current_7.json",
+   "scenario": "SC",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": -0.096,
+    "t": 63180.683,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.493,
+     -7.202,
+     -0.777
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.096,
+   "whole_swept_est": -0.27,
+   "whole_heading_est": -0.041
+  },
+  {
+   "file": "SC_current_8.json",
+   "scenario": "SC",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": -0.116,
+    "t": 63475.683,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.551,
+     -7.353,
+     -1.114
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.116,
+   "whole_swept_est": -0.138,
+   "whole_heading_est": -0.106
+  },
+  {
+   "file": "SC_current_9.json",
+   "scenario": "SC",
+   "arm": "current",
+   "arrived": false,
+   "min_after_switch": {
+    "clearance_m": -0.098,
+    "t": 63663.033,
+    "id": "SM_Sofa9_331",
+    "label": "sofa",
+    "pose": [
+     -0.512,
+     -7.219,
+     -0.846
+    ]
+   },
+   "min_during_backup": null,
+   "whole_true": -0.098,
+   "whole_swept_est": -0.019,
+   "whole_heading_est": 0.126
+  }
+ ]
+}

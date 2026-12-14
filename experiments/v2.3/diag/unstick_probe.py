@@ -12,8 +12,9 @@ repetition) so that time-of-run effects are shared.
 
 Recorded per trial: the second goal's outcome (Nav2 status / error), arrival (Nav2 SUCCEEDED or estimated pose within
 REACH_M of the goal), time from the switch, max number_of_recoveries, the unstick log (each BackUp: distance, status,
-error code/message, distance travelled, costmap cost at the estimated pose, odom-frame pose, local costmap), and the
-true final distance (diagnosis only).
+error code/message, distance travelled, costmap cost at the estimated pose, odom-frame pose, local costmap), the true
+final distance, and the true pose (x, y, yaw) at up to 10 Hz over the whole trial (diagnosis only: body clearance
+during the back-up, experiments/v2.3/diag/clearance.py; added 2026-12-14 for item 6).
 
     source /opt/ros/jazzy/setup.bash && /usr/bin/python3 experiments/v2.3/diag/unstick_probe.py IO_DIR OUT_DIR [--trials 10] [SA SC BA]
 """
@@ -52,7 +53,14 @@ def run_trial(nav, sim, scen: str, arm: str) -> dict:
     nav.navigate(Pose(*g1))
     t0 = nav.now()
     still = None
+    truth = []                                  # (sim_t, x, y, yaw) at <= 10 Hz, diagnosis only (clearance, item 6)
+
+    def log_truth():
+        g = sim.gt()
+        if g and g.get("x") is not None and (not truth or g["sim_time"] - truth[-1][0] >= 0.09):
+            truth.append((round(g["sim_time"], 3), round(g["x"], 4), round(g["y"], 4), round(g["yaw"], 4)))
     while True:
+        log_truth()
         p = nav._try_pose()
         d1 = None if p is None else math.hypot(p[0] - g1[0], p[1] - g1[1])
         v, w = nav.speed
@@ -82,7 +90,9 @@ def run_trial(nav, sim, scen: str, arm: str) -> dict:
     t_sw = nav.now()
     nav.navigate(Pose(*g2))
     arrived, t_arr, moved_from = None, None, p
+    rec["truth_switch_index"] = len(truth)
     while nav.now() - t_sw < WATCH_S:
+        log_truth()
         st = nav.nav_state()
         p = nav._try_pose()
         if p is not None and math.hypot(p[0] - g2[0], p[1] - g2[1]) <= REACH_M and t_arr is None:
@@ -103,6 +113,7 @@ def run_trial(nav, sim, scen: str, arm: str) -> dict:
     gt = sim.gt() or {}
     rec["final_true_dist_m"] = None if gt.get("x") is None else round(math.hypot(gt["x"] - g2[0], gt["y"] - g2[1]), 2)
     rec["watch_s"] = round(nav.now() - t_sw, 1)
+    rec["truth"] = truth
     nav.cancel()
     nav.unstick = False
     return rec
