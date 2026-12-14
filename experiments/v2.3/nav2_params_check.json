@@ -1,0 +1,135 @@
+{
+ "note": "Running Nav2 parameters vs navagent/config/nav2_carter1.yaml, exported 2026-12-14 (3 exports, same fingerprint). Full export not committed (local paths).",
+ "fingerprint": "ba2814053145d9966983cba37191b9d9d41e55ce87b242ff3b43dcfa2fcfa541",
+ "nodes": 22,
+ "compare": {
+  "file": "navagent/config/nav2_carter1.yaml",
+  "nodes": {
+   "amcl": {
+    "differ": [],
+    "in_file_not_running": [],
+    "running_not_in_file": 20,
+    "set_in_file": 46
+   },
+   "behavior_server": {
+    "differ": [],
+    "in_file_not_running": [
+     "costmap_topic",
+     "footprint_topic"
+    ],
+    "running_not_in_file": 22,
+    "set_in_file": 16
+   },
+   "bt_navigator": {
+    "differ": [],
+    "in_file_not_running": [],
+    "running_not_in_file": 28,
+    "set_in_file": 12
+   },
+   "collision_monitor": {
+    "differ": [],
+    "in_file_not_running": [
+     "scan.max_height",
+     "scan.min_height"
+    ],
+    "running_not_in_file": 22,
+    "set_in_file": 25
+   },
+   "controller_server": {
+    "differ": [],
+    "in_file_not_running": [
+     "FollowPath.stateful"
+    ],
+    "running_not_in_file": 48,
+    "set_in_file": 56
+   },
+   "docking_server": {
+    "differ": [],
+    "in_file_not_running": [
+     "controller.simulation_step"
+    ],
+    "running_not_in_file": 32,
+    "set_in_file": 37
+   },
+   "global_costmap/global_costmap": {
+    "differ": [],
+    "in_file_not_running": [],
+    "running_not_in_file": 44,
+    "set_in_file": 31
+   },
+   "local_costmap/local_costmap": {
+    "differ": [],
+    "in_file_not_running": [
+     "mark_threshold"
+    ],
+    "running_not_in_file": 64,
+    "set_in_file": 60
+   },
+   "map_server": {
+    "differ": [
+     {
+      "file": "carter_hospital_navigation.yaml",
+      "param": "yaml_filename",
+      "running": "<repo>/navagent/config/maps/office_v1.3.yaml"
+     }
+    ],
+    "in_file_not_running": [],
+    "running_not_in_file": 10,
+    "set_in_file": 2
+   },
+   "planner_server": {
+    "differ": [],
+    "in_file_not_running": [],
+    "running_not_in_file": 11,
+    "set_in_file": 7
+   },
+   "smoother_server": {
+    "differ": [],
+    "in_file_not_running": [],
+    "running_not_in_file": 23,
+    "set_in_file": 6
+   },
+   "velocity_smoother": {
+    "differ": [],
+    "in_file_not_running": [],
+    "running_not_in_file": 14,
+    "set_in_file": 9
+   },
+   "waypoint_follower": {
+    "differ": [],
+    "in_file_not_running": [],
+    "running_not_in_file": 10,
+    "set_in_file": 7
+   }
+  },
+  "nodes_in_file_not_running": [
+   "amcl_map_client",
+   "amcl_rclcpp_node",
+   "global_costmap/global_costmap_client",
+   "global_costmap/global_costmap_rclcpp_node",
+   "map_saver",
+   "planner_server_rclcpp_node",
+   "robot_state_publisher"
+  ],
+  "running_nodes_not_in_file": [
+   "/carter1/bt_navigator_navigate_through_poses_rclcpp_node",
+   "/carter1/bt_navigator_navigate_to_pose_rclcpp_node",
+   "/carter1/costmap_filter_info_server",
+   "/carter1/filter_mask_server",
+   "/carter1/lifecycle_manager_costmap_filters",
+   "/carter1/lifecycle_manager_localization",
+   "/carter1/lifecycle_manager_navigation",
+   "/carter1/pointcloud_to_laserscan",
+   "/carter1/route_server"
+  ]
+ },
+ "unreadable": [
+  "/carter1/bt_navigator_navigate_through_poses_rclcpp_node:__error__",
+  "/carter1/bt_navigator_navigate_to_pose_rclcpp_node:__error__",
+  "/carter1/collision_monitor:FootprintApproach.max_points",
+  "/carter1/collision_monitor:FootprintApproach.points",
+  "/carter1/docking_server:dock_database",
+  "/carter1/docking_server:docks",
+  "/carter1/docking_server:simple_charging_dock.stall_joint_names"
+ ]
+}

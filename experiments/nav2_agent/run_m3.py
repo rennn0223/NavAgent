@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from provenance import git_state, untracked, vllm_image  # noqa: E402
 import sim_version  # noqa: E402
-from run_m1 import HealthFailed, Sampler, SimIO, git_head, health_gate, make_validator, motion_metrics, sha, start_resmon, stop_resmon  # noqa: E402
+from run_m1 import HealthFailed, running_params, Sampler, SimIO, git_head, health_gate, make_validator, motion_metrics, sha, start_resmon, stop_resmon  # noqa: E402
 
 from navagent.agent import Agent  # noqa: E402
 from navagent.explore import Coverage  # noqa: E402
@@ -333,7 +333,7 @@ def main(argv=None) -> int:
                                 "explore": {"drive_s": EXPLORE_DRIVE_S, "heading_s": EXPLORE_HEADING_S},
                                 "nav2_params_sha256": sha(params), "scene": dump.get("scene"), "isaac_sim": isaac, "environment": env,
                                 "resmon": resmon_cmd, "truth_floor_rule": floor_rule,
-                                "truth_objects": len(truth)}
+                                "truth_objects": len(truth), "nav2_params_running": running_params(out)}
                     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
                     manifest_written = True
                 emit("start", task=task, trial=trial, reset=done, isaac_sim=sim_version.isaac_sim(), prior_objects=len(prior.objects))

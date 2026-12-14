@@ -179,6 +179,18 @@ class Sampler(threading.Thread):
             time.sleep(self.dt)
 
 
+def running_params(out: Path, name: str = "nav2_params_running.json") -> dict:
+    """Running Nav2 parameters (user request 2026-12-14 round 3, item 1): full export saved next to the manifest,
+    fingerprint (SHA-256 of the canonical export) recorded in the manifest before the first episode."""
+    import nav2_params
+    snap = nav2_params.export()
+    fp = nav2_params.fingerprint(snap)
+    (out / name).write_text(json.dumps({"fingerprint": fp, "snapshot": snap}, indent=1, sort_keys=True) + "\n")
+    unreadable = sorted(f"{n}:{k}" for n, p in snap.items() for k, v in p.items()
+                        if v == nav2_params.UNREADABLE or k == "__error__")
+    return {"fingerprint": fp, "nodes": len(snap), "file": name, "unreadable": unreadable}
+
+
 def motion_metrics(samples: list[dict]) -> dict:
     n = len(samples)
     if n < 2:
@@ -404,13 +416,17 @@ def main(argv=None) -> int:
                 "agent": probe.manifest(), "memory": mem_manifest,
                 "nav2_params": str(params.relative_to(ROOT)), "nav2_params_sha256": sha(params),
                 "scene": dump.get("scene"), "isaac_sim": isaac, "stop_thresholds": {"v": STOP_V, "w": STOP_W}, "environment": env,
-                "resmon": resmon_cmd, "speculation_rules": spec_rules}
+                "resmon": resmon_cmd, "speculation_rules": spec_rules,
+                "nav2_params_running": running_params(out, "nav2_params_running.json" if args.resume is None
+                                                      else f"nav2_params_running_resume{n_resume}.json")}
     if args.reset_mode != "fixed":     # absent for fixed: manifests of default runs are unchanged
         manifest["reset_mode"] = {"mode": args.reset_mode, "criteria": "navagent/reset.py",
                                   "criteria_sha256": sha(ROOT / "navagent" / "reset.py")}
     if args.resume is not None:
         old = json.loads((out / "manifest.json").read_text())
         bad = resume_mismatch(old, manifest)
+        if "nav2_params_running" in old and old["nav2_params_running"]["fingerprint"] != manifest["nav2_params_running"]["fingerprint"]:
+            bad.append("nav2_params_running.fingerprint")
         if bad:
             stop_resmon(resmon)
             raise SystemExit(f"cannot resume {run_id}: conditions differ in {bad}")
