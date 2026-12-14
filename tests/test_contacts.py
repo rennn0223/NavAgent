@@ -55,3 +55,13 @@ class ContactWiringTests(unittest.TestCase):
         # never given to the agent
         self.assertNotIn("contacts", (root / "navagent/agent.py").read_text())
         self.assertFalse((root / "navagent/contacts.py").exists())   # evaluation side only (TruthAccessTests)
+
+    def test_census_traverses_instance_proxies(self):
+        """Round 6 item 1 (a): the office props are instanceable; their colliders live in the prototype, so the
+        census must traverse instance proxies (the plain PrimRange gave 0/1097 objects with a collider)."""
+        root = Path(__file__).resolve().parents[1]
+        sim = (root / "scripts/navagent_sim.py").read_text()
+        block = sim.split("census = {")[1].split("write_json(io / \"contacts_census.json\"")[0]
+        self.assertIn("Usd.PrimRange(prim, Usd.TraverseInstanceProxies())", block)
+        self.assertNotIn("for q in Usd.PrimRange(prim))", block)
+

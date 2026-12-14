@@ -122,6 +122,11 @@ class OdomTraceTests(unittest.TestCase):
             i, j = src.index('emit("samples", samples=sampler.samples)'), src.index('emit("odom_samples", samples=sampler.odom)')
             self.assertLess(i, j)
 
+    def test_samples_carry_amcl_heading(self):
+        """Round 6 E1 odometry analysis: AMCL heading per sample (eyaw), added beside ex/ey; log only."""
+        m1 = (ROOT_DIR / "experiments/nav2_agent/run_m1.py").read_text()
+        self.assertIn('"eyaw": None if est is None else round(est[2], 4)', m1)
+
     def test_agent_never_reads_odometry_trace(self):
         """NTB-6: odometry is paired with truth only in the runner; agent-side modules do not touch it."""
         for mod in ("agent.py", "rules.py", "memory.py", "goals.py", "stuck.py", "reset.py", "latency.py"):

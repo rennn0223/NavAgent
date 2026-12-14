@@ -182,6 +182,8 @@ class Sampler(threading.Thread):
                                  "sim_t": g.get("sim_time"), "x": g.get("x"),
                                  "y": g.get("y"), "yaw": g.get("yaw"), "ex": None if est is None else round(est[0], 3),
                                  "ey": None if est is None else round(est[1], 3),
+                                 # eyaw: AMCL heading (log extension 2026-12-14 round 6, odometry analysis; post-hoc)
+                                 "eyaw": None if est is None else round(est[2], 4),
                                  "v": round(v, 3), "w": round(w, 3), "nav": self.nav.nav_state(),
                                  "thinking": self.agent.thinking})
             if hasattr(self.nav, "odom"):

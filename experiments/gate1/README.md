@@ -90,3 +90,30 @@
 
 - The instruction flagged in v1 ("Go to a sofa next to the red rope barrier.", development set) is in v2 at all 5 starts: 25/25 valid.
 - v1 and v2 differ in both the prompt and the set, so the change in rate cannot be attributed to the example alone.
+
+### v0 and v1 status (user decision round 6, item 2)
+
+**v0 and m1n v1: 含正式指令，僅供參考** (each held the 5 L1 tasks, which are v2.3 formal instructions; 25 prompts each).
+Only the v2 results below count.
+
+## Result: Gate 1 v2, m1 prompt beside m1n 0.3.0 (round 6, 2026-12-14, Taiwan time; no simulator work at the same time)
+
+- **Set** `prompts_m1_v2.json`: the same 110 prompts as `prompts_m1n_v2.json` (same ids, user messages, memories),
+  with the m1 system prompt (`navagent.agent.SYSTEM`, toolset 0.1.0; its find line has no `near` argument).
+  SHA-256 `d37125af…4270`, committed before the run (a6c51af). Served model 550/550 matched; same sampling.
+  Results: `results/screen_gate1_m1_v2.json`.
+
+| Measure (v2 set, 110 prompts × 5) | m1 (0.1.0) | m1n (0.3.0) |
+|---|---|---|
+| Invalid replies | 44 / 550 | 0 / 550 |
+| Prompts flagged (≥ 3 consecutive invalid) | 9 | 0 |
+| Episode-level rate, Wilson 95 % CI | **0.082 [0.044, 0.148]** | 0.000 [0.000, 0.034] |
+| Gate 1 (point estimate ≤ 0.05) | **fail** | pass |
+
+- m1 errors: `unknown tool 'None'` 29, `find needs a non-empty string args.label` 15 (error strings from the parser only;
+  reply text not stored).
+- Flagged m1 prompts: 8 of the 9 are relation instructions from `relations_v2.json` (r2-*), 1 is the development-set
+  `l2-sofa-by-barrier` (2 starts). Inference, not tested: the m1 prompt gives no way to express "next to X", and on
+  these instructions the model often returns a reply without a tool.
+- This set is not the set m1 was screened on in v0 (L1 tasks, m1 pass 0/25 flagged there); the m1 formal tasks (L1)
+  are excluded from v2 by design, so this result says how m1 handles relation instructions, not the L1 tasks.

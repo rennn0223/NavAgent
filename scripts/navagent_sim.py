@@ -165,7 +165,7 @@ contact_bodies: list[str] = []
 if args.contacts and io:
     # Contact report (user decision 2026-12-14 round 4, item 7), applied before play so PhysX registers it. Every rigid
     # body of carter1 except the wheels/casters (they touch the floor all the time) gets PhysxContactReportAPI
-    # (threshold 0). Untested until the approved restart: check the census line and one deliberate contact first.
+    # (threshold 0). Checked after the round 6 restart: census line and one deliberate contact.
     from pxr import PhysxSchema, Usd, UsdPhysics
     for _p in Usd.PrimRange(stage.GetPrimAtPath(ROBOT)):
         if _p.HasAPI(UsdPhysics.RigidBodyAPI) and not any(k in _p.GetName().lower() for k in ("wheel", "caster")):
@@ -278,12 +278,23 @@ if args.contacts and io:
                 f.write("\n".join(lines) + "\n")
 
     contact_sub = get_physx_simulation_interface().subscribe_contact_report_events(_on_contacts)
-    census = {"robot_bodies_reporting": contact_bodies, "objects": {}}
+    # The office props are instanceable references whose collider (PhysicsCollisionAPI on the prop's mesh) lives in
+    # the instance prototype: a plain Usd.PrimRange does not enter it and gave 0/1097 (round 5). Traverse instance
+    # proxies (round 6, item 1). A collider whose physics:collisionEnabled is false does not count.
+    census = {"robot_bodies_reporting": contact_bodies, "traversal": "instance_proxies", "objects": {}}
+
+    def _has_collider(prim) -> bool:
+        for q in Usd.PrimRange(prim, Usd.TraverseInstanceProxies()):
+            if q.HasAPI(UsdPhysics.CollisionAPI):
+                en = UsdPhysics.CollisionAPI(q).GetCollisionEnabledAttr().Get()
+                if en is None or en:
+                    return True
+        return False
+
     if (io / "objects.json").exists():
         for o in json.loads((io / "objects.json").read_text())["objects"]:
             prim = stage.GetPrimAtPath(o["prim"])
-            census["objects"][o["id"]] = bool(prim.IsValid()) and any(
-                q.HasAPI(UsdPhysics.CollisionAPI) for q in Usd.PrimRange(prim))
+            census["objects"][o["id"]] = bool(prim.IsValid()) and _has_collider(prim)
     write_json(io / "contacts_census.json", census)
     print(f"[navagent_sim] contact report on {len(contact_bodies)} bodies; objects with collider "
           f"{sum(census['objects'].values())}/{len(census['objects'])}", flush=True)

@@ -58,3 +58,38 @@ class V14FingerprintTests(unittest.TestCase):
             self.assertIn("EXPECT_FP=${EXPECT_FP:-" + fp + "}", s)
             self.assertIn("EXPECT_ENV=1.4", s)
         self.assertIn(fp, (ROOT / "experiments/CONDITIONS.md").read_text())
+
+
+class OdomVsAmclTests(unittest.TestCase):
+    """Round 6 E1 post-hoc odometry analysis (事後分析, NTB-6 truth for evaluation): odometry is anchored to the true
+    start pose; errors split along / across the true heading."""
+
+    def test_odom_anchored_at_start_and_cross_drift_detected(self):
+        import importlib.util
+        import math
+        spec = importlib.util.spec_from_file_location("ova", ROOT / "experiments/v2.3/env_v1.4/odom_vs_amcl.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        smp, odo = [], []
+        for k in range(21):    # truth: straight along +y from (1, 2), heading 90 deg; odom frame rotated by -90 deg
+            x, y = 1.0, 2.0 + 0.1 * k
+            smp.append({"sim_t": k, "x": x, "y": y, "yaw": math.pi / 2, "ex": x - 0.05 * k * 0.1, "ey": y,
+                        "eyaw": math.pi / 2})
+            odo.append({"sim_t": k, "ox": 0.1 * k, "oy": 0.02 * k, "oyaw": 0.0})   # odom drifts left by 0.02 per step
+        ser = m.episode_series(smp, odo)
+        self.assertEqual(ser[0]["odom"][:2], (0.0, 0.0))
+        a, c, h = ser[-1]["odom"]
+        self.assertAlmostEqual(a, 0.0, places=6)
+        self.assertAlmostEqual(c, 0.4, places=6)     # left of travel
+        self.assertAlmostEqual(ser[-1]["amcl"][1], 0.1, places=6)   # AMCL 0.1 m to -x = left of +y travel
+        self.assertAlmostEqual(ser[-1]["s"], 2.0, places=6)
+
+
+class PostRestartCheckGeometryTests(unittest.TestCase):
+    """Round 6 checks c / d: start poses give a 0.40 m front gap to the wall and ~1.3 m (base_link) to the plant."""
+
+    def test_wall_gap_and_plant_distance(self):
+        src = (ROOT / "experiments/v2.3/env_v1.4/post_restart_checks.py").read_text()
+        self.assertIn('WALL, WALL_POSE = "SM_Wall_6m44", (-11.35, -24.0, 180.0)', src)
+        self.assertIn('PLANT, PLANT_POS = "SM_Plant12", (-3.854, 10.98)', src)
+        self.assertIn('f"/{nav.ns}/cmd_vel"', src)    # bypasses collision_monitor on purpose (deliberate contact)
