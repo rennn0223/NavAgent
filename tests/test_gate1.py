@@ -29,6 +29,32 @@ class Gate1PromptTests(unittest.TestCase):
         self.assertEqual(len(bp.build(LABELS, LABELS[:2])), 2 * len(ps))
 
 
+class Gate1V2Tests(unittest.TestCase):
+    """User decision 2026-12-14 round 5 (item 1): m1n prompt with a near example, >= 10 new relation instructions,
+    frozen SHA-256, no v2.3 formal instruction in any new Gate 1 set."""
+
+    def test_v2_set_m1n_relations_and_no_formal_instruction(self):
+        import json
+        ps = bp.build_v2(LABELS, LABELS)
+        rel = json.loads((ROOT / "experiments/gate1/relations_v2.json").read_text())["tasks"]
+        self.assertGreaterEqual(len(rel), 10)
+        self.assertEqual(len({p["task"] for p in ps}), 10 + len(rel))
+        self.assertTrue(all(p["messages"][0]["content"] == bp.SYSTEM_M1N for p in ps))
+        self.assertEqual(bp.formal_overlap(ps), [])
+
+    def test_formal_set_covers_run_v23_m1_tasks_and_nk(self):
+        f = bp.formal_instructions()
+        self.assertIn("去服務台（information desk）", f)     # info-desk, a v2.3 formal m1 task
+        self.assertIn("去茶几旁邊的沙發", f)                # N1
+        self.assertEqual(len(bp.formal_overlap(bp.build(LABELS, LABELS))), 25)   # v0/v1 grids held the 5 L1 tasks
+
+    def test_frozen_v2_file_matches_sha(self):
+        import hashlib
+        want = (ROOT / "experiments/gate1/PROMPTS_m1n_v2.sha256").read_text().split()[0]
+        got = hashlib.sha256((ROOT / "experiments/gate1/prompts_m1n_v2.json").read_bytes()).hexdigest()
+        self.assertEqual(got, want)
+
+
 class Gate1SummaryTests(unittest.TestCase):
     def test_three_consecutive_invalid_flags_prompt_and_wilson(self):
         """Episode-level estimate: >= 3 consecutive invalid replies (MAX_CONTRACT_ERRORS) flags a prompt."""

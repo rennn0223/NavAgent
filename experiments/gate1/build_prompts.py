@@ -32,6 +32,51 @@ FORMAL = {"去茶几旁邊的沙發", "Take me to the plant next to the coffee t
           "去圍欄旁邊的盆栽"}   # DRAFT.md N1-N4 / K1 instructions: never part of the screening set
 
 
+def _norm(s: str) -> str:
+    return "".join(ch for ch in s.lower() if ch.isalnum())
+
+
+def formal_instructions() -> set[str]:
+    """v2.3 formal set (run_v23.sh): the 5 m1 tasks + tasks_nk.json (user decision 2026-12-14 round 5: none may be in
+    a Gate 1 set)."""
+    import re
+    sh = (ROOT / "experiments/v2.3/run_v23.sh").read_text()
+    only = set(re.search(r"M1_ONLY=\"?([\w,-]+)", sh).group(1).split(","))
+    m1 = json.loads((ROOT / "experiments/nav2_agent/tasks_m1.json").read_text())["tasks"]
+    nk = json.loads((ROOT / "experiments/tasks/tasks_nk.json").read_text())["tasks"]
+    return {t["instruction"] for t in m1 if t["id"] in only} | {t["instruction"] for t in nk} | FORMAL
+
+
+def formal_overlap(prompts: list[dict]) -> list[str]:
+    """Prompt ids whose instruction equals a formal instruction (exact, or ignoring case, spaces and punctuation)."""
+    f = {_norm(s) for s in formal_instructions()}
+    return [p["id"] for p in prompts if _norm(json.loads(p["messages"][1]["content"])["instruction"]) in f]
+
+
+def build_v2(oracle_labels: list[str], camera_labels: list[str]) -> list[dict]:
+    """Gate 1 v2 (user decision 2026-12-14 round 5): m1n (prompt 0.3.0) for every task; the M3 development set plus
+    relations_v2.json; the L1 tasks are dropped because they are v2.3 formal instructions."""
+    m3 = json.loads((ROOT / "experiments/nav2_agent/tasks_m3.json").read_text())["tasks"]
+    rel = json.loads((ROOT / "experiments/gate1/relations_v2.json").read_text())["tasks"]
+    out: dict[str, dict] = {}
+    for t in m3 + rel:
+        for mem, labels in (("oracle_v2.1", oracle_labels), ("camera", camera_labels)):
+            for s, (x, y) in STARTS.items():
+                obs = {"instruction": t["instruction"], "known_labels": labels, "robot": {"x": x, "y": y}}
+                msgs = [{"role": "system", "content": SYSTEM_M1N}, {"role": "user", "content": json.dumps(obs, ensure_ascii=False)}]
+                key = json.dumps(msgs, ensure_ascii=False)
+                if key in out:
+                    out[key]["memory"].append(mem)
+                else:
+                    out[key] = {"id": f"{t['id']}|{s}", "task": t["id"], "toolset": "m1n", "memory": [mem], "start": s,
+                                "messages": msgs}
+    ps = list(out.values())
+    bad = formal_overlap(ps)
+    if bad:
+        raise SystemExit(f"formal-set instruction in Gate 1 v2: {bad}")
+    return ps
+
+
 def build(oracle_labels: list[str], camera_labels: list[str], toolset_all: str | None = None) -> list[dict]:
     """toolset_all "m1n" (v2.3 Gate 1 rerun, user decision 2026-12-14 round 4): every task with the m1n system prompt
     (the v2.3 formal toolset for all tasks); None: v0 (L1 tasks m1, development set m3)."""
@@ -71,10 +116,15 @@ def main(argv=None) -> int:
     ap.add_argument("camera_memory", type=Path)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--toolset", choices=("m1n",), default=None, help="every task with this toolset (v1 m1n set)")
+    ap.add_argument("--set", choices=("v2",), default=None, help="Gate 1 v2 (round 5): M3 dev set + relations_v2, m1n")
     a = ap.parse_args(argv)
     cam = json.loads(a.camera_memory.read_text())["params"]["labels"]
-    ps = build(oracle_labels_v21(a.objects), cam, a.toolset)
-    status = "v0 待審" if a.toolset is None else f"v1 {a.toolset} (v0 grid, {a.toolset} system prompt)"
+    if a.set == "v2":
+        ps = build_v2(oracle_labels_v21(a.objects), cam)
+        status = "v2 m1n 0.3.0 (M3 dev set + relations_v2; no v2.3 formal instruction)"
+    else:
+        ps = build(oracle_labels_v21(a.objects), cam, a.toolset)
+        status = "v0 待審" if a.toolset is None else f"v1 {a.toolset} (v0 grid, {a.toolset} system prompt)"
     a.out.write_text(json.dumps({"status": status, "n_prompts": len(ps), "camera_memory": a.camera_memory.name,
                                  "prompts": ps}, ensure_ascii=False, indent=1) + "\n")
     print(len(ps), "prompts ->", a.out)

@@ -1,0 +1,15 @@
+{"note": "Gate 1 v2 new relation instructions (user decision 2026-12-14 round 5, item 1: >= 10 new relation instructions). Drafted by Claude. Pairs avoid the formal N/K relations (coffee table-sofa, coffee table-plant, barrier-plant) and the m1n prompt example (cabinet-water cooler). Classes are all in known_labels.",
+ "tasks": [
+  {"id": "r2-chair-by-desk", "instruction": "Take me to the chair next to the desk."},
+  {"id": "r2-chair-by-desk-zh", "instruction": "去辦公桌旁邊的椅子"},
+  {"id": "r2-plant-by-reception-en", "instruction": "Go to the plant near the reception desk."},
+  {"id": "r2-cabinet-by-infodesk", "instruction": "Find the cabinet beside the information desk."},
+  {"id": "r2-plant-by-door", "instruction": "去門旁邊的植物"},
+  {"id": "r2-shelf-by-door", "instruction": "Go to the shelf next to the door."},
+  {"id": "r2-sofa-by-reception", "instruction": "我想坐在接待櫃台附近的沙發上"},
+  {"id": "r2-box-by-shelf", "instruction": "Take me to the box by the shelf."},
+  {"id": "r2-chair-by-infodesk", "instruction": "去服務台旁邊的椅子"},
+  {"id": "r2-desk-by-plant", "instruction": "Go to the desk near the plant."},
+  {"id": "r2-desk-by-shelf", "instruction": "帶我到書架旁的辦公桌"},
+  {"id": "r2-sofa-by-barrier-zh", "instruction": "帶我去紅色圍欄旁邊的沙發"}
+ ]}

@@ -223,8 +223,18 @@ class M1nToolsetTests(unittest.TestCase):
 
     def test_m1n_manifest(self):
         m = _agent("m1n").manifest()
-        self.assertEqual((m["version"], m["toolset"]), ("0.2.0", "m1n"))
+        self.assertEqual((m["version"], m["toolset"]), ("0.3.0", "m1n"))   # 0.2.0 -> 0.3.0: round 5 prompt example
         self.assertEqual(ag.TOOLS, _agent("m1n").tools)                    # no verify / explore
+
+    def test_m1n_find_line_has_standard_format_example_with_near(self):
+        """User decision 2026-12-14 round 5 (Gate 1 item 1): the m1n find line shows one standard-format reply with
+        "near"; the example's relation (cabinet / water cooler) is in no Gate 1 or formal instruction."""
+        import json, re
+        line = [x for x in ag.SYSTEM_M1N.splitlines() if x.startswith("- find ")][0]
+        ex = json.loads(re.search(r"Example reply: (\{.*\})$", line).group(1))
+        self.assertEqual(ex["tool"], "find")
+        self.assertEqual(ex["args"], {"label": "cabinet", "near": "water cooler"})
+        self.assertIn("note", ex)
 
     def test_near_filters_in_m1n_not_in_m1(self):
         ref = (0.0, 0.0)

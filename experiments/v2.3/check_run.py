@@ -17,7 +17,7 @@ M1_TASKS = {"sofa-behind", "reception-from-c2", "sofa-from-c2", "sofa-from-c3", 
 
 
 def problems(run: Path, group: str, L: float, part: str, env=os.environ) -> list[str]:
-    from navagent.agent import SYSTEM_M1N
+    from navagent.agent import SYSTEM_M1N, TOOLSET_VERSION
     out = []
     m = json.loads((run / "manifest.json").read_text())
     a = m["agent"]
@@ -25,8 +25,9 @@ def problems(run: Path, group: str, L: float, part: str, env=os.environ) -> list
         out.append(f"flags {a.get('strategy')}/{a.get('find_ref')} != {group}")
     if a.get("arrival_poll") is not True:
         out.append("arrival_poll off")
-    if (a.get("toolset"), a.get("toolset_name"), a.get("version")) != ("m1n", "m1n", "0.2.0"):
-        out.append(f"toolset {a.get('toolset')}/{a.get('toolset_name')}/{a.get('version')} != m1n/0.2.0")
+    want_v = TOOLSET_VERSION["m1n"]   # 0.3.0 since round 5 (prompt example); E2 and v2.3 runs use the current prompt
+    if (a.get("toolset"), a.get("toolset_name"), a.get("version")) != ("m1n", "m1n", want_v):
+        out.append(f"toolset {a.get('toolset')}/{a.get('toolset_name')}/{a.get('version')} != m1n/{want_v}")
     if a.get("prompt_sha256") != hashlib.sha256(SYSTEM_M1N.encode()).hexdigest():
         out.append("prompt sha != SYSTEM_M1N")
     if a["llm"]["latency_control"]["target_s"] != L:

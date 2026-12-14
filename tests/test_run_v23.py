@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "experiments" / "v2.3"))
 import check_run  # noqa: E402
-from navagent.agent import SYSTEM_M1N  # noqa: E402
+from navagent.agent import SYSTEM_M1N, TOOLSET_VERSION  # noqa: E402
 
 
 def script_order():
@@ -46,7 +46,7 @@ class OrderTests(unittest.TestCase):
 def _run(tmp, part="nk", **over):
     d = Path(tmp)
     agent = {"strategy": "S1", "find_ref": "instruction", "arrival_poll": True, "toolset": "m1n", "toolset_name": "m1n",
-             "version": "0.2.0", "prompt_sha256": hashlib.sha256(SYSTEM_M1N.encode()).hexdigest(),
+             "version": TOOLSET_VERSION["m1n"], "prompt_sha256": hashlib.sha256(SYSTEM_M1N.encode()).hexdigest(),
              "llm": {"latency_control": {"target_s": 4.0}}}
     agent.update(over.pop("agent", {}))
     m = {"agent": agent, "git_state": {"dirty": False}, "memory": {"version": "v2.1"},

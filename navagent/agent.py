@@ -80,9 +80,13 @@ SYSTEM_M1N = SYSTEM.replace(
     '- find {"label": "<one of known_labels>"}: the nearest known objects of that class, with ids and distances.',
     '- find {"label": "<one of known_labels>", "near": "<optional object id or class>"}: the nearest known objects of '
     'that class, with ids and distances; with "near", only objects within 2.5 m of that object or of any object of '
-    'that class, closest to it first (for requests like "the plant next to the sofa").')
+    'that class, closest to it first (for requests like "the plant next to the sofa"). '
+    'Example reply: {"tool": "find", "args": {"label": "cabinet", "near": "water cooler"}, '
+    '"note": "Looking for a cabinet next to the water cooler."}')
+# 0.3.0 (user decision 2026-12-14 round 5, Gate 1 item 1): the find line gained a standard-format example with "near",
+# after Gate 1 m1n v1 flagged replies that used the tool name as the key ({"find": {...}}). The parser is unchanged.
 assert SYSTEM_M1N != SYSTEM
-TOOLSET_VERSION = {"m1": AGENT_VERSION, "m1n": "0.2.0", "m3": "0.2.0"}
+TOOLSET_VERSION = {"m1": AGENT_VERSION, "m1n": "0.3.0", "m3": "0.2.0"}
 TOOLS_M3 = TOOLS | {"verify", "explore"}
 VERIFY_RANGE = 3.0  # m
 NEAR_M = 2.5        # m (m3): find with "near" returns only objects this close to the reference
