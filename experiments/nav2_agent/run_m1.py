@@ -50,6 +50,7 @@ from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition
 from navagent.occupancy import Grid, same_map  # noqa: E402
 from navagent.ros_backend import RosNav  # noqa: E402
 from timing import dual_metrics  # noqa: E402
+from odom_trace import odom_sample  # noqa: E402
 
 STOP_V, STOP_W = 0.05, 0.05  # m/s, rad/s: below both counts as stationary
 ENV_VERSION = "1.3"        # map (v1.3 lobby fix), keepout v1.1, approach (CONDITIONS.md)
@@ -156,6 +157,7 @@ class Sampler(threading.Thread):
         super().__init__(daemon=True)
         self.sim, self.nav, self.agent, self.dt = sim, nav, agent, 1.0 / hz
         self.samples: list[dict] = []
+        self.odom: list[dict] = []   # odom_samples (wheel odometry vs truth, post-hoc only); empty without nav.odom
         self.stop_flag = threading.Event()
 
     def run(self):
@@ -170,6 +172,10 @@ class Sampler(threading.Thread):
                                  "ey": None if est is None else round(est[1], 3),
                                  "v": round(v, 3), "w": round(w, 3), "nav": self.nav.nav_state(),
                                  "thinking": self.agent.thinking})
+            if hasattr(self.nav, "odom"):
+                o = odom_sample(g, self.nav.odom())
+                if o is not None:
+                    self.odom.append(o)
             time.sleep(self.dt)
 
 
@@ -272,6 +278,8 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                 if hasattr(llm, "records"):
                     summary["latency_control"] = latency_control_summary(llm.records[lc0:])
                 emit("samples", samples=sampler.samples)
+                if sampler.odom:   # log extension (2026-12-14): wheel odometry vs truth, post-hoc diagnosis only
+                    emit("odom_samples", samples=sampler.odom)
                 emit("summary", **summary)
             results.append(summary)
             print(json.dumps(summary, ensure_ascii=False), flush=True)

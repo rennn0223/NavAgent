@@ -93,3 +93,35 @@ class LogExtensionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+ROOT_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT_DIR / "experiments" / "nav2_agent"))
+import odom_trace  # noqa: E402
+
+
+class OdomTraceTests(unittest.TestCase):
+    """Odometry vs truth (user approval 2026-12-14 round 2, item 2): log only; truth for post-hoc diagnosis (NTB-6)."""
+
+    def test_odom_sample_pairs_truth_time_and_odometry(self):
+        s = odom_trace.odom_sample({"sim_time": 12.5, "x": 1.0, "y": 2.0, "yaw": 0.123456}, (0.1, 0.2, 0.3, 12.45))
+        self.assertEqual(s, {"sim_t": 12.5, "gyaw": 0.1235, "ox": 0.1, "oy": 0.2, "oyaw": 0.3, "ostamp": 12.45})
+        self.assertIsNone(odom_trace.odom_sample({"sim_time": 1.0}, None))
+
+    def test_runners_keep_samples_and_add_odom_event_after_it(self):
+        """The samples event and its record keys are unchanged; odom_samples is a separate, later event."""
+        m1 = (ROOT_DIR / "experiments/nav2_agent/run_m1.py").read_text()
+        for key in ('"t":', '"tw":', '"sim_t": g.get("sim_time")', '"x": g.get("x")', '"y": g.get("y")', '"ex":', '"ey":',
+                    '"v": round(v, 3)', '"w": round(w, 3)', '"nav": self.nav.nav_state()', '"thinking": self.agent.thinking'):
+            self.assertIn(key, m1)
+        for name in ("run_m1.py", "run_m3.py"):
+            src = (ROOT_DIR / "experiments/nav2_agent" / name).read_text()
+            i, j = src.index('emit("samples", samples=sampler.samples)'), src.index('emit("odom_samples", samples=sampler.odom)')
+            self.assertLess(i, j)
+
+    def test_agent_never_reads_odometry_trace(self):
+        """NTB-6: odometry is paired with truth only in the runner; agent-side modules do not touch it."""
+        for mod in ("agent.py", "rules.py", "memory.py", "goals.py", "stuck.py", "reset.py", "latency.py"):
+            src = (ROOT_DIR / "navagent" / mod).read_text()
+            self.assertNotIn("odom_samples", src)
+            self.assertNotIn(".odom()", src)

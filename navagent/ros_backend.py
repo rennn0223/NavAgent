@@ -82,6 +82,12 @@ class RosNav:
     def _on_odom(self, msg: Odometry):
         t = msg.twist.twist
         self.speed = (math.hypot(t.linear.x, t.linear.y), abs(t.angular.z))
+        p = msg.pose.pose   # log extension (2026-12-14): odometry pose, logged against truth for post-hoc diagnosis
+        self._odom = (p.position.x, p.position.y, _yaw(p.orientation), msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9)
+
+    def odom(self):
+        """Latest wheel-odometry pose (x, y, yaw, stamp s) in the odom frame, or None. Never used by the agent."""
+        return getattr(self, "_odom", None)
 
     def _on_scan(self, msg: LaserScan):
         self.scan = (time.monotonic(), list(msg.ranges), msg.angle_min, msg.angle_increment,
