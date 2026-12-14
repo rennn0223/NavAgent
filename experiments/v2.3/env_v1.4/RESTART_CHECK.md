@@ -19,8 +19,8 @@ shell (pts/6, LAN) with no ROS or simulator process.
 
 - A census of 0 / 1097 would mean the robot can drive through every object, which contradicts the STUCK and blocked episodes seen so far.
 - Most likely a defect in the census code (inference, not verified): it walks `Usd.PrimRange(prim)`, which does not enter
-  instance proxies; the Office assets are instanceable, so colliders inside instances are not seen. The same could hide
-  colliders from nothing else — the contact report itself is per robot body and does not depend on the census.
+  instance proxies; the Office assets are instanceable, so colliders inside instances are not seen. The contact report itself
+  is applied per robot body and does not depend on the census.
 - Whether contact **events** work is untested: the robot has not moved since the restart.
 - Per the round-5 rule ("任一項不正常:停下來回報,不要自行調整"), nothing was changed and step 3 (E1 / E2) was **not started**.
 
