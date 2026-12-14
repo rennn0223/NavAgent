@@ -15,6 +15,9 @@ from navagent.memory import SemanticMemory  # noqa: E402
 from navagent.occupancy import Grid, from_snapshot, snapshot  # noqa: E402
 
 NEW = {"nav_feedback", "stuck_costmaps"}
+# Fields computed from wall-clock time: they can differ by a millisecond between two runs (the decision event's
+# memory_age_s did, 1 failure in 7 full-suite runs on 2026-12-14), so the comparison ignores them.
+WALL_CLOCK = {"at", "latency_s", "ttft_s", "memory_age_s"}
 
 
 class Pinned(FakeNav):
@@ -52,7 +55,7 @@ def strip_times(events):
     """Drop wall/sim timestamps, which differ between two runs."""
     def clean(v):
         if isinstance(v, dict):
-            return {k: clean(x) for k, x in v.items() if not k.startswith("t_") and k not in ("at", "latency_s")}
+            return {k: clean(x) for k, x in v.items() if not k.startswith("t_") and k not in WALL_CLOCK}
         if isinstance(v, list):
             return [clean(x) for x in v]
         return v
