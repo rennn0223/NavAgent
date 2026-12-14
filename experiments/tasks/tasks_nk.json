@@ -1,0 +1,116 @@
+{
+ "version": "0.2.0",
+ "note": "N/K formal task set (experiments/tasks/DRAFT.md; user decisions 2026-12-14 rounds 2-3). Answers: visible objects of the target class whose box is within 1.5 m (box to box) of a visible reference object, oracle memory v2.1 truth (experiments/tasks/nk_v23_near.py). This differs from the development set relation scoring (centre to box, no visibility filter). Scored by answer id (experiments/nav2_agent/scoring.py): done on an answer id within the success radius. N2 is reported separately (MEMORY: the oracle memory holds objects the camera cannot see; user decision 2026-12-14 round 3). Start yaw follows tasks_m1.json (c2: 0 deg). Must not be used to tune anything (development set: tasks_m3.json).",
+ "defaults": {
+  "success_radius_m": 1.0,
+  "max_turns": 20,
+  "memory_version": "v2.1"
+ },
+ "tasks": [
+  {
+   "id": "N1",
+   "instruction": "去茶几旁邊的沙發",
+   "target_class": "sofa",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 0
+   },
+   "start_name": "c2",
+   "relation": {
+    "target": "sofa",
+    "reference": "coffee table"
+   },
+   "answers": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ],
+   "group": "N",
+   "s1_guess": "SM_Sofa8_330"
+  },
+  {
+   "id": "N2",
+   "instruction": "Take me to the plant next to the coffee table.",
+   "target_class": "plant",
+   "start": {
+    "x": -2.0,
+    "y": 5.0,
+    "yaw_deg": 180
+   },
+   "start_name": "c3",
+   "relation": {
+    "target": "plant",
+    "reference": "coffee table"
+   },
+   "answers": [
+    "SM_Plant10"
+   ],
+   "group": "N",
+   "s1_guess": "SM_Plant14",
+   "report_separately": "MEMORY"
+  },
+  {
+   "id": "N3",
+   "instruction": "Take me to the sofa by the coffee table.",
+   "target_class": "sofa",
+   "start": {
+    "x": -2.0,
+    "y": 5.0,
+    "yaw_deg": 180
+   },
+   "start_name": "c3",
+   "relation": {
+    "target": "sofa",
+    "reference": "coffee table"
+   },
+   "answers": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ],
+   "group": "N",
+   "s1_guess": "SM_Sofa11_333"
+  },
+  {
+   "id": "N4",
+   "instruction": "去圍欄旁邊的盆栽",
+   "target_class": "plant",
+   "start": {
+    "x": -3.0,
+    "y": -6.0,
+    "yaw_deg": 180
+   },
+   "start_name": "c1",
+   "relation": {
+    "target": "plant",
+    "reference": "barrier"
+   },
+   "answers": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "group": "N",
+   "s1_guess": "SM_Personenleitsystem_A_238"
+  },
+  {
+   "id": "K1",
+   "instruction": "去圍欄旁邊的盆栽",
+   "target_class": "plant",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 0
+   },
+   "start_name": "c2",
+   "relation": {
+    "target": "plant",
+    "reference": "barrier"
+   },
+   "answers": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "group": "K",
+   "s1_guess": "SM_Plant7_463"
+  }
+ ]
+}

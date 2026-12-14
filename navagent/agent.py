@@ -73,6 +73,15 @@ Rules:
 6. Use only ids returned by find."""
 
 TOOLS = {"find", "go_to", "wait", "done", "ask_user", "give_up"}
+# m1n (v2.3, user decision 2026-12-14 round 3; PROPOSAL_v2.3 §a): m1 with find.near (oracle memory; no verify/explore).
+# Only the find line of SYSTEM differs (format F1: distance_m and distance_from_<ref>_m both shown).
+SYSTEM_M1N = SYSTEM.replace(
+    '- find {"label": "<one of known_labels>"}: the nearest known objects of that class, with ids and distances.',
+    '- find {"label": "<one of known_labels>", "near": "<optional object id or class>"}: the nearest known objects of '
+    'that class, with ids and distances; with "near", only objects within 2.5 m of that object or of any object of '
+    'that class, closest to it first (for requests like "the plant next to the sofa").')
+assert SYSTEM_M1N != SYSTEM
+TOOLSET_VERSION = {"m1": AGENT_VERSION, "m1n": "0.2.0", "m3": "0.2.0"}
 TOOLS_M3 = TOOLS | {"verify", "explore"}
 VERIFY_RANGE = 3.0  # m
 NEAR_M = 2.5        # m (m3): find with "near" returns only objects this close to the reference
@@ -89,6 +98,10 @@ RESULT_FORMAT = {
            "done": ['terminal', '{"error": "UNKNOWN_ID"}', '{"error": "NOT_THERE", "distance_m"}'],
            "ask_user": ['terminal'], "give_up": ['terminal']},
 }
+RESULT_FORMAT["m1n"] = dict(RESULT_FORMAT["m1"],
+    find=['{"objects": [{"id", "label", "distance_m", "distance_from_<ref>_m"?}]}',
+          '{"error": "UNKNOWN_LABEL", "known_labels"}', '{"objects": [], "error": "NO_REFERENCE_OBJECTS", "near"}',
+          '{"error": "UNKNOWN_ID_OR_LABEL", "near"}', '{"objects": [], "note": "no known <label> within 2.5 m of <ref>"}'])
 RESULT_FORMAT["m3"] = dict(RESULT_FORMAT["m1"],
     find=['{"objects": [{"id", "label", "distance_m", "distance_from_<ref>_m"?, "sightings", "verified"}]}',
           '{"error": "UNKNOWN_LABEL", "known_labels"}', '{"objects": [], "error": "NO_REFERENCE_OBJECTS", "near"}',
@@ -150,7 +163,8 @@ class Agent:
                  toolset: str = "m1", looker: Callable | None = None, explorer: Callable | None = None,
                  clock: Callable[[], float] | None = None, strategy: str = "S0", find_ref: str = "current",
                  arrival_poll: bool = False):
-        """toolset "m1": the M1/M2 tools (version 0.1.0). "m3": adds find.near, verify and explore
+        """toolset "m1": the M1/M2 tools (version 0.1.0). "m1n" (v2.3): m1 plus find.near, same output as m3's near
+        but without sightings/verified (version 0.2.0). "m3": adds find.near, verify and explore
         (version 0.2.0); ``looker(obj) -> bool`` confirms an object with the camera, ``explorer() -> dict``
         drives to an unexplored viewpoint and looks around; the memory must support ``reject``.
         ``clock``: simulated seconds for STUCK detection (default: the backend's ``now`` or monotonic time).
@@ -167,7 +181,7 @@ class Agent:
         agent ticks (once per LLM call / once per second in `wait`). STUCK detection keeps its old rate.
         With find_ref="instruction" the speculation uses the same pose reading as the find reference (same distance
         function and order: box distance, then id)."""
-        if toolset not in ("m1", "m3"):
+        if toolset not in ("m1", "m1n", "m3"):
             raise ValueError(toolset)
         if strategy not in ("S0", "S1", "S1g"):
             raise ValueError(strategy)
@@ -184,7 +198,7 @@ class Agent:
         self.log, self.max_turns = log, max_turns
         self.toolset, self.looker, self.explorer = toolset, looker, explorer
         self.tools = TOOLS_M3 if toolset == "m3" else TOOLS
-        self.system = SYSTEM_M3 if toolset == "m3" else SYSTEM
+        self.system = {"m1": SYSTEM, "m1n": SYSTEM_M1N, "m3": SYSTEM_M3}[toolset]
         self.verified: set[str] = set()
         self.thinking = False  # read by the runner's sampler (stop-while-thinking metric)
         self._failed: dict[str, list[Pose]] = {}
@@ -345,7 +359,7 @@ class Agent:
         return {"status": "STUCK", "turns": turn, "stuck": info}
 
     def manifest(self) -> dict:
-        return {"version": AGENT_VERSION if self.toolset == "m1" else "0.2.0", "toolset": self.toolset,
+        return {"version": TOOLSET_VERSION[self.toolset], "toolset": self.toolset,
                 "strategy": self.strategy,
                 **({} if self.find_ref == "current" and not self.arrival_poll else
                    {"find_ref": self.find_ref, "arrival_poll": self.arrival_poll,
@@ -371,6 +385,10 @@ class Agent:
                 self.log("nav_goal_times", goals=self.nav.goal_times()[goals0:])
             if hasattr(self.nav, "goal_feedback"):   # log extension (2026-12-14): Nav2 feedback summary per goal
                 self.log("nav_feedback", goals=self.nav.goal_feedback()[goals0:])
+            if getattr(self.nav, "unstick", False):   # navagent/unstick.py (run_m1 --unstick): only if a BackUp ran
+                recs = [r for r in self.nav.unstick_log() if r["goal_index"] >= goals0 and r["steps"]]
+                if recs:
+                    self.log("unstick", goals=recs)
 
     def _decision(self, turn: int, t_instruction: float, t_prompt: float, pose_req, meta: dict, t_parsed,
                   tool: str | None) -> None:
@@ -536,7 +554,7 @@ class Agent:
         label = args["label"].strip().lower()
         if label not in self.memory.labels():
             return {"error": "UNKNOWN_LABEL", "known_labels": self.memory.labels()}, None
-        near = args.get("near") if self.toolset == "m3" else None
+        near = args.get("near") if self.toolset in ("m1n", "m3") else None
         refs, ref_name = [], None
         if isinstance(near, str) and near.strip():
             ref_name = near.strip()

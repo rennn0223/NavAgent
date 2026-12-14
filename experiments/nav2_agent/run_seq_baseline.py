@@ -309,6 +309,8 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     spec = json.loads(args.tasks.read_text())
+    if any(t.get("answers") for t in spec["tasks"]):   # v2.3 answer-id tasks are scored by run_m1/scoring.py only
+        raise SystemExit("run_seq_baseline scores by target class only; task files with \"answers\" are not supported")
     tasks = [t for t in spec["tasks"] if not args.only or t["id"] in args.only.split(",")]
     radius = spec["defaults"]["success_radius_m"]
     sim = SimIO(args.io_dir)

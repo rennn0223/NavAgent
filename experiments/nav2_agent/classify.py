@@ -38,6 +38,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from navagent.memory import MemoryObject  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import scoring  # noqa: E402
 
 RADIUS = 1.0
 LOC_ERR_M = 0.30
@@ -105,13 +107,20 @@ def classify_episode(ev: dict, condition: str, memory: dict, truth: list[MemoryO
     target = task["target_class"]
     s = ev["summary"]
     status = s["status"]
-    targets = [o for o in truth if o.label == target]
+    targets = scoring.targets(task, truth)   # answer ids (v2.3 answer-id rule) or every object of the class
     g = s["final_gt"]
     final_d = min(o.dist(g["x"], g["y"]) for o in targets)
     arrived = final_d <= RADIUS
     success = status == "DONE" and arrived
+    answers = set(task.get("answers") or [])
+    if answers:                               # scoring.py: the chosen id must be an answer, distance to it
+        sc = scoring.score(task, truth, status, chosen_id(ev), g["x"], g["y"], RADIUS)
+        success, final_d = sc["success"], sc["final_dist_m"]
+        arrived = final_d <= RADIUS
 
     def is_correct(obj: MemoryObject) -> bool:
+        if answers:
+            return obj.id in answers
         if condition == "oracle":
             return obj.label == target
         cx, cy = obj.center

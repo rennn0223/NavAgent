@@ -51,6 +51,7 @@ from navagent.occupancy import Grid, same_map  # noqa: E402
 from navagent.ros_backend import RosNav  # noqa: E402
 from timing import dual_metrics  # noqa: E402
 from odom_trace import odom_sample  # noqa: E402
+import scoring  # noqa: E402
 
 STOP_V, STOP_W = 0.05, 0.05  # m/s, rad/s: below both counts as stationary
 ENV_VERSION = "1.3"        # map (v1.3 lobby fix), keepout v1.1, approach (CONDITIONS.md)
@@ -240,8 +241,9 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
 
                 st = task["start"]
                 reset_wait = None
-                if args.reset_mode == "converge":   # user approval 2026-12-13: new experiments after L1 + S1g smoke only
-                    r = converge_reset(nav, sim, st["x"], st["y"], st["yaw_deg"])
+                if args.reset_mode in ("converge", "converge-sim"):   # user approvals 2026-12-13 / 2026-12-14 (v2.3)
+                    r = converge_reset(nav, sim, st["x"], st["y"], st["yaw_deg"],
+                                       cap_clock="sim" if args.reset_mode == "converge-sim" else "wall")
                     done, cleared, reset_wait = r["reset"], r["costmaps_cleared"], r["reset_wait"]
                 else:
                     nav.cancel()
@@ -255,7 +257,7 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                     cleared = nav.clear_costmaps()
                     time.sleep(2.0)
                 ex, ey, _ = nav.pose()
-                targets = [o for o in truth if o.label == task["target_class"]]
+                targets = scoring.targets(task, truth)   # class rule: the same list as before; answers: those ids
                 health_gate(nav, emit, out, f"{task['id']}_t{trial}")
                 extra = {} if reset_wait is None else {"reset_wait": reset_wait}
                 emit("start", task=task, trial=trial, reset=done, isaac_sim=sim_version.isaac_sim(),   # isaac_sim: user 2026-12-13
@@ -264,7 +266,7 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
 
                 lc0 = len(getattr(llm, "records", []))
                 agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"],
-                              strategy=args.strategy, find_ref=args.find_ref, arrival_poll=args.arrival_poll)
+                              strategy=args.strategy, find_ref=args.find_ref, arrival_poll=args.arrival_poll, toolset=args.toolset)
                 sampler = Sampler(sim, nav, agent)
                 sampler.start()
                 outcome = agent.run(task["instruction"])
@@ -287,6 +289,10 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                            "chosen_id": (outcome.get("call") or {}).get("args", {}).get("id") or agent._target,
                            "stuck": outcome.get("stuck"), "arrivals": agent.arrivals,
                            **motion_metrics(sampler.samples)}
+                if task.get("answers"):   # answer-id rule (v2.3, scoring.py); tasks without answers: unchanged
+                    sc = scoring.score(task, truth, outcome["status"], summary["chosen_id"], g["x"], g["y"], radius)
+                    summary.update(success=sc["success"], final_dist_m=round(sc["final_dist_m"], 3),
+                                   scoring="answer_id", chosen_in_answers=sc["chosen_in_answers"])
                 if hasattr(llm, "records"):
                     summary["latency_control"] = latency_control_summary(llm.records[lc0:])
                 emit("samples", samples=sampler.samples)
@@ -323,11 +329,16 @@ def main(argv=None) -> int:
                          "estimated pose at the instruction (S1-v2.2 only; user approval 2026-12-13)")
     ap.add_argument("--arrival-poll", action="store_true",
                     help="v2.2 C3: check arrival every 0.1 s during LLM calls and inside wait (default off, as before)")
+    ap.add_argument("--toolset", choices=("m1", "m1n"), default="m1",
+                    help="v2.3: m1n = m1 plus find.near (agent toolset version 0.2.0, PROPOSAL_v2.3 §a); default m1")
+    ap.add_argument("--unstick", action="store_true",
+                    help="v2.3: BackUp 0.3 m (fallback 0.15 m) before a goal sent from inside an inscribed zone "
+                         "(navagent/unstick.py; user decision 2026-12-14 round 3); default off, as before")
     ap.add_argument("--memory-version", choices=("v1", "v2.1"), default="v1",
                     help="v1 (default, all runs so far): every object in objects.json; v2.1: only objects on the robot's "
                          "floor (navagent/floors_v21.py, experiments/memory_v2/FLOOR_RULE_v2.1.md), for oracle memory "
                          "and scoring (v2 is superseded)")
-    ap.add_argument("--reset-mode", choices=("fixed", "converge"), default="fixed",
+    ap.add_argument("--reset-mode", choices=("fixed", "converge", "converge-sim"), default="fixed",
                     help="episode reset: fixed sleeps (default, all runs so far) or wait for conditions "
                          "(navagent/reset.py; approved 2026-12-13 for new experiments after L1 + S1g smoke)")
     ap.add_argument("--resume", type=Path, default=None,
@@ -343,6 +354,9 @@ def main(argv=None) -> int:
     spec = json.loads(args.tasks.read_text())
     tasks = [t for t in spec["tasks"] if not args.only or t["id"] in args.only.split(",")]
     radius = spec["defaults"]["success_radius_m"]
+    if any(t.get("answers") for t in tasks) and spec["defaults"].get("memory_version") != args.memory_version:
+        raise SystemExit(f"{args.tasks.name}: answer ids are defined on memory {spec['defaults'].get('memory_version')}; "
+                         f"run with --memory-version {spec['defaults'].get('memory_version')}")
     sim = SimIO(args.io_dir)
     dump = json.loads((args.io_dir / "objects.json").read_text())
     try:                                            # user decisions 2026-12-13: v1 default; v2.1 floor rule
@@ -381,7 +395,8 @@ def main(argv=None) -> int:
         raise SystemExit(f"cannot identify the running Isaac Sim (navagent_sim.py): {isaac}")
     nav = RosNav("carter1")
     shutdown.install()                              # after rclpy.init: SIGTERM ends the run cleanly (2026-12-13)
-    if args.reset_mode == "converge":
+    nav.unstick = args.unstick
+    if args.reset_mode in ("converge", "converge-sim"):
         nav.enable_amcl_pose()
     nav.wait_ready(120)
     llm = ChatClient(args.endpoint, args.model, stream=True)   # stream: B-2 time to first token
@@ -408,7 +423,7 @@ def main(argv=None) -> int:
     resmon, resmon_cmd = start_resmon(out, "resources.jsonl" if args.resume is None else f"resources_resume{n_resume}.jsonl")
     atexit.register(stop_resmon, resmon)            # also on an uncaught exit (e.g. SIGTERM during setup), 2026-12-13
     probe = Agent(llm, memory, validator, nav, strategy=args.strategy, find_ref=args.find_ref,
-                  arrival_poll=args.arrival_poll)
+                  arrival_poll=args.arrival_poll, toolset=args.toolset)
     spec_rules = speculation_rules()
     manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "git_untracked": untracked(ROOT), "vllm_image": vllm_image(args.vllm_container), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),
@@ -419,9 +434,16 @@ def main(argv=None) -> int:
                 "resmon": resmon_cmd, "speculation_rules": spec_rules,
                 "nav2_params_running": running_params(out, "nav2_params_running.json" if args.resume is None
                                                       else f"nav2_params_running_resume{n_resume}.json")}
+    if args.unstick:                   # absent by default: manifests of default runs are unchanged
+        from navagent import unstick as _u
+        manifest["unstick"] = {"trigger_cost": _u.TRIGGER_COST, "steps_m": list(_u.STEPS), "speed": _u.SPEED,
+                               "module_sha256": sha(ROOT / "navagent" / "unstick.py")}
     if args.reset_mode != "fixed":     # absent for fixed: manifests of default runs are unchanged
         manifest["reset_mode"] = {"mode": args.reset_mode, "criteria": "navagent/reset.py",
                                   "criteria_sha256": sha(ROOT / "navagent" / "reset.py")}
+        if args.reset_mode == "converge-sim":
+            from navagent import reset as _rst
+            manifest["reset_mode"]["caps_sim_s"] = dict(_rst.CAP_SIM)
     if args.resume is not None:
         old = json.loads((out / "manifest.json").read_text())
         bad = resume_mismatch(old, manifest)

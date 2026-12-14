@@ -12,7 +12,7 @@ import time
 
 import rclpy
 from geometry_msgs.msg import PoseWithCovarianceStamped, Twist
-from nav2_msgs.action import NavigateToPose
+from nav2_msgs.action import BackUp, NavigateToPose
 from lifecycle_msgs.srv import GetState
 from nav2_msgs.srv import ClearEntireCostmap
 from std_srvs.srv import Trigger
@@ -26,6 +26,7 @@ from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profi
 from rclpy.time import Time
 from tf2_ros import Buffer, TransformException, TransformListener
 
+from . import unstick
 from .goals import Pose
 from .occupancy import Grid, snapshot
 
@@ -68,6 +69,12 @@ class RosNav:
         self._state, self._handle, self._seq = "idle", None, 0
         self._goal_times: list[dict] = []
         self._goal_fb: list[dict] = []   # log extension: NavigateToPose feedback summary per goal, sending order
+        # unstick (navagent/unstick.py; off by default, run_m1 --unstick): BackUp before a goal sent from inside an
+        # inscribed zone. Default runs never create the client or touch these fields beyond initialising them.
+        self.unstick = False
+        self._backup_client = None
+        self._bu_handle = None
+        self._unstick_log: list[dict] = []
         self.executor = MultiThreadedExecutor(num_threads=2)
         self.executor.add_node(self.node)
         self._spin = threading.Thread(target=self.executor.spin, daemon=True)
@@ -168,8 +175,111 @@ class RosNav:
             fb = {"goal": {"x": round(pose.x, 3), "y": round(pose.y, 3)}, "n": 0, "max_recoveries": 0,
                   "dist_first": None, "dist_min": None, "dist_last": None, "nav_time_last_s": None}
             self._goal_fb.append(fb)
+        if not self.unstick:
+            self._send(goal, seq, rec, fb)
+            return
+        self._cancel_backup()
+        p0 = self._try_pose()
+        ru = {"goal_index": len(self._goal_times) - 1, "steps": [], "t_goal_sent": None,
+              "est_at_request": None if p0 is None else [round(v, 3) for v in p0],
+              "cost_at_request": None if p0 is None else unstick.cost_at(self.costmap(), *p0[:2]),
+              "footprint_lethal_at_request": unstick.footprint_lethal(self.costmap(), p0)}
+        with self._lock:
+            self._unstick_log.append(ru)
+        self._unstick_next(goal, seq, rec, fb, ru)
+
+    def _send(self, goal, seq: int, rec: dict, fb: dict) -> None:
         fut = self.action.send_goal_async(goal, feedback_callback=lambda f, r=fb: self._on_feedback(f, r))
         fut.add_done_callback(lambda f: self._on_accepted(f, seq, rec))
+
+    # ---- unstick (navagent/unstick.py) ----------------------------------------------------------------------
+    def _odom_pose(self):
+        try:
+            t = self.tf.lookup_transform("odom", "base_link", Time())
+        except TransformException:
+            return None
+        tr = t.transform.translation
+        return round(tr.x, 3), round(tr.y, 3), round(_yaw(t.transform.rotation), 4)
+
+    def _unstick_next(self, goal, seq: int, rec: dict, fb: dict, ru: dict) -> None:
+        """Run the next BackUp the policy asks for, or send the goal; called again from each BackUp result."""
+        with self._lock:
+            if seq != self._seq:
+                ru["superseded"] = True
+                return
+        p = self._try_pose()
+        grid = self.costmap()
+        d = unstick.next_step(grid, p, ru["steps"])
+        if d is None:
+            ru["t_goal_sent"] = round(time.time(), 3)
+            self._send(goal, seq, rec, fb)
+            return
+        if not ru["steps"]:
+            # the previous NavigateToPose (superseded by this request) would keep driving during the BackUp:
+            # cancel it first (probe SC_a_2, 2026-12-14: BackUp aborted 714 after 0.04 m while it still ran)
+            with self._lock:
+                old = self._handle
+                self._handle = None
+            if old is not None:
+                old.cancel_goal_async()
+                ru["cancelled_previous_goal"] = True
+        if self._backup_client is None:
+            self._backup_client = ActionClient(self.node, BackUp, f"/{self.ns}/backup")
+        lm = self._local_msg
+        step = {"distance_m": d, "sim_t": round(self.now(), 3), "est": None if p is None else [round(v, 3) for v in p],
+                "cost_at_est": unstick.cost_at(grid, *p[:2]) if p is not None else None,
+                "footprint_lethal": unstick.footprint_lethal(grid, p), "odom": self._odom_pose(),
+                "local_costmap": None if lm is None else snapshot(
+                    Grid(lm.info.width, lm.info.height, lm.info.resolution,
+                         (lm.info.origin.position.x, lm.info.origin.position.y), lm.data),
+                    lm.header.stamp.sec + lm.header.stamp.nanosec * 1e-9, None, None),
+                "status": None, "completed": False, "error_code": None, "error_msg": None, "distance_traveled_m": 0.0,
+                "elapsed_sim_s": None}
+        with self._lock:
+            ru["steps"].append(step)
+        g = BackUp.Goal()
+        g.target.x, g.speed = float(d), float(unstick.SPEED)
+        g.time_allowance.sec = int(unstick.TIME_ALLOWANCE_S)
+        if not self._backup_client.wait_for_server(timeout_sec=2.0):
+            step["status"], step["error_msg"] = "no_server", "backup action server not available"
+            self._unstick_next(goal, seq, rec, fb, ru)
+            return
+
+        def on_fb(m):
+            step["distance_traveled_m"] = round(float(m.feedback.distance_traveled), 3)
+
+        def on_result(f):
+            r = f.result()
+            step["status"] = _STATUS.get(r.status, str(r.status))
+            step["completed"] = r.status == 4
+            step["error_code"] = int(getattr(r.result, "error_code", 0))
+            step["error_msg"] = str(getattr(r.result, "error_msg", ""))[:200]
+            step["elapsed_sim_s"] = round(self.now() - step["sim_t"], 2)
+            with self._lock:
+                self._bu_handle = None
+            self._unstick_next(goal, seq, rec, fb, ru)
+
+        def on_accepted(f):
+            h = f.result()
+            if not h.accepted:
+                step["status"] = "rejected"
+                self._unstick_next(goal, seq, rec, fb, ru)
+                return
+            with self._lock:
+                self._bu_handle = h
+            h.get_result_async().add_done_callback(on_result)
+        self._backup_client.send_goal_async(g, feedback_callback=on_fb).add_done_callback(on_accepted)
+
+    def _cancel_backup(self) -> None:
+        with self._lock:
+            h, self._bu_handle = self._bu_handle, None
+        if h is not None:
+            h.cancel_goal_async()
+
+    def unstick_log(self) -> list[dict]:
+        """Per goal sent with unstick on: the BackUps run in front of it (empty steps = goal sent at once)."""
+        with self._lock:
+            return [{**r, "steps": [dict(s) for s in r["steps"]]} for r in self._unstick_log]
 
     def _on_feedback(self, msg, rec: dict) -> None:
         f = msg.feedback
@@ -257,6 +367,8 @@ class RosNav:
             self._done.set()
         if handle is not None and active:
             handle.cancel_goal_async()
+        if self.unstick:
+            self._cancel_backup()
 
     # ---- converge reset (navagent/reset.py; only with run_m1 --reset-mode converge) ------------------------------
     def enable_amcl_pose(self) -> None:
