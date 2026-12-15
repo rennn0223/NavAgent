@@ -157,6 +157,10 @@ controller_server:
   ros__parameters:
     use_sim_time: True
     controller_frequency: 20.0
+    # Environment v1.6 (user decision 2026-12-15 round 11): the default "odom" (/carter1/odom) has no publisher in this
+    # scene, so since M1 DWB always read a current velocity of 0. Isaac publishes the odometry on chassis/odom (~45 Hz),
+    # as already used by bt_navigator and velocity_smoother.
+    odom_topic: chassis/odom
     costmap_update_timeout: 0.30
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.5
