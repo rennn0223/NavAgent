@@ -19,8 +19,9 @@ class EnvV16OdomTests(unittest.TestCase):
             self.assertRegex(blk, r'odom_topic: "?chassis/odom"?')
 
     def test_runner_reports_environment_16(self):
+        """Round 11: moved on to v1.7 (test_env_v17)."""
         s = (ROOT / "experiments/nav2_agent/run_m1.py").read_text()
-        self.assertIn('ENV_VERSION = "1.6"', s)
+        self.assertIn('ENV_VERSION = "1.7"', s)
 
 
 if __name__ == "__main__":

@@ -26,10 +26,10 @@ class EnvV15CostmapOrderTests(unittest.TestCase):
         self.assertEqual(_plugins("global_costmap"), ["static_layer", "obstacle_layer", "inflation_layer"])
 
     def test_runner_reports_environment_15(self):
-        """Round 11: the runner moved on to environment v1.6 (test_env_v16); v1.5 stays recorded in CONDITIONS.md."""
+        """Round 11: the runner moved on to environment v1.6, then v1.7 (test_env_v16/17); v1.5 stays in CONDITIONS.md."""
         s = (ROOT / "experiments/nav2_agent/run_m1.py").read_text()
-        self.assertIn('ENV_VERSION = "1.6"', s)
-        self.assertIn('CONDITION_VERSION = "1.6"', s)
+        self.assertIn('ENV_VERSION = "1.7"', s)
+        self.assertIn('CONDITION_VERSION = "1.7"', s)
 
 
 class CompareSnapsTests(unittest.TestCase):

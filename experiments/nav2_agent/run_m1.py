@@ -54,8 +54,8 @@ from odom_trace import odom_sample  # noqa: E402
 import scoring  # noqa: E402
 
 STOP_V, STOP_W = 0.05, 0.05  # m/s, rad/s: below both counts as stationary
-ENV_VERSION = "1.6"        # v1.5 + controller_server odom_topic chassis/odom (user decision 2026-12-15 round 11; CONDITIONS.md)
-CONDITION_VERSION = "1.6"  # environment v1.6 + v1.2 agent-side arrival rule (CONDITIONS.md)
+ENV_VERSION = "1.7"        # v1.6 + AMCL alpha1-4 0.05 (user decision 2026-12-15 round 11; CONDITIONS.md)
+CONDITION_VERSION = "1.7"  # environment v1.7 + v1.2 agent-side arrival rule (CONDITIONS.md)
 ROBOT_LAUNCH = ROOT / "navagent" / "config" / "carter1_robot_v1.4.launch.xml"
 MAP = ROOT / "navagent" / "config" / "maps" / "office_v1.3.yaml"   # must equal what Nav2 publishes
 KEEPOUT = ROOT / "navagent" / "config" / "maps" / "keepout_v1.1.yaml"

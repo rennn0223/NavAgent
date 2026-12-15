@@ -1,10 +1,13 @@
 amcl:
   ros__parameters:
     use_sim_time: True
-    alpha1: 0.2
-    alpha2: 0.2
-    alpha3: 0.2
-    alpha4: 0.2
+    # Environment v1.7 (user decision 2026-12-15 round 11): alpha1-4 0.2 -> 0.05. Calibrated to the simulator's
+    # near-perfect odometry (round 10 offline replay, experiments/v2.3/env_v1.5_r10/RESULTS_R10.md E); a real robot
+    # needs its own calibration.
+    alpha1: 0.05
+    alpha2: 0.05
+    alpha3: 0.05
+    alpha4: 0.05
     alpha5: 0.2
     base_frame_id: "base_link"
     beam_skip_distance: 0.5
