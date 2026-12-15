@@ -35,3 +35,8 @@ each recovery moves the robot a few mm, then it stalls again.
    - (b) Local costmap resolution 0.05 → 0.025, so the distance critics keep a gradient. This doubles costmap
      cost and changes checks d/e/f, so it is not preferred.
 3. Either one is a new environment version (v1.8), followed by checks a–g. It cannot apply to the running v2.3 round.
+
+> **Superseded (2026-12-16, round 13):** see `../r12/STALL_DIAG.md`. DWB evaluations show the controller commands slow
+> in-place rotations (v = 0, w ≈ 0.05–0.16 rad/s) in this band because PathAlign penalises forward motion. "Fully
+> stopped" held only for the true motion (the slow rotation is often not executed); the cell-quantisation guess above
+> is not the cause.
