@@ -1,11 +1,12 @@
 #!/bin/bash
-# v2.3 formal round (PROPOSAL_v2.3 §f; design approved 2026-12-14 round 4, the formal run itself still on hold).
-# 3 groups x L in {1,2,4,8} x 3 repeats = 36 cells; per cell two runner calls (tasks_m1 five tasks, tasks_nk five tasks)
-# -> 360 episodes. Order: §f table (Williams rows for L, group rotation k = (rep-1+position) mod 3).
-#   experiments/v2.3/run_v23.sh IO_DIR [OUT]     env: REPS="1 2 3" (subset for a split night), CONTACTS=1 (only after
-#   the approved simulator restart with navagent_sim.py --contacts), EXPECT_FP=<nav2 running-params fingerprint>.
-# Stops on: runner exit != 0, a Python traceback, or a check_run.py failure. Finished cells are skipped (resume by
-# re-running). Never starts or stops the model service or the simulator.
+# v2.3 formal round (PREDICTIONS_v23.md; run 2026-12-15 on environment v1.7, fingerprint ce917dcd...).
+# 3 groups x L in {1,2,4,8} x 3 repeats = 36 cells; per cell two runner calls (tasks_m1 five tasks, tasks_nk four tasks
+# N1 N3 N4 K1) -> 324 episodes. Order: Williams rows for L, group rotation k = (rep-1+position) mod 3.
+#   experiments/v2.3/run_v23.sh IO_DIR [OUT]     env: REPS="1 2 3", CONTACTS=1 (default), EXPECT_FP (default v1.7),
+#   LOCK (lock file with start / expected end / current cell), END_EST.
+# Stops on: runner exit != 0, a Python traceback, or a check_run.py failure. Finished cells are skipped; a cell with
+# output but no summary.json is moved to <cell>_interrupted_<UTC> and rerun. Never starts or stops the model service or
+# the simulator (one recovery of the simulator / Nav2 is formal_supervisor.sh's job).
 set -u
 IO=$1
 OUT=${2:-experiments/nav2_agent/runs/v23}
