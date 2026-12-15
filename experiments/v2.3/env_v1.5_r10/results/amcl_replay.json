@@ -1,0 +1,3708 @@
+{
+ "label": "offline AMCL replay, report only (round 10 item E)",
+ "replay_domain": "77",
+ "live_tf_publishers_before": [
+  "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+  "amcl"
+ ],
+ "configs": {
+  "baseline": {},
+  "lmd5": {
+   "laser_likelihood_max_dist": 5.0
+  },
+  "lmd10": {
+   "laser_likelihood_max_dist": 10.0
+  },
+  "sigma0.1": {
+   "sigma_hit": 0.1
+  },
+  "alpha0.05": {
+   "alpha1": 0.05,
+   "alpha2": 0.05,
+   "alpha3": 0.05,
+   "alpha4": 0.05
+  },
+  "still_only": {
+   "__still_only": true
+  },
+  "combo": {
+   "laser_likelihood_max_dist": 5.0,
+   "alpha1": 0.05,
+   "alpha2": 0.05,
+   "alpha3": 0.05,
+   "alpha4": 0.05
+  }
+ },
+ "live_amcl_during_recording": {
+  "info-desk": {
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 20,
+     "along": 0.006,
+     "cross": 0.001,
+     "head": 0.135
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.01,
+     "cross": -0.0,
+     "head": -0.68
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.03,
+     "cross": -0.027,
+     "head": -1.877
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.029,
+     "cross": -0.034,
+     "head": -1.894
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.021,
+     "cross": -0.004,
+     "head": -1.55
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.002,
+     "cross": 0.117,
+     "head": 0.58
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": 0.002,
+     "cross": 0.425,
+     "head": 5.653
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 50,
+     "along": -0.044,
+     "cross": 0.581,
+     "head": 8.355
+    }
+   ]
+  },
+  "sofa-from-c2": {
+   "path_m": 12.29,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 43,
+     "along": -0.001,
+     "cross": -0.0,
+     "head": -0.007
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": 0.011,
+     "cross": -0.035,
+     "head": -1.357
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": 0.028,
+     "cross": -0.011,
+     "head": -0.028
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": 0.071,
+     "cross": -0.028,
+     "head": -0.441
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.136,
+     "cross": -0.099,
+     "head": -1.927
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.167,
+     "cross": -0.128,
+     "head": -3.214
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.166,
+     "cross": -0.119,
+     "head": -2.953
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.143,
+     "cross": -0.122,
+     "head": -2.624
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": 0.086,
+     "cross": -0.152,
+     "head": -1.331
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": 0.056,
+     "cross": -0.075,
+     "head": 1.74
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": 0.054,
+     "cross": 0.035,
+     "head": 4.524
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": 0.087,
+     "cross": 0.172,
+     "head": 5.424
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 161,
+     "along": 0.07,
+     "cross": 0.207,
+     "head": 3.145
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "rec": "info-desk",
+   "config": "baseline",
+   "rep": 1,
+   "n_amcl_updates": 8,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.705
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.056,
+     "cross": 0.008,
+     "head": -0.321
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.082,
+     "cross": 0.023,
+     "head": 0.476
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.077,
+     "cross": 0.023,
+     "head": -1.652
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.06,
+     "cross": 0.124,
+     "head": 1.793
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.092,
+     "cross": 0.317,
+     "head": 5.44
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.081,
+     "cross": 0.497,
+     "head": 7.462
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": 0.004,
+     "cross": 0.532,
+     "head": 7.477
+    }
+   ],
+   "end": {
+    "along": 0.025,
+    "cross": 0.532,
+    "head": 7.477
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "baseline",
+   "rep": 2,
+   "n_amcl_updates": 8,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.705
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.056,
+     "cross": 0.008,
+     "head": -0.321
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.082,
+     "cross": 0.023,
+     "head": 0.476
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.077,
+     "cross": 0.023,
+     "head": -1.652
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.06,
+     "cross": 0.124,
+     "head": 1.793
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.092,
+     "cross": 0.317,
+     "head": 5.44
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.081,
+     "cross": 0.497,
+     "head": 7.462
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": 0.004,
+     "cross": 0.532,
+     "head": 7.477
+    }
+   ],
+   "end": {
+    "along": 0.025,
+    "cross": 0.532,
+    "head": 7.477
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "lmd5",
+   "rep": 1,
+   "n_amcl_updates": 8,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.723
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.05,
+     "cross": 0.0,
+     "head": -0.704
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.066,
+     "cross": -0.012,
+     "head": -0.917
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.041,
+     "cross": -0.024,
+     "head": -2.8
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.016,
+     "cross": 0.125,
+     "head": 1.437
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.035,
+     "cross": 0.358,
+     "head": 6.622
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.023,
+     "cross": 0.544,
+     "head": 8.274
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": 0.04,
+     "cross": 0.616,
+     "head": 7.806
+    }
+   ],
+   "end": {
+    "along": 0.064,
+    "cross": 0.616,
+    "head": 7.806
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "lmd5",
+   "rep": 2,
+   "n_amcl_updates": 8,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.701
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.056,
+     "cross": 0.009,
+     "head": -0.313
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.084,
+     "cross": 0.004,
+     "head": -0.275
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.069,
+     "cross": 0.033,
+     "head": -1.1
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.045,
+     "cross": 0.13,
+     "head": 1.373
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.082,
+     "cross": 0.316,
+     "head": 4.658
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.077,
+     "cross": 0.513,
+     "head": 7.702
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": 0.004,
+     "cross": 0.575,
+     "head": 7.132
+    }
+   ],
+   "end": {
+    "along": 0.027,
+    "cross": 0.575,
+    "head": 7.133
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "lmd10",
+   "rep": 1,
+   "n_amcl_updates": 8,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.701
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.056,
+     "cross": 0.009,
+     "head": -0.313
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.084,
+     "cross": 0.004,
+     "head": -0.275
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.069,
+     "cross": 0.033,
+     "head": -1.1
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.045,
+     "cross": 0.13,
+     "head": 1.373
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.082,
+     "cross": 0.316,
+     "head": 4.658
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.077,
+     "cross": 0.513,
+     "head": 7.702
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": 0.004,
+     "cross": 0.575,
+     "head": 7.132
+    }
+   ],
+   "end": {
+    "along": 0.027,
+    "cross": 0.575,
+    "head": 7.133
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "lmd10",
+   "rep": 2,
+   "n_amcl_updates": 8,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.701
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.056,
+     "cross": 0.009,
+     "head": -0.313
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.084,
+     "cross": 0.004,
+     "head": -0.275
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.069,
+     "cross": 0.033,
+     "head": -1.1
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.045,
+     "cross": 0.13,
+     "head": 1.373
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.082,
+     "cross": 0.317,
+     "head": 4.681
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.076,
+     "cross": 0.5,
+     "head": 7.996
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": 0.024,
+     "cross": 0.579,
+     "head": 7.877
+    }
+   ],
+   "end": {
+    "along": 0.047,
+    "cross": 0.579,
+    "head": 7.877
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "sigma0.1",
+   "rep": 1,
+   "n_amcl_updates": 8,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.723
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.052,
+     "cross": -0.009,
+     "head": -1.223
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.052,
+     "cross": -0.031,
+     "head": -1.923
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.037,
+     "cross": 0.021,
+     "head": -2.063
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.001,
+     "cross": 0.169,
+     "head": 1.017
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.035,
+     "cross": 0.402,
+     "head": 7.088
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.033,
+     "cross": 0.604,
+     "head": 8.888
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": 0.032,
+     "cross": 0.646,
+     "head": 8.447
+    }
+   ],
+   "end": {
+    "along": 0.058,
+    "cross": 0.646,
+    "head": 8.447
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "sigma0.1",
+   "rep": 2,
+   "n_amcl_updates": 8,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.723
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.055,
+     "cross": 0.001,
+     "head": -0.961
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.067,
+     "cross": -0.007,
+     "head": -2.079
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.013,
+     "cross": 0.023,
+     "head": -2.213
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": 0.015,
+     "cross": 0.194,
+     "head": 2.722
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.02,
+     "cross": 0.441,
+     "head": 7.795
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.017,
+     "cross": 0.631,
+     "head": 9.561
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": 0.045,
+     "cross": 0.669,
+     "head": 9.018
+    }
+   ],
+   "end": {
+    "along": 0.071,
+    "cross": 0.669,
+    "head": 9.019
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "alpha0.05",
+   "rep": 1,
+   "n_amcl_updates": 8,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.724
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.05,
+     "cross": -0.014,
+     "head": -1.561
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.059,
+     "cross": -0.017,
+     "head": -1.18
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.052,
+     "cross": -0.005,
+     "head": -1.304
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.051,
+     "cross": 0.049,
+     "head": -0.476
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.039,
+     "cross": 0.111,
+     "head": 0.931
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.015,
+     "cross": 0.185,
+     "head": 1.839
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": 0.047,
+     "cross": 0.185,
+     "head": 2.391
+    }
+   ],
+   "end": {
+    "along": 0.057,
+    "cross": 0.185,
+    "head": 2.467
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "alpha0.05",
+   "rep": 2,
+   "n_amcl_updates": 8,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.724
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.05,
+     "cross": -0.014,
+     "head": -1.561
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.059,
+     "cross": -0.017,
+     "head": -1.18
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.052,
+     "cross": -0.005,
+     "head": -1.304
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.051,
+     "cross": 0.049,
+     "head": -0.476
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.039,
+     "cross": 0.111,
+     "head": 0.931
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.015,
+     "cross": 0.185,
+     "head": 1.839
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": 0.047,
+     "cross": 0.185,
+     "head": 2.391
+    }
+   ],
+   "end": {
+    "along": 0.057,
+    "cross": 0.185,
+    "head": 2.467
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "still_only",
+   "rep": 1,
+   "n_amcl_updates": 1,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.573
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.026,
+     "cross": -0.0,
+     "head": -0.064
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.026,
+     "cross": -0.001,
+     "head": 0.038
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.026,
+     "cross": -0.001,
+     "head": -0.279
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.027,
+     "cross": -0.001,
+     "head": -0.091
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.027,
+     "cross": -0.002,
+     "head": 0.001
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.019,
+     "cross": -0.002,
+     "head": -0.14
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": -0.003,
+     "cross": -0.002,
+     "head": -0.017
+    }
+   ],
+   "end": {
+    "along": -0.001,
+    "cross": -0.002,
+    "head": -0.016
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "still_only",
+   "rep": 2,
+   "n_amcl_updates": 1,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.573
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.026,
+     "cross": -0.0,
+     "head": -0.064
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.026,
+     "cross": -0.001,
+     "head": 0.038
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.026,
+     "cross": -0.001,
+     "head": -0.279
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.027,
+     "cross": -0.001,
+     "head": -0.09
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.027,
+     "cross": -0.001,
+     "head": 0.001
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.019,
+     "cross": -0.002,
+     "head": -0.139
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": -0.003,
+     "cross": -0.002,
+     "head": -0.016
+    }
+   ],
+   "end": {
+    "along": -0.001,
+    "cross": -0.002,
+    "head": -0.016
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "combo",
+   "rep": 1,
+   "n_amcl_updates": 8,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.723
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.049,
+     "cross": -0.016,
+     "head": -1.633
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.048,
+     "cross": -0.027,
+     "head": -1.333
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.045,
+     "cross": -0.036,
+     "head": -1.358
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.049,
+     "cross": 0.048,
+     "head": 0.321
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.068,
+     "cross": 0.155,
+     "head": 3.43
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.023,
+     "cross": 0.254,
+     "head": 3.37
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": 0.053,
+     "cross": 0.246,
+     "head": 2.752
+    }
+   ],
+   "end": {
+    "along": 0.065,
+    "cross": 0.246,
+    "head": 2.752
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "info-desk",
+   "config": "combo",
+   "rep": 2,
+   "n_amcl_updates": 8,
+   "path_m": 7.46,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 30,
+     "along": -0.021,
+     "cross": 0.0,
+     "head": -0.724
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 16,
+     "along": -0.05,
+     "cross": -0.014,
+     "head": -1.561
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.059,
+     "cross": -0.017,
+     "head": -1.198
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.051,
+     "cross": -0.006,
+     "head": -1.332
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 16,
+     "along": -0.053,
+     "cross": 0.046,
+     "head": -0.522
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.032,
+     "cross": 0.121,
+     "head": 0.724
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 24,
+     "along": -0.007,
+     "cross": 0.174,
+     "head": 1.612
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 80,
+     "along": 0.066,
+     "cross": 0.217,
+     "head": 2.931
+    }
+   ],
+   "end": {
+    "along": 0.077,
+    "cross": 0.217,
+    "head": 3.007
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "baseline",
+   "rep": 1,
+   "n_amcl_updates": 18,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": -0.001,
+     "cross": 0.0,
+     "head": -1.978
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": -0.019,
+     "cross": -0.029,
+     "head": -1.969
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": 0.034,
+     "cross": -0.023,
+     "head": -1.176
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": 0.083,
+     "cross": -0.027,
+     "head": -1.757
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.122,
+     "cross": -0.034,
+     "head": -1.302
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.145,
+     "cross": -0.052,
+     "head": -2.87
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.157,
+     "cross": 0.023,
+     "head": -2.61
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.166,
+     "cross": -0.035,
+     "head": -2.122
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": 0.057,
+     "cross": -0.106,
+     "head": -2.103
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": -0.013,
+     "cross": -0.109,
+     "head": -0.004
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": -0.033,
+     "cross": -0.004,
+     "head": 3.321
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": 0.029,
+     "cross": 0.233,
+     "head": 5.063
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.069,
+     "cross": 0.27,
+     "head": 4.908
+    }
+   ],
+   "end": {
+    "along": 0.223,
+    "cross": 0.134,
+    "head": 2.772
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "baseline",
+   "rep": 2,
+   "n_amcl_updates": 18,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": -0.0,
+     "cross": 0.0,
+     "head": -1.896
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": -0.005,
+     "cross": -0.029,
+     "head": -2.178
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": 0.012,
+     "cross": -0.037,
+     "head": -0.839
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": 0.041,
+     "cross": -0.04,
+     "head": -1.543
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.088,
+     "cross": -0.052,
+     "head": -1.962
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.127,
+     "cross": -0.036,
+     "head": -2.797
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.138,
+     "cross": 0.019,
+     "head": -2.842
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.134,
+     "cross": -0.027,
+     "head": -2.431
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": 0.059,
+     "cross": -0.087,
+     "head": -2.508
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": 0.02,
+     "cross": -0.081,
+     "head": 0.493
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": -0.007,
+     "cross": 0.025,
+     "head": 4.322
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": 0.032,
+     "cross": 0.233,
+     "head": 4.837
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.068,
+     "cross": 0.272,
+     "head": 4.761
+    }
+   ],
+   "end": {
+    "along": 0.224,
+    "cross": 0.189,
+    "head": 3.406
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "lmd5",
+   "rep": 1,
+   "n_amcl_updates": 18,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": 0.0,
+     "cross": 0.008,
+     "head": -2.01
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": 0.014,
+     "cross": -0.001,
+     "head": -2.35
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": 0.059,
+     "cross": -0.008,
+     "head": -1.202
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": 0.098,
+     "cross": -0.019,
+     "head": -0.813
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.155,
+     "cross": -0.025,
+     "head": -1.25
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.15,
+     "cross": -0.02,
+     "head": -2.291
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.148,
+     "cross": 0.007,
+     "head": -2.276
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.121,
+     "cross": -0.051,
+     "head": -3.493
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": 0.069,
+     "cross": -0.09,
+     "head": -1.573
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": 0.011,
+     "cross": -0.08,
+     "head": 0.635
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": -0.01,
+     "cross": 0.036,
+     "head": 3.81
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": 0.045,
+     "cross": 0.241,
+     "head": 4.53
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.077,
+     "cross": 0.27,
+     "head": 4.246
+    }
+   ],
+   "end": {
+    "along": 0.199,
+    "cross": 0.17,
+    "head": 1.954
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "lmd5",
+   "rep": 2,
+   "n_amcl_updates": 18,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": -0.0,
+     "cross": 0.006,
+     "head": -2.059
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": 0.008,
+     "cross": -0.01,
+     "head": -2.074
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": 0.035,
+     "cross": -0.017,
+     "head": -1.588
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": 0.108,
+     "cross": -0.012,
+     "head": -1.923
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.135,
+     "cross": -0.021,
+     "head": -1.73
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.154,
+     "cross": 0.022,
+     "head": -2.19
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.174,
+     "cross": 0.022,
+     "head": -2.635
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.18,
+     "cross": -0.039,
+     "head": -2.606
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": 0.092,
+     "cross": -0.084,
+     "head": -1.289
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": 0.045,
+     "cross": -0.063,
+     "head": 1.937
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": 0.045,
+     "cross": 0.027,
+     "head": 3.627
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": 0.078,
+     "cross": 0.21,
+     "head": 5.371
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.102,
+     "cross": 0.242,
+     "head": 5.104
+    }
+   ],
+   "end": {
+    "along": 0.208,
+    "cross": 0.115,
+    "head": 2.352
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "lmd10",
+   "rep": 1,
+   "n_amcl_updates": 18,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": -0.0,
+     "cross": 0.008,
+     "head": -1.899
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": -0.006,
+     "cross": 0.006,
+     "head": -1.255
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": 0.055,
+     "cross": -0.015,
+     "head": -0.883
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": 0.099,
+     "cross": 0.031,
+     "head": -0.3
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.142,
+     "cross": -0.001,
+     "head": -1.782
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.172,
+     "cross": 0.006,
+     "head": -2.105
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.175,
+     "cross": 0.041,
+     "head": -1.867
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.168,
+     "cross": -0.045,
+     "head": -3.008
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": 0.087,
+     "cross": -0.099,
+     "head": -1.495
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": 0.024,
+     "cross": -0.104,
+     "head": 0.533
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": 0.021,
+     "cross": -0.003,
+     "head": 3.56
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": 0.038,
+     "cross": 0.201,
+     "head": 3.578
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.066,
+     "cross": 0.23,
+     "head": 3.665
+    }
+   ],
+   "end": {
+    "along": 0.216,
+    "cross": 0.168,
+    "head": 2.461
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "lmd10",
+   "rep": 2,
+   "n_amcl_updates": 18,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": -0.001,
+     "cross": 0.0,
+     "head": -1.978
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": -0.019,
+     "cross": -0.029,
+     "head": -1.969
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": 0.034,
+     "cross": -0.023,
+     "head": -1.176
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": 0.083,
+     "cross": -0.027,
+     "head": -1.757
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.122,
+     "cross": -0.034,
+     "head": -1.302
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.145,
+     "cross": -0.052,
+     "head": -2.87
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.157,
+     "cross": 0.023,
+     "head": -2.61
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.166,
+     "cross": -0.035,
+     "head": -2.122
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": 0.057,
+     "cross": -0.106,
+     "head": -2.103
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": -0.013,
+     "cross": -0.109,
+     "head": -0.004
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": -0.033,
+     "cross": -0.004,
+     "head": 3.311
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": 0.049,
+     "cross": 0.212,
+     "head": 4.165
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.091,
+     "cross": 0.233,
+     "head": 4.324
+    }
+   ],
+   "end": {
+    "along": 0.212,
+    "cross": 0.107,
+    "head": 2.945
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "sigma0.1",
+   "rep": 1,
+   "n_amcl_updates": 18,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": -0.007,
+     "cross": 0.012,
+     "head": -1.74
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": 0.01,
+     "cross": 0.028,
+     "head": -1.335
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": 0.105,
+     "cross": 0.003,
+     "head": -1.502
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": 0.171,
+     "cross": -0.039,
+     "head": -3.335
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.2,
+     "cross": -0.07,
+     "head": -3.962
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.215,
+     "cross": -0.031,
+     "head": -2.938
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.218,
+     "cross": 0.051,
+     "head": -1.427
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.213,
+     "cross": 0.007,
+     "head": -1.497
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": 0.13,
+     "cross": -0.082,
+     "head": -2.179
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": 0.083,
+     "cross": -0.091,
+     "head": 1.484
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": 0.042,
+     "cross": 0.039,
+     "head": 5.052
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": 0.136,
+     "cross": 0.274,
+     "head": 5.261
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.169,
+     "cross": 0.289,
+     "head": 4.425
+    }
+   ],
+   "end": {
+    "along": 0.262,
+    "cross": 0.144,
+    "head": 1.888
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "sigma0.1",
+   "rep": 2,
+   "n_amcl_updates": 18,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": -0.002,
+     "cross": 0.01,
+     "head": -1.919
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": 0.011,
+     "cross": 0.02,
+     "head": -0.619
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": 0.064,
+     "cross": 0.019,
+     "head": 0.524
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": 0.124,
+     "cross": -0.027,
+     "head": -1.997
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.172,
+     "cross": -0.051,
+     "head": -2.335
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.204,
+     "cross": 0.008,
+     "head": -2.122
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.202,
+     "cross": 0.085,
+     "head": -1.391
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.221,
+     "cross": 0.018,
+     "head": -1.49
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": 0.128,
+     "cross": -0.092,
+     "head": -1.771
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": 0.071,
+     "cross": -0.096,
+     "head": 2.018
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": 0.042,
+     "cross": 0.02,
+     "head": 4.749
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": 0.075,
+     "cross": 0.257,
+     "head": 4.636
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.104,
+     "cross": 0.294,
+     "head": 4.689
+    }
+   ],
+   "end": {
+    "along": 0.267,
+    "cross": 0.236,
+    "head": 3.058
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "alpha0.05",
+   "rep": 1,
+   "n_amcl_updates": 18,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": 0.0,
+     "cross": 0.0,
+     "head": -1.831
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": -0.044,
+     "cross": -0.041,
+     "head": -2.337
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.039,
+     "cross": -0.056,
+     "head": -1.345
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.005,
+     "cross": -0.052,
+     "head": -0.689
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.013,
+     "cross": -0.048,
+     "head": -1.148
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.048,
+     "cross": -0.032,
+     "head": -0.498
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.076,
+     "cross": -0.002,
+     "head": -1.988
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.075,
+     "cross": -0.053,
+     "head": -1.986
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": -0.033,
+     "cross": -0.103,
+     "head": -3.384
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": -0.06,
+     "cross": -0.066,
+     "head": -1.505
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": -0.087,
+     "cross": -0.029,
+     "head": 1.191
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": -0.023,
+     "cross": 0.147,
+     "head": 3.447
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.021,
+     "cross": 0.147,
+     "head": 3.385
+    }
+   ],
+   "end": {
+    "along": 0.1,
+    "cross": 0.081,
+    "head": 1.988
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "alpha0.05",
+   "rep": 2,
+   "n_amcl_updates": 18,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": 0.0,
+     "cross": 0.0,
+     "head": -1.756
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": -0.044,
+     "cross": -0.044,
+     "head": -2.513
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.042,
+     "cross": -0.06,
+     "head": -1.271
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.025,
+     "cross": -0.04,
+     "head": -0.539
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.026,
+     "cross": -0.026,
+     "head": -0.524
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.078,
+     "cross": 0.001,
+     "head": -0.365
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.107,
+     "cross": 0.03,
+     "head": -1.284
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.098,
+     "cross": -0.05,
+     "head": -2.2
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": 0.008,
+     "cross": -0.095,
+     "head": -2.891
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": -0.058,
+     "cross": -0.098,
+     "head": -1.47
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": -0.059,
+     "cross": -0.007,
+     "head": 1.283
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": -0.024,
+     "cross": 0.143,
+     "head": 2.875
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.019,
+     "cross": 0.169,
+     "head": 3.189
+    }
+   ],
+   "end": {
+    "along": 0.109,
+    "cross": 0.096,
+    "head": 1.486
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "still_only",
+   "rep": 1,
+   "n_amcl_updates": 2,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": 0.0,
+     "cross": 0.0,
+     "head": -1.262
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": -0.026,
+     "cross": -0.0,
+     "head": -0.347
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.026,
+     "cross": 0.0,
+     "head": 0.205
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.026,
+     "cross": 0.0,
+     "head": -0.162
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": -0.026,
+     "cross": 0.0,
+     "head": 0.08
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.026,
+     "cross": 0.001,
+     "head": 0.165
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": -0.026,
+     "cross": 0.001,
+     "head": -0.35
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": -0.026,
+     "cross": 0.001,
+     "head": -0.675
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": -0.025,
+     "cross": 0.0,
+     "head": -1.206
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": -0.025,
+     "cross": -0.0,
+     "head": -0.604
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": -0.026,
+     "cross": -0.0,
+     "head": -0.593
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": -0.012,
+     "cross": -0.001,
+     "head": -0.366
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.0,
+     "cross": -0.001,
+     "head": -0.001
+    }
+   ],
+   "end": {
+    "along": -1.472,
+    "cross": -2.648,
+    "head": -44.863
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "still_only",
+   "rep": 2,
+   "n_amcl_updates": 2,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": 0.0,
+     "cross": 0.0,
+     "head": -1.25
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": -0.026,
+     "cross": 0.0,
+     "head": -0.336
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.026,
+     "cross": 0.0,
+     "head": 0.216
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.026,
+     "cross": 0.001,
+     "head": -0.151
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": -0.026,
+     "cross": 0.001,
+     "head": 0.091
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": -0.026,
+     "cross": 0.001,
+     "head": 0.176
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": -0.026,
+     "cross": 0.002,
+     "head": -0.339
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": -0.026,
+     "cross": 0.002,
+     "head": -0.664
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": -0.024,
+     "cross": 0.001,
+     "head": -1.195
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": -0.024,
+     "cross": 0.0,
+     "head": -0.593
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": -0.024,
+     "cross": 0.0,
+     "head": -0.582
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": -0.011,
+     "cross": -0.001,
+     "head": -0.355
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.001,
+     "cross": -0.002,
+     "head": 0.01
+    }
+   ],
+   "end": {
+    "along": -1.459,
+    "cross": -2.662,
+    "head": -45.338
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "combo",
+   "rep": 1,
+   "n_amcl_updates": 18,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": 0.0,
+     "cross": 0.0,
+     "head": -1.84
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": -0.049,
+     "cross": -0.04,
+     "head": -2.399
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.033,
+     "cross": -0.057,
+     "head": -1.461
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": 0.001,
+     "cross": -0.036,
+     "head": -0.536
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.043,
+     "cross": -0.019,
+     "head": -1.005
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.09,
+     "cross": -0.006,
+     "head": -0.971
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.089,
+     "cross": 0.011,
+     "head": -1.631
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.094,
+     "cross": -0.054,
+     "head": -1.954
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": 0.008,
+     "cross": -0.134,
+     "head": -3.1
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": -0.049,
+     "cross": -0.092,
+     "head": -1.437
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": -0.049,
+     "cross": -0.013,
+     "head": 1.392
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": -0.022,
+     "cross": 0.149,
+     "head": 2.762
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.022,
+     "cross": 0.173,
+     "head": 2.997
+    }
+   ],
+   "end": {
+    "along": 0.118,
+    "cross": 0.07,
+    "head": 2.376
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  },
+  {
+   "rec": "sofa-from-c2",
+   "config": "combo",
+   "rep": 2,
+   "n_amcl_updates": 18,
+   "path_m": 12.3,
+   "bins": [
+    {
+     "bin_m": [
+      0.0,
+      1.0
+     ],
+     "n": 53,
+     "along": 0.0,
+     "cross": 0.0,
+     "head": -1.842
+    },
+    {
+     "bin_m": [
+      1.0,
+      2.0
+     ],
+     "n": 15,
+     "along": -0.042,
+     "cross": -0.041,
+     "head": -2.329
+    },
+    {
+     "bin_m": [
+      2.0,
+      3.0
+     ],
+     "n": 17,
+     "along": -0.028,
+     "cross": -0.056,
+     "head": -1.287
+    },
+    {
+     "bin_m": [
+      3.0,
+      4.0
+     ],
+     "n": 16,
+     "along": -0.019,
+     "cross": -0.054,
+     "head": -0.708
+    },
+    {
+     "bin_m": [
+      4.0,
+      5.0
+     ],
+     "n": 15,
+     "along": 0.017,
+     "cross": -0.025,
+     "head": -0.452
+    },
+    {
+     "bin_m": [
+      5.0,
+      6.0
+     ],
+     "n": 16,
+     "along": 0.063,
+     "cross": -0.015,
+     "head": -1.172
+    },
+    {
+     "bin_m": [
+      6.0,
+      7.0
+     ],
+     "n": 19,
+     "along": 0.073,
+     "cross": -0.027,
+     "head": -2.833
+    },
+    {
+     "bin_m": [
+      7.0,
+      8.0
+     ],
+     "n": 15,
+     "along": 0.084,
+     "cross": -0.059,
+     "head": -2.288
+    },
+    {
+     "bin_m": [
+      8.0,
+      9.0
+     ],
+     "n": 15,
+     "along": -0.01,
+     "cross": -0.095,
+     "head": -3.332
+    },
+    {
+     "bin_m": [
+      9.0,
+      10.0
+     ],
+     "n": 17,
+     "along": -0.036,
+     "cross": -0.073,
+     "head": -0.987
+    },
+    {
+     "bin_m": [
+      10.0,
+      11.0
+     ],
+     "n": 16,
+     "along": -0.039,
+     "cross": -0.03,
+     "head": 0.504
+    },
+    {
+     "bin_m": [
+      11.0,
+      12.0
+     ],
+     "n": 31,
+     "along": -0.02,
+     "cross": 0.106,
+     "head": 1.896
+    },
+    {
+     "bin_m": [
+      12.0,
+      13.0
+     ],
+     "n": 191,
+     "along": 0.017,
+     "cross": 0.126,
+     "head": 2.14
+    }
+   ],
+   "end": {
+    "along": 0.103,
+    "cross": 0.094,
+    "head": 1.741
+   },
+   "live_tf_publishers_after": [
+    "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+    "amcl"
+   ]
+  }
+ ],
+ "live_tf_publishers_after": [
+  "_World_Nova_Carter_ROS_1_chassis_link_sensors_front_RPLidar_ROS_TF_PublisherTF",
+  "amcl"
+ ]
+}

@@ -1,7 +1,7 @@
 """Round 9 item A (user approval 2026-12-15): offline replay of the two approach orders. 事後分析, read-only.
 
 For the 18 re-checked objects (env_v1.5/results/approach_drive.json) runs the real GoalValidator.approach with
-sort="ring" (current) and sort="path" (variant P) on the reconstructed global costmap of approach_diag.py:
+every order in navagent.goals.APPROACH_SORTS (ring = current, path = variant P, path-binned = variant P2, round 10) on the reconstructed global costmap of approach_diag.py:
   A = static map + keepout; B = A + one recorded 360 deg scan taken 1 m from the start (sofa-from-c2_1 for starts at
   c2, info-desk_1 for starts at (-3, -6); no cloud exists for c3 (-2, 5), so B = A there).
 Reports the chosen pose, path length, distance to the box and cost; for reception which side of the counter.
@@ -73,8 +73,9 @@ def main(argv=None) -> int:
                 rec[f"{mname}_{sort}"] = res
         out["rows"].append(rec)
         f = lambda p: p.get("error") or f"({p['x']},{p['y']}) L={p['path_m']} d={p['dist_box']} c={p['cost']}" + (f" {p['side']}" if "side" in p else "")
-        print(f"{r['task']:<18}{r['object']:<28}| A ring {f(rec['A_ring'])} | A path {f(rec['A_path'])} | "
-              f"B{'' if rec['B_has_scan'] else '(=A)'} ring {f(rec['B_ring'])} | B path {f(rec['B_path'])}")
+        print(f"{r['task']:<18}{r['object']:<28}" + " | ".join(
+            f"{m}{'' if m == 'A' or rec['B_has_scan'] else '(=A)'} {so} {f(rec[f'{m}_{so}'])}"
+            for m in ("A", "B") for so in G.APPROACH_SORTS))
     a.out.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     return 0
 
