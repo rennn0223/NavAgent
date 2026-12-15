@@ -15,7 +15,7 @@ import time
 from typing import Callable, Protocol
 
 from .stuck import ProximityArrival, StuckDetector
-from .goals import GoalError, GoalValidator, Pose
+from .goals import NO_VALID_PATH, GoalError, GoalValidator, Pose
 from .llm import ChatClient, LLMError
 from .memory import SemanticMemory
 from . import rules
@@ -167,7 +167,7 @@ class Agent:
                  log: Callable[..., None] = lambda event, **data: None, max_turns: int = 20,
                  toolset: str = "m1", looker: Callable | None = None, explorer: Callable | None = None,
                  clock: Callable[[], float] | None = None, strategy: str = "S0", find_ref: str = "current",
-                 arrival_poll: bool = False):
+                 arrival_poll: bool = False, approach_retry: int = 0):
         """toolset "m1": the M1/M2 tools (version 0.1.0). "m1n" (v2.3): m1 plus find.near, same output as m3's near
         but without sightings/verified (version 0.2.0). "m3": adds find.near, verify and explore
         (version 0.2.0); ``looker(obj) -> bool`` confirms an object with the camera, ``explorer() -> dict``
@@ -185,7 +185,11 @@ class Agent:
         speculative goal) every ARRIVAL_POLL_S while an LLM call is in flight and inside `wait`, instead of only on
         agent ticks (once per LLM call / once per second in `wait`). STUCK detection keeps its old rate.
         With find_ref="instruction" the speculation uses the same pose reading as the find reference (same distance
-        function and order: box distance, then id)."""
+        function and order: box distance, then id).
+        ``approach_retry`` (round 9, user decision 2026-12-15; default 0 = off, behaviour unchanged): when a go_to goal
+        fails with Nav2 NO_VALID_PATH (208), pick a new approach pose for the same object from the current costmap and
+        estimated pose, excluding every pose of this episode that failed for it, and resend - up to N times per
+        go_to (an adopted speculative goal is not retried). Only the final failure is reported (to the LLM and the STUCK rule). Each retry logs ``approach_retry``."""
         if toolset not in ("m1", "m1n", "m3"):
             raise ValueError(toolset)
         if strategy not in ("S0", "S1", "S1g"):
@@ -193,6 +197,11 @@ class Agent:
         if find_ref not in ("current", "instruction"):
             raise ValueError(find_ref)
         self.find_ref, self.arrival_poll = find_ref, arrival_poll
+        if approach_retry < 0:
+            raise ValueError(approach_retry)
+        self.approach_retry = approach_retry
+        self._retries_left = 0    # retries left for the current go_to goal
+        self._err_at_send = None  # backend last_error() when the current goal was sent
         self._ref_pose: tuple[float, float] | None = None   # estimated pose at the instruction (C4)
         self.strategy = strategy
         self._spec: dict | None = None      # speculative goal while not yet adopted or replaced by the LLM
@@ -274,6 +283,8 @@ class Agent:
         """Nav2 success and proximity arrival of the current goal; returns the state the agent reports."""
         target = self.memory.get(self._target) if self._target else None
         d = target.dist(x, y) if target is not None else None
+        if state == "failed" and self._goal_reported < self._goal_n and self._retry(target, x, y, t):
+            return "active"
         if state in ("failed", "succeeded") and self._goal_reported < self._goal_n:
             self._goal_reported = self._goal_n
             self.stuck.goal_ended(state, x, y)
@@ -291,6 +302,35 @@ class Agent:
             self.arrivals.append({"how": "ARRIVED_BY_PROXIMITY", "goal_n": self._goal_n, "target": self._target})
             state = "succeeded"
         return state
+
+    def _retry(self, target, x: float, y: float, t: float) -> bool:
+        """approach_retry: resend the failed go_to goal with a new approach pose if Nav2 reported NO_VALID_PATH."""
+        if self._retries_left <= 0 or target is None or self._goal is None:
+            return False
+        err = self.nav.last_error() if hasattr(self.nav, "last_error") else None
+        code = None if not err else err.get("code")
+        if err is self._err_at_send or code != NO_VALID_PATH:   # the error must belong to this goal
+            return False
+        old = self._goal
+        self._failed.setdefault(target.id, []).append(old)
+        try:
+            pose = self.validator.approach(target, (x, y), exclude=self._failed[target.id])
+        except GoalError as exc:
+            self.log("approach_retry", target=target.id, reason=code, attempt=self.approach_retry - self._retries_left + 1,
+                     old={"x": old.x, "y": old.y, "yaw": old.yaw}, new=None, error=exc.code, sim_t=round(t, 2))
+            self._retries_left = 0
+            return False
+        self._retries_left -= 1
+        self.log("approach_retry", target=target.id, reason=code, attempt=self.approach_retry - self._retries_left,
+                 old={"x": old.x, "y": old.y, "yaw": old.yaw}, new={"x": pose.x, "y": pose.y, "yaw": pose.yaw},
+                 robot={"x": round(x, 3), "y": round(y, 3)}, sim_t=round(t, 2))
+        self._err_at_send = err
+        self.nav.navigate(pose)
+        self.arrival.reset()
+        self._goal_n += 1
+        self._goal_reported = self._goal_n - 1
+        self._goal, self._last_result = pose, None
+        return True
 
     # ---- speculation (S1 / S1g) ------------------------------------------------------------------------------
     def _speculate(self, instruction: str) -> None:
@@ -505,6 +545,9 @@ class Agent:
             self._goal_n += 1
             self.log("goal", id=obj.id, pose={"x": pose.x, "y": pose.y, "yaw": pose.yaw}, find_rank=rank)  # log only
             self._target, self._goal, self._last_result = obj.id, pose, None
+            self._retries_left = self.approach_retry
+            if self.approach_retry:
+                self._err_at_send = self.nav.last_error() if hasattr(self.nav, "last_error") else None
             return {"status": "driving", "to": obj.id, "distance_m": round(math.hypot(pose.x - x, pose.y - y), 1)}
         if tool == "wait":
             if self._spec is not None:     # R10: a pending speculation looks exactly like S0 with no goal
@@ -606,6 +649,7 @@ class Agent:
         self.log("goal", id=obj.id, pose={"x": pose.x, "y": pose.y, "yaw": pose.yaw}, find_rank=rank, adopted=True)
         self.log("spec_adopted", id=obj.id, arrived=sp["arrived"], pose={"x": round(x, 3), "y": round(y, 3)})
         self._target, self._goal, self._last_result = obj.id, pose, None
+        self._retries_left = 0    # approach_retry covers goals sent by go_to only, not an adopted speculation
         return {"status": "driving", "to": obj.id, "distance_m": round(math.hypot(pose.x - x, pose.y - y), 1)}
 
     def nav_state_after_wait(self) -> str:

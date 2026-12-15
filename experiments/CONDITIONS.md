@@ -278,3 +278,10 @@ DECISION, PERCEPTION, LOCALIZATION, NAVIGATION (includes STUCK), TIMEOUT, NEEDS_
 |---|---|---|
 | `experiments/nav2_agent/tasks_m1.json` | 0.1.0 | L1, 6 tasks; used for M1/M2 and the v2.1 baselines |
 | `experiments/nav2_agent/tasks_m3.json` | 0.2.0 | M3 development set only; must not appear in the formal set. From 0.2.0, scoring truth uses floor rule v2.1 (user decision 2026-12-13; `experiments/nav2_agent/TASKS_M3_CHANGELOG.md`). 0.1.0 results were scored on v1 truth |
+
+## Approach-pose options and the N2 keep/retire rule (round 9, user decision 2026-12-15)
+- The approach rule is unchanged: no cost threshold, standoff 0.30–0.50 m (2026-12-12). Two opt-in variants, both off by default; a run that uses one records `"approach"` in its manifest (absent otherwise):
+  - `run_m1.py --approach-sort path` (variant P): order candidates by path length, then the 0.1 m ring, then cost (default `ring`: ring, path, cost).
+  - `run_m1.py --approach-retry N`: when a go_to goal fails with Nav2 NO_VALID_PATH (208), pick a new pose for the same object from the current global costmap and estimated pose, excluding this episode's failed poses; at most N times per go_to. Only the final failure reaches the LLM and the STUCK rule. Each retry is logged as `approach_retry` (reason, old pose, new pose).
+- **N2 keep/retire rule, fixed before the round 9 probes (item C):** under the new rule (variant P with retry 2), `SM_Plant10` is probed with pure navigation (Nav2 goals only, no LLM) 3 times. **3/3 reached → N2 is kept. Anything less → N2 is retired before the formal round**, recorded as "接近點物理上不可達,v1.5 純導航複查" (approach pose physically unreachable, v1.5 pure-navigation re-check).
+- The probes are not experiment episodes and are not counted in any result.

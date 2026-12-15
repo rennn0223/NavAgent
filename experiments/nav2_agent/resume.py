@@ -6,7 +6,8 @@ from pathlib import Path
 
 # Fields that must match when a run is resumed (user request 2026-12-13: resume after an interruption).
 RESUME_KEYS = ("tasks_sha256", "trials", "success_radius_m", "agent", "memory", "nav2_params_sha256", "scene",
-               "stop_thresholds", "environment", "speculation_rules", "reset_mode", "unstick", "contacts")
+               "stop_thresholds", "environment", "speculation_rules", "reset_mode", "unstick", "contacts",
+               "approach")   # approach: --approach-sort/--approach-retry (round 9, absent by default)
 
 
 def completed_summary(log_path: Path) -> dict | None:

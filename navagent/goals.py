@@ -46,14 +46,23 @@ class GoalError(Exception):
 MAX_COST = 98
 SEARCH_M = 2.0           # m: candidates also lie within this distance of the box centre
 SEED_M = 1.0             # m: the reachability search starts from the passable cells this close to the robot
+# Candidate order (round 9, user decision 2026-12-15): "ring" (default, unchanged) = nearest 0.1 m ring, then path,
+# then cost; "path" (variant P, opt-in) = shortest path, then ring, then cost. Candidates stay 0.30-0.50 m from the box.
+APPROACH_SORTS = ("ring", "path")
+# Nav2 ComputePathToPose NO_VALID_PATH; the approach retry (Agent approach_retry) reacts to this code only.
+NO_VALID_PATH = 208
 
 
 class GoalValidator:
-    def __init__(self, grid: Grid, costmap_fn=None):
+    def __init__(self, grid: Grid, costmap_fn=None, sort: str = "ring"):
         """``grid``: static map (with keepout zones merged in). ``costmap_fn``: returns the current Nav2 global
-        costmap as a Grid, or None; without it approach() falls back to the static map alone."""
+        costmap as a Grid, or None; without it approach() falls back to the static map alone. ``sort``: one of
+        APPROACH_SORTS (default "ring", the order used by every run before round 9)."""
+        if sort not in APPROACH_SORTS:
+            raise ValueError(sort)
         self.grid = grid
         self.costmap_fn = costmap_fn
+        self.sort = sort
 
     def pose_ok(self, x: float, y: float, yaw: float) -> bool:
         bx, by = x - BODY_OFFSET * math.cos(yaw), y - BODY_OFFSET * math.sin(yaw)
@@ -112,7 +121,10 @@ class GoalValidator:
             cands = [[cd[0], ln, *cd[2:]] for cd, ln in zip(cands, paths) if ln is not None]
             if not cands:
                 raise GoalError("NOT_REACHABLE")
-        _, _, _, x, y, yaw = min(cands)
+        if self.sort == "path":    # variant P: path length before ring
+            _, _, _, x, y, yaw = min(cands, key=lambda cd: (cd[1], cd[0], *cd[2:]))
+        else:
+            _, _, _, x, y, yaw = min(cands)
         return Pose(round(x, 3), round(y, 3), round(yaw, 4))
 
 

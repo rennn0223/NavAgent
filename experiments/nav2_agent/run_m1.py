@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from navagent.agent import Agent  # noqa: E402
-from navagent.goals import GoalValidator  # noqa: E402
+from navagent.goals import APPROACH_SORTS, NO_VALID_PATH, GoalValidator  # noqa: E402
 from navagent.health import HealthFailed, health_gate  # noqa: E402
 from navagent.reset import converge_reset  # noqa: E402
 from memory_versions import DROPPED_TASKS, floor_filter  # noqa: E402
@@ -72,8 +72,9 @@ def speculation_rules() -> dict:
     return {"files": got, "rules_py_sha256": sha(ROOT / "navagent" / "rules.py")}
 
 
-def make_validator(nav: RosNav, keepout: Path = KEEPOUT) -> tuple[GoalValidator, dict]:
-    """Environment v1.1 goal validator: static map + keepout mask, approach poses on the live global costmap."""
+def make_validator(nav: RosNav, keepout: Path = KEEPOUT, sort: str = "ring") -> tuple[GoalValidator, dict]:
+    """Environment v1.1 goal validator: static map + keepout mask, approach poses on the live global costmap.
+    ``sort``: approach candidate order (navagent.goals.APPROACH_SORTS; "ring" = every run before round 9)."""
     ref = Grid.from_map_yaml(MAP)
     if not same_map(nav.grid, ref):
         raise SystemExit(f"Nav2's map is not {MAP.name} (environment v{ENV_VERSION}); check carter1_nav.launch.xml map:=")
@@ -97,7 +98,7 @@ def make_validator(nav: RosNav, keepout: Path = KEEPOUT) -> tuple[GoalValidator,
         time.sleep(0.2)
     if sector is None or sector < SCAN_SECTOR_MIN_DEG:
         raise SystemExit(f"/carter1/scan covers {sector} deg, environment v{ENV_VERSION} needs 360 (robot_launch:= ?)")
-    return GoalValidator(grid, costmap_fn=nav.costmap), {
+    return GoalValidator(grid, costmap_fn=nav.costmap, sort=sort), {
         "version": ENV_VERSION, "condition_version": CONDITION_VERSION, "keepout": str(Path(keepout).relative_to(ROOT)), "keepout_sha256": sha(keepout),
         "keepout_png_sha256": sha(Path(keepout).with_suffix(".png")), "costmap_probe": {"xy": KEEPOUT_PROBE, "value": probe},
         "launch_sha256": sha(ROOT / "navagent" / "config" / "carter1_nav.launch.xml"),
@@ -279,7 +280,8 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
 
                 lc0 = len(getattr(llm, "records", []))
                 agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"],
-                              strategy=args.strategy, find_ref=args.find_ref, arrival_poll=args.arrival_poll, toolset=args.toolset)
+                              strategy=args.strategy, find_ref=args.find_ref, arrival_poll=args.arrival_poll, toolset=args.toolset,
+                              approach_retry=args.approach_retry)
                 sampler = Sampler(sim, nav, agent)
                 sampler.start()
                 outcome = agent.run(task["instruction"])
@@ -353,6 +355,12 @@ def main(argv=None) -> int:
     ap.add_argument("--unstick", action="store_true",
                     help="v2.3: BackUp 0.3 m (fallback 0.15 m) before a goal sent from inside an inscribed zone "
                          "(navagent/unstick.py; user decision 2026-12-14 round 3); default off, as before")
+    ap.add_argument("--approach-sort", choices=APPROACH_SORTS, default="ring",
+                    help="approach candidate order: ring (default, all runs before round 9) or path (variant P, "
+                         "user decision 2026-12-15)")
+    ap.add_argument("--approach-retry", type=int, default=0, metavar="N",
+                    help="on Nav2 NO_VALID_PATH re-pick the approach pose from the current costmap, excluding this "
+                         "episode's failed poses, up to N times per go_to (default 0 = off; user decision 2026-12-15)")
     ap.add_argument("--contacts", action="store_true",
                     help="v2.3 (prepared, needs navagent_sim.py --contacts): log the simulator's robot contact events "
                          "of each episode (experiments/nav2_agent/contacts.py; evaluation only, never shown to the agent); default off")
@@ -441,11 +449,11 @@ def main(argv=None) -> int:
         out = args.out / run_id
         out.mkdir(parents=True)
     params = ROOT / "navagent" / "config" / "nav2_carter1.yaml"
-    validator, env = make_validator(nav)
+    validator, env = make_validator(nav, sort=args.approach_sort)
     resmon, resmon_cmd = start_resmon(out, "resources.jsonl" if args.resume is None else f"resources_resume{n_resume}.jsonl")
     atexit.register(stop_resmon, resmon)            # also on an uncaught exit (e.g. SIGTERM during setup), 2026-12-13
     probe = Agent(llm, memory, validator, nav, strategy=args.strategy, find_ref=args.find_ref,
-                  arrival_poll=args.arrival_poll, toolset=args.toolset)
+                  arrival_poll=args.arrival_poll, toolset=args.toolset, approach_retry=args.approach_retry)
     spec_rules = speculation_rules()
     manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "git_untracked": untracked(ROOT), "vllm_image": vllm_image(args.vllm_container), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),
@@ -466,6 +474,9 @@ def main(argv=None) -> int:
         from navagent import unstick as _u
         manifest["unstick"] = {"trigger_cost": _u.TRIGGER_COST, "steps_m": list(_u.STEPS), "speed": _u.SPEED,
                                "module_sha256": sha(ROOT / "navagent" / "unstick.py")}
+    if args.approach_sort != "ring" or args.approach_retry:   # absent by default: default manifests unchanged
+        manifest["approach"] = {"sort": args.approach_sort, "retry": args.approach_retry,
+                                "retry_on_error_code": NO_VALID_PATH, "goals_sha256": sha(ROOT / "navagent" / "goals.py")}
     if args.reset_mode != "fixed":     # absent for fixed: manifests of default runs are unchanged
         manifest["reset_mode"] = {"mode": args.reset_mode, "criteria": "navagent/reset.py",
                                   "criteria_sha256": sha(ROOT / "navagent" / "reset.py")}
