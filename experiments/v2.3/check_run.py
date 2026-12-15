@@ -2,7 +2,8 @@
 
     python3 experiments/v2.3/check_run.py RUN_DIR GROUP L PART      PART: m1 | nk
 Env: EXPECT_FP (Nav2 running-parameter fingerprint to require), CONTACTS=1 (contacts must be on),
-     EXPECT_ENV=1.5 (environment version and a 360 deg scan in the manifest; round 5, v1.5 from round 7).
+     EXPECT_ENV=1.5 (environment version and a 360 deg scan in the manifest; round 5, v1.5 from round 7),
+     EXPECT_APPROACH=path-binned:2 (manifest "approach" sort and retry; round 11, P2 + retry 2 for E3 and the formal round).
 """
 import hashlib
 import json
@@ -13,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 WANT = {"S0": ("S0", "current"), "S1-v2.2": ("S1", "instruction"), "S1g-v2.2": ("S1g", "instruction")}
-N_EPISODES = 5
+N_EPISODES = {"m1": 5, "nk": 4}   # nk: tasks_nk.json 0.3.0, N2 retired (user decision 2026-12-15 round 11)
 M1_TASKS = {"sofa-behind", "reception-from-c2", "sofa-from-c2", "sofa-from-c3", "info-desk"}
 
 
@@ -54,12 +55,17 @@ def problems(run: Path, group: str, L: float, part: str, env=os.environ) -> list
             out.append(f"environment {e.get('version')} != {env['EXPECT_ENV']}")
         if (e.get("scan_sector_deg") or 0) < 359:
             out.append(f"scan sector {e.get('scan_sector_deg')} deg")
+    if env.get("EXPECT_APPROACH"):
+        ap = m.get("approach") or {}
+        got = f"{ap.get('sort', 'ring')}:{ap.get('retry', 0)}"
+        if got != env["EXPECT_APPROACH"]:
+            out.append(f"approach {got} != {env['EXPECT_APPROACH']}")
     s = json.loads((run / "summary.json").read_text())
     if s.get("stopped_by_health_check"):
         out.append(f"stopped: {s['stopped_by_health_check']}")
     eps = sorted(run.glob("*_t0.jsonl"))
-    if len(eps) != N_EPISODES:
-        out.append(f"{len(eps)} episode logs, want {N_EPISODES}")
+    if len(eps) != N_EPISODES[part]:
+        out.append(f"{len(eps)} episode logs, want {N_EPISODES[part]}")
     for f in eps:
         ev = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
         last = ev[-1] if ev else {}

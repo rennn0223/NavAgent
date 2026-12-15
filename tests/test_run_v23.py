@@ -54,7 +54,7 @@ def _run(tmp, part="nk", **over):
     m.update(over)
     (d / "manifest.json").write_text(json.dumps(m))
     (d / "summary.json").write_text(json.dumps({"llm_served": {}}))
-    tasks = ["N1", "N2", "N3", "N4", "K1"] if part == "nk" else sorted(check_run.M1_TASKS)
+    tasks = ["N1", "N3", "N4", "K1"] if part == "nk" else sorted(check_run.M1_TASKS)   # tasks_nk 0.3.0 (round 11)
     for t in tasks:
         ev = [{"event": "start", "task": {"id": t}, "est_pose_err_m": 0.1, "isaac_sim": {"ok": True}},
               {"event": "goal"}, {"event": "unstick", "goals": []},
@@ -82,6 +82,22 @@ class CheckRunTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             self.assertTrue(any("contacts off" in x for x in check_run.problems(_run(t), "S1-v2.2", 4.0, "nk",
                                                                                  env={"CONTACTS": "1"})))
+
+    def test_nk_part_has_four_episodes_after_n2_retired(self):
+        """Round 11 item 1: tasks_nk.json 0.3.0 has 4 tasks, so an nk run with 5 logs (or 3) is wrong."""
+        with tempfile.TemporaryDirectory() as t:
+            d = _run(t)
+            (d / "N2_t0.jsonl").write_text((d / "N1_t0.jsonl").read_text())
+            self.assertTrue(any("5 episode logs, want 4" in x for x in check_run.problems(d, "S1-v2.2", 4.0, "nk", env={})))
+
+    def test_expect_approach(self):
+        """Round 11 item 2: E3 / formal round use --approach-sort path-binned --approach-retry 2."""
+        with tempfile.TemporaryDirectory() as t:
+            p = check_run.problems(_run(t, part="m1"), "S1-v2.2", 4.0, "m1", env={"EXPECT_APPROACH": "path-binned:2"})
+            self.assertEqual(p, ["approach ring:0 != path-binned:2"])
+        with tempfile.TemporaryDirectory() as t:
+            d = _run(t, part="m1", approach={"sort": "path-binned", "retry": 2})
+            self.assertEqual(check_run.problems(d, "S1-v2.2", 4.0, "m1", env={"EXPECT_APPROACH": "path-binned:2"}), [])
 
 
 if __name__ == "__main__":

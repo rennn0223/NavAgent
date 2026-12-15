@@ -287,6 +287,18 @@ Simulator not restarted (round 10 session, `--contacts`). Only one Nav2 paramete
 5. Not directly comparable with v1.5 and earlier for anything that depends on the controller (recoveries, time, path,
    clearance). Checks: `experiments/v2.3/env_v1.6/RESTART_CHECK.md`.
 
+### v1.7 (approved 2026-12-15 round 11; v1.6 with AMCL motion noise lowered; Nav2 restarted 18:57 Taiwan time)
+Simulator not restarted. Only AMCL changes.
+1. **AMCL `alpha1`–`alpha4` 0.2 → 0.05** (`navagent/config/nav2_carter1.yaml`; parameter file, not `ros2 param set`).
+   Basis: round 10 offline replay (`experiments/v2.3/env_v1.5_r10/RESULTS_R10.md` E): info-desk end cross-track error
+   0.53 → 0.19 m. **This is a calibration to the simulator's odometry quality (near perfect, rounds 6/7); a real robot
+   needs its own calibration.**
+2. **Running-parameter fingerprint** `ce917dcd14adccbca52b23c5cef4875508ae29a81904c749c8acfbac00349cba`
+   (v1.6: `d9f3b35c…`); the only differences are alpha1–4 (`experiments/v2.3/env_v1.7/nav2_params_v1.7.json`).
+3. Runner: manifest `environment.version = 1.7`, `condition_version = 1.7`; `check_run` takes `EXPECT_ENV=1.7`.
+4. Not directly comparable with v1.6 and earlier for anything that depends on localization. Checks a–g:
+   `experiments/v2.3/env_v1.7/RESTART_CHECK.md`. E3 and the v2.3 formal round run on v1.7.
+
 ## Navigation-layer defects present since M1 (round 11, user decision 2026-12-15)
 | # | Defect | Fixed in | Affected experiments |
 |---|---|---|---|

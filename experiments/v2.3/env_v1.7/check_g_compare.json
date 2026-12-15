@@ -1,0 +1,137 @@
+{
+ "new_label": "v1.7",
+ "rows": [
+  {
+   "task": "info-desk",
+   "object": "SM_InformationDesk_A_232",
+   "v1.5": {
+    "n": 3,
+    "reached": 3,
+    "recoveries_median": 1,
+    "recoveries_max": 14,
+    "wall_s_median": 21.1,
+    "min_clearance_m": 0.204,
+    "true_dist_median": 0.746,
+    "est_dist_median": 0.528,
+    "true_dist_gt_1m": 0,
+    "contact_runs": 0,
+    "near_contact_runs": 0,
+    "retries_used": 0,
+    "end_err_median": {
+     "along": 0.089,
+     "cross": 0.534,
+     "head": 7.59
+    },
+    "end_err_runs": [
+     {
+      "along": 0.089,
+      "cross": 0.534,
+      "head": 7.59
+     },
+     {
+      "along": -0.141,
+      "cross": 0.585,
+      "head": 8.33
+     },
+     {
+      "along": 0.102,
+      "cross": 0.165,
+      "head": 2.6
+     }
+    ]
+   },
+   "new": {
+    "n": 2,
+    "reached": 2,
+    "recoveries_median": 3.0,
+    "recoveries_max": 5,
+    "wall_s_median": 49.5,
+    "min_clearance_m": 0.384,
+    "true_dist_median": 0.619,
+    "est_dist_median": 0.502,
+    "true_dist_gt_1m": 0,
+    "contact_runs": 0,
+    "near_contact_runs": 0,
+    "retries_used": 0,
+    "end_err_median": {
+     "along": 0.11,
+     "cross": 0.108,
+     "head": 0.39
+    },
+    "end_err_runs": [
+     {
+      "along": 0.117,
+      "cross": -0.019,
+      "head": -0.97
+     },
+     {
+      "along": 0.102,
+      "cross": 0.234,
+      "head": 1.75
+     }
+    ]
+   }
+  },
+  {
+   "task": "sofa-from-c2",
+   "object": "SM_Sofa8_330",
+   "v1.5": {
+    "n": 1,
+    "reached": 1,
+    "recoveries_median": 0,
+    "recoveries_max": 0,
+    "wall_s_median": 18.8,
+    "min_clearance_m": 0.413,
+    "true_dist_median": 0.787,
+    "est_dist_median": 0.48,
+    "true_dist_gt_1m": 0,
+    "contact_runs": 0,
+    "near_contact_runs": 0,
+    "retries_used": 0,
+    "end_err_median": {
+     "along": 0.238,
+     "cross": -0.269,
+     "head": -3.57
+    },
+    "end_err_runs": [
+     {
+      "along": 0.238,
+      "cross": -0.269,
+      "head": -3.57
+     }
+    ]
+   },
+   "new": {
+    "n": 2,
+    "reached": 2,
+    "recoveries_median": 1.5,
+    "recoveries_max": 3,
+    "wall_s_median": 33.6,
+    "min_clearance_m": 0.295,
+    "true_dist_median": 0.614,
+    "est_dist_median": 0.5,
+    "true_dist_gt_1m": 0,
+    "contact_runs": 0,
+    "near_contact_runs": 0,
+    "retries_used": 0,
+    "end_err_median": {
+     "along": 0.106,
+     "cross": -0.036,
+     "head": -0.81
+    },
+    "end_err_runs": [
+     {
+      "along": 0.117,
+      "cross": 0.005,
+      "head": -0.58
+     },
+     {
+      "along": 0.094,
+      "cross": -0.077,
+      "head": -1.04
+     }
+    ]
+   }
+  }
+ ]
+}
