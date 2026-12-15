@@ -10,16 +10,21 @@ set -u
 IO=$1
 OUT=${2:-experiments/nav2_agent/runs/v23}
 REPS=${REPS:-"1 2 3"}
-export EXPECT_FP=${EXPECT_FP:-8767e3a0560923c0f31822c420a89c9a9fda583669e427470b1ff063191af586} EXPECT_ENV=1.5   # environment v1.5 (CONDITIONS.md)
+export EXPECT_FP=${EXPECT_FP:-ce917dcd14adccbca52b23c5cef4875508ae29a81904c749c8acfbac00349cba} EXPECT_ENV=1.7   # environment v1.7 (CONDITIONS.md)
+export CONTACTS=${CONTACTS:-1} EXPECT_APPROACH=path-binned:2   # round 11: contacts on, P2 + retry 2
 EXTRA=""
-[ "${CONTACTS:-0}" = 1 ] && EXTRA="--contacts"
+[ "$CONTACTS" = 1 ] && EXTRA="--contacts"
+RUNNER=${RUNNER:-experiments/nav2_agent/run_m1.py}   # overridable only for the interruption test
+CHECK=${CHECK:-experiments/v2.3/check_run.py}
+LOCK=${LOCK:-$HOME/navagent_experiment.lock}
+END_EST=${END_EST:-unknown}
 cd "$(dirname "$0")/../.."
-set +u; source /opt/ros/jazzy/setup.bash; set -u
+set +u; [ -z "${NO_ROS:-}" ] && source /opt/ros/jazzy/setup.bash; set -u
 GROUPS_LIST=(S0 S1-v2.2 S1g-v2.2)
 declare -A ARGS=([S0]="--strategy S0" [S1-v2.2]="--strategy S1 --find-ref instruction"
                  [S1g-v2.2]="--strategy S1g --find-ref instruction")
 declare -A LROW=([1]="1 2 8 4" [2]="2 4 1 8" [3]="4 8 2 1")
-COMMON="--memory-version v2.1 --reset-mode converge-sim --arrival-poll --toolset m1n --unstick --trials 1"
+COMMON="--memory-version v2.1 --reset-mode converge-sim --arrival-poll --toolset m1n --unstick --trials 1 --approach-sort path-binned --approach-retry 2"
 M1_ONLY="sofa-behind,reception-from-c2,sofa-from-c2,sofa-from-c3,info-desk"
 for rep in $REPS; do
   pos=0
@@ -29,16 +34,21 @@ for rep in $REPS; do
       for part in m1 nk; do
         d=$OUT/rep${rep}_L${L}_${g}/$part
         if ls $d/*/summary.json >/dev/null 2>&1; then echo "== rep$rep L=$L $g $part: done"; continue; fi
+        if [ -d $d ] && [ -n "$(ls -A $d 2>/dev/null)" ]; then   # interrupted cell: keep its partial output aside, rerun it
+          mv $d ${d}_interrupted_$(date -u +%Y%m%dT%H%M%SZ); echo "== rep$rep L=$L $g $part: partial output moved aside"
+        fi
         mkdir -p $d
+        printf '{"started": "%s", "expected_end": "%s", "cell": "rep%s_L%s_%s/%s", "cell_started": "%s", "out": "%s"}\n' \
+          "${RUN_STARTED:-unknown}" "$END_EST" $rep $L $g $part "$(date -u +%FT%TZ)" "$OUT" > "$LOCK"
         if [ $part = m1 ]; then TA="--tasks $PWD/experiments/nav2_agent/tasks_m1.json --only $M1_ONLY"
         else TA="--tasks $PWD/experiments/tasks/tasks_nk.json"; fi
         echo "== rep$rep L=$L $g $part: start $(date -u +%FT%TZ)"
-        /usr/bin/python3 experiments/nav2_agent/run_m1.py --io-dir "$IO" $COMMON --target-latency $L $TA \
+        /usr/bin/python3 $RUNNER --io-dir "$IO" $COMMON --target-latency $L $TA \
           ${ARGS[$g]} $EXTRA --out $d > $d/run.log 2>&1
         rc=$?
         if [ $rc -ne 0 ]; then echo "STOP: runner exit $rc ($d)"; exit 2; fi
         if grep -q "^Traceback" $d/run.log; then echo "STOP: traceback in $d/run.log"; exit 2; fi
-        if ! /usr/bin/python3 experiments/v2.3/check_run.py $d/*/ "$g" $L $part; then echo "STOP: check failed ($d)"; exit 2; fi
+        if ! /usr/bin/python3 $CHECK $d/*/ "$g" $L $part; then echo "STOP: check failed ($d)"; exit 2; fi
         tail -1 $d/run.log
       done
     done

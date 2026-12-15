@@ -56,10 +56,13 @@ class V14FingerprintTests(unittest.TestCase):
         fingerprint stays recorded in CONDITIONS.md."""
         fp14 = "a05d6a43d6032ab6ac3ba3a669e2374b904ad952918f86294895ac2d7a98ba20"
         fp = "8767e3a0560923c0f31822c420a89c9a9fda583669e427470b1ff063191af586"
-        for name in ("run_v14_base.sh", "run_v23.sh"):
-            s = (ROOT / "experiments/v2.3" / name).read_text()
-            self.assertIn("EXPECT_FP=${EXPECT_FP:-" + fp + "}", s)
-            self.assertIn("EXPECT_ENV=1.5", s)
+        s = (ROOT / "experiments/v2.3/run_v14_base.sh").read_text()
+        self.assertIn("EXPECT_FP=${EXPECT_FP:-" + fp + "}", s)
+        self.assertIn("EXPECT_ENV=1.5", s)
+        # Round 11 (user decision 2026-12-15): run_v23.sh moved on to v1.7 (fingerprint ce917dcd..., test_env_v17).
+        s = (ROOT / "experiments/v2.3/run_v23.sh").read_text()
+        self.assertIn("EXPECT_FP=${EXPECT_FP:-ce917dcd14adccbca52b23c5cef4875508ae29a81904c749c8acfbac00349cba}", s)
+        self.assertIn("EXPECT_ENV=1.7", s)
         cond = (ROOT / "experiments/CONDITIONS.md").read_text()
         self.assertIn(fp14, cond)
         self.assertIn(fp, cond)

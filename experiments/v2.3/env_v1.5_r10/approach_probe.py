@@ -58,9 +58,26 @@ def plan_g(by) -> list[dict]:
     return out
 
 
+def plan_nk() -> list[dict]:
+    """Round 11 item A: every answer object and S1's guess of N1, N3, N4, K1 (tasks_nk.json 0.3.0), 2 runs each,
+    P2 + retry 2, from the task start."""
+    spec = json.loads((ROOT / "experiments/tasks/tasks_nk.json").read_text())
+    out = []
+    for i in range(2):
+        for t in spec["tasks"]:
+            st = {"x": t["start"]["x"], "y": t["start"]["y"], "yaw_deg": t["start"]["yaw_deg"]}
+            for o in dict.fromkeys(t["answers"] + [t["s1_guess"]]):
+                role = "answer" if o in t["answers"] else "s1_guess"
+                out.append({"block": f"nk-{role}", "task": t["id"], "object": o, "start": st,
+                            "rule": "path-binned+retry2", "rep": i + 1})
+    return out
+
+
 def plan(which: str = "r10") -> list[dict]:
     rows = json.loads(RECHECK.read_text())["rows"]
     by = {(r["task"], r["object"]): r for r in rows}
+    if which == "nk":
+        return plan_nk()
     if which == "v16":
         return plan_v16(by)
     if which == "g":
@@ -93,7 +110,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--only", default="")
     ap.add_argument("--list-only", action="store_true")
-    ap.add_argument("--plan", choices=("r10", "v16", "g"), default="r10")
+    ap.add_argument("--trace", action="store_true", help="round 11: keep a 4 Hz wall-time trace (truth, AMCL) per run")
+    ap.add_argument("--plan", choices=("r10", "v16", "g", "nk"), default="r10")
     a = ap.parse_args(argv)
     runs = [r for r in plan(a.plan) if not a.only or r["block"] in a.only.split(",")]
     if a.list_only:
@@ -131,7 +149,7 @@ def main(argv=None) -> int:
         mo = MemoryObject(o["id"], o["label"], tuple(o["box"]), "truth")
         out = dict(run, goals=[], errors=[], retries_used=0)
         n0 = len(cf.read_text().splitlines()) if cf.exists() else 0
-        t0, poses, failed = time.monotonic(), [], []
+        t0, poses, failed, trace = time.monotonic(), [], [], []
         nfb0 = len(nav.goal_feedback())
         state = None
         while True:
@@ -155,6 +173,10 @@ def main(argv=None) -> int:
                 gt = sim.gt()
                 if gt:
                     poses.append((gt["sim_time"], gt["x"], gt["y"], gt["yaw"]))
+                    if a.trace:
+                        px, py, pyaw = nav.pose()
+                        trace.append([round(time.time(), 2), round(gt["x"], 3), round(gt["y"], 3), round(gt["yaw"], 3),
+                                      round(px, 3), round(py, 3), round(pyaw, 3), len(out["goals"])])
             if state == "active":
                 nav.cancel()
                 state = "timeout"
@@ -184,6 +206,8 @@ def main(argv=None) -> int:
                     "end_true_body_clearance_target_m": round(clearance(g["x"], g["y"], g["yaw"], o["box"]), 3),
                     "min_clearance_drive": mc["footprint"] if mc else None,
                     "contacts": [e for e in ev if e["type"] in ("found", "pair")]})
+        if a.trace:
+            out["trace"] = {"cols": ["tw", "x", "y", "yaw", "ex", "ey", "eyaw", "goal_n"], "rows": trace}
         with a.out.open("a") as f:
             f.write(json.dumps(out) + "\n")
         print(json.dumps({k: out[k] for k in ("block", "object", "rule", "rep", "result", "retries_used", "max_recoveries",

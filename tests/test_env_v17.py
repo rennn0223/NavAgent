@@ -28,3 +28,31 @@ class EnvV17AmclTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FormalRoundScriptTests(unittest.TestCase):
+    """Round 11 (user decision 2026-12-15): formal round on v1.7 with P2 + retry 2, contacts, resume and lock file."""
+
+    def test_run_v23_conditions(self):
+        s = (ROOT / "experiments/v2.3/run_v23.sh").read_text()
+        self.assertIn("--approach-sort path-binned --approach-retry 2", s)
+        self.assertIn("EXPECT_APPROACH=path-binned:2", s)
+        self.assertIn("CONTACTS=${CONTACTS:-1}", s)
+
+    def test_run_v23_resumes_interrupted_cell(self):
+        """An interrupted cell (output but no summary.json) is moved aside and rerun, so check_run sees one run dir."""
+        s = (ROOT / "experiments/v2.3/run_v23.sh").read_text()
+        self.assertIn("_interrupted_", s)
+        self.assertLess(s.index("_interrupted_"), s.index("mkdir -p $d"))
+        self.assertIn('> "$LOCK"', s)
+
+    def test_supervisor_recovers_at_most_once(self):
+        s = (ROOT / "experiments/v2.3/formal_supervisor.sh").read_text()
+        self.assertIn("if [ $RECOV -ge 1 ]; then", s)
+        self.assertIn("recovery_checks.py", s)
+        self.assertNotIn("8001", s)          # never touches the model service
+
+    def test_runner_records_run_note(self):
+        s = (ROOT / "experiments/nav2_agent/run_m1.py").read_text()
+        self.assertIn('os.environ.get("NAVAGENT_RUN_NOTE")', s)
+        self.assertIn('manifest["run_note"]', s)

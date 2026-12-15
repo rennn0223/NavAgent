@@ -1,0 +1,184 @@
+{
+ "label": "round 11 item c, offline recompute (not an experiment)",
+ "env": "v1.7",
+ "memory": "v2.1 oracle",
+ "approach_sort": "path-binned",
+ "tasks": [
+  {
+   "id": "N1",
+   "instruction": "去茶几旁邊的沙發",
+   "start": "c2",
+   "ref_est": [
+    2.505,
+    -0.002
+   ],
+   "classes": [
+    "sofa",
+    "table"
+   ],
+   "s1_spec": "SM_Sofa8_330",
+   "s1_spec_pose": {
+    "x": 1.7,
+    "y": -5.55
+   },
+   "s1_spec_in_answers": false,
+   "tasks_nk_s1_guess": "SM_Sofa8_330",
+   "same_as_file": true,
+   "candidates_tried": [
+    {
+     "id": "SM_Sofa8_330",
+     "label": "sofa",
+     "dist": 5.97,
+     "pose": "ok"
+    }
+   ],
+   "s1g_gate": {
+    "pass": false,
+    "failed": "G1",
+    "classes": [
+     "sofa",
+     "table"
+    ],
+    "qualifiers": [
+     "旁邊"
+    ]
+   },
+   "answers": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ]
+  },
+  {
+   "id": "N3",
+   "instruction": "Take me to the sofa by the coffee table.",
+   "start": "c3",
+   "ref_est": [
+    -2.003,
+    5.003
+   ],
+   "classes": [
+    "sofa",
+    "table"
+   ],
+   "s1_spec": "SM_Sofa11_333",
+   "s1_spec_pose": {
+    "x": 0.0,
+    "y": 10.45
+   },
+   "s1_spec_in_answers": false,
+   "tasks_nk_s1_guess": "SM_Sofa11_333",
+   "same_as_file": true,
+   "candidates_tried": [
+    {
+     "id": "SM_Sofa11_333",
+     "label": "sofa",
+     "dist": 6.24,
+     "pose": "ok"
+    }
+   ],
+   "s1g_gate": {
+    "pass": false,
+    "failed": "G1",
+    "classes": [
+     "sofa",
+     "table"
+    ],
+    "qualifiers": [
+     "by the"
+    ]
+   },
+   "answers": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ]
+  },
+  {
+   "id": "N4",
+   "instruction": "去圍欄旁邊的盆栽",
+   "start": "c1",
+   "ref_est": [
+    -3.003,
+    -5.999
+   ],
+   "classes": [
+    "barrier",
+    "plant"
+   ],
+   "s1_spec": "SM_Personenleitsystem_A_238",
+   "s1_spec_pose": {
+    "x": -3.6,
+    "y": -5.05
+   },
+   "s1_spec_in_answers": false,
+   "tasks_nk_s1_guess": "SM_Personenleitsystem_A_238",
+   "same_as_file": true,
+   "candidates_tried": [
+    {
+     "id": "SM_Personenleitsystem_A_238",
+     "label": "barrier",
+     "dist": 1.56,
+     "pose": "ok"
+    }
+   ],
+   "s1g_gate": {
+    "pass": false,
+    "failed": "G1",
+    "classes": [
+     "barrier",
+     "plant"
+    ],
+    "qualifiers": [
+     "旁邊"
+    ]
+   },
+   "answers": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ]
+  },
+  {
+   "id": "K1",
+   "instruction": "去圍欄旁邊的盆栽",
+   "start": "c2",
+   "ref_est": [
+    2.503,
+    -0.003
+   ],
+   "classes": [
+    "barrier",
+    "plant"
+   ],
+   "s1_spec": "SM_Plant7_463",
+   "s1_spec_pose": {
+    "x": 2.9,
+    "y": 4.5
+   },
+   "s1_spec_in_answers": true,
+   "tasks_nk_s1_guess": "SM_Plant7_463",
+   "same_as_file": true,
+   "candidates_tried": [
+    {
+     "id": "SM_Plant7_463",
+     "label": "plant",
+     "dist": 4.74,
+     "pose": "ok"
+    }
+   ],
+   "s1g_gate": {
+    "pass": false,
+    "failed": "G1",
+    "classes": [
+     "barrier",
+     "plant"
+    ],
+    "qualifiers": [
+     "旁邊"
+    ]
+   },
+   "answers": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ]
+  }
+ ]
+}

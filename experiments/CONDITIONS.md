@@ -333,3 +333,6 @@ such.
   (`{"type": "pair"}` line) in it has `max_impulse > 0` or `min_separation <= 0`. An episode with contact events but no
   such pair is a **near-contact episode**. Basis: round 10 validation (`experiments/v2.3/env_v1.5_r10/contact_validation.json`):
   every wall bump had a pair with impulse 0.42–5.55 and separation ≤ 0; the 0.05 m stop had no event.
+- **The near-contact class has no measured example** (accepted, user decision 2026-12-15 round 12 item 3): stops
+  0.05, 0.021 and 0.015 m from the wall produced no event at all (`experiments/v2.3/env_v1.6/contact_near_*.json`),
+  so "event, no impulse, separation > 0" follows from the definition only and is reported with that caveat.

@@ -23,6 +23,7 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 import threading
@@ -477,6 +478,12 @@ def main(argv=None) -> int:
     if args.approach_sort != "ring" or args.approach_retry:   # absent by default: default manifests unchanged
         manifest["approach"] = {"sort": args.approach_sort, "retry": args.approach_retry,
                                 "retry_on_error_code": NO_VALID_PATH, "goals_sha256": sha(ROOT / "navagent" / "goals.py")}
+    note = os.environ.get("NAVAGENT_RUN_NOTE")   # round 11: recovery record of the formal round (absent otherwise)
+    if note:
+        try:
+            manifest["run_note"] = json.loads(note)
+        except ValueError:
+            manifest["run_note"] = {"text": note}
     if args.reset_mode != "fixed":     # absent for fixed: manifests of default runs are unchanged
         manifest["reset_mode"] = {"mode": args.reset_mode, "criteria": "navagent/reset.py",
                                   "criteria_sha256": sha(ROOT / "navagent" / "reset.py")}
