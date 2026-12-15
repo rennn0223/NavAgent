@@ -73,6 +73,17 @@ def plan_nk() -> list[dict]:
     return out
 
 
+def plan_stall(by) -> list[dict]:
+    """Round 12 decision 1: near-goal stall diagnosis, Nav2 goals only (not experiment episodes): info-desk, Sofa8 from
+    c2 (sofa-from-c2), Plant8 from K1's start (the one formal failure), 3 runs each, interleaved, P2 + retry 2."""
+    k1 = next(t for t in json.loads((ROOT / "experiments/tasks/tasks_nk.json").read_text())["tasks"] if t["id"] == "K1")
+    targets = [("info-desk", by[("info-desk", "SM_InformationDesk_A_232")]["start"], "info-desk", "SM_InformationDesk_A_232"),
+               ("sofa8", by[("sofa-from-c2", "SM_Sofa8_330")]["start"], "sofa-from-c2", "SM_Sofa8_330"),
+               ("plant8", {"x": k1["start"]["x"], "y": k1["start"]["y"], "yaw_deg": k1["start"]["yaw_deg"]}, "K1", "SM_Plant8")]
+    return [{"block": b, "task": t, "object": o, "start": st, "rule": "path-binned+retry2", "rep": i + 1}
+            for i in range(3) for b, st, t, o in targets]
+
+
 def plan(which: str = "r10") -> list[dict]:
     rows = json.loads(RECHECK.read_text())["rows"]
     by = {(r["task"], r["object"]): r for r in rows}
@@ -82,6 +93,8 @@ def plan(which: str = "r10") -> list[dict]:
         return plan_v16(by)
     if which == "g":
         return plan_g(by)
+    if which == "stall":
+        return plan_stall(by)
     out = []
 
     def add(block, key, rules, n):
@@ -111,7 +124,7 @@ def main(argv=None) -> int:
     ap.add_argument("--only", default="")
     ap.add_argument("--list-only", action="store_true")
     ap.add_argument("--trace", action="store_true", help="round 11: keep a 4 Hz wall-time trace (truth, AMCL) per run")
-    ap.add_argument("--plan", choices=("r10", "v16", "g", "nk"), default="r10")
+    ap.add_argument("--plan", choices=("r10", "v16", "g", "nk", "stall"), default="r10")
     a = ap.parse_args(argv)
     runs = [r for r in plan(a.plan) if not a.only or r["block"] in a.only.split(",")]
     if a.list_only:

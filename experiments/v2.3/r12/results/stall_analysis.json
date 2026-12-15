@@ -1,0 +1,1094 @@
+{
+ "note": "round 13 stall diagnosis probes (Nav2 goals only, not experiment episodes)",
+ "probes": [
+  {
+   "block": "info-desk",
+   "rep": 1,
+   "result": "succeeded",
+   "max_recoveries": 15,
+   "wall_s": 203.1,
+   "end_est_dist_m": 0.454
+  },
+  {
+   "block": "sofa8",
+   "rep": 1,
+   "result": "succeeded",
+   "max_recoveries": 1,
+   "wall_s": 39.2,
+   "end_est_dist_m": 0.513
+  },
+  {
+   "block": "plant8",
+   "rep": 1,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 17.7,
+   "end_est_dist_m": 0.425
+  },
+  {
+   "block": "info-desk",
+   "rep": 2,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 18.5,
+   "end_est_dist_m": 0.541
+  },
+  {
+   "block": "sofa8",
+   "rep": 2,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 23.0,
+   "end_est_dist_m": 0.489
+  },
+  {
+   "block": "plant8",
+   "rep": 2,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 17.4,
+   "end_est_dist_m": 0.415
+  },
+  {
+   "block": "info-desk",
+   "rep": 3,
+   "result": "succeeded",
+   "max_recoveries": 7,
+   "wall_s": 110.3,
+   "end_est_dist_m": 0.499
+  },
+  {
+   "block": "sofa8",
+   "rep": 3,
+   "result": "succeeded",
+   "max_recoveries": 3,
+   "wall_s": 46.4,
+   "end_est_dist_m": 0.513
+  },
+  {
+   "block": "plant8",
+   "rep": 3,
+   "result": "succeeded",
+   "max_recoveries": 5,
+   "wall_s": 78.2,
+   "end_est_dist_m": 0.408
+  }
+ ],
+ "n_failures": 23,
+ "failures": [
+  {
+   "probe": "info-desk rep1",
+   "dist_to_goal_m": 0.126,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 1,
+   "true_rotation_deg": 42.3,
+   "winner_rot_share": 0.95,
+   "fwd_minus_rot_total_med": 0.06,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.5,
+      "GoalAlign": 2.4,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.2
+     },
+     "total": 8.1
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      -1.0
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.56,
+      "GoalAlign": 3.6
+     },
+     "total": 8.16
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep1",
+   "dist_to_goal_m": 0.127,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 0,
+   "true_rotation_deg": 0.0,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.06,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.5,
+      "GoalAlign": 2.4,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.2
+     },
+     "total": 8.1
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      -1.0
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.56,
+      "GoalAlign": 3.6
+     },
+     "total": 8.16
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep1",
+   "dist_to_goal_m": 0.127,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 0,
+   "true_rotation_deg": 0.0,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.06,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.5,
+      "GoalAlign": 2.4,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.2
+     },
+     "total": 8.1
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      -1.0
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.56,
+      "GoalAlign": 3.6
+     },
+     "total": 8.16
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep1",
+   "dist_to_goal_m": 0.127,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 0,
+   "true_rotation_deg": 0.0,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.06,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.5,
+      "GoalAlign": 2.4,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.2
+     },
+     "total": 8.1
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      -1.0
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.56,
+      "GoalAlign": 3.6
+     },
+     "total": 8.16
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep1",
+   "dist_to_goal_m": 0.145,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 7,
+   "true_rotation_deg": 32.2,
+   "winner_rot_share": 0.98,
+   "fwd_minus_rot_total_med": 0.04,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.44,
+      "GoalAlign": 1.2,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.8
+     },
+     "total": 7.44
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      -1.0
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.48,
+      "GoalAlign": 3.0
+     },
+     "total": 7.48
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep1",
+   "dist_to_goal_m": 0.145,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 7,
+   "true_rotation_deg": 23.4,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.04,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.44,
+      "GoalAlign": 1.2,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.8
+     },
+     "total": 7.44
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      -1.0
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.48,
+      "GoalAlign": 3.0
+     },
+     "total": 7.48
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep1",
+   "dist_to_goal_m": 0.137,
+   "cmd_n": 199,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.1579,
+   "w_sign_flips": 12,
+   "true_rotation_deg": 11.3,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.08,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.1579
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.48,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.8
+     },
+     "total": 8.08
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      -0.1579
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.56,
+      "GoalAlign": 1.2,
+      "PathAlign": 2.4
+     },
+     "total": 8.16
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep1",
+   "dist_to_goal_m": 0.136,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.1579,
+   "w_sign_flips": 19,
+   "true_rotation_deg": 7.2,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.08,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      0.1579
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.48,
+      "GoalAlign": 1.2,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.8
+     },
+     "total": 7.48
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.0
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.56,
+      "GoalAlign": 0.6,
+      "PathAlign": 2.4
+     },
+     "total": 7.56
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep1",
+   "dist_to_goal_m": 0.135,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.1579,
+   "w_sign_flips": 15,
+   "true_rotation_deg": 8.1,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.08,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      0.1579
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.48,
+      "GoalAlign": 1.2,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.8
+     },
+     "total": 7.48
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.0
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.56,
+      "GoalAlign": 0.6,
+      "PathAlign": 2.4
+     },
+     "total": 7.56
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep1",
+   "dist_to_goal_m": 0.135,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.1579,
+   "w_sign_flips": 19,
+   "true_rotation_deg": 6.7,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.08,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      0.1579
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.48,
+      "GoalAlign": 1.2,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.8
+     },
+     "total": 7.48
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.0
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.56,
+      "GoalAlign": 0.6,
+      "PathAlign": 2.4
+     },
+     "total": 7.56
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep1",
+   "dist_to_goal_m": 0.095,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.3684,
+   "w_sign_flips": 5,
+   "true_rotation_deg": 108.2,
+   "winner_rot_share": 0.925,
+   "fwd_minus_rot_total_med": 0.14,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.2632
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.6,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 1.6,
+      "GoalDist": 1.8
+     },
+     "total": 9.8
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      -0.1579
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.6,
+      "GoalAlign": 1.2,
+      "PathAlign": 2.4,
+      "PathDist": 0.8,
+      "GoalDist": 0.6
+     },
+     "total": 9.6
+    }
+   }
+  },
+  {
+   "probe": "sofa8 rep1",
+   "dist_to_goal_m": 0.112,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 0,
+   "true_rotation_deg": 0.3,
+   "winner_rot_share": 0.975,
+   "fwd_minus_rot_total_med": 0.16999999999999998,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.54,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.2
+     },
+     "total": 7.54
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.8947
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.62,
+      "GoalAlign": 3.0
+     },
+     "total": 7.62
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep3",
+   "dist_to_goal_m": 0.139,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 0,
+   "true_rotation_deg": 0.0,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.06,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.5,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.2
+     },
+     "total": 7.5
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.8947
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.56,
+      "GoalAlign": 3.0
+     },
+     "total": 7.56
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep3",
+   "dist_to_goal_m": 0.139,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 0,
+   "true_rotation_deg": 0.0,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.06,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.5,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.2
+     },
+     "total": 7.5
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.8947
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.56,
+      "GoalAlign": 3.0
+     },
+     "total": 7.56
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep3",
+   "dist_to_goal_m": 0.138,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 0,
+   "true_rotation_deg": 0.0,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.06,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.5,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.2
+     },
+     "total": 7.5
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.8947
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.56,
+      "GoalAlign": 3.0
+     },
+     "total": 7.56
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep3",
+   "dist_to_goal_m": 0.138,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 0,
+   "true_rotation_deg": 0.0,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.06,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.5,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.2
+     },
+     "total": 7.5
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.8947
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.56,
+      "GoalAlign": 3.0
+     },
+     "total": 7.56
+    }
+   }
+  },
+  {
+   "probe": "info-desk rep3",
+   "dist_to_goal_m": 0.105,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 8,
+   "true_rotation_deg": 22.0,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.08,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.54,
+      "GoalAlign": 1.2,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.8
+     },
+     "total": 7.54
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.7895
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.62,
+      "GoalAlign": 3.0
+     },
+     "total": 7.62
+    }
+   }
+  },
+  {
+   "probe": "sofa8 rep3",
+   "dist_to_goal_m": 0.11,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 0,
+   "true_rotation_deg": 0.0,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.1,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.52,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.2
+     },
+     "total": 7.52
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.8947
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.62,
+      "GoalAlign": 3.0
+     },
+     "total": 7.62
+    }
+   }
+  },
+  {
+   "probe": "sofa8 rep3",
+   "dist_to_goal_m": 0.103,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 0,
+   "true_rotation_deg": 0.2,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.1,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.52,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.2
+     },
+     "total": 7.52
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.8947
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 4.62,
+      "GoalAlign": 3.0
+     },
+     "total": 7.62
+    }
+   }
+  },
+  {
+   "probe": "plant8 rep3",
+   "dist_to_goal_m": 0.113,
+   "cmd_n": 199,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.0526,
+   "w_sign_flips": 11,
+   "true_rotation_deg": 31.3,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.2,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.1579
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 0.0,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.8
+     },
+     "total": 3.6
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.0526
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 0.0,
+      "GoalAlign": 0.6,
+      "PathAlign": 3.2
+     },
+     "total": 3.8
+    }
+   }
+  },
+  {
+   "probe": "plant8 rep3",
+   "dist_to_goal_m": 0.114,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.1579,
+   "w_sign_flips": 10,
+   "true_rotation_deg": 38.4,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.2,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      -0.1579
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 0.0,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.8
+     },
+     "total": 3.6
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.1579
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 0.0,
+      "GoalAlign": 0.6,
+      "PathAlign": 3.2
+     },
+     "total": 3.8
+    }
+   }
+  },
+  {
+   "probe": "plant8 rep3",
+   "dist_to_goal_m": 0.115,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.1579,
+   "w_sign_flips": 14,
+   "true_rotation_deg": 26.4,
+   "winner_rot_share": 0.99,
+   "fwd_minus_rot_total_med": 0.2,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      0.2632
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 0.0,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.8
+     },
+     "total": 3.6
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.2632
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 0.0,
+      "GoalAlign": 0.6,
+      "PathAlign": 3.2
+     },
+     "total": 3.8
+    }
+   }
+  },
+  {
+   "probe": "plant8 rep3",
+   "dist_to_goal_m": 0.117,
+   "cmd_n": 200,
+   "cmd_abs_v_med": 0.0,
+   "cmd_abs_w_med": 0.1579,
+   "w_sign_flips": 10,
+   "true_rotation_deg": 44.6,
+   "winner_rot_share": 1.0,
+   "fwd_minus_rot_total_med": 0.2,
+   "last_eval": {
+    "rot": {
+     "v": [
+      0.0,
+      0.2632
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 0.0,
+      "GoalAlign": 1.8,
+      "PathAlign": 0.0,
+      "PathDist": 0.0,
+      "GoalDist": 1.8
+     },
+     "total": 3.6
+    },
+    "fwd": {
+     "v": [
+      0.0947,
+      0.1579
+     ],
+     "weighted": {
+      "RotateToGoal": 0.0,
+      "Oscillation": 0.0,
+      "BaseObstacle": 0.0,
+      "GoalAlign": 0.6,
+      "PathAlign": 3.2
+     },
+     "total": 3.8
+    }
+   }
+  }
+ ],
+ "winner_by_distance_band": {
+  "0.00-0.10": {
+   "n": 498,
+   "rot": 497,
+   "fwd": 1,
+   "zero": 0,
+   "other": 0
+  },
+  "0.10-0.13": {
+   "n": 3736,
+   "rot": 3660,
+   "fwd": 76,
+   "zero": 0,
+   "other": 0
+  },
+  "0.13-0.20": {
+   "n": 3034,
+   "rot": 2780,
+   "fwd": 254,
+   "zero": 0,
+   "other": 0
+  },
+  "0.20-0.50": {
+   "n": 491,
+   "rot": 0,
+   "fwd": 491,
+   "zero": 0,
+   "other": 0
+  },
+  "0.50-99.00": {
+   "n": 2223,
+   "rot": 158,
+   "fwd": 2065,
+   "zero": 0,
+   "other": 0
+  }
+ }
+}
