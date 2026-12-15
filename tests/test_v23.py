@@ -250,6 +250,22 @@ class M1nToolsetTests(unittest.TestCase):
         # format F2 (user decision 2026-12-14 round 4): with near, no distance_m; no m3 fields
         self.assertEqual(set(o), {"id", "label", f"distance_from_{DESK.id}_m"})
 
+    def test_find_shadow_with_near_f2_does_not_raise(self):
+        """Round 12 fix (2026-12-15; v2.3 formal round stopped on the first N/K find): with near (F2) the objects carry
+        distance_from_<ref>_m and no distance_m; the find_shadow log reads that field instead of raising KeyError."""
+        events = []
+        a = ag.Agent(FakeLLM([], FakeNav()), SemanticMemory([SOFA, SOFA_FAR, SOFA_N, DESK], "test"),
+                     GoalValidator(open_room()), FakeNav(), toolset="m1n", log=lambda e, **d: events.append((e, d)))
+        res = a.execute({"tool": "find", "args": {"label": "sofa", "near": DESK.id}})
+        self.assertEqual([o["id"] for o in res["objects"]], [SOFA_N.id])
+        sh = [d for e, d in events if e == "find_shadow"][0]
+        key = f"distance_from_{DESK.id}_m"
+        self.assertEqual(sh["instruction"]["distance_m"], [res["objects"][0][key]])
+        self.assertEqual(sh["instruction"]["min_displayed"], [SOFA_N.id])
+        self.assertEqual(ag._shadow({"objects": [{"id": "x", "label": "sofa", "distance_from_d_m": 0.5},
+                                                 {"id": "y", "label": "sofa", "distance_from_d_m": 0.5}]})["min_displayed"],
+                         ["x", "y"])
+
     def test_m1n_f2_only_with_near_and_only_m1n(self):
         """Round 4 decision 1 (F2): without near m1n keeps distance_m; m3 keeps distance_m with near."""
         ref = (0.0, 0.0)

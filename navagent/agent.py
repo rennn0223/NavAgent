@@ -121,12 +121,23 @@ def result_format_sha256(toolset: str) -> str:
     return hashlib.sha256(json.dumps(RESULT_FORMAT[toolset], sort_keys=True).encode()).hexdigest()
 
 
+def _displayed_distance(o: dict) -> float | None:
+    """The distance the LLM sees for one find object: ``distance_m``, or with ``near`` (m1n format F2) the
+    ``distance_from_<ref>_m`` field."""
+    if "distance_m" in o:
+        return o["distance_m"]
+    return next((v for k, v in o.items() if k.startswith("distance_from_") and k.endswith("_m")), None)
+
+
 def _shadow(res: dict) -> dict:
-    """Shadow-log form of one find output: order, displayed distances, the minimum-displayed ids."""
+    """Shadow-log form of one find output: order, displayed distances, the minimum-displayed ids.
+    Round 12 fix (2026-12-15): with ``near`` the objects carry ``distance_from_<ref>_m`` and no ``distance_m``; the
+    shadow log used to raise KeyError there (first N/K find of the v2.3 formal round). Logging only."""
     objs = res.get("objects") or []
-    d = [o["distance_m"] for o in objs]
+    d = [_displayed_distance(o) for o in objs]
+    shown = [x for x in d if x is not None]
     return {"ids": [o["id"] for o in objs], "distance_m": d,
-            "min_displayed": [o["id"] for o in objs if o["distance_m"] == min(d)]}
+            "min_displayed": [o["id"] for o, x in zip(objs, d) if shown and x == min(shown)]}
 
 
 class NavBackend(Protocol):
