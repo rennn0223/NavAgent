@@ -1,0 +1,114 @@
+{
+ "label": "contact validation, not part of any experiment (round 10)",
+ "trials": [
+  {
+   "trial": "bump1",
+   "at_event": {
+    "gt": {
+     "sim_time": 207.8833333333909,
+     "x": -11.743646621704102,
+     "y": -24.002458572387695,
+     "yaw": -3.1294030779616184
+    },
+    "dt_gt_event_s": -0.05,
+    "body": "/World/Nova_Carter_ROS_1/wheel_right",
+    "other": "/World/office/SM_Wall_6m44/SM_Wall_6m/SM_Wall_6m",
+    "footprint_clearance_to_wall_m": 0.001,
+    "min_footprint_clearance_m": 0.001
+   },
+   "end_clearance_to_wall_m": -0.012,
+   "found": 2,
+   "lost": 2,
+   "pairs": [
+    {
+     "sim_t": 211.95,
+     "type": "pair",
+     "body": "/World/Nova_Carter_ROS_1/wheel_left",
+     "other": "/World/office/SM_Wall_6m44/SM_Wall_6m/SM_Wall_6m",
+     "t_found": 207.983,
+     "t_lost": 211.95,
+     "max_impulse": 0.0,
+     "min_separation": 0.0052,
+     "persist_steps": 237
+    },
+    {
+     "sim_t": 211.95,
+     "type": "pair",
+     "body": "/World/Nova_Carter_ROS_1/wheel_right",
+     "other": "/World/office/SM_Wall_6m44/SM_Wall_6m/SM_Wall_6m",
+     "t_found": 207.933,
+     "t_lost": 211.95,
+     "max_impulse": 0.42441,
+     "min_separation": -0.0,
+     "persist_steps": 240
+    }
+   ],
+   "max_impulse": 0.42441,
+   "min_separation": -0.0,
+   "found_min_separation": 0.0106
+  },
+  {
+   "trial": "bump2",
+   "at_event": {
+    "gt": {
+     "sim_time": 220.08333333340062,
+     "x": -11.746994018554688,
+     "y": -24.002771377563477,
+     "yaw": -3.127273374067242
+    },
+    "dt_gt_event_s": -0.017,
+    "body": "/World/Nova_Carter_ROS_1/wheel_right",
+    "other": "/World/office/SM_Wall_6m44/SM_Wall_6m/SM_Wall_6m",
+    "footprint_clearance_to_wall_m": -0.003,
+    "min_footprint_clearance_m": -0.003
+   },
+   "end_clearance_to_wall_m": -0.012,
+   "found": 2,
+   "lost": 2,
+   "pairs": [
+    {
+     "sim_t": 224.25,
+     "type": "pair",
+     "body": "/World/Nova_Carter_ROS_1/wheel_right",
+     "other": "/World/office/SM_Wall_6m44/SM_Wall_6m/SM_Wall_6m",
+     "t_found": 220.1,
+     "t_lost": 224.25,
+     "max_impulse": 0.482191,
+     "min_separation": -0.0,
+     "persist_steps": 248
+    },
+    {
+     "sim_t": 224.25,
+     "type": "pair",
+     "body": "/World/Nova_Carter_ROS_1/wheel_left",
+     "other": "/World/office/SM_Wall_6m44/SM_Wall_6m/SM_Wall_6m",
+     "t_found": 220.167,
+     "t_lost": 224.25,
+     "max_impulse": 0.0,
+     "min_separation": 0.0061,
+     "persist_steps": 244
+    }
+   ],
+   "max_impulse": 0.482191,
+   "min_separation": -0.0,
+   "found_min_separation": 0.0094
+  },
+  {
+   "trial": "near_0.05m",
+   "gt": {
+    "sim_time": 231.6333333334098,
+    "x": -11.70405101776123,
+    "y": -23.9999942779541,
+    "yaw": -3.141324354183151
+   },
+   "moved_m": 0.0046,
+   "clearance_to_wall_m": 0.044,
+   "found": 0,
+   "lost": 0,
+   "pairs": [],
+   "max_impulse": null,
+   "min_separation": null,
+   "found_min_separation": null
+  }
+ ]
+}
