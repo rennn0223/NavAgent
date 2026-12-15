@@ -4,6 +4,8 @@ bump1, bump2: check c of post_restart_checks.py (teleport 0.40 m from wall SM_Wa
               /carter1/cmd_vel until the first "found" event, then zero velocity), 3 s against the wall, then teleport
               away so the pair is lost and its "pair" line (max PERSIST impulse, min separation) is written.
 near:         teleport so the footprint front edge is 0.05 m from the same wall, stand 5 s, teleport away.
+Round 11 (user decision 2026-12-15 item 3, report only): --near-only --gap 0.021 adds one stop 0.01-0.02 m short
+(round 10: a 0.05 m gap gave a truth clearance of 0.044 m).
 Reported per trial: found/lost/pair lines, max impulse and min separation over all pairs, truth footprint clearance.
 
     /usr/bin/python3 contact_validation.py --io IO --out OUT.json
@@ -41,6 +43,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--io", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--near-only", action="store_true", help="skip the two bumps")
+    ap.add_argument("--gap", type=float, default=NEAR_GAP, help="near stop: footprint front edge to wall box, m")
     a = ap.parse_args(argv)
     from clearance import clearance
     from navagent.ros_backend import RosNav
@@ -52,7 +56,7 @@ def main(argv=None) -> int:
     wall = next(o for o in objs if o["id"] == WALL)
     cf = a.io / "contacts.jsonl"
     out = {"label": "contact validation, not part of any experiment (round 10)", "trials": []}
-    for name in ("bump1", "bump2"):
+    for name in (() if a.near_only else ("bump1", "bump2")):
         n0 = len(cf.read_text().splitlines()) if cf.exists() else 0
         c = check_c(nav, sim, objs, a.io)
         time.sleep(3.0)
@@ -63,14 +67,14 @@ def main(argv=None) -> int:
         print(json.dumps(out["trials"][-1])[:600], flush=True)
     n0 = len(cf.read_text().splitlines()) if cf.exists() else 0
     x_wall = wall["box"][2]                    # the wall's east face; the robot faces west (yaw 180)
-    sim.reset(x_wall + NEAR_GAP + FRONT, WALL_POSE[1], WALL_POSE[2])
+    sim.reset(x_wall + a.gap + FRONT, WALL_POSE[1], WALL_POSE[2])
     time.sleep(1.0)
     g0 = sim.gt()
     time.sleep(5.0)
     g1 = sim.gt()
     sim.reset(*AWAY)
     time.sleep(2.0)
-    out["trials"].append({"trial": "near_0.05m", "gt": g1, "moved_m": round(abs(g1["x"] - g0["x"]) + abs(g1["y"] - g0["y"]), 4),
+    out["trials"].append({"trial": f"near_{a.gap}m", "gt": g1, "moved_m": round(abs(g1["x"] - g0["x"]) + abs(g1["y"] - g0["y"]), 4),
                           "clearance_to_wall_m": round(clearance(g1["x"], g1["y"], g1["yaw"], wall["box"]), 3),
                           **_agg(_events(cf, n0))})
     print(json.dumps(out["trials"][-1])[:600], flush=True)

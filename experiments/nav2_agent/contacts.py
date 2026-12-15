@@ -8,7 +8,8 @@ io/contacts.jsonl, one line per event written by the simulator:
    "points": n, "min_separation": <m>}
   and, from round 10 (2026-12-15, logging only), when a pair is lost, one line aggregated over its CONTACT_PERSIST
   steps: {"sim_t", "type": "pair", "body", "other", "t_found", "t_lost", "max_impulse": <N s, largest per-step sum>,
-  "min_separation": <m>, "persist_steps": n}. summary() below ignores these lines (unchanged output).
+  "min_separation": <m>, "persist_steps": n}. summary() counts only found / lost for its older keys; from round 11
+  it adds "episode_class" (episode_class() below).
 io/contacts_census.json, written once at start: which objects.json prims carry a collider (a body without collider
 cannot be touched: the robot drives through it).
 """
@@ -37,6 +38,17 @@ def read_events(path: Path, t0: float, t1: float) -> list[dict]:
     return out
 
 
+def episode_class(events: list[dict]) -> str:
+    """Contact-episode definition (user decision 2026-12-15 round 11, item 3; CONDITIONS.md "Contact logging"):
+    "contact" if any pair line has max_impulse > 0 or min_separation <= 0; else "near" if there is any contact event;
+    else "none". A pair still open at the end of the window has no pair line yet: it counts as "near" here, and
+    summary()["open_at_end"] lists it."""
+    pairs = [e for e in events if e.get("type") == "pair"]
+    if any(e.get("max_impulse", 0.0) > 0 or e.get("min_separation", 1.0) <= 0 for e in pairs):
+        return "contact"
+    return "near" if events else "none"
+
+
 def summary(events: list[dict]) -> dict:
     """Per episode: contact events (found), distinct objects touched, total and max impulse, contact time."""
     found = [e for e in events if e["type"] == "found"]
@@ -53,4 +65,4 @@ def summary(events: list[dict]) -> dict:
     return {"contact_events": len(found), "objects": sorted({e["other"] for e in found}),
             "impulse_sum": round(sum(e.get("impulse", 0.0) for e in events), 4),
             "impulse_max": round(max((e.get("impulse", 0.0) for e in events), default=0.0), 4),
-            "contact_s": round(dur, 2), "open_at_end": sorted(open_t)}
+            "contact_s": round(dur, 2), "open_at_end": sorted(open_t), "episode_class": episode_class(events)}

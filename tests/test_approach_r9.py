@@ -190,14 +190,17 @@ class ContactPersistLoggingTests(unittest.TestCase):
         self.assertIn('"body": body, "other": other, "impulse": round(imp, 5), "points": len(pts)', block)
 
     def test_episode_summary_ignores_pair_lines(self):
-        """Round 10: contacts.summary output is unchanged by the new "pair" lines."""
+        """Round 10: contacts.summary output is unchanged by the new "pair" lines. Round 11 (contact definition, user
+        decision 2026-12-15 item 3) adds "episode_class", which does read them; every older key stays unchanged."""
         import sys
         sys.path.insert(0, str(ROOT / "experiments/nav2_agent"))
         import contacts
         ev = [{"sim_t": 1.0, "type": "found", "other": "/World/o", "impulse": 0.0},
               {"sim_t": 2.0, "type": "lost", "other": "/World/o", "impulse": 0.0}]
         pair = {"sim_t": 2.0, "type": "pair", "other": "/World/o", "max_impulse": 5.0, "min_separation": -0.01}
-        self.assertEqual(contacts.summary(ev), contacts.summary(ev + [pair]))
+        a, b = contacts.summary(ev), contacts.summary(ev + [pair])
+        self.assertEqual((a.pop("episode_class"), b.pop("episode_class")), ("near", "contact"))
+        self.assertEqual(a, b)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
- "version": "0.2.0",
- "note": "N/K formal task set (experiments/tasks/DRAFT.md; user decisions 2026-12-14 rounds 2-3). Answers: visible objects of the target class whose box is within 1.5 m (box to box) of a visible reference object, oracle memory v2.1 truth (experiments/tasks/nk_v23_near.py). This differs from the development set relation scoring (centre to box, no visibility filter). Scored by answer id (experiments/nav2_agent/scoring.py): done on an answer id within the success radius. N2 is reported separately (MEMORY: the oracle memory holds objects the camera cannot see; user decision 2026-12-14 round 3). Start yaw follows tasks_m1.json (c2: 0 deg). Must not be used to tune anything (development set: tasks_m3.json).",
+ "version": "0.3.0",
+ "note": "N/K formal task set (experiments/tasks/DRAFT.md; user decisions 2026-12-14 rounds 2-3). Answers: visible objects of the target class whose box is within 1.5 m (box to box) of a visible reference object, oracle memory v2.1 truth (experiments/tasks/nk_v23_near.py). This differs from the development set relation scoring (centre to box, no visibility filter). Scored by answer id (experiments/nav2_agent/scoring.py): done on an answer id within the success radius. N2 is reported separately (MEMORY: the oracle memory holds objects the camera cannot see; user decision 2026-12-14 round 3). Start yaw follows tasks_m1.json (c2: 0 deg). Must not be used to tune anything (development set: tasks_m3.json). 0.3.0 (user decision 2026-12-15 round 11): N2 retired before the formal round by the CONDITIONS.md N2 rule; kept under \"retired\" for the record, not run.",
  "defaults": {
   "success_radius_m": 1.0,
   "max_turns": 20,
@@ -27,27 +27,6 @@
    ],
    "group": "N",
    "s1_guess": "SM_Sofa8_330"
-  },
-  {
-   "id": "N2",
-   "instruction": "Take me to the plant next to the coffee table.",
-   "target_class": "plant",
-   "start": {
-    "x": -2.0,
-    "y": 5.0,
-    "yaw_deg": 180
-   },
-   "start_name": "c3",
-   "relation": {
-    "target": "plant",
-    "reference": "coffee table"
-   },
-   "answers": [
-    "SM_Plant10"
-   ],
-   "group": "N",
-   "s1_guess": "SM_Plant14",
-   "report_separately": "MEMORY"
   },
   {
    "id": "N3",
@@ -111,6 +90,35 @@
    ],
    "group": "K",
    "s1_guess": "SM_Plant7_463"
+  }
+ ],
+ "retired": [
+  {
+   "task": {
+    "id": "N2",
+    "instruction": "Take me to the plant next to the coffee table.",
+    "target_class": "plant",
+    "start": {
+     "x": -2.0,
+     "y": 5.0,
+     "yaw_deg": 180
+    },
+    "start_name": "c3",
+    "relation": {
+     "target": "plant",
+     "reference": "coffee table"
+    },
+    "answers": [
+     "SM_Plant10"
+    ],
+    "group": "N",
+    "s1_guess": "SM_Plant14",
+    "report_separately": "MEMORY"
+   },
+   "version_retired": "0.3.0",
+   "reason": "接近點物理上不可達,v1.5 純導航複查",
+   "evidence": "SM_Plant10 reached 0/3 under --approach-sort path-binned --approach-retry 2 (round 10 probes, experiments/v2.3/env_v1.5_r10/RESULTS_R10.md); rule in experiments/CONDITIONS.md",
+   "decision": "user decision 2026-12-15 round 11, item 1"
   }
  ]
 }

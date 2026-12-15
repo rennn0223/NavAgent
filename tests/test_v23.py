@@ -108,11 +108,15 @@ class AnswerIdScoringTests(unittest.TestCase):
 
     def test_tasks_nk_file(self):
         spec = json.loads((ROOT / "experiments/tasks/tasks_nk.json").read_text())
-        self.assertEqual(spec["version"], "0.2.0")
+        # Round 11 (user decision 2026-12-15, item 1): 0.3.0 retires N2 by the CONDITIONS.md N2 rule (Plant10 0/3 under
+        # P2 + retry 2); it is kept under "retired", not run. Formal N/K set = N1, N3, N4, K1.
+        self.assertEqual(spec["version"], "0.3.0")
         self.assertEqual(spec["defaults"]["memory_version"], "v2.1")
-        self.assertEqual([t["id"] for t in spec["tasks"]], ["N1", "N2", "N3", "N4", "K1"])
+        self.assertEqual([t["id"] for t in spec["tasks"]], ["N1", "N3", "N4", "K1"])
         self.assertTrue(all(t["answers"] for t in spec["tasks"]))
-        self.assertEqual([t["id"] for t in spec["tasks"] if t.get("report_separately") == "MEMORY"], ["N2"])
+        self.assertEqual([t["id"] for t in spec["tasks"] if t.get("report_separately")], [])
+        self.assertEqual([r["task"]["id"] for r in spec["retired"]], ["N2"])
+        self.assertEqual(spec["retired"][0]["reason"], "接近點物理上不可達,v1.5 純導航複查")
         dev = json.loads((ROOT / "experiments/nav2_agent/tasks_m3.json").read_text())
         dev_instr = {t["instruction"] for t in dev["tasks"]}
         self.assertFalse(dev_instr & {t["instruction"] for t in spec["tasks"]})   # not in the development set

@@ -1,0 +1,106 @@
+{
+ "SM_Sofa6_328": {
+  "local": {
+   "lethal_before": 1682,
+   "lethal_after": 1648,
+   "lethal_both": 1645,
+   "lethal_jaccard": 0.976,
+   "static_lethal_kept_after": 0.991,
+   "inflated_or_inscribed_before": 1414,
+   "inflated_or_inscribed_after": 1392,
+   "lethal_off_static_before": 0,
+   "lethal_off_static_after": 0,
+   "inflated_within_0.8m_of_off_static_after": 0
+  },
+  "global": {
+   "lethal_before": 1805,
+   "lethal_after": 1805,
+   "lethal_both": 1805,
+   "lethal_jaccard": 1.0,
+   "static_lethal_kept_after": 1.0,
+   "inflated_or_inscribed_before": 2751,
+   "inflated_or_inscribed_after": 2751,
+   "lethal_off_static_before": 0,
+   "lethal_off_static_after": 0,
+   "inflated_within_0.8m_of_off_static_after": 0
+  }
+ },
+ "SM_Sofa4_326": {
+  "local": {
+   "lethal_before": 991,
+   "lethal_after": 992,
+   "lethal_both": 935,
+   "lethal_jaccard": 0.892,
+   "static_lethal_kept_after": 1.0,
+   "inflated_or_inscribed_before": 3293,
+   "inflated_or_inscribed_after": 3292,
+   "lethal_off_static_before": 132,
+   "lethal_off_static_after": 140,
+   "inflated_within_0.8m_of_off_static_after": 1613
+  },
+  "global": {
+   "lethal_before": 919,
+   "lethal_after": 917,
+   "lethal_both": 913,
+   "lethal_jaccard": 0.989,
+   "static_lethal_kept_after": 1.0,
+   "inflated_or_inscribed_before": 3596,
+   "inflated_or_inscribed_after": 3598,
+   "lethal_off_static_before": 103,
+   "lethal_off_static_after": 102,
+   "inflated_within_0.8m_of_off_static_after": 1520
+  }
+ },
+ "SM_Wall_2m5_347": {
+  "local": {
+   "lethal_before": 337,
+   "lethal_after": 336,
+   "lethal_both": 332,
+   "lethal_jaccard": 0.974,
+   "static_lethal_kept_after": 1.0,
+   "inflated_or_inscribed_before": 3041,
+   "inflated_or_inscribed_after": 3042,
+   "lethal_off_static_before": 9,
+   "lethal_off_static_after": 10,
+   "inflated_within_0.8m_of_off_static_after": 722
+  },
+  "global": {
+   "lethal_before": 336,
+   "lethal_after": 334,
+   "lethal_both": 333,
+   "lethal_jaccard": 0.988,
+   "static_lethal_kept_after": 1.0,
+   "inflated_or_inscribed_before": 3307,
+   "inflated_or_inscribed_after": 3309,
+   "lethal_off_static_before": 6,
+   "lethal_off_static_after": 7,
+   "inflated_within_0.8m_of_off_static_after": 742
+  }
+ },
+ "SM_Plant12": {
+  "local": {
+   "lethal_before": 231,
+   "lethal_after": 226,
+   "lethal_both": 156,
+   "lethal_jaccard": 0.518,
+   "static_lethal_kept_after": 0.993,
+   "inflated_or_inscribed_before": 1963,
+   "inflated_or_inscribed_after": 1968,
+   "lethal_off_static_before": 6,
+   "lethal_off_static_after": 4,
+   "inflated_within_0.8m_of_off_static_after": 1235
+  },
+  "global": {
+   "lethal_before": 206,
+   "lethal_after": 206,
+   "lethal_both": 206,
+   "lethal_jaccard": 1.0,
+   "static_lethal_kept_after": 1.0,
+   "inflated_or_inscribed_before": 2629,
+   "inflated_or_inscribed_after": 2629,
+   "lethal_off_static_before": 5,
+   "lethal_off_static_after": 5,
+   "inflated_within_0.8m_of_off_static_after": 1088
+  }
+ }
+}

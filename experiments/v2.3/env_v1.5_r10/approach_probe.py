@@ -33,9 +33,38 @@ RULES = {"ring": ("ring", 0), "path": ("path", 0), "path-binned": ("path-binned"
 RECHECK = ROOT / "experiments/v2.3/env_v1.5/results/approach_drive.json"
 
 
-def plan() -> list[dict]:
+def plan_v16(by) -> list[dict]:
+    """Round 11 v1.6 probes (P2 + retry 2): reception-from-c2 x5, info-desk x3, Sofa11 from c3 x3, Sofa9 / Sofa8 x2;
+    rule `g` (v1.7 check g): info-desk and sofa-from-c2 x2."""
+    out = []
+    for block, key, n in (("reception", ("reception-from-c2", "SM_ReceptionInscription2"), 5),
+                          ("info-desk", ("info-desk", "SM_InformationDesk_A_232"), 3),
+                          ("sofa", ("sofa-from-c3", "SM_Sofa11_333"), 3),
+                          ("sofa", ("sofa-behind", "SM_Sofa9_331"), 2),
+                          ("sofa", ("sofa-from-c2", "SM_Sofa8_330"), 2)):
+        r = by[key]
+        out += [{"block": block, "task": r["task"], "object": r["object"], "start": r["start"],
+                 "rule": "path-binned+retry2", "rep": i + 1} for i in range(n)]
+    return out
+
+
+def plan_g(by) -> list[dict]:
+    out = []
+    for i in range(2):
+        for key in (("info-desk", "SM_InformationDesk_A_232"), ("sofa-from-c2", "SM_Sofa8_330")):
+            r = by[key]
+            out.append({"block": "g", "task": r["task"], "object": r["object"], "start": r["start"],
+                        "rule": "path-binned+retry2", "rep": i + 1})
+    return out
+
+
+def plan(which: str = "r10") -> list[dict]:
     rows = json.loads(RECHECK.read_text())["rows"]
     by = {(r["task"], r["object"]): r for r in rows}
+    if which == "v16":
+        return plan_v16(by)
+    if which == "g":
+        return plan_g(by)
     out = []
 
     def add(block, key, rules, n):
@@ -64,8 +93,9 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--only", default="")
     ap.add_argument("--list-only", action="store_true")
+    ap.add_argument("--plan", choices=("r10", "v16", "g"), default="r10")
     a = ap.parse_args(argv)
-    runs = [r for r in plan() if not a.only or r["block"] in a.only.split(",")]
+    runs = [r for r in plan(a.plan) if not a.only or r["block"] in a.only.split(",")]
     if a.list_only:
         print(json.dumps(runs, indent=1))
         return 0

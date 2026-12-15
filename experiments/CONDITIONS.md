@@ -273,11 +273,37 @@ DECISION, PERCEPTION, LOCALIZATION, NAVIGATION (includes STUCK), TIMEOUT, NEEDS_
   - 19 of them are labelled `visible` by the frozen visibility method (doors and barriers with a same-XY object directly above). These are listed as a limitation; the labels are not changed.
 - `not_covered` objects are listed in `experiments/visibility/not_covered.md`. That is a tour-coverage question; whether to re-tour is decided later.
 
+### v1.6 (approved 2026-12-15 round 11; v1.5 with controller_server odometry fixed; Nav2 restarted 18:26 Taiwan time)
+Simulator not restarted (round 10 session, `--contacts`). Only one Nav2 parameter changes.
+1. **controller_server `odom_topic: chassis/odom`** (`navagent/config/nav2_carter1.yaml`). It was unset, so the default
+   `odom` → `/carter1/odom`, which has no publisher in this scene (Isaac publishes `/carter1/chassis/odom`, ~45 Hz,
+   already used by bt_navigator and velocity_smoother). From M1 to v1.5 DWB therefore always started its trajectories
+   from a current velocity of 0 (round 11 step 0).
+2. **Running-parameter fingerprint** `d9f3b35c9b2ac879dfb57fd03ea134b36ed3f0dacfb71c08fa3701ce4d43b2e1`
+   (v1.5: `8767e3a0…`); the only difference is `controller_server.odom_topic` (`experiments/v2.3/env_v1.6/nav2_params_v1.6.json`).
+3. Runner: manifest `environment.version = 1.6`, `condition_version = 1.6`.
+4. Check (`experiments/v2.3/env_v1.6/odom_check.py`): while moving, the first step of DWB's best trajectory runs at a
+   median 0.86 m/s (odometry 0.78 m/s); a zero start velocity would cap it at 2.5 m/s² × dt ≈ 0.13 m/s.
+5. Not directly comparable with v1.5 and earlier for anything that depends on the controller (recoveries, time, path,
+   clearance). Checks: `experiments/v2.3/env_v1.6/RESTART_CHECK.md`.
+
+## Navigation-layer defects present since M1 (round 11, user decision 2026-12-15)
+| # | Defect | Fixed in | Affected experiments |
+|---|---|---|---|
+| 1 | Scan converted from the front 180° only (`pointcloud_to_laserscan` ±1.5708): AMCL, both costmaps and collision_monitor saw nothing behind the robot | v1.4 | all runs on v1.0–v1.3 (M1–M3, v2.1 baselines, v2.2 blocks, L1/L2, S1g) |
+| 2 | Local costmap static layer last (`use_maximum: False`, rolling window): it overwrote the master grid, so no scan marks off the static map reached the local costmap | v1.5 | all runs on v1.0–v1.4 (above plus the round 5/6 v1.4 runs) |
+| 3 | Local costmap without inflation: same cause as 2 (the static layer overwrote the inflation layer's output) | v1.5 | same as 2 |
+| 4 | controller_server without odometry (`odom_topic` default `odom`, no publisher): DWB assumed a current velocity of 0 | v1.6 | all runs on v1.0–v1.5 (above plus E1, E2, the round 7 approach re-check, the round 8–10 pure-navigation drives and probes, the round 10 AMCL bags) |
+
+Results from before a fix are kept as recorded and are not re-scored; comparisons across a fix boundary are reported as
+such.
+
 ## Task sets
 | File | Version | Status |
 |---|---|---|
 | `experiments/nav2_agent/tasks_m1.json` | 0.1.0 | L1, 6 tasks; used for M1/M2 and the v2.1 baselines |
 | `experiments/nav2_agent/tasks_m3.json` | 0.2.0 | M3 development set only; must not appear in the formal set. From 0.2.0, scoring truth uses floor rule v2.1 (user decision 2026-12-13; `experiments/nav2_agent/TASKS_M3_CHANGELOG.md`). 0.1.0 results were scored on v1 truth |
+| `experiments/tasks/tasks_nk.json` | 0.3.0 (SHA-256 `8bb8b3c526e035b51932ab4306b1a95cb5115ba5c06680dc7c13945e315c2a42`) | v2.3 N/K formal set: N1, N3, N4, K1. 0.2.0 (`41d82352…`) had N2 as well; retired by the N2 rule (user decision 2026-12-15 round 11), kept in the file under `retired`, not run. v2.3 formal set = 4 main m1 tasks + N1, N3, N4, K1, with info-desk reported separately |
 
 ## Approach-pose options and the N2 keep/retire rule (round 9, user decision 2026-12-15)
 - The approach rule is unchanged: no cost threshold, standoff 0.30–0.50 m (2026-12-12). Two opt-in variants, both off by default; a run that uses one records `"approach"` in its manifest (absent otherwise):
@@ -285,9 +311,13 @@ DECISION, PERCEPTION, LOCALIZATION, NAVIGATION (includes STUCK), TIMEOUT, NEEDS_
   - `run_m1.py --approach-retry N`: when a go_to goal fails with Nav2 NO_VALID_PATH (208), pick a new pose for the same object from the current global costmap and estimated pose, excluding this episode's failed poses; at most N times per go_to. Only the final failure reaches the LLM and the STUCK rule. Each retry is logged as `approach_retry` (reason, old pose, new pose).
   - `run_m1.py --approach-sort path-binned` (variant P2, round 10, user decision 2026-12-15): path length in 1.0 m bins, then the ring, then cost.
 - **N2 keep/retire rule, fixed before the probes (written round 9; rule changed round 10, user decision 2026-12-15, before any probe ran: judged under variant P2 with retry 2, `--approach-sort path-binned --approach-retry 2`):** under that rule `SM_Plant10` is probed with pure navigation (Nav2 goals only, no LLM) 3 times. **3/3 reached → N2 is kept. Anything less → N2 is retired before the formal round**, recorded as "接近點物理上不可達,v1.5 純導航複查" (approach pose physically unreachable, v1.5 pure-navigation re-check).
-- **N2 outcome (round 10 probes, 2026-12-15):** `SM_Plant10` under P2 + retry 2 reached **0 / 3** (each run used both retries; Nav2 failures, robot ended 3.8 m from the plant). By the rule above, **N2 is retired before the formal round**, reason "接近點物理上不可達,v1.5 純導航複查". The task file is not edited yet (formal round and predictions untouched this round); results in `experiments/v2.3/env_v1.5_r10/RESULTS_R10.md`.
+- **N2 outcome (round 10 probes, 2026-12-15):** `SM_Plant10` under P2 + retry 2 reached **0 / 3** (each run used both retries; Nav2 failures, robot ended 3.8 m from the plant). By the rule above, **N2 is retired before the formal round**, reason "接近點物理上不可達,v1.5 純導航複查". Applied in `tasks_nk.json` 0.3.0 (user decision 2026-12-15 round 11; see Task sets); results in `experiments/v2.3/env_v1.5_r10/RESULTS_R10.md`.
 - The probes are not experiment episodes and are not counted in any result.
 
 ## Contact logging (round 10, user decision 2026-12-15)
 - Logging change only; **environment stays v1.5** (no Nav2 or scene change). From the round 10 simulator start, `navagent_sim.py --contacts` also aggregates CONTACT_PERSIST events: per contact pair (robot body, object) the largest per-step impulse and the smallest separation between found and lost, written as one `{"type": "pair"}` line in `contacts.jsonl` when the pair is lost. `found` / `lost` lines are unchanged (their impulse is 0 at FOUND, rounds 6/7).
 - The definition of a "contact episode" is decided after the validation (two 0.1 m/s wall bumps, one stop 0.05 m short); it is not part of any prediction yet.
+- **Definition (user decision 2026-12-15 round 11, item 3):** an episode is a **contact episode** if any contact pair
+  (`{"type": "pair"}` line) in it has `max_impulse > 0` or `min_separation <= 0`. An episode with contact events but no
+  such pair is a **near-contact episode**. Basis: round 10 validation (`experiments/v2.3/env_v1.5_r10/contact_validation.json`):
+  every wall bump had a pair with impulse 0.42–5.55 and separation ≤ 0; the 0.05 m stop had no event.

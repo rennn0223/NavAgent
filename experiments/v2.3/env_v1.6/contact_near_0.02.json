@@ -1,0 +1,22 @@
+{
+ "label": "contact validation, not part of any experiment (round 10)",
+ "trials": [
+  {
+   "trial": "near_0.021m",
+   "gt": {
+    "sim_time": 6442.333333323732,
+    "x": -11.727018356323242,
+    "y": -23.999998092651367,
+    "yaw": -3.1415848784464377
+   },
+   "moved_m": 0.0,
+   "clearance_to_wall_m": 0.021,
+   "found": 0,
+   "lost": 0,
+   "pairs": [],
+   "max_impulse": null,
+   "min_separation": null,
+   "found_min_separation": null
+  }
+ ]
+}

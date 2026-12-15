@@ -22,6 +22,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--params-out", type=Path, required=True)
+    ap.add_argument("--expect-fp", default=EXPECT_FP, help="expected fingerprint; 'none' = record only (new version)")
     a = ap.parse_args(argv)
     import rclpy
     from rclpy.qos import qos_profile_sensor_data
@@ -53,13 +54,14 @@ def main(argv=None) -> int:
     for _ in range(3):
         snap = nav2_params.export()
         fp = nav2_params.fingerprint(snap)
-        if fp == EXPECT_FP:
+        if fp == a.expect_fp or (a.expect_fp == "none" and len(snap) >= 22):
             break
         time.sleep(5)
-    out.update({"fingerprint": fp, "fingerprint_ok": fp == EXPECT_FP, "nodes": len(snap)})
+    out.update({"fingerprint": fp, "fingerprint_ok": fp == a.expect_fp if a.expect_fp != "none" else None,
+                "nodes": len(snap)})
     a.params_out.write_text(json.dumps({"fingerprint": fp, "snapshot": snap}, indent=1, sort_keys=True) + "\n")
     out["ok"] = bool(scans) and out["span_deg"] >= 359 and max(out["rear_returns_lt_0.5m_per_scan"]) == 0 \
-        and fp == EXPECT_FP and any("amcl" in x for x in out["scan_subscribers"])
+        and (a.expect_fp == "none" or fp == a.expect_fp) and any("amcl" in x for x in out["scan_subscribers"])
     a.out.write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out), flush=True)
     import os
