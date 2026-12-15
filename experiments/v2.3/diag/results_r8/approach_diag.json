@@ -1,0 +1,1285 @@
+{
+ "label": "\u4e8b\u5f8c\u5206\u6790; reconstructed global costmap (inference)",
+ "scan_cloud": "sofa-from-c2_1",
+ "scan_cloud_pose": {
+  "sim_time": 71298.98333827456,
+  "x": 1.594475507736206,
+  "y": -0.20451892912387848,
+  "yaw": -2.364027241956676
+ },
+ "scan_marked_cells": 1652,
+ "reception": {
+  "A_static_keepout": {
+   "chosen": {
+    "x": -1.45,
+    "y": -0.8,
+    "yaw": 2.8357,
+    "ring": 0.3,
+    "dist_box": 0.339,
+    "cost": 97,
+    "path_m": 3.95
+   },
+   "n_cost_ok": 235,
+   "n_reachable": 235,
+   "n_rejected_cost": 25,
+   "best": [
+    {
+     "x": -1.45,
+     "y": -0.8,
+     "yaw": 2.8357,
+     "ring": 0.3,
+     "dist_box": 0.339,
+     "cost": 97,
+     "path_m": 3.95
+    },
+    {
+     "x": -1.45,
+     "y": -0.75,
+     "yaw": 2.982,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 97,
+     "path_m": 3.95
+    },
+    {
+     "x": -1.45,
+     "y": -0.7,
+     "yaw": 3.1354,
+     "ring": 0.3,
+     "dist_box": 0.323,
+     "cost": 97,
+     "path_m": 3.95
+    },
+    {
+     "x": -1.45,
+     "y": -0.65,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.323,
+     "cost": 97,
+     "path_m": 3.95
+    },
+    {
+     "x": -1.45,
+     "y": -0.6,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.323,
+     "cost": 97,
+     "path_m": 3.95
+    },
+    {
+     "x": -1.45,
+     "y": -0.55,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.323,
+     "cost": 97,
+     "path_m": 3.95
+    },
+    {
+     "x": -1.45,
+     "y": -0.5,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.323,
+     "cost": 97,
+     "path_m": 3.95
+    },
+    {
+     "x": -1.45,
+     "y": -0.45,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.323,
+     "cost": 97,
+     "path_m": 3.95
+    }
+   ],
+   "rejected_cost_examples": [
+    {
+     "x": -1.5,
+     "y": -0.9,
+     "yaw": 2.5046,
+     "ring": 0.3,
+     "dist_box": 0.34,
+     "cost": 99
+    },
+    {
+     "x": -1.5,
+     "y": -0.85,
+     "yaw": 2.6336,
+     "ring": 0.3,
+     "dist_box": 0.312,
+     "cost": 99
+    },
+    {
+     "x": -2.45,
+     "y": -0.8,
+     "yaw": 0.3024,
+     "ring": 0.3,
+     "dist_box": 0.343,
+     "cost": 99
+    },
+    {
+     "x": -2.45,
+     "y": -0.35,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 99
+    },
+    {
+     "x": -2.45,
+     "y": 0.4,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 99
+    },
+    {
+     "x": -1.5,
+     "y": 0.8,
+     "yaw": -2.6006,
+     "ring": 0.3,
+     "dist_box": 0.318,
+     "cost": 99
+    },
+    {
+     "x": -1.5,
+     "y": 0.85,
+     "yaw": -2.4768,
+     "ring": 0.3,
+     "dist_box": 0.347,
+     "cost": 99
+    },
+    {
+     "x": -1.5,
+     "y": -1.05,
+     "yaw": 2.2305,
+     "ring": 0.4,
+     "dist_box": 0.445,
+     "cost": 99
+    }
+   ],
+   "cost_at_(-1.45, -0.8)": {
+    "base": 97,
+    "around_0.6m": {
+     "lethal": 17,
+     "inscribed": 190
+    }
+   },
+   "cost_at_(-2.4, 0.8)": {
+    "base": 93,
+    "around_0.6m": {
+     "lethal": 9,
+     "inscribed": 197
+    }
+   }
+  },
+  "B_plus_360_scan_near_c2": {
+   "chosen": {
+    "x": -2.45,
+    "y": 0.6,
+    "yaw": 0.0,
+    "ring": 0.3,
+    "dist_box": 0.327,
+    "cost": 97,
+    "path_m": 10.67
+   },
+   "n_cost_ok": 133,
+   "n_reachable": 133,
+   "n_rejected_cost": 127,
+   "best": [
+    {
+     "x": -2.45,
+     "y": 0.6,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 97,
+     "path_m": 10.67
+    },
+    {
+     "x": -2.45,
+     "y": 0.55,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 96,
+     "path_m": 10.72
+    },
+    {
+     "x": -2.45,
+     "y": 0.5,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 96,
+     "path_m": 10.77
+    },
+    {
+     "x": -2.45,
+     "y": 0.45,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 97,
+     "path_m": 10.82
+    },
+    {
+     "x": -2.45,
+     "y": -0.65,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 93,
+     "path_m": 11.92
+    },
+    {
+     "x": -2.45,
+     "y": -0.6,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 93,
+     "path_m": 11.92
+    },
+    {
+     "x": -2.45,
+     "y": -0.55,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 93,
+     "path_m": 11.92
+    },
+    {
+     "x": -2.45,
+     "y": -0.5,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 94,
+     "path_m": 11.92
+    }
+   ],
+   "rejected_cost_examples": [
+    {
+     "x": -1.5,
+     "y": -0.9,
+     "yaw": 2.5046,
+     "ring": 0.3,
+     "dist_box": 0.34,
+     "cost": 99
+    },
+    {
+     "x": -1.5,
+     "y": -0.85,
+     "yaw": 2.6336,
+     "ring": 0.3,
+     "dist_box": 0.312,
+     "cost": 99
+    },
+    {
+     "x": -2.45,
+     "y": -0.8,
+     "yaw": 0.3024,
+     "ring": 0.3,
+     "dist_box": 0.343,
+     "cost": 99
+    },
+    {
+     "x": -1.45,
+     "y": -0.8,
+     "yaw": 2.8357,
+     "ring": 0.3,
+     "dist_box": 0.339,
+     "cost": 99
+    },
+    {
+     "x": -1.45,
+     "y": -0.75,
+     "yaw": 2.982,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 99
+    },
+    {
+     "x": -1.45,
+     "y": -0.7,
+     "yaw": 3.1354,
+     "ring": 0.3,
+     "dist_box": 0.323,
+     "cost": 99
+    },
+    {
+     "x": -1.45,
+     "y": -0.65,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.323,
+     "cost": 99
+    },
+    {
+     "x": -1.45,
+     "y": -0.6,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.323,
+     "cost": 99
+    }
+   ],
+   "cost_at_(-1.45, -0.8)": {
+    "base": 99,
+    "around_0.6m": {
+     "lethal": 58,
+     "inscribed": 190
+    }
+   },
+   "cost_at_(-2.4, 0.8)": {
+    "base": 99,
+    "around_0.6m": {
+     "lethal": 35,
+     "inscribed": 268
+    }
+   }
+  }
+ },
+ "n2": {
+  "SM_Plant10": {
+   "chosen": {
+    "x": -1.25,
+    "y": -11.25,
+    "yaw": 3.1416,
+    "ring": 0.3,
+    "dist_box": 0.335,
+    "cost": 91,
+    "path_m": 20.3
+   },
+   "n_cost_ok": 58,
+   "n_reachable": 35,
+   "n_rejected_cost": 16,
+   "best": [
+    {
+     "x": -1.25,
+     "y": -11.25,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.335,
+     "cost": 91,
+     "path_m": 20.3
+    },
+    {
+     "x": -1.25,
+     "y": -11.3,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.335,
+     "cost": 93,
+     "path_m": 20.3
+    },
+    {
+     "x": -1.25,
+     "y": -11.2,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.335,
+     "cost": 93,
+     "path_m": 20.3
+    },
+    {
+     "x": -1.25,
+     "y": -11.35,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.335,
+     "cost": 94,
+     "path_m": 20.3
+    },
+    {
+     "x": -1.25,
+     "y": -11.15,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.335,
+     "cost": 94,
+     "path_m": 20.3
+    },
+    {
+     "x": -1.25,
+     "y": -11.4,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.335,
+     "cost": 96,
+     "path_m": 20.3
+    },
+    {
+     "x": -1.25,
+     "y": -11.1,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.335,
+     "cost": 96,
+     "path_m": 20.3
+    },
+    {
+     "x": -1.25,
+     "y": -11.45,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.335,
+     "cost": 97,
+     "path_m": 20.3
+    }
+   ],
+   "rejected_cost_examples": [
+    {
+     "x": -2.9,
+     "y": -11.4,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.307,
+     "cost": 99
+    },
+    {
+     "x": -2.9,
+     "y": -11.0,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.307,
+     "cost": 99
+    },
+    {
+     "x": -1.25,
+     "y": -11.0,
+     "yaw": 3.1416,
+     "ring": 0.3,
+     "dist_box": 0.335,
+     "cost": 99
+    },
+    {
+     "x": -2.95,
+     "y": -11.35,
+     "yaw": 0.0,
+     "ring": 0.4,
+     "dist_box": 0.357,
+     "cost": 99
+    },
+    {
+     "x": -3.0,
+     "y": -11.3,
+     "yaw": 0.0,
+     "ring": 0.4,
+     "dist_box": 0.407,
+     "cost": 99
+    },
+    {
+     "x": -3.0,
+     "y": -11.0,
+     "yaw": 0.0,
+     "ring": 0.4,
+     "dist_box": 0.407,
+     "cost": 99
+    },
+    {
+     "x": -2.95,
+     "y": -11.0,
+     "yaw": 0.0,
+     "ring": 0.4,
+     "dist_box": 0.357,
+     "cost": 99
+    },
+    {
+     "x": -1.2,
+     "y": -11.0,
+     "yaw": 3.1416,
+     "ring": 0.4,
+     "dist_box": 0.385,
+     "cost": 99
+    }
+   ],
+   "around_chosen_0.6m": {
+    "lethal": 0,
+    "inscribed": 282
+   },
+   "feasible_within_1m": {
+    "n": 182,
+    "nearest": [
+     {
+      "dist_box": 0.085,
+      "x": -1.5,
+      "y": -11.45,
+      "cost": 97,
+      "static_pose_ok": true,
+      "path_m": 20.55
+     },
+     {
+      "dist_box": 0.085,
+      "x": -1.5,
+      "y": -11.4,
+      "cost": 97,
+      "static_pose_ok": true,
+      "path_m": 20.55
+     },
+     {
+      "dist_box": 0.085,
+      "x": -1.5,
+      "y": -11.35,
+      "cost": 97,
+      "static_pose_ok": true,
+      "path_m": 20.55
+     },
+     {
+      "dist_box": 0.085,
+      "x": -1.5,
+      "y": -11.3,
+      "cost": 97,
+      "static_pose_ok": true,
+      "path_m": 20.55
+     },
+     {
+      "dist_box": 0.085,
+      "x": -1.5,
+      "y": -11.25,
+      "cost": 97,
+      "static_pose_ok": true,
+      "path_m": 20.55
+     }
+    ]
+   }
+  },
+  "SM_Plant14": {
+   "chosen": {
+    "x": -5.8,
+    "y": 1.4,
+    "yaw": -0.5124,
+    "ring": 0.3,
+    "dist_box": 0.349,
+    "cost": 97,
+    "path_m": 5.3
+   },
+   "n_cost_ok": 116,
+   "n_reachable": 116,
+   "n_rejected_cost": 11,
+   "best": [
+    {
+     "x": -5.8,
+     "y": 1.4,
+     "yaw": -0.5124,
+     "ring": 0.3,
+     "dist_box": 0.349,
+     "cost": 97,
+     "path_m": 5.3
+    },
+    {
+     "x": -5.8,
+     "y": 1.35,
+     "yaw": -0.3788,
+     "ring": 0.3,
+     "dist_box": 0.327,
+     "cost": 96,
+     "path_m": 5.35
+    },
+    {
+     "x": -5.8,
+     "y": 1.3,
+     "yaw": -0.2294,
+     "ring": 0.3,
+     "dist_box": 0.312,
+     "cost": 96,
+     "path_m": 5.4
+    },
+    {
+     "x": -5.8,
+     "y": 1.25,
+     "yaw": -0.069,
+     "ring": 0.3,
+     "dist_box": 0.305,
+     "cost": 95,
+     "path_m": 5.45
+    },
+    {
+     "x": -5.8,
+     "y": 1.2,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.304,
+     "cost": 94,
+     "path_m": 5.5
+    },
+    {
+     "x": -5.8,
+     "y": 1.15,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.304,
+     "cost": 94,
+     "path_m": 5.55
+    },
+    {
+     "x": -5.8,
+     "y": 1.1,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.304,
+     "cost": 94,
+     "path_m": 5.6
+    },
+    {
+     "x": -5.8,
+     "y": 1.05,
+     "yaw": 0.0,
+     "ring": 0.3,
+     "dist_box": 0.304,
+     "cost": 94,
+     "path_m": 5.65
+    }
+   ],
+   "rejected_cost_examples": [
+    {
+     "x": -5.65,
+     "y": 0.25,
+     "yaw": 1.0841,
+     "ring": 0.3,
+     "dist_box": 0.329,
+     "cost": 99
+    },
+    {
+     "x": -5.75,
+     "y": 1.4,
+     "yaw": -0.5925,
+     "ring": 0.3,
+     "dist_box": 0.306,
+     "cost": 99
+    },
+    {
+     "x": -5.75,
+     "y": 1.45,
+     "yaw": -0.716,
+     "ring": 0.3,
+     "dist_box": 0.337,
+     "cost": 99
+    },
+    {
+     "x": -5.7,
+     "y": 1.45,
+     "yaw": -0.8254,
+     "ring": 0.3,
+     "dist_box": 0.301,
+     "cost": 99
+    },
+    {
+     "x": -5.65,
+     "y": 0.15,
+     "yaw": 1.1956,
+     "ring": 0.4,
+     "dist_box": 0.42,
+     "cost": 99
+    },
+    {
+     "x": -5.65,
+     "y": 0.2,
+     "yaw": 1.1466,
+     "ring": 0.4,
+     "dist_box": 0.374,
+     "cost": 99
+    },
+    {
+     "x": -5.75,
+     "y": 1.5,
+     "yaw": -0.8178,
+     "ring": 0.4,
+     "dist_box": 0.371,
+     "cost": 99
+    },
+    {
+     "x": -5.75,
+     "y": 1.55,
+     "yaw": -0.9014,
+     "ring": 0.4,
+     "dist_box": 0.409,
+     "cost": 99
+    }
+   ],
+   "around_chosen_0.6m": {
+    "lethal": 18,
+    "inscribed": 170
+   },
+   "feasible_within_1m": {
+    "n": 628,
+    "nearest": [
+     {
+      "dist_box": 0.204,
+      "x": -5.7,
+      "y": 0.55,
+      "cost": 97,
+      "static_pose_ok": true,
+      "path_m": 6.15
+     },
+     {
+      "dist_box": 0.204,
+      "x": -5.7,
+      "y": 0.6,
+      "cost": 97,
+      "static_pose_ok": true,
+      "path_m": 6.1
+     },
+     {
+      "dist_box": 0.204,
+      "x": -5.7,
+      "y": 0.65,
+      "cost": 97,
+      "static_pose_ok": true,
+      "path_m": 6.05
+     },
+     {
+      "dist_box": 0.204,
+      "x": -5.7,
+      "y": 0.7,
+      "cost": 97,
+      "static_pose_ok": true,
+      "path_m": 6.0
+     },
+     {
+      "dist_box": 0.204,
+      "x": -5.7,
+      "y": 0.75,
+      "cost": 97,
+      "static_pose_ok": true,
+      "path_m": 5.95
+     }
+    ]
+   }
+  }
+ },
+ "proposal_cost_threshold": [
+  {
+   "task": "info-desk",
+   "object": "SM_InformationDesk_A_232",
+   "live": [
+    -8.05,
+    -11.05,
+    -1.9849
+   ],
+   "live_cost": 96,
+   "result": "succeeded",
+   "recoveries": 4,
+   "T90_d0.5": null,
+   "T90_d1.0": {
+    "x": -8.7,
+    "y": -10.85,
+    "dist_box": 0.639,
+    "cost": 90,
+    "path_m": 5.75,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": {
+    "x": -8.9,
+    "y": -10.55,
+    "dist_box": 0.992,
+    "cost": 0,
+    "path_m": 5.9,
+    "within_success_radius_1m": true
+   }
+  },
+  {
+   "task": "reception-from-c2",
+   "object": "SM_ReceptionInscription2",
+   "live": [
+    -2.4,
+    0.8,
+    -0.5346
+   ],
+   "live_cost": 93,
+   "result": "failed",
+   "recoveries": 19,
+   "T90_d0.5": null,
+   "T90_d1.0": {
+    "x": -1.05,
+    "y": -0.85,
+    "dist_box": 0.739,
+    "cost": 88,
+    "path_m": 3.55,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": null
+  },
+  {
+   "task": "sofa-behind",
+   "object": "SM_Sofa9_331",
+   "live": [
+    -0.35,
+    -7.15,
+    1.5708
+   ],
+   "live_cost": 97,
+   "result": "succeeded",
+   "recoveries": 0,
+   "T90_d0.5": null,
+   "T90_d1.0": {
+    "x": -1.3,
+    "y": -6.7,
+    "dist_box": 0.634,
+    "cost": 90,
+    "path_m": 1.7,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": {
+    "x": -1.65,
+    "y": -5.9,
+    "dist_box": 0.988,
+    "cost": 0,
+    "path_m": 1.35,
+    "within_success_radius_1m": true
+   }
+  },
+  {
+   "task": "sofa-from-c2",
+   "object": "SM_Sofa8_330",
+   "live": [
+    1.75,
+    -7.15,
+    1.5708
+   ],
+   "live_cost": 97,
+   "result": "succeeded",
+   "recoveries": 3,
+   "T90_d0.5": null,
+   "T90_d1.0": {
+    "x": 1.4,
+    "y": -7.45,
+    "dist_box": 0.647,
+    "cost": 90,
+    "path_m": 9.4,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": null
+  },
+  {
+   "task": "sofa-from-c3",
+   "object": "SM_Sofa11_333",
+   "live": [
+    0.0,
+    10.45,
+    1.4993
+   ],
+   "live_cost": 96,
+   "result": "succeeded",
+   "recoveries": 0,
+   "T90_d0.5": null,
+   "T90_d1.0": {
+    "x": 0.3,
+    "y": 10.25,
+    "dist_box": 0.647,
+    "cost": 89,
+    "path_m": 5.25,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": {
+    "x": 0.0,
+    "y": 9.9,
+    "dist_box": 0.998,
+    "cost": 0,
+    "path_m": 4.9,
+    "within_success_radius_1m": true
+   }
+  },
+  {
+   "task": "N1",
+   "object": "SM_Sofa6_328",
+   "live": [
+    -3.0,
+    -8.2,
+    -1.3654
+   ],
+   "live_cost": 97,
+   "result": "succeeded",
+   "recoveries": 5,
+   "T90_d0.5": null,
+   "T90_d1.0": {
+    "x": -3.05,
+    "y": -7.9,
+    "dist_box": 0.745,
+    "cost": 88,
+    "path_m": 7.9,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": null
+  },
+  {
+   "task": "N1",
+   "object": "SM_Sofa7_329",
+   "live": [
+    -4.45,
+    -8.2,
+    -1.929
+   ],
+   "live_cost": 96,
+   "result": "succeeded",
+   "recoveries": 6,
+   "T90_d0.5": null,
+   "T90_d1.0": {
+    "x": -5.8,
+    "y": -8.1,
+    "dist_box": 0.636,
+    "cost": 90,
+    "path_m": 8.5,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": null
+  },
+  {
+   "task": "N1",
+   "object": "SM_Sofa8_330",
+   "live": [
+    1.75,
+    -7.15,
+    1.5708
+   ],
+   "live_cost": 97,
+   "result": "succeeded",
+   "recoveries": 4,
+   "T90_d0.5": null,
+   "T90_d1.0": {
+    "x": 1.4,
+    "y": -7.45,
+    "dist_box": 0.647,
+    "cost": 90,
+    "path_m": 9.4,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": null
+  },
+  {
+   "task": "N2",
+   "object": "SM_Plant10",
+   "live": [
+    -2.9,
+    -11.2,
+    0.0
+   ],
+   "live_cost": 93,
+   "result": "failed",
+   "recoveries": 7,
+   "T90_d0.5": null,
+   "T90_d1.0": null,
+   "T80_d0.5": null,
+   "T80_d1.0": null
+  },
+  {
+   "task": "N2",
+   "object": "SM_Plant14",
+   "live": [
+    -5.8,
+    1.4,
+    -0.5124
+   ],
+   "live_cost": 97,
+   "result": "failed",
+   "recoveries": 21,
+   "T90_d0.5": {
+    "x": -5.95,
+    "y": 1.15,
+    "dist_box": 0.454,
+    "cost": 90,
+    "path_m": 5.55,
+    "within_success_radius_1m": true
+   },
+   "T90_d1.0": {
+    "x": -6.0,
+    "y": 1.25,
+    "dist_box": 0.504,
+    "cost": 90,
+    "path_m": 5.45,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": null
+  },
+  {
+   "task": "N3",
+   "object": "SM_Sofa6_328",
+   "live": [
+    -3.0,
+    -8.2,
+    -1.3654
+   ],
+   "live_cost": 97,
+   "result": "succeeded",
+   "recoveries": 0,
+   "T90_d0.5": null,
+   "T90_d1.0": {
+    "x": -3.05,
+    "y": -7.9,
+    "dist_box": 0.745,
+    "cost": 88,
+    "path_m": 12.9,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": null
+  },
+  {
+   "task": "N3",
+   "object": "SM_Sofa7_329",
+   "live": [
+    -5.6,
+    -8.2,
+    -1.1709
+   ],
+   "live_cost": 96,
+   "result": "succeeded",
+   "recoveries": 1,
+   "T90_d0.5": null,
+   "T90_d1.0": {
+    "x": -5.8,
+    "y": -8.1,
+    "dist_box": 0.636,
+    "cost": 90,
+    "path_m": 13.1,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": null
+  },
+  {
+   "task": "N3",
+   "object": "SM_Sofa11_333",
+   "live": [
+    0.0,
+    10.45,
+    1.4993
+   ],
+   "live_cost": 96,
+   "result": "succeeded",
+   "recoveries": 7,
+   "T90_d0.5": null,
+   "T90_d1.0": {
+    "x": 0.3,
+    "y": 10.25,
+    "dist_box": 0.647,
+    "cost": 89,
+    "path_m": 5.25,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": {
+    "x": 0.0,
+    "y": 9.9,
+    "dist_box": 0.998,
+    "cost": 0,
+    "path_m": 4.9,
+    "within_success_radius_1m": true
+   }
+  },
+  {
+   "task": "N4",
+   "object": "SM_Plant7_463",
+   "live": [
+    3.1,
+    4.35,
+    1.3796
+   ],
+   "live_cost": 0,
+   "result": "succeeded",
+   "recoveries": 5,
+   "T90_d0.5": {
+    "x": 3.1,
+    "y": 4.35,
+    "dist_box": 0.347,
+    "cost": 0,
+    "path_m": 10.35,
+    "within_success_radius_1m": true
+   },
+   "T90_d1.0": {
+    "x": 3.1,
+    "y": 4.35,
+    "dist_box": 0.347,
+    "cost": 0,
+    "path_m": 10.35,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": {
+    "x": 3.1,
+    "y": 4.35,
+    "dist_box": 0.347,
+    "cost": 0,
+    "path_m": 10.35,
+    "within_success_radius_1m": true
+   },
+   "T80_d1.0": {
+    "x": 3.1,
+    "y": 4.35,
+    "dist_box": 0.347,
+    "cost": 0,
+    "path_m": 10.35,
+    "within_success_radius_1m": true
+   }
+  },
+  {
+   "task": "N4",
+   "object": "SM_Plant8",
+   "live": [
+    2.9,
+    -4.65,
+    -0.2637
+   ],
+   "live_cost": 87,
+   "result": "succeeded",
+   "recoveries": 1,
+   "T90_d0.5": {
+    "x": 2.9,
+    "y": -4.65,
+    "dist_box": 0.338,
+    "cost": 82,
+    "path_m": 5.9,
+    "within_success_radius_1m": true
+   },
+   "T90_d1.0": {
+    "x": 2.9,
+    "y": -4.65,
+    "dist_box": 0.338,
+    "cost": 82,
+    "path_m": 5.9,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": {
+    "x": 2.95,
+    "y": -4.55,
+    "dist_box": 0.334,
+    "cost": 0,
+    "path_m": 5.95,
+    "within_success_radius_1m": true
+   },
+   "T80_d1.0": {
+    "x": 2.95,
+    "y": -4.55,
+    "dist_box": 0.334,
+    "cost": 0,
+    "path_m": 5.95,
+    "within_success_radius_1m": true
+   }
+  },
+  {
+   "task": "N4",
+   "object": "SM_Personenleitsystem_A_238",
+   "live": [
+    -3.6,
+    -5.05,
+    2.1487
+   ],
+   "live_cost": 90,
+   "result": "succeeded",
+   "recoveries": 12,
+   "T90_d0.5": null,
+   "T90_d1.0": {
+    "x": -3.5,
+    "y": -5.35,
+    "dist_box": 0.75,
+    "cost": 89,
+    "path_m": 0.82,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": null,
+   "T80_d1.0": null
+  },
+  {
+   "task": "K1",
+   "object": "SM_Plant7_463",
+   "live": [
+    3.1,
+    4.35,
+    1.3796
+   ],
+   "live_cost": 84,
+   "result": "succeeded",
+   "recoveries": 0,
+   "T90_d0.5": {
+    "x": 3.1,
+    "y": 4.35,
+    "dist_box": 0.347,
+    "cost": 0,
+    "path_m": 4.35,
+    "within_success_radius_1m": true
+   },
+   "T90_d1.0": {
+    "x": 3.1,
+    "y": 4.35,
+    "dist_box": 0.347,
+    "cost": 0,
+    "path_m": 4.35,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": {
+    "x": 3.1,
+    "y": 4.35,
+    "dist_box": 0.347,
+    "cost": 0,
+    "path_m": 4.35,
+    "within_success_radius_1m": true
+   },
+   "T80_d1.0": {
+    "x": 3.1,
+    "y": 4.35,
+    "dist_box": 0.347,
+    "cost": 0,
+    "path_m": 4.35,
+    "within_success_radius_1m": true
+   }
+  },
+  {
+   "task": "K1",
+   "object": "SM_Plant8",
+   "live": [
+    3.15,
+    -4.4,
+    -1.3496
+   ],
+   "live_cost": 91,
+   "result": "succeeded",
+   "recoveries": 1,
+   "T90_d0.5": {
+    "x": 3.15,
+    "y": -4.4,
+    "dist_box": 0.346,
+    "cost": 0,
+    "path_m": 4.4,
+    "within_success_radius_1m": true
+   },
+   "T90_d1.0": {
+    "x": 3.15,
+    "y": -4.4,
+    "dist_box": 0.346,
+    "cost": 0,
+    "path_m": 4.4,
+    "within_success_radius_1m": true
+   },
+   "T80_d0.5": {
+    "x": 3.15,
+    "y": -4.4,
+    "dist_box": 0.346,
+    "cost": 0,
+    "path_m": 4.4,
+    "within_success_radius_1m": true
+   },
+   "T80_d1.0": {
+    "x": 3.15,
+    "y": -4.4,
+    "dist_box": 0.346,
+    "cost": 0,
+    "path_m": 4.4,
+    "within_success_radius_1m": true
+   }
+  }
+ ]
+}
