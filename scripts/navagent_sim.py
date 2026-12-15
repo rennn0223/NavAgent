@@ -260,19 +260,45 @@ if args.contacts and io:
     contact_file = io / "contacts.jsonl"
     contact_file.unlink(missing_ok=True)
 
+    # Round 10 (user decision 2026-12-15, logging only, environment stays v1.5): CONTACT_PERSIST events carry the
+    # impulse that FOUND does not (every FOUND of rounds 6/7 had impulse 0). Per contact pair (body, other) the
+    # largest per-step impulse (sum over points) and the smallest separation over FOUND..LOST are kept and written as
+    # one {"type": "pair"} line when the pair is lost. found/lost lines are unchanged.
+    contact_pairs: dict = {}
+
     def _on_contacts(headers, data):
         lines = []
+        t = round(timeline.get_current_time(), 3)
         for h in headers:
-            if h.type not in (ContactEventType.CONTACT_FOUND, ContactEventType.CONTACT_LOST):
-                continue
             a0, a1 = str(PhysicsSchemaTools.intToSdfPath(h.actor0)), str(PhysicsSchemaTools.intToSdfPath(h.actor1))
             body, other = (a0, a1) if a0.startswith(ROBOT) else (a1, a0)
             pts = [data[i] for i in range(h.contact_data_offset, h.contact_data_offset + h.num_contact_data)]
             imp = sum(math.sqrt(d.impulse[0] ** 2 + d.impulse[1] ** 2 + d.impulse[2] ** 2) for d in pts)
-            lines.append(json.dumps({"sim_t": round(timeline.get_current_time(), 3),
+            sep = min((d.separation for d in pts), default=None)
+            key = (body, other)
+            if h.type == ContactEventType.CONTACT_FOUND:
+                contact_pairs[key] = {"t_found": t, "max_impulse": imp, "min_separation": sep, "persist_steps": 0}
+            elif h.type == ContactEventType.CONTACT_PERSIST:
+                pr = contact_pairs.setdefault(key, {"t_found": None, "max_impulse": 0.0, "min_separation": None,
+                                                    "persist_steps": 0})
+                pr["persist_steps"] += 1
+                pr["max_impulse"] = max(pr["max_impulse"], imp)
+                if sep is not None:
+                    pr["min_separation"] = sep if pr["min_separation"] is None else min(pr["min_separation"], sep)
+                continue
+            if h.type not in (ContactEventType.CONTACT_FOUND, ContactEventType.CONTACT_LOST):
+                continue
+            lines.append(json.dumps({"sim_t": t,
                                      "type": "found" if h.type == ContactEventType.CONTACT_FOUND else "lost",
                                      "body": body, "other": other, "impulse": round(imp, 5), "points": len(pts),
                                      "min_separation": round(min((d.separation for d in pts), default=0.0), 4)}))
+            if h.type == ContactEventType.CONTACT_LOST and key in contact_pairs:
+                pr = contact_pairs.pop(key)
+                lines.append(json.dumps({"sim_t": t, "type": "pair", "body": body, "other": other,
+                                         "t_found": pr["t_found"], "t_lost": t, "max_impulse": round(pr["max_impulse"], 6),
+                                         "min_separation": None if pr["min_separation"] is None
+                                         else round(pr["min_separation"], 4),
+                                         "persist_steps": pr["persist_steps"]}))
         if lines:
             with contact_file.open("a") as f:
                 f.write("\n".join(lines) + "\n")

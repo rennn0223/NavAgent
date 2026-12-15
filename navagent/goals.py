@@ -47,8 +47,11 @@ MAX_COST = 98
 SEARCH_M = 2.0           # m: candidates also lie within this distance of the box centre
 SEED_M = 1.0             # m: the reachability search starts from the passable cells this close to the robot
 # Candidate order (round 9, user decision 2026-12-15): "ring" (default, unchanged) = nearest 0.1 m ring, then path,
-# then cost; "path" (variant P, opt-in) = shortest path, then ring, then cost. Candidates stay 0.30-0.50 m from the box.
-APPROACH_SORTS = ("ring", "path")
+# then cost; "path" (variant P, opt-in) = shortest path, then ring, then cost; "path-binned" (variant P2, round 10, user
+# decision 2026-12-15, opt-in) = path length in PATH_BIN_M bins, then ring, then cost (then path). Candidates stay
+# 0.30-0.50 m from the box in every variant.
+APPROACH_SORTS = ("ring", "path", "path-binned")
+PATH_BIN_M = 1.0
 # Nav2 ComputePathToPose NO_VALID_PATH; the approach retry (Agent approach_retry) reacts to this code only.
 NO_VALID_PATH = 208
 
@@ -123,6 +126,8 @@ class GoalValidator:
                 raise GoalError("NOT_REACHABLE")
         if self.sort == "path":    # variant P: path length before ring
             _, _, _, x, y, yaw = min(cands, key=lambda cd: (cd[1], cd[0], *cd[2:]))
+        elif self.sort == "path-binned":   # variant P2: 1 m path bins, then ring, then cost
+            _, _, _, x, y, yaw = min(cands, key=lambda cd: (math.floor(cd[1] / PATH_BIN_M), cd[0], cd[2], cd[1], *cd[3:]))
         else:
             _, _, _, x, y, yaw = min(cands)
         return Pose(round(x, 3), round(y, 3), round(yaw, 4))

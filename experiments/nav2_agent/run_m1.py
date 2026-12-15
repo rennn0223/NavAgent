@@ -356,8 +356,8 @@ def main(argv=None) -> int:
                     help="v2.3: BackUp 0.3 m (fallback 0.15 m) before a goal sent from inside an inscribed zone "
                          "(navagent/unstick.py; user decision 2026-12-14 round 3); default off, as before")
     ap.add_argument("--approach-sort", choices=APPROACH_SORTS, default="ring",
-                    help="approach candidate order: ring (default, all runs before round 9) or path (variant P, "
-                         "user decision 2026-12-15)")
+                    help="approach candidate order: ring (default, all runs before round 9), path (variant P) or "
+                         "path-binned (variant P2: 1 m path bins, then ring); user decisions 2026-12-15")
     ap.add_argument("--approach-retry", type=int, default=0, metavar="N",
                     help="on Nav2 NO_VALID_PATH re-pick the approach pose from the current costmap, excluding this "
                          "episode's failed poses, up to N times per go_to (default 0 = off; user decision 2026-12-15)")

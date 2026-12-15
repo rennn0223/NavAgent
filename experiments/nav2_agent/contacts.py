@@ -6,6 +6,9 @@ agent (NTB-6). Stdlib.
 io/contacts.jsonl, one line per event written by the simulator:
   {"sim_t", "type": "found"|"lost", "body": <robot prim>, "other": <prim path>, "impulse": <N s, sum over points>,
    "points": n, "min_separation": <m>}
+  and, from round 10 (2026-12-15, logging only), when a pair is lost, one line aggregated over its CONTACT_PERSIST
+  steps: {"sim_t", "type": "pair", "body", "other", "t_found", "t_lost", "max_impulse": <N s, largest per-step sum>,
+  "min_separation": <m>, "persist_steps": n}. summary() below ignores these lines (unchanged output).
 io/contacts_census.json, written once at start: which objects.json prims carry a collider (a body without collider
 cannot be touched: the robot drives through it).
 """

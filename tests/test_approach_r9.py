@@ -7,7 +7,8 @@ import unittest
 from pathlib import Path
 
 from navagent.agent import Agent
-from navagent.goals import APPROACH_SORTS, NO_VALID_PATH, STANDOFF, GoalValidator
+from navagent.goals import APPROACH_SORTS, NO_VALID_PATH, STANDOFF, GoalValidator, path_lengths
+from navagent.occupancy import Grid
 from navagent.memory import MemoryObject, SemanticMemory
 from tests.test_navagent import FakeLLM, FakeNav, call, open_room
 
@@ -52,7 +53,7 @@ class ApproachSortTests(unittest.TestCase):
     def test_default_sort_is_ring(self):
         """Round 9 B: the default order stays ring -> path -> cost (user decision 2026-12-12)."""
         self.assertEqual(GoalValidator(open_room()).sort, "ring")
-        self.assertEqual(APPROACH_SORTS, ("ring", "path"))
+        self.assertEqual(APPROACH_SORTS, ("ring", "path", "path-binned"))
 
     def test_unknown_sort_rejected(self):
         with self.assertRaises(ValueError):
@@ -68,6 +69,32 @@ class ApproachSortTests(unittest.TestCase):
         for p in (ring, path):
             self.assertTrue(STANDOFF[0] <= BOX.dist(p.x, p.y) <= STANDOFF[1])
         self.assertLess(math.hypot(path.x - robot[0], path.y - robot[1]), math.hypot(ring.x - robot[0], ring.y - robot[1]))
+
+
+    def test_path_binned_keeps_ring_order_inside_one_metre_bin(self):
+        """Round 10, variant P2: path lengths in the same 1 m bin -> ring decides (here: like ring, unlike P)."""
+        robot = (1.0, 5.0)
+        ring = GoalValidator(open_room()).approach(BOX, robot)
+        p = GoalValidator(open_room(), sort="path").approach(BOX, robot)
+        p2 = GoalValidator(open_room(), sort="path-binned").approach(BOX, robot)
+        self.assertEqual((p2.x, p2.y), (ring.x, ring.y))
+        self.assertNotEqual((p2.x, p2.y), (p.x, p.y))
+
+    def test_path_binned_prefers_shorter_bin_over_inner_ring(self):
+        """Round 10, variant P2: a candidate whose path is in a shorter 1 m bin wins over an inner-ring candidate
+        that needs a detour (ring order would take the detour)."""
+        room = open_room()
+        cm_data = [99 if 3.6 <= (c + 0.5) * room.res <= 3.8 and 3.0 <= (r + 0.5) * room.res <= 7.0 else v
+                   for r in range(room.h) for c in range(room.w) for v in [room.data[r * room.w + c]]]
+        cm = Grid(room.w, room.h, room.res, (0.0, 0.0), cm_data)
+        robot = (1.0, 5.0)
+        ring = GoalValidator(room, costmap_fn=lambda: cm).approach(BOX, robot)
+        p2 = GoalValidator(room, costmap_fn=lambda: cm, sort="path-binned").approach(BOX, robot)
+        self.assertLess(p2.x, 3.6)                       # near (west) side, outside the strip
+        self.assertGreater(BOX.dist(p2.x, p2.y), 0.4)
+        self.assertGreater(ring.x, 3.8)                  # ring 0.3 only exists past the detour
+        lens = path_lengths(cm, robot, [(ring.x, ring.y), (p2.x, p2.y)])
+        self.assertGreaterEqual(math.floor(lens[0]), math.floor(lens[1]) + 1)
 
 
 class ApproachRetryTests(unittest.TestCase):
@@ -148,6 +175,29 @@ class RunnerFlagTests(unittest.TestCase):
         self.assertIn('if args.approach_sort != "ring" or args.approach_retry:', s)
         from experiments.nav2_agent.resume import RESUME_KEYS
         self.assertIn("approach", RESUME_KEYS)
+
+
+class ContactPersistLoggingTests(unittest.TestCase):
+    def test_sim_aggregates_persist_per_pair_and_keeps_found_lost(self):
+        """Round 10 item 2 (logging only, env stays v1.5): PERSIST steps update max impulse / min separation per
+        (body, other) pair, written as one "pair" line at LOST; found/lost lines keep their fields."""
+        s = (ROOT / "scripts/navagent_sim.py").read_text()
+        block = s.split("def _on_contacts(headers, data):")[1].split("contact_sub = ")[0]
+        self.assertIn("ContactEventType.CONTACT_PERSIST", block)
+        self.assertIn('"type": "pair"', block)
+        for k in ('"max_impulse"', '"min_separation"', '"persist_steps"', '"t_found"', '"t_lost"'):
+            self.assertIn(k, block)
+        self.assertIn('"body": body, "other": other, "impulse": round(imp, 5), "points": len(pts)', block)
+
+    def test_episode_summary_ignores_pair_lines(self):
+        """Round 10: contacts.summary output is unchanged by the new "pair" lines."""
+        import sys
+        sys.path.insert(0, str(ROOT / "experiments/nav2_agent"))
+        import contacts
+        ev = [{"sim_t": 1.0, "type": "found", "other": "/World/o", "impulse": 0.0},
+              {"sim_t": 2.0, "type": "lost", "other": "/World/o", "impulse": 0.0}]
+        pair = {"sim_t": 2.0, "type": "pair", "other": "/World/o", "max_impulse": 5.0, "min_separation": -0.01}
+        self.assertEqual(contacts.summary(ev), contacts.summary(ev + [pair]))
 
 
 if __name__ == "__main__":
