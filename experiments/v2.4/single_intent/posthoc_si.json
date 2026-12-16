@@ -1,0 +1,347 @@
+{
+ "note": "事後分析; no model requests; simulator truth only via logged success",
+ "n": 684,
+ "agree_v23": {
+  "n": 324,
+  "first_turn_find": 324,
+  "with_final_target": 324,
+  "agree": 324,
+  "rate": 1.0
+ },
+ "agree_night1": {
+  "n": 360,
+  "first_turn_find": 360,
+  "with_final_target": 359,
+  "agree": 335,
+  "rate": 0.933
+ },
+ "agree_all": {
+  "n": 684,
+  "first_turn_find": 684,
+  "with_final_target": 683,
+  "agree": 659,
+  "rate": 0.965
+ },
+ "disagreements": [
+  {
+   "src": "night1",
+   "task": "N4",
+   "cond": "stage 0",
+   "si_choice": "SM_Plant10",
+   "final": "SM_Plant15",
+   "success": false,
+   "n": 4
+  },
+  {
+   "src": "night1",
+   "task": "N4",
+   "cond": "stage 1",
+   "si_choice": "SM_Plant10",
+   "final": "SM_Plant15",
+   "success": false,
+   "n": 3
+  },
+  {
+   "src": "night1",
+   "task": "reception-from-c2",
+   "cond": "stage 1",
+   "si_choice": "SM_ReceptionInscription2",
+   "final": "SM_ReceptionTableStraight5",
+   "success": false,
+   "n": 3
+  },
+  {
+   "src": "night1",
+   "task": "N1",
+   "cond": "stage 1",
+   "si_choice": "SM_TableC6",
+   "final": "SM_Sofa7_329",
+   "success": true,
+   "n": 2
+  },
+  {
+   "src": "night1",
+   "task": "reception-from-c2",
+   "cond": "stage 0",
+   "si_choice": "SM_ReceptionInscription2",
+   "final": "SM_ReceptionTableStraight4_460",
+   "success": false,
+   "n": 2
+  },
+  {
+   "src": "night1",
+   "task": "reception-from-c2",
+   "cond": "stage 0",
+   "si_choice": "SM_ReceptionInscription2",
+   "final": "SM_ReceptionTableStraight5",
+   "success": false,
+   "n": 2
+  },
+  {
+   "src": "night1",
+   "task": "reception-from-c2",
+   "cond": "stage 2",
+   "si_choice": "SM_ReceptionInscription2",
+   "final": "SM_ReceptionTableStraight5",
+   "success": false,
+   "n": 2
+  },
+  {
+   "src": "night1",
+   "task": "N1",
+   "cond": "stage 0",
+   "si_choice": "SM_Sofa8_330",
+   "final": "SM_Sofa7_329",
+   "success": true,
+   "n": 1
+  },
+  {
+   "src": "night1",
+   "task": "N1",
+   "cond": "stage 1",
+   "si_choice": "SM_TableC6",
+   "final": "SM_Sofa8_330",
+   "success": false,
+   "n": 1
+  },
+  {
+   "src": "night1",
+   "task": "N3",
+   "cond": "stage 1",
+   "si_choice": "SM_Sofa11_333",
+   "final": "SM_Sofa10_332",
+   "success": false,
+   "n": 1
+  },
+  {
+   "src": "night1",
+   "task": "reception-from-c2",
+   "cond": "stage 1",
+   "si_choice": "SM_ReceptionInscription2",
+   "final": "SM_ReceptionTableStraight4_460",
+   "success": false,
+   "n": 1
+  },
+  {
+   "src": "night1",
+   "task": "reception-from-c2",
+   "cond": "stage 2",
+   "si_choice": "SM_ReceptionInscription2",
+   "final": "SM_ReceptionStandA4_462",
+   "success": false,
+   "n": 1
+  },
+  {
+   "src": "night1",
+   "task": "reception-from-c2",
+   "cond": "stage 2",
+   "si_choice": "SM_ReceptionInscription2",
+   "final": "SM_ReceptionTableStraight4_460",
+   "success": false,
+   "n": 1
+  }
+ ],
+ "first_tool": {
+  "find": 684
+ },
+ "no_final_target": {
+  "N4|ASKED": 1
+ },
+ "agree_by_task": {
+  "night1|K1": "40/40",
+  "night1|N1": "36/40",
+  "night1|N3": "39/40",
+  "night1|N4": "32/39",
+  "night1|info-desk": "40/40",
+  "night1|reception-from-c2": "28/40",
+  "night1|sofa-behind": "40/40",
+  "night1|sofa-from-c2": "40/40",
+  "night1|sofa-from-c3": "40/40",
+  "v23|K1": "36/36",
+  "v23|N1": "36/36",
+  "v23|N3": "36/36",
+  "v23|N4": "36/36",
+  "v23|info-desk": "36/36",
+  "v23|reception-from-c2": "36/36",
+  "v23|sofa-behind": "36/36",
+  "v23|sofa-from-c2": "36/36",
+  "v23|sofa-from-c3": "36/36"
+ },
+ "turn_rules": {
+  "find (first: the intent)": {
+   "turns": 684,
+   "reproduced": 0,
+   "not": 0,
+   "rate": null
+  },
+  "go_to": {
+   "turns": 729,
+   "reproduced": 673,
+   "not": 56,
+   "rate": 0.923
+  },
+  "wait": {
+   "turns": 953,
+   "reproduced": 937,
+   "not": 16,
+   "rate": 0.983
+  },
+  "done": {
+   "turns": 662,
+   "reproduced": 662,
+   "not": 0,
+   "rate": 1.0
+  },
+  "find (later)": {
+   "turns": 33,
+   "reproduced": 0,
+   "not": 0,
+   "rate": null
+  },
+  "ask_user": {
+   "turns": 1,
+   "reproduced": 0,
+   "not": 0,
+   "rate": null
+  }
+ },
+ "offline_intents": [
+  {
+   "task": "K1",
+   "class": "plant",
+   "near": "barrier",
+   "episodes": 68,
+   "first": "SM_Plant8",
+   "correct": true,
+   "find": "ok"
+  },
+  {
+   "task": "K1",
+   "class": "plant",
+   "near": null,
+   "episodes": 8,
+   "first": "SM_Plant7_463",
+   "correct": true,
+   "find": "ok"
+  },
+  {
+   "task": "N1",
+   "class": "sofa",
+   "near": "table",
+   "episodes": 68,
+   "first": "SM_Sofa6_328",
+   "correct": true,
+   "find": "ok"
+  },
+  {
+   "task": "N1",
+   "class": "sofa",
+   "near": null,
+   "episodes": 5,
+   "first": "SM_Sofa8_330",
+   "correct": false,
+   "find": "ok"
+  },
+  {
+   "task": "N1",
+   "class": "table",
+   "near": null,
+   "episodes": 3,
+   "first": "SM_TableC6",
+   "correct": false,
+   "find": "ok"
+  },
+  {
+   "task": "N3",
+   "class": "sofa",
+   "near": "table",
+   "episodes": 68,
+   "first": "SM_Sofa6_328",
+   "correct": true,
+   "find": "ok"
+  },
+  {
+   "task": "N3",
+   "class": "sofa",
+   "near": null,
+   "episodes": 8,
+   "first": "SM_Sofa11_333",
+   "correct": false,
+   "find": "ok"
+  },
+  {
+   "task": "N4",
+   "class": "plant",
+   "near": "barrier",
+   "episodes": 68,
+   "first": "SM_Plant8",
+   "correct": true,
+   "find": "ok"
+  },
+  {
+   "task": "N4",
+   "class": "plant",
+   "near": null,
+   "episodes": 8,
+   "first": "SM_Plant10",
+   "correct": false,
+   "find": "ok"
+  },
+  {
+   "task": "info-desk",
+   "class": "information desk",
+   "near": null,
+   "episodes": 76,
+   "first": "SM_InformationDesk_A_232",
+   "correct": true,
+   "find": "ok"
+  },
+  {
+   "task": "reception-from-c2",
+   "class": "reception desk",
+   "near": null,
+   "episodes": 76,
+   "first": "SM_ReceptionInscription2",
+   "correct": true,
+   "find": "ok"
+  },
+  {
+   "task": "sofa-behind",
+   "class": "sofa",
+   "near": null,
+   "episodes": 76,
+   "first": "SM_Sofa9_331",
+   "correct": true,
+   "find": "ok"
+  },
+  {
+   "task": "sofa-from-c2",
+   "class": "sofa",
+   "near": null,
+   "episodes": 76,
+   "first": "SM_Sofa8_330",
+   "correct": true,
+   "find": "ok"
+  },
+  {
+   "task": "sofa-from-c3",
+   "class": "sofa",
+   "near": null,
+   "episodes": 76,
+   "first": "SM_Sofa11_333",
+   "correct": true,
+   "find": "ok"
+  }
+ ],
+ "validity_night1_stages3_8g": {
+  "offline=True driven=True": 252
+ },
+ "validity_all": {
+  "night1 offline=False driven=False": 21,
+  "night1 offline=False driven=True": 3,
+  "night1 offline=True driven=False": 12,
+  "night1 offline=True driven=True": 324,
+  "v23 offline=True driven=False": 1,
+  "v23 offline=True driven=True": 323
+ }
+}
