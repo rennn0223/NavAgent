@@ -61,8 +61,28 @@ TASKS = [
 ]
 
 
-def build(p1=None) -> dict:
-    tasks = [dict(t, group="supp") for t in TASKS]
+# Replacement candidates after the first probe run (round 15; RESULTS_PROBE.md): F1 (Chair22 0/2), F2 (1/2, contacts),
+# M2 (Plant15 1/2). Kept in the draft only until the probes decide; the frozen file holds the chosen ones.
+CANDIDATES = [
+    {"id": "F3b", "instruction": "我想找張桌子", "target_class": "table", "start": C2, "start_name": "c2",
+     "module": "floor filter", "expect": "memory v1: SM_TableWorkSecurity7 (lower floor, 9.8 m); v2.1: SM_TableC6 "
+     "(the coffee table, 10.9 m)", "source": "N2/N3 v1 speculation target SM_TableWorkSecurity7"},
+    {"id": "F4", "instruction": "帶我去門口", "target_class": "door", "start": C1, "start_name": "c1",
+     "module": "floor filter", "expect": "memory v1: BP_DoorEntrance_2651 (other floor, 2.9 m); v2.1: "
+     "BP_ToiletDoor_511 (6.2 m)", "source": "floor filter: other-floor object nearer than any on this floor"},
+    {"id": "F5", "instruction": "Take me to the door.", "target_class": "door", "start": C3, "start_name": "c3",
+     "module": "floor filter", "expect": "memory v1: SM_Wall_3m_door13_277 (other floor, 5.7 m); v2.1: "
+     "SM_DoorEntrance_door_L (6.9 m)", "source": "as F4"},
+    {"id": "M3", "instruction": "先去沙發，再去盆栽", "target_class": "plant", "start": C2, "start_name": "c2",
+     "sequence": [{"target_class": "sofa"}, {"target_class": "plant"}],
+     "module": "find reference on multi-step instructions",
+     "expect": "second find from the instruction pose: SM_Plant7_463 (11.1 m from SM_Sofa8_330); from the arrival: "
+     "SM_Plant8 (0.8 m)", "source": "as M1"},
+]
+
+
+def build(p1=None, candidates=True) -> dict:
+    tasks = [dict(t, group="supp") for t in TASKS + (CANDIDATES if candidates else [])]
     if p1 is not None:
         tasks.append({"id": "P1", "instruction": "帶我去接待櫃台", "target_class": "reception desk",
                       "start": {"x": p1[0], "y": p1[1], "yaw_deg": p1[2]}, "start_name": "p1", "group": "supp",

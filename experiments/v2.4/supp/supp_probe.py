@@ -30,6 +30,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "experiments/nav2_agent"), str(ROOT / "exp
 TASKS = ROOT / "experiments/tasks/tasks_supp_v24.json"
 TIMEOUT_S = 240.0
 RETRIES = 2
+NEAR_LABEL = {"coffee table": "table"}
 P1_CANDIDATES = [(x, y) for x in (-1.0, 0.0, 1.0, 2.0, 3.0, 4.0) for y in (-4.0, -3.0, -2.0, -1.0, 1.0, 2.0, 3.0, 4.0)]
 
 
@@ -94,6 +95,8 @@ def main(argv=None) -> int:
     ap.add_argument("--only", default="")
     ap.add_argument("--reps", type=int, default=2)
     ap.add_argument("--p1-search", action="store_true")
+    ap.add_argument("--object", default=None, help="drive the last step to this object instead of find's first")
+    ap.add_argument("--tag", default="", help="suffix for the task name in the output (e.g. -Plant10)")
     a = ap.parse_args(argv)
     from navagent import goals as G
     from navagent import unstick as U
@@ -148,12 +151,12 @@ def main(argv=None) -> int:
                                                                      if a.out.exists() else []))}
     for rep in range(1, a.reps + 1):
         for t in tasks:
-            if (t["id"], rep) in done:
+            if (t["id"] + a.tag, rep) in done:
                 continue
             g0 = reset(nav, sim, t["start"])
             ex, ey, eyaw = nav.pose()
             cm = nav.costmap()
-            out = {"task": t["id"], "rep": rep, "start": t["start"],
+            out = {"task": t["id"] + a.tag, "rep": rep, "start": t["start"],
                    "start_check": {"est_err_m": round(math.hypot(ex - g0["x"], ey - g0["y"]), 3),
                                    "base_cost": U.cost_at(cm, ex, ey), "footprint_lethal": U.footprint_lethal(cm, (ex, ey, eyaw))},
                    "legs": []}
@@ -164,12 +167,18 @@ def main(argv=None) -> int:
             steps = t.get("sequence") or [{"target_class": t["target_class"]}]
             for k, step in enumerate(steps):
                 args = {"label": step["target_class"]}
-                if t.get("relation") and k == len(steps) - 1:
-                    args["near"] = t["relation"]["reference"]
+                if t.get("relation") and k == len(steps) - 1:   # the memory has no "coffee table" label: 35B uses
+                    ref = t["relation"]["reference"]               # "table" (round 14 replay); first probe run used
+                    args["near"] = NEAR_LABEL.get(ref, ref)        # the raw reference and found nothing (no_find)
                 cx, cy, _ = nav.pose()
                 oid, shown = first(mem, args, (cx, cy))
+                if a.object and k == len(steps) - 1:              # --object: reachability of a given answer object
+                    leg_forced_from = oid
+                    oid = a.object
                 leg = {"step": k + 1, "find": args, "chosen": oid, "shown": shown, "goals": [], "errors": [],
                        "retries_used": 0}
+                if a.object and k == len(steps) - 1:
+                    leg["forced"] = {"object": a.object, "find_first_was": leg_forced_from}
                 if k > 0:
                     leg["chosen_from_instruction_pose"] = first(mem, args, instr_xy)[0]
                 if t.get("answers") and k == len(steps) - 1:
@@ -197,7 +206,7 @@ def main(argv=None) -> int:
                        contacts=[e for e in ev if e["type"] in ("found", "pair")])
             with a.out.open("a") as f:
                 f.write(json.dumps(out, ensure_ascii=False) + "\n")
-            print(json.dumps({"task": t["id"], "rep": rep, "reached": out["reached"], "wall_s": out["wall_s"],
+            print(json.dumps({"task": t["id"] + a.tag, "rep": rep, "reached": out["reached"], "wall_s": out["wall_s"],
                               "start": out["start_check"],
                               "legs": [(l["chosen"], l["result"], l["retries_used"], l.get("end_true_dist_m"))
                                        for l in out["legs"]],

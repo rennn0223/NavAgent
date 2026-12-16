@@ -158,6 +158,74 @@
    "expect": "second find from the instruction pose: SM_Plant7_463 (7.2 m from the counter's approach pose); from the arrival: SM_Plant15 (2.6 m)",
    "source": "as M1",
    "group": "supp"
+  },
+  {
+   "id": "F3b",
+   "instruction": "我想找張桌子",
+   "target_class": "table",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 0
+   },
+   "start_name": "c2",
+   "module": "floor filter",
+   "expect": "memory v1: SM_TableWorkSecurity7 (lower floor, 9.8 m); v2.1: SM_TableC6 (the coffee table, 10.9 m)",
+   "source": "N2/N3 v1 speculation target SM_TableWorkSecurity7",
+   "group": "supp"
+  },
+  {
+   "id": "F4",
+   "instruction": "帶我去門口",
+   "target_class": "door",
+   "start": {
+    "x": -3.0,
+    "y": -6.0,
+    "yaw_deg": 180
+   },
+   "start_name": "c1",
+   "module": "floor filter",
+   "expect": "memory v1: BP_DoorEntrance_2651 (other floor, 2.9 m); v2.1: BP_ToiletDoor_511 (6.2 m)",
+   "source": "floor filter: other-floor object nearer than any on this floor",
+   "group": "supp"
+  },
+  {
+   "id": "F5",
+   "instruction": "Take me to the door.",
+   "target_class": "door",
+   "start": {
+    "x": -2.0,
+    "y": 5.0,
+    "yaw_deg": 180
+   },
+   "start_name": "c3",
+   "module": "floor filter",
+   "expect": "memory v1: SM_Wall_3m_door13_277 (other floor, 5.7 m); v2.1: SM_DoorEntrance_door_L (6.9 m)",
+   "source": "as F4",
+   "group": "supp"
+  },
+  {
+   "id": "M3",
+   "instruction": "先去沙發，再去盆栽",
+   "target_class": "plant",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 0
+   },
+   "start_name": "c2",
+   "sequence": [
+    {
+     "target_class": "sofa"
+    },
+    {
+     "target_class": "plant"
+    }
+   ],
+   "module": "find reference on multi-step instructions",
+   "expect": "second find from the instruction pose: SM_Plant7_463 (11.1 m from SM_Sofa8_330); from the arrival: SM_Plant8 (0.8 m)",
+   "source": "as M1",
+   "group": "supp"
   }
  ]
 }
