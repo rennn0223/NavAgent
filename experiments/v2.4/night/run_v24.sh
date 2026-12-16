@@ -4,7 +4,8 @@
 # environment v1.8, 35B only -> 360 episodes. Each repeat runs every stage once (m1 part then nk part); the stage order
 # of repeat r is the base order cyclically shifted by SHIFT[r] (0, 5, 2, 7: every stage takes a different position).
 #   experiments/v2.4/night/run_v24.sh IO_DIR [OUT]     env: REPS="1 2 3 4", STAGES_ONLY (dev check), DEV=1, LOCK, END_EST
-# Stops on: runner exit != 0, a Python traceback, or a check_v24.py failure. Finished cells are skipped; a cell with
+# Stops on: runner exit != 0 (except one startup-connection retry, startup_retry.py; errata E2), a Python traceback,
+# or a check_v24.py failure. Finished cells are skipped; a cell with
 # output but no summary.json is moved aside and rerun. Never starts or stops the model service or the simulator
 # (one recovery of the simulator / Nav2 is night_supervisor.sh's job).
 set -u
@@ -16,6 +17,8 @@ declare -A SHIFT=([1]=0 [2]=5 [3]=2 [4]=7)
 export EXPECT_FP=43d7473e634d522c48e9afdf82c8a0374a793a3c8d377a268010469f05bda936
 RUNNER=${RUNNER:-experiments/nav2_agent/run_m1.py}
 CHECK=experiments/v2.4/night/check_v24.py
+RETRY=${RETRY:-experiments/v2.4/night/startup_retry.py}
+RETRY_STATE=${RETRY_STATE:-$OUT/startup_retries.json}
 LOCK=${LOCK:-$HOME/navagent_experiment.lock}
 END_EST=${END_EST:-unknown}
 DEVFLAG=""; [ "${DEV:-0}" = 1 ] && DEVFLAG="--dev"
@@ -43,9 +46,22 @@ for rep in $REPS; do
       if [ $part = m1 ]; then TA="--tasks $PWD/experiments/nav2_agent/tasks_m1.json --only $M1_ONLY"
       else TA="--tasks $PWD/experiments/tasks/tasks_nk.json"; [ -n "$NK_ONLY" ] && TA="$TA --only $NK_ONLY"; fi
       echo "== rep$rep stage$st $part: start $(date -u +%FT%TZ)"
-      /usr/bin/python3 $RUNNER --io-dir "$IO" $COMMON $(/usr/bin/python3 $CHECK --args $st) $TA --out $d > $d/run.log 2>&1
-      rc=$?
-      if [ $rc -ne 0 ]; then echo "STOP: runner exit $rc ($d)"; exit 2; fi
+      NOTE0=${NAVAGENT_RUN_NOTE:-}
+      while true; do
+        /usr/bin/python3 $RUNNER --io-dir "$IO" $COMMON $(/usr/bin/python3 $CHECK --args $st) $TA --out $d > $d/run.log 2>&1
+        rc=$?
+        [ $rc -eq 0 ] && break
+        # startup-connection retry (round 16, errata E2): once per cell, at most 3 per night, only for a wait_ready
+        # timeout before the first episode with the simulator, Nav2 and the v1.8 fingerprint still in place
+        dec=$(/usr/bin/python3 $RETRY decide $d "$RETRY_STATE" rep${rep}_stage${st}/$part)
+        drc=$?
+        echo "$dec" | grep -v "^NOTE " | sed "s/^/STARTUP_RETRY /"
+        if [ $drc -ne 0 ]; then echo "STOP: runner exit $rc ($d)"; exit 2; fi
+        failed=${d}_startup_failed_$(date -u +%Y%m%dT%H%M%SZ); mv $d $failed; mkdir -p $d
+        export NAVAGENT_RUN_NOTE="$(echo "$dec" | grep "^NOTE " | cut -c6-)"
+        echo "== rep$rep stage$st $part: startup retry (failed output in $failed) $(date -u +%FT%TZ)"
+      done
+      if [ -n "$NOTE0" ]; then export NAVAGENT_RUN_NOTE="$NOTE0"; else unset NAVAGENT_RUN_NOTE; fi
       if grep -q "^Traceback" $d/run.log; then echo "STOP: traceback in $d/run.log"; exit 2; fi
       if ! /usr/bin/python3 $CHECK $d/*/ "$st" $part $DEVFLAG; then echo "STOP: check failed ($d)"; exit 2; fi
       tail -1 $d/run.log

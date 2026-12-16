@@ -16,7 +16,7 @@ import check_v24 as C  # noqa: E402
 from navagent.agent import SYSTEM, SYSTEM_M1N, TOOLSET_VERSION  # noqa: E402
 
 
-def fake_run(tmp, stage, part="nk", n=None, status="DONE", **over):
+def fake_run(tmp, stage, part="nk", n=None, status="DONE", note=None, **over):
     mem, ts, sort, retry, unstick, poll, strat, ref = C.STAGES[stage]
     agent = {"strategy": strat, "toolset": ts, "version": TOOLSET_VERSION[ts],
              "prompt_sha256": hashlib.sha256((SYSTEM_M1N if ts == "m1n" else SYSTEM).encode()).hexdigest(),
@@ -37,6 +37,8 @@ def fake_run(tmp, stage, part="nk", n=None, status="DONE", **over):
     if unstick:
         m["unstick"] = {}
     m.update(over)
+    if note is not None:
+        m["run_note"] = note
     d = Path(tmp)
     (d / "manifest.json").write_text(json.dumps(m))
     (d / "summary.json").write_text(json.dumps({"llm_served": {}}))
@@ -136,3 +138,88 @@ class Scripts(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+sys.path.insert(0, str(ROOT / "experiments" / "v2.4" / "night"))
+import startup_retry as SR  # noqa: E402
+
+TIMEOUT_LOG = ("Traceback (most recent call last):\n  File \"run_m1.py\", line 451, in main\n    nav.wait_ready(120)\n"
+               "TimeoutError: not ready: map=False action=False tf=False\nterminate called without an active exception\n")
+OK_INFRA = {"sim": True, "nav": True, "fingerprint": SR.EXPECT_FP, "ok": True}
+
+
+class StartupRetry(unittest.TestCase):
+    """Errata E2 (round 16, user decision 2026-12-16): one restart per cell, at most 3 per night, only for a
+    wait_ready timeout before the first episode with simulator, Nav2 and the v1.8 fingerprint in place."""
+
+    def cell(self, t, log=TIMEOUT_LOG, run_files=()):
+        d = Path(t) / "rep1_stage3" / "m1"
+        (d / "20261216T000000Z_x").mkdir(parents=True)
+        (d / "run.log").write_text(log)
+        for f in run_files:
+            (d / "20261216T000000Z_x" / f).write_text("{}")
+        return d
+
+    def test_eligible_only_for_timeout_without_output(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.assertTrue(SR.eligible(self.cell(t))[0])
+        with tempfile.TemporaryDirectory() as t:
+            self.assertFalse(SR.eligible(self.cell(t, run_files=("manifest.json",)))[0])
+        with tempfile.TemporaryDirectory() as t:
+            self.assertFalse(SR.eligible(self.cell(t, run_files=("K1_t0.jsonl",)))[0])
+        with tempfile.TemporaryDirectory() as t:
+            self.assertFalse(SR.eligible(self.cell(t, log="Traceback\nKeyError: 'x'\n"))[0])
+
+    def test_once_per_cell_three_per_night_and_infra(self):
+        with tempfile.TemporaryDirectory() as t:
+            st = Path(t) / "state.json"
+            d = self.cell(t)
+            ok = lambda: OK_INFRA
+            self.assertEqual(SR.decide(d, st, "a", ok)["decision"], "retry")
+            self.assertEqual(SR.decide(d, st, "a", ok)["decision"], "stop")          # same cell again
+            self.assertEqual(SR.decide(d, st, "b", ok)["decision"], "retry")
+            self.assertEqual(SR.decide(d, st, "c", ok)["decision"], "retry")
+            e = SR.decide(d, st, "d", ok)
+            self.assertEqual((e["decision"], e["reason"]), ("stop", "night limit 3 reached"))
+            self.assertEqual(json.loads(st.read_text())["total"], 3)
+        with tempfile.TemporaryDirectory() as t:
+            bad = dict(OK_INFRA, fingerprint="ce917dcd", ok=False)
+            self.assertEqual(SR.decide(self.cell(t), Path(t) / "s.json", "a", lambda: bad)["decision"], "stop")
+
+    def test_run_note_keeps_previous_note(self):
+        ev = {"time": "T", "error": "TimeoutError: not ready:", "retry_no": 1, "infra": OK_INFRA}
+        n = json.loads(SR.run_note(ev, json.dumps({"recovery": 1})))
+        self.assertEqual(n["recovery"], 1)
+        self.assertEqual(n["startup_retry"]["retry_no"], 1)
+
+    def test_run_script_retries_once_then_continues(self):
+        """run_v24.sh with a fake runner: first call times out at startup, second call writes a good run."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            fake = t / "fake_runner.py"
+            fake.write_text(
+                "import sys, os, json\nfrom pathlib import Path\n"
+                f"sys.path.insert(0, {str(ROOT)!r})\n"
+                "from tests.test_v24_night import fake_run\n"
+                "out = Path(sys.argv[sys.argv.index('--out') + 1])\n"
+                "mark = out.parent.parent.parent / 'called'\n"
+                "if not mark.exists():\n"
+                "    mark.write_text('1'); print('TimeoutError: not ready: map=False action=False tf=False'); sys.exit(134)\n"
+                "run = out / 'r1'; run.mkdir(parents=True)\n"
+                "n = os.environ.get('NAVAGENT_RUN_NOTE')\n"
+                "fake_run(run, '3', out.name, note=json.loads(n) if n else None)\n")
+            env = dict(os.environ, NO_ROS="1", RUNNER=str(fake), REPS="1", STAGES_ONLY="3", DEV="1",
+                       LOCK=str(t / "lock.json"), STARTUP_RETRY_INFRA_JSON=json.dumps(OK_INFRA),
+                       EXPECT_FP=C.FP_V18, M1_ONLY="sofa-behind")
+            env.pop("NAVAGENT_RUN_NOTE", None)
+            # nk part: the fake runner's marker already exists, so it succeeds at once
+            r = subprocess.run(["bash", str(ROOT / "experiments/v2.4/night/run_v24.sh"), str(t / "io"), str(t / "out")],
+                               cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
+            self.assertIn("V24 NIGHT1 DONE", r.stdout, r.stdout + r.stderr)
+            self.assertIn("STARTUP_RETRY", r.stdout)
+            self.assertEqual(json.loads((t / "out/startup_retries.json").read_text())["total"], 1)
+            self.assertTrue(list((t / "out/rep1_stage3").glob("m1_startup_failed_*")))
+            m = json.loads((t / "out/rep1_stage3/m1/r1/manifest.json").read_text())
+            self.assertEqual(m["run_note"]["startup_retry"]["retry_no"], 1)
+            nk = json.loads(next((t / "out/rep1_stage3/nk").glob("*/manifest.json")).read_text())
+            self.assertNotIn("run_note", nk)            # the note belongs to the retried cell only
