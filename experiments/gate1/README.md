@@ -120,3 +120,36 @@ Only the v2 results below count.
 
 **Scope (user decision round 7, item 2):** v2.3 uses m1n in all three groups; the m1 Gate 1 result applies to
 non-relation instructions only.
+
+## Result: Gate 1 v2, m1n 0.3.0, Qwen3.5-4B (round 14, 2026-12-16 04:03–04:16 UTC; no simulator or Nav2 work at the same time)
+
+- User decision 2026-12-16 round 14, item 2: second vLLM container beside qwen4-vllm (which was not touched), bound to
+  127.0.0.1:8002 only, `experiments/v2.4/takeover/serve_4b.sh`:
+  - image `sha256:94aeafe6…` (repo digest `vllm/vllm-openai@sha256:61491ab1…`, vLLM 0.35.0rc1.dev807+gb94097132);
+  - `Qwen/Qwen3.5-4B`, HF revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`;
+  - `--quantization fp8 --reasoning-parser qwen3`, KV 3 GiB nvfp4, max-model-len 8192, max-num-seqs 2.
+  - Weights 5.03 GiB after load. 5 warm-up requests, discarded.
+- Same set (`prompts_m1n_v2.json`, SHA-256 `0ebe296c…`), sampling and rule as the 35B run. Served model 550/550
+  matched. Results: `results/screen_gate1_m1n_v2_qwen35-4b.json` (validity, error class, timing; no reply text).
+
+| Measure (v2 set, 110 prompts × 5) | Qwen4-35B-A3B (round 5) | **Qwen3.5-4B** |
+|---|---|---|
+| Invalid replies | 0 / 550 | **13 / 550** |
+| Prompts flagged (≥ 3 consecutive invalid) | 0 | **0** |
+| Episode-level rate, Wilson 95 % CI | 0.000 [0.000, 0.034] | **0.000 [0.000, 0.034]** |
+| Gate 1 (point estimate ≤ 0.05) | pass | **pass** |
+
+- All 13 invalid replies are the same error: `go_to needs a non-empty string args.id` (a first-turn go_to without an
+  id; parser error string only).
+- They are on development-set prompts:
+  - `l4-plant-then-reception` (6, at 5 starts) and `l4-reception-then-sofa` (4) are multi-step instructions;
+  - `l3-visitor|a2` had 3 invalid, not consecutive.
+- None on the relation set (r2-*).
+- Timing per reply (sequential, simulator and the 35B service idle but loaded):
+  - latency median 1.49 s (p10 1.18, p90 1.63, max 2.26);
+  - TTFT median 0.127 s;
+  - completion tokens median 36;
+  - decode median 25.6 tok/s.
+- B-3a measured 40.7 tok/s with the simulator and the 35B service stopped. The slower decode here is inferred to come
+  from sharing memory bandwidth (not measured separately).
+- Memory: available 34.2 GB before the start; lowest 18.0 GB during load and the run (sampled every 2 s).
