@@ -86,3 +86,16 @@ def gate(instruction: str, labels) -> dict:
     if q:
         return {"pass": False, "failed": "G2", "classes": classes, "qualifiers": q}
     return {"pass": True, "failed": None, "classes": classes, "qualifiers": q}
+
+
+# Check (b) (round 16, user decision 2026-12-16): relation words taken ONLY from the relation instructions of the
+# development set (experiments/nav2_agent/tasks_m3.json, l2-*) and the Gate 1 set (experiments/gate1/relations_v2.json);
+# not from N/K or the held-out set tasks_rel_v24.json. Source of each word in experiments/v2.4/checkb/WORDS.md.
+RELATION_WORDS_ZH = ["旁邊", "旁的", "附近"]
+RELATION_WORDS_EN = ["next to", "near", "beside", "by the"]
+
+
+def relation_words(instruction: str) -> list[str]:
+    """Relation words of the check-(b) list found in the instruction (English whole words, Chinese substrings)."""
+    text = _PUNCT.sub(" ", instruction.lower())
+    return [w for w in RELATION_WORDS_ZH + RELATION_WORDS_EN if _spans(text, w)]

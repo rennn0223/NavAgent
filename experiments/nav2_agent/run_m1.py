@@ -282,7 +282,8 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                 lc0 = len(getattr(llm, "records", []))
                 agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"],
                               strategy=args.strategy, find_ref=args.find_ref, arrival_poll=args.arrival_poll, toolset=args.toolset,
-                              approach_retry=args.approach_retry)
+                              approach_retry=args.approach_retry,
+                              relation_check=args.relation_check)
                 sampler = Sampler(sim, nav, agent)
                 sampler.start()
                 outcome = agent.run(task["instruction"])
@@ -352,6 +353,9 @@ def main(argv=None) -> int:
     ap.add_argument("--target-latency-seed", type=int, default=0)
     ap.add_argument("--strategy", choices=("S0", "S1", "S1g"), default="S0",
                     help="speculation (experiments/v2.1_stage4/S1_RULES.md); default S0 = wait, as before")
+    ap.add_argument("--relation-check", action="store_true",
+                    help="check (b) (round 16): a find without near is answered with a fixed correction once per "
+                         "episode if the instruction holds a relation word (navagent.rules.relation_words); m1n only")
     ap.add_argument("--find-ref", choices=("current", "instruction", "committed"), default="current",
                     help="v2.2 C4: find ranks/measures from the pose when find runs (default, as before) or from the "
                          "estimated pose at the instruction (S1-v2.2 only; user approval 2026-12-13); committed: like instruction, "
@@ -473,7 +477,8 @@ def main(argv=None) -> int:
     resmon, resmon_cmd = start_resmon(out, "resources.jsonl" if args.resume is None else f"resources_resume{n_resume}.jsonl")
     atexit.register(stop_resmon, resmon)            # also on an uncaught exit (e.g. SIGTERM during setup), 2026-12-13
     probe = Agent(llm, memory, validator, nav, strategy=args.strategy, find_ref=args.find_ref,
-                  arrival_poll=args.arrival_poll, toolset=args.toolset, approach_retry=args.approach_retry)
+                  arrival_poll=args.arrival_poll, toolset=args.toolset, approach_retry=args.approach_retry,
+                  relation_check=args.relation_check)
     spec_rules = speculation_rules()
     manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "git_untracked": untracked(ROOT), "vllm_image": vllm_image(args.vllm_container), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),

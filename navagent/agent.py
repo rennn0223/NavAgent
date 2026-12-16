@@ -73,6 +73,9 @@ Rules:
 6. Use only ids returned by find."""
 
 TOOLS = {"find", "go_to", "wait", "done", "ask_user", "give_up"}
+# Check (b) (round 16): the fixed reply to a find without near when the instruction names a relation.
+RELATION_CHECK_RESULT = {"error": "NEAR_MISSING", "note": "The instruction places the target next to another object. "
+                         "Call find again with near set to that object."}
 # m1n (v2.3, user decision 2026-12-14 round 3; PROPOSAL_v2.3 §a): m1 with find.near (oracle memory; no verify/explore).
 # Only the find line of SYSTEM differs. Result format F2 (user decision 2026-12-14 round 4, near_choice/RESULTS.md):
 # with "near" the objects carry distance_from_<ref>_m only, no distance_m; without "near" as m1.
@@ -178,7 +181,7 @@ class Agent:
                  log: Callable[..., None] = lambda event, **data: None, max_turns: int = 20,
                  toolset: str = "m1", looker: Callable | None = None, explorer: Callable | None = None,
                  clock: Callable[[], float] | None = None, strategy: str = "S0", find_ref: str = "current",
-                 arrival_poll: bool = False, approach_retry: int = 0):
+                 arrival_poll: bool = False, approach_retry: int = 0, relation_check: bool = False):
         """toolset "m1": the M1/M2 tools (version 0.1.0). "m1n" (v2.3): m1 plus find.near, same output as m3's near
         but without sightings/verified (version 0.2.0). "m3": adds find.near, verify and explore
         (version 0.2.0); ``looker(obj) -> bool`` confirms an object with the camera, ``explorer() -> dict``
@@ -205,7 +208,11 @@ class Agent:
         ``approach_retry`` (round 9, user decision 2026-12-15; default 0 = off, behaviour unchanged): when a go_to goal
         fails with Nav2 NO_VALID_PATH (208), pick a new approach pose for the same object from the current costmap and
         estimated pose, excluding every pose of this episode that failed for it, and resend - up to N times per
-        go_to (an adopted speculative goal is not retried). Only the final failure is reported (to the LLM and the STUCK rule). Each retry logs ``approach_retry``."""
+        go_to (an adopted speculative goal is not retried). Only the final failure is reported (to the LLM and the STUCK rule). Each retry logs ``approach_retry``.
+        ``relation_check`` (check (b), round 16, user decision 2026-12-16; default False = off, behaviour unchanged;
+        toolsets with near only): if the instruction holds a word of ``rules.relation_words`` and a find has no
+        ``near``, that find is not executed and the LLM gets the fixed RELATION_CHECK_RESULT instead; at most once per
+        episode (later finds run normally). Each block logs ``relation_check``."""
         if toolset not in ("m1", "m1n", "m3"):
             raise ValueError(toolset)
         if strategy not in ("S0", "S1", "S1g"):
@@ -213,6 +220,11 @@ class Agent:
         if find_ref not in ("current", "instruction", "committed"):
             raise ValueError(find_ref)
         self.find_ref, self.arrival_poll = find_ref, arrival_poll
+        if relation_check and toolset == "m1":
+            raise ValueError("relation_check needs a toolset with find.near (m1n or m3)")
+        self.relation_check = relation_check
+        self._instruction = ""
+        self._rel_blocked = False
         if approach_retry < 0:
             raise ValueError(approach_retry)
         self.approach_retry = approach_retry
@@ -441,6 +453,9 @@ class Agent:
         return {"version": TOOLSET_VERSION[self.toolset], "toolset": self.toolset,
                 "toolset_name": self.toolset, "prompt_sha256": hashlib.sha256(self.system.encode()).hexdigest(),
                 "strategy": self.strategy,
+                **({"relation_check": {"words": rules.RELATION_WORDS_ZH + rules.RELATION_WORDS_EN,
+                                       "result": RELATION_CHECK_RESULT, "max_per_episode": 1}}
+                   if self.relation_check else {}),
                 **({} if self.find_ref == "current" and not self.arrival_poll else
                    {"find_ref": self.find_ref, "arrival_poll": self.arrival_poll,
                     "arrival_poll_s": ARRIVAL_POLL_S}),
@@ -492,6 +507,7 @@ class Agent:
         rx, ry, _ = self.nav.pose()         # C4 reference: estimated pose at the instruction, before speculation
         self._ref_pose = (rx, ry)
         self._commit_pose = None
+        self._instruction, self._rel_blocked = instruction, False
         self._speculate(instruction)        # after the observation: the first prompt holds the start pose, as in S0
         errors = 0
         for turn in range(1, self.max_turns + 1):
@@ -540,6 +556,12 @@ class Agent:
         tool, args = call["tool"], call["args"]
         x, y, _ = self.nav.pose()
         if tool == "find":
+            if self.relation_check and not self._rel_blocked and not args.get("near"):
+                words = rules.relation_words(self._instruction)
+                if words:
+                    self._rel_blocked = True
+                    self.log("relation_check", label=args.get("label"), words=words)
+                    return dict(RELATION_CHECK_RESULT)
             ref = self._find_ref(x, y)
             res, ids = self._find(args, ref)
             if "objects" in res and not res.get("error"):
