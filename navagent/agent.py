@@ -191,6 +191,11 @@ class Agent:
         its distance_m from the estimated pose when find executes; "instruction" uses the estimated pose captured once
         when the instruction arrives, before any speculative motion, for every find of the episode. Defined for one
         instruction per episode only; multi-turn dialogue is not covered (to be decided later).
+        "committed" (round 15, user decision 2026-12-16, multi-step instructions; option (a) of PROPOSAL_ablation §7):
+        like "instruction" until the first confirmed arrival (SUCCEEDED or ARRIVED_BY_PROXIMITY of a go_to goal or of an
+        adopted speculation); after each confirmed arrival the reference becomes the estimated pose at that moment.
+        Until an arrival it is the same pose reading as "instruction", so a single-instruction episode without a find
+        after its arrival behaves identically (tests/test_find_ref_committed.py).
         Every find logs both versions (``find_shadow``); the LLM sees only the one selected by ``find_ref``.
         ``arrival_poll`` (v2.2 C3, user decisions 2026-12-13/14): check arrival (Nav2 success and proximity, incl. the
         speculative goal) every ARRIVAL_POLL_S while an LLM call is in flight and inside `wait`, instead of only on
@@ -205,7 +210,7 @@ class Agent:
             raise ValueError(toolset)
         if strategy not in ("S0", "S1", "S1g"):
             raise ValueError(strategy)
-        if find_ref not in ("current", "instruction"):
+        if find_ref not in ("current", "instruction", "committed"):
             raise ValueError(find_ref)
         self.find_ref, self.arrival_poll = find_ref, arrival_poll
         if approach_retry < 0:
@@ -214,6 +219,7 @@ class Agent:
         self._retries_left = 0    # retries left for the current go_to goal
         self._err_at_send = None  # backend last_error() when the current goal was sent
         self._ref_pose: tuple[float, float] | None = None   # estimated pose at the instruction (C4)
+        self._commit_pose: tuple[float, float] | None = None   # find_ref "committed": pose at the last confirmed arrival
         self.strategy = strategy
         self._spec: dict | None = None      # speculative goal while not yet adopted or replaced by the LLM
         self._last_find_ids: list[str] = []
@@ -303,6 +309,7 @@ class Agent:
                 self.log("arrival", how="SUCCEEDED", goal_n=self._goal_n, target=self._target, sim_t=round(t, 2),
                          dist_m=None if d is None else round(d, 3))
                 self.arrivals.append({"how": "SUCCEEDED", "goal_n": self._goal_n, "target": self._target})
+                self._commit_ref(x, y)
         if self.arrival.update(t, x, y, state == "active", d):
             self.nav.cancel()
             self._arrived_goal = self._goal_reported = self._goal_n
@@ -311,8 +318,22 @@ class Agent:
             self.log("arrival", how="ARRIVED_BY_PROXIMITY", goal_n=self._goal_n, target=self._target,
                      sim_t=round(t, 2), dist_m=round(d, 3), pose={"x": round(x, 3), "y": round(y, 3)})
             self.arrivals.append({"how": "ARRIVED_BY_PROXIMITY", "goal_n": self._goal_n, "target": self._target})
+            self._commit_ref(x, y)
             state = "succeeded"
         return state
+
+    def _commit_ref(self, x: float, y: float) -> None:
+        """find_ref "committed": a confirmed arrival moves the find reference to the estimated pose (round 15 (a))."""
+        if self.find_ref == "committed":
+            self._commit_pose = (x, y)
+
+    def _find_ref(self, x: float, y: float) -> tuple[float, float]:
+        """The pose find ranks and measures from (C4 / round 15)."""
+        if self.find_ref == "instruction" and self._ref_pose is not None:
+            return self._ref_pose
+        if self.find_ref == "committed":
+            return self._commit_pose or self._ref_pose or (x, y)
+        return (x, y)
 
     def _retry(self, target, x: float, y: float, t: float) -> bool:
         """approach_retry: resend the failed go_to goal with a new approach pose if Nav2 reported NO_VALID_PATH."""
@@ -349,7 +370,9 @@ class Agent:
         pose. S1g first applies the gate G1/G2; G3 = some candidate has an approach pose."""
         if self.strategy == "S0":
             return
-        x, y = self._ref_pose if self.find_ref == "instruction" and self._ref_pose is not None else self.nav.pose()[:2]
+        # before any arrival "committed" is the instruction pose (no extra pose reading: same calls as "instruction")
+        x, y = (self._ref_pose if self.find_ref in ("instruction", "committed") and self._ref_pose is not None
+                else self.nav.pose()[:2])
         g = rules.gate(instruction, self.memory.labels()) if self.strategy == "S1g" else None
         if g is not None and not g["pass"]:
             self.log("s1g_gate", **g)
@@ -468,6 +491,7 @@ class Agent:
                     {"role": "user", "content": json.dumps(self.observation(instruction), ensure_ascii=False)}]
         rx, ry, _ = self.nav.pose()         # C4 reference: estimated pose at the instruction, before speculation
         self._ref_pose = (rx, ry)
+        self._commit_pose = None
         self._speculate(instruction)        # after the observation: the first prompt holds the start pose, as in S0
         errors = 0
         for turn in range(1, self.max_turns + 1):
@@ -516,14 +540,18 @@ class Agent:
         tool, args = call["tool"], call["args"]
         x, y, _ = self.nav.pose()
         if tool == "find":
-            ref = self._ref_pose if self.find_ref == "instruction" and self._ref_pose is not None else (x, y)
+            ref = self._find_ref(x, y)
             res, ids = self._find(args, ref)
             if "objects" in res and not res.get("error"):
                 both = {"instruction": self._find(args, self._ref_pose or (x, y)), "current": self._find(args, (x, y))}
+                extra = {}
+                if self.find_ref == "committed":   # absent for current / instruction: their logs are unchanged
+                    both["committed"] = self._find(args, ref)
+                    extra["committed_pose"] = {"x": round(ref[0], 3), "y": round(ref[1], 3)}
                 self.log("find_shadow", find_ref=self.find_ref, label=args.get("label"), near=args.get("near"),
                          instruction_pose=None if self._ref_pose is None else
                          {"x": round(self._ref_pose[0], 3), "y": round(self._ref_pose[1], 3)},
-                         current_pose={"x": round(x, 3), "y": round(y, 3)},
+                         current_pose={"x": round(x, 3), "y": round(y, 3)}, **extra,
                          **{k: _shadow(r) for k, (r, _) in both.items()})
             if ids is not None:
                 self._last_find_ids = ids
@@ -657,6 +685,7 @@ class Agent:
         if sp["arrived"]:
             self._arrived_goal = self._goal_reported = self._goal_n
             self.arrivals.append({"how": sp["arrived"], "goal_n": self._goal_n, "target": obj.id, "speculative": True})
+            self._commit_ref(x, y)
         self.log("goal", id=obj.id, pose={"x": pose.x, "y": pose.y, "yaw": pose.yaw}, find_rank=rank, adopted=True)
         self.log("spec_adopted", id=obj.id, arrived=sp["arrived"], pose={"x": round(x, 3), "y": round(y, 3)})
         self._target, self._goal, self._last_result = obj.id, pose, None

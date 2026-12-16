@@ -309,6 +309,12 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                     sc = scoring.score(task, truth, outcome["status"], summary["chosen_id"], g["x"], g["y"], radius)
                     summary.update(success=sc["success"], final_dist_m=round(sc["final_dist_m"], 3),
                                    scoring="answer_id", chosen_in_answers=sc["chosen_in_answers"])
+                if task.get("sequence"):   # multi-step scoring version (round 15); other tasks: unchanged
+                    track = [(s["x"], s["y"]) for s in sampler.samples if s["x"] is not None]
+                    sc = scoring.score_sequence(task, truth, outcome["status"], summary["chosen_id"], track,
+                                                g["x"], g["y"], radius)
+                    summary.update(success=sc["success"], final_dist_m=round(sc["final_dist_m"], 3),
+                                   scoring=sc["version"], sequence=sc["steps"])
                 if hasattr(llm, "records"):
                     summary["latency_control"] = latency_control_summary(llm.records[lc0:])
                 emit("samples", samples=sampler.samples)
@@ -346,9 +352,10 @@ def main(argv=None) -> int:
     ap.add_argument("--target-latency-seed", type=int, default=0)
     ap.add_argument("--strategy", choices=("S0", "S1", "S1g"), default="S0",
                     help="speculation (experiments/v2.1_stage4/S1_RULES.md); default S0 = wait, as before")
-    ap.add_argument("--find-ref", choices=("current", "instruction"), default="current",
+    ap.add_argument("--find-ref", choices=("current", "instruction", "committed"), default="current",
                     help="v2.2 C4: find ranks/measures from the pose when find runs (default, as before) or from the "
-                         "estimated pose at the instruction (S1-v2.2 only; user approval 2026-12-13)")
+                         "estimated pose at the instruction (S1-v2.2 only; user approval 2026-12-13); committed: like instruction, "
+                         "then the pose at each confirmed arrival (multi-step instructions; user decision 2026-12-16 round 15)")
     ap.add_argument("--arrival-poll", action="store_true",
                     help="v2.2 C3: check arrival every 0.1 s during LLM calls and inside wait (default off, as before)")
     ap.add_argument("--toolset", choices=("m1", "m1n"), default="m1",
@@ -483,6 +490,10 @@ def main(argv=None) -> int:
             sys.exit("--contacts needs the simulator started with --contacts (no contacts_census.json)")
         manifest["contacts"] = {"module_sha256": sha(ROOT / "experiments" / "nav2_agent" / "contacts.py"),
                                 "census_sha256": sha(census)}
+    seq_tasks = [t["id"] for t in tasks if t.get("sequence")]
+    if seq_tasks:                      # absent without sequence tasks: manifests of other runs are unchanged
+        manifest["scoring"] = {"sequence_version": scoring.SEQUENCE_VERSION, "sequence_tasks": seq_tasks,
+                               "module_sha256": sha(ROOT / "experiments" / "nav2_agent" / "scoring.py")}
     if args.unstick:                   # absent by default: manifests of default runs are unchanged
         from navagent import unstick as _u
         manifest["unstick"] = {"trigger_cost": _u.TRIGGER_COST, "steps_m": list(_u.STEPS), "speed": _u.SPEED,
