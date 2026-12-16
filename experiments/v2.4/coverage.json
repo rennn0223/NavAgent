@@ -1,0 +1,289 @@
+{
+ "E1": {
+  "info-desk": {
+   "episodes": 12,
+   "episodes_S1": 6,
+   "poll": 3,
+   "poll_eps": 3,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "reception-from-c2": {
+   "episodes": 12,
+   "episodes_S1": 6,
+   "poll": 3,
+   "poll_eps": 3,
+   "ref": 6,
+   "ref_eps": 6,
+   "ref_eps_S1": 6,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "sofa-behind": {
+   "episodes": 12,
+   "episodes_S1": 6,
+   "poll": 3,
+   "poll_eps": 3,
+   "ref": 6,
+   "ref_eps": 6,
+   "ref_eps_S1": 6,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "sofa-from-c2": {
+   "episodes": 12,
+   "episodes_S1": 6,
+   "poll": 3,
+   "poll_eps": 3,
+   "ref": 3,
+   "ref_eps": 3,
+   "ref_eps_S1": 3,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "sofa-from-c3": {
+   "episodes": 12,
+   "episodes_S1": 6,
+   "poll": 2,
+   "poll_eps": 2,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  }
+ },
+ "E2": {
+  "info-desk": {
+   "episodes": 4,
+   "episodes_S1": 2,
+   "poll": 0,
+   "poll_eps": 0,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "reception-from-c2": {
+   "episodes": 4,
+   "episodes_S1": 2,
+   "poll": 1,
+   "poll_eps": 1,
+   "ref": 2,
+   "ref_eps": 2,
+   "ref_eps_S1": 2,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 8,
+   "unstick_eps": 3
+  },
+  "sofa-behind": {
+   "episodes": 4,
+   "episodes_S1": 2,
+   "poll": 0,
+   "poll_eps": 0,
+   "ref": 2,
+   "ref_eps": 2,
+   "ref_eps_S1": 2,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "sofa-from-c2": {
+   "episodes": 4,
+   "episodes_S1": 2,
+   "poll": 0,
+   "poll_eps": 0,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "sofa-from-c3": {
+   "episodes": 4,
+   "episodes_S1": 2,
+   "poll": 0,
+   "poll_eps": 0,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  }
+ },
+ "E3": {
+  "info-desk": {
+   "episodes": 9,
+   "episodes_S1": 6,
+   "poll": 0,
+   "poll_eps": 0,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "reception-from-c2": {
+   "episodes": 9,
+   "episodes_S1": 6,
+   "poll": 0,
+   "poll_eps": 0,
+   "ref": 6,
+   "ref_eps": 6,
+   "ref_eps_S1": 6,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "sofa-behind": {
+   "episodes": 9,
+   "episodes_S1": 6,
+   "poll": 1,
+   "poll_eps": 1,
+   "ref": 3,
+   "ref_eps": 3,
+   "ref_eps_S1": 3,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "sofa-from-c2": {
+   "episodes": 9,
+   "episodes_S1": 6,
+   "poll": 0,
+   "poll_eps": 0,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "sofa-from-c3": {
+   "episodes": 9,
+   "episodes_S1": 6,
+   "poll": 1,
+   "poll_eps": 1,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  }
+ },
+ "v2.3": {
+  "K1": {
+   "episodes": 36,
+   "episodes_S1": 24,
+   "floor": 36,
+   "floor_eps": 36,
+   "near": 36,
+   "near_eps": 36,
+   "poll": 5,
+   "poll_eps": 5,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "N1": {
+   "episodes": 36,
+   "episodes_S1": 24,
+   "near": 36,
+   "near_eps": 36,
+   "poll": 9,
+   "poll_eps": 9,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 3,
+   "unstick_eps": 3
+  },
+  "N3": {
+   "episodes": 36,
+   "episodes_S1": 24,
+   "near": 36,
+   "near_eps": 36,
+   "poll": 8,
+   "poll_eps": 8,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "N4": {
+   "episodes": 36,
+   "episodes_S1": 24,
+   "floor": 36,
+   "floor_eps": 36,
+   "near": 36,
+   "near_eps": 36,
+   "poll": 12,
+   "poll_eps": 12,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 2,
+   "unstick_eps": 2
+  },
+  "info-desk": {
+   "episodes": 36,
+   "episodes_S1": 24,
+   "poll": 8,
+   "poll_eps": 8,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "reception-from-c2": {
+   "episodes": 36,
+   "episodes_S1": 24,
+   "poll": 6,
+   "poll_eps": 6,
+   "ref": 16,
+   "ref_eps": 16,
+   "ref_eps_S1": 16,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "sofa-behind": {
+   "episodes": 36,
+   "episodes_S1": 24,
+   "poll": 3,
+   "poll_eps": 3,
+   "ref": 6,
+   "ref_eps": 6,
+   "ref_eps_S1": 6,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "sofa-from-c2": {
+   "episodes": 36,
+   "episodes_S1": 24,
+   "poll": 7,
+   "poll_eps": 7,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  },
+  "sofa-from-c3": {
+   "episodes": 36,
+   "episodes_S1": 24,
+   "poll": 9,
+   "poll_eps": 9,
+   "retry": 0,
+   "retry_eps": 0,
+   "unstick": 0,
+   "unstick_eps": 0
+  }
+ }
+}
