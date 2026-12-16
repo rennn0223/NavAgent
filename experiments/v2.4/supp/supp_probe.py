@@ -94,6 +94,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--only", default="")
     ap.add_argument("--reps", type=int, default=2)
+    ap.add_argument("--tasks", type=Path, default=TASKS, help="task file (default: tasks_supp_v24.json)")
     ap.add_argument("--p1-search", action="store_true")
     ap.add_argument("--object", default=None, help="drive the last step to this object instead of find's first")
     ap.add_argument("--tag", default="", help="suffix for the task name in the output (e.g. -Plant10)")
@@ -145,7 +146,7 @@ def main(argv=None) -> int:
         os._exit(0)
 
     nav.unstick = True
-    spec = json.loads(TASKS.read_text())
+    spec = json.loads(a.tasks.read_text())
     tasks = [t for t in spec["tasks"] if not a.only or t["id"] in a.only.split(",")]
     done = {(d["task"], d["rep"]) for d in (json.loads(x) for x in (a.out.read_text().splitlines()
                                                                      if a.out.exists() else []))}
