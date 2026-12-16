@@ -299,6 +299,24 @@ Simulator not restarted. Only AMCL changes.
 4. Not directly comparable with v1.6 and earlier for anything that depends on localization. Checks a–g:
    `experiments/v2.3/env_v1.7/RESTART_CHECK.md`. E3 and the v2.3 formal round run on v1.7.
 
+### v1.8 (approved 2026-12-16 round 14; v1.7 with the near-goal stall fixed; Nav2 restarted 11:48 Taiwan time)
+Simulator not restarted. Only controller_server parameters change (`navagent/config/nav2_carter1.yaml`; parameter
+file, not `ros2 param set`). Basis: `experiments/v2.3/r12/STALL_DIAG.md` (DWB prefers in-place rotation 0.10–0.20 m
+from the goal; the rotation commands barely move the robot and SimpleProgressChecker aborts the goal).
+1. **`xy_goal_tolerance` 0.10 → 0.15** in both the goal checker (`general_goal_checker`) and DWB (`FollowPath`);
+   they must stay equal (DWB's RotateToGoal only engages inside its own tolerance).
+2. **Progress checker `SimpleProgressChecker` → `PoseProgressChecker`**, `required_movement_angle` 0.5 rad
+   (radius 0.5 m and time allowance 10 s unchanged): rotation in place now counts as progress.
+3. **Running-parameter fingerprint** `43d7473e634d522c48e9afdf82c8a0374a793a3c8d377a268010469f05bda936`
+   (v1.7: `ce917dcd…`); the only differences are the four parameters above
+   (`experiments/v2.3/env_v1.8/nav2_params_v1.8.json`).
+4. Runner: manifest `environment.version = 1.8`, `condition_version = 1.8`; `check_run` takes `EXPECT_ENV=1.8`.
+5. Effect on the 9 round-13 stall probes: "Failed to make progress" 23 → 0, recoveries 31 → 0, drive time median
+   39.2 → 17.8 s. **The robot stops ~0.05 m further from the goal pose** (true end distance to the target box median
+   0.55 → 0.65 m, max 0.72 m; success radius 1.0 m). Not directly comparable with v1.7 and earlier for anything that
+   depends on the end of a drive (time, recoveries, final distance, STUCK). Checks a–g and the before/after table:
+   `experiments/v2.3/env_v1.8/RESTART_CHECK.md`.
+
 ## Navigation-layer defects present since M1 (round 11, user decision 2026-12-15)
 | # | Defect | Fixed in | Affected experiments |
 |---|---|---|---|

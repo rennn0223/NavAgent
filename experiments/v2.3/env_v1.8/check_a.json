@@ -1,0 +1,28 @@
+{
+ "scans": 10,
+ "beams": 723,
+ "span_deg": 360.0,
+ "rear_returns_lt_0.5m_per_scan": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "scan_subscribers": [
+  "/carter1/amcl",
+  "/carter1/collision_monitor",
+  "/carter1/global_costmap/global_costmap",
+  "/carter1/local_costmap/local_costmap",
+  "/check_a_r10"
+ ],
+ "fingerprint": "43d7473e634d522c48e9afdf82c8a0374a793a3c8d377a268010469f05bda936",
+ "fingerprint_ok": null,
+ "nodes": 22,
+ "ok": true
+}

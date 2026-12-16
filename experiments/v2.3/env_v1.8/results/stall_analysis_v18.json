@@ -1,0 +1,116 @@
+{
+ "note": "round 13 stall diagnosis probes (Nav2 goals only, not experiment episodes)",
+ "probes": [
+  {
+   "block": "info-desk",
+   "rep": 1,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 18.1,
+   "end_est_dist_m": 0.579
+  },
+  {
+   "block": "sofa8",
+   "rep": 1,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 18.6,
+   "end_est_dist_m": 0.556
+  },
+  {
+   "block": "plant8",
+   "rep": 1,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 17.4,
+   "end_est_dist_m": 0.466
+  },
+  {
+   "block": "info-desk",
+   "rep": 2,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 17.7,
+   "end_est_dist_m": 0.575
+  },
+  {
+   "block": "sofa8",
+   "rep": 2,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 17.8,
+   "end_est_dist_m": 0.558
+  },
+  {
+   "block": "plant8",
+   "rep": 2,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 17.5,
+   "end_est_dist_m": 0.462
+  },
+  {
+   "block": "info-desk",
+   "rep": 3,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 17.9,
+   "end_est_dist_m": 0.583
+  },
+  {
+   "block": "sofa8",
+   "rep": 3,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 18.6,
+   "end_est_dist_m": 0.546
+  },
+  {
+   "block": "plant8",
+   "rep": 3,
+   "result": "succeeded",
+   "max_recoveries": 0,
+   "wall_s": 16.9,
+   "end_est_dist_m": 0.462
+  }
+ ],
+ "n_failures": 0,
+ "failures": [],
+ "winner_by_distance_band": {
+  "0.00-0.10": {
+   "n": 0,
+   "rot": 0,
+   "fwd": 0,
+   "zero": 0,
+   "other": 0
+  },
+  "0.10-0.13": {
+   "n": 0,
+   "rot": 0,
+   "fwd": 0,
+   "zero": 0,
+   "other": 0
+  },
+  "0.13-0.20": {
+   "n": 313,
+   "rot": 228,
+   "fwd": 85,
+   "zero": 0,
+   "other": 0
+  },
+  "0.20-0.50": {
+   "n": 442,
+   "rot": 7,
+   "fwd": 435,
+   "zero": 0,
+   "other": 0
+  },
+  "0.50-99.00": {
+   "n": 2184,
+   "rot": 161,
+   "fwd": 2023,
+   "zero": 0,
+   "other": 0
+  }
+ }
+}

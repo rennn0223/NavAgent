@@ -1,0 +1,50 @@
+{
+ "wall": "SM_Wall_6m44",
+ "start_pose": [
+  -11.35,
+  -24.0,
+  180.0
+ ],
+ "drive_mps": 0.1,
+ "events": [
+  {
+   "sim_t": 49747.933,
+   "type": "found",
+   "body": "/World/Nova_Carter_ROS_1/wheel_left",
+   "other": "/World/office/SM_Wall_6m44/SM_Wall_6m/SM_Wall_6m",
+   "impulse": 0.0,
+   "points": 1,
+   "min_separation": 0.0104
+  },
+  {
+   "sim_t": 49748.033,
+   "type": "found",
+   "body": "/World/Nova_Carter_ROS_1/wheel_left",
+   "other": "/World/office/SM_Wall_6m44/SM_Wall_6m/SM_Wall_6m",
+   "impulse": 0.0,
+   "points": 1,
+   "min_separation": 0.0106
+  }
+ ],
+ "n_events": 2,
+ "at_event": {
+  "gt": {
+   "sim_time": 49747.8833363999,
+   "x": -11.693404197692871,
+   "y": -23.95477294921875,
+   "yaw": 2.870586194929905
+  },
+  "dt_gt_event_s": -0.05,
+  "body": "/World/Nova_Carter_ROS_1/wheel_left",
+  "other": "/World/office/SM_Wall_6m44/SM_Wall_6m/SM_Wall_6m",
+  "footprint_clearance_to_wall_m": -0.007,
+  "min_footprint_clearance_m": -0.007
+ },
+ "end_gt": {
+  "sim_time": 49749.533336400236,
+  "x": -11.705770492553711,
+  "y": -23.951265335083008,
+  "yaw": 2.8610831333501854
+ },
+ "end_clearance_to_wall_m": -0.012
+}
