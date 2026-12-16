@@ -93,8 +93,8 @@
 | 5 | 後退脫困 | `--unstick` | |
 | 6 | 到達輪詢 | `--arrival-poll` | 設定 = v2.3 的 S0 組（但環境 v1.8，不引用 v2.3 數據） |
 | 7 | 推測 S1 | `--strategy S1`（find-ref current） | |
-| 8 | 固定參考點 | `--find-ref instruction` | 設定 = v2.3 的 S1-v2.2 組 |
-| 8g | 閘門（與 8 平行） | `--strategy S1g --find-ref instruction` | 設定 = v2.3 的 S1g-v2.2 組；和 8 比；也是第二晚的完整系統 |
+| 8 | 固定參考點 | `--find-ref committed`（第 16 輪；原為 instruction） | 單句指令下與 v2.3 的 S1-v2.2 組相同 |
+| 8g | 閘門（與 8 平行） | `--strategy S1g --find-ref committed`（第 16 輪） | 單句指令下與 v2.3 的 S1g-v2.2 組相同；和 8 比；也是第二晚的完整系統 |
 
 **第一晚：10 階（0–8、8g）全部在同一輪跑**（第 14 輪決定）。
 
@@ -246,10 +246,14 @@ E1、E2、E3（只有主要 4 題與 info-desk）的判定方向相同：
   - M3 開發集的指令曾用在 Gate 1 v2 題組（第一輪 prompt）。
   - F3、M1、M2 是新寫的句子，不和開發集逐字相同；凍結時用 `build_prompts.formal_overlap` 檢查。
 
+**未涵蓋（第 16 輪使用者決定 1、2）**：
+- R2 的目的「到不了時能否正確回報（不謊報、ask_user 或 STUCK）」：凍結題組沒有題目可以量。R2 已刪除（記憶裡沒有 "coffee table" 標籤，帶 near "table" 時 Plant10 只排第三）。先不處理，不改記憶標籤。
+- 重試只有 R1 一題乾淨地觸發：接受。
+
 ## 八、開跑前需要的事
 
 1. ~~拆評分旗標 `--score-memory`~~：已完成（第 14 輪 4a，7cf0836，`tests/test_score_memory.py`，預設行為不變）。
-2. **runner 與檢查**：
+2. **runner 與檢查**（第 16 輪完成：`experiments/v2.4/night/check_v24.py`、`run_v24.sh`、`night_supervisor.sh`，`tests/test_v24_night.py`）：
    - `check_run` 要能依組別檢查 manifest 的旗標（toolset、approach、unstick、arrival_poll、find_ref、記憶與評分版本）；
    - 要有一個依 Latin square 排序、一次跑一晚的 `run_v24.sh`；
    - 兩者都要加回歸測試。這屬於前置工作，等核准後再做。
@@ -280,3 +284,4 @@ E1、E2、E3（只有主要 4 題與 info-desk）的判定方向相同：
   - 新增「題目覆蓋」（第六節）與「補充題組候選」（第七節）；
   - `--score-memory` 已實作；
   - 預測先不寫。
+- 第 16 輪（2026-12-16，使用者決定）：階 8、8g 與第二晚錨點改用 `--find-ref committed`（M1、M3 另加 instruction 對照）；補充題組放第三晚（9 組 × 8 題 × 3 次 + 對照 6 回合）；R2 記為未涵蓋；正式預測檔 `PREDICTIONS_v24.md`。

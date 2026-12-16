@@ -14,8 +14,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPECT = "ce917dcd14adccbca52b23c5cef4875508ae29a81904c749c8acfbac00349cba"
-REF_SNAP = ROOT / "experiments/v2.3/env_v1.7/check_snap.json"
+import os
+# Defaults: v1.7 (the v2.3 formal round). The v2.4 ablation nights (environment v1.8, round 16) set
+# RECOVERY_EXPECT_FP / RECOVERY_REF_SNAP; unset, nothing changes.
+EXPECT = os.environ.get("RECOVERY_EXPECT_FP", "ce917dcd14adccbca52b23c5cef4875508ae29a81904c749c8acfbac00349cba")
+REF_SNAP = Path(os.environ.get("RECOVERY_REF_SNAP", str(ROOT / "experiments/v2.3/env_v1.7/check_snap.json")))
 
 
 def judge(out: Path, io: Path) -> list[str]:

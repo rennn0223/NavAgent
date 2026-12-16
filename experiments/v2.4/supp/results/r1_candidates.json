@@ -1,0 +1,41 @@
+{
+ "version": "1.0.0",
+ "note": "v2.4 supplementary task set (PROPOSAL_ablation.md §7; user decisions 2026-12-16 round 15). Class rule unless answers (answer-id rule) or sequence (scoring seq-1: visit each step in order within the success radius, end at the last). Reported separately from the 9 tasks. Frozen after the round 15 navigation probes (experiments/v2.4/supp/RESULTS_PROBE.md); do not edit, make a new version.",
+ "defaults": {
+  "success_radius_m": 1.0,
+  "max_turns": 20,
+  "memory_version": "v2.1"
+ },
+ "tasks": [
+  {
+   "id": "R1x47",
+   "instruction": "帶我去接待櫃台",
+   "target_class": "reception desk",
+   "start": {
+    "x": -4.7,
+    "y": 3.4,
+    "yaw_deg": 150
+   },
+   "start_name": "r1",
+   "module": "approach retry (+ P2)",
+   "expect": "nearest approach pose may be in the gap behind the counter: Nav2 NO_VALID_PATH (208), retry picks another pose",
+   "source": "E1 reception 208 failure and STUCK (diag/RESULTS_R9.md A)",
+   "group": "supp"
+  },
+  {
+   "id": "R1x49",
+   "instruction": "帶我去接待櫃台",
+   "target_class": "reception desk",
+   "start": {
+    "x": -4.9,
+    "y": 3.4,
+    "yaw_deg": 150
+   },
+   "start_name": "r1",
+   "module": "approach retry (+ P2)",
+   "expect": "nearest approach pose may be in the gap behind the counter: Nav2 NO_VALID_PATH (208), retry picks another pose",
+   "source": "E1 reception 208 failure and STUCK (diag/RESULTS_R9.md A)",
+   "group": "supp"
+  }
+ ]
+}
