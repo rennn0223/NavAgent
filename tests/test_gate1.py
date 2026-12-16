@@ -81,5 +81,29 @@ class Gate1SummaryTests(unittest.TestCase):
         self.assertAlmostEqual(screen.wilson(0, 75)[1], 0.0487, places=3)
 
 
+
+class ScreenTimingTests(unittest.TestCase):
+    """Round 14 (user decision 2026-12-16, item 2): the 4B Gate 1 reports per-reply latency and tok/s."""
+
+    def test_timing_from_meta(self):
+        t = screen.timing({"latency_s": 1.0, "ttft_s": 0.1, "finish_reason": "stop",
+                           "usage": {"prompt_tokens": 700, "completion_tokens": 37}})
+        self.assertEqual(t["completion_tokens"], 37)
+        self.assertEqual(t["decode_tok_s"], 40.0)          # 36 tokens after the first in 0.9 s
+
+    def test_timing_without_usage(self):
+        t = screen.timing({})
+        self.assertIsNone(t["decode_tok_s"])
+        self.assertIsNone(t["latency_s"])
+
+    def test_timing_summary_quantiles(self):
+        rows = [{"latency_s": float(i), "ttft_s": None, "completion_tokens": None, "decode_tok_s": None}
+                for i in range(1, 12)]
+        s = screen.timing_summary(rows)
+        self.assertEqual(s["latency_s"]["p50"], 6.0)
+        self.assertEqual(s["latency_s"]["max"], 11.0)
+        self.assertIsNone(s["ttft_s"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -49,6 +49,29 @@ def summarise(rows: list[dict]) -> dict:
             "gate1_pass_point": (k / n) <= THRESHOLD if n else None}
 
 
+def timing(meta: dict) -> dict:
+    """Per-reply latency and token counts (round 14: latency distribution and tok/s for the 4B Gate 1). Numbers only;
+    no reply text."""
+    u = meta.get("usage") or {}
+    out = {"latency_s": meta.get("latency_s"), "ttft_s": meta.get("ttft_s"), "finish_reason": meta.get("finish_reason"),
+           "prompt_tokens": u.get("prompt_tokens"), "completion_tokens": u.get("completion_tokens")}
+    lat, ttft, n = out["latency_s"], out["ttft_s"], out["completion_tokens"]
+    out["decode_tok_s"] = round((n - 1) / (lat - ttft), 2) if (lat and ttft is not None and n and n > 1 and lat > ttft) else None
+    return out
+
+
+def timing_summary(rows: list[dict]) -> dict:
+    def q(xs: list[float]) -> dict | None:
+        xs = sorted(x for x in xs if x is not None)
+        if not xs:
+            return None
+        def pct(p):
+            return round(xs[min(len(xs) - 1, int(p * (len(xs) - 1) + 0.5))], 3)
+        return {"n": len(xs), "min": xs[0], "p10": pct(0.1), "p50": pct(0.5), "p90": pct(0.9), "p99": pct(0.99),
+                "max": xs[-1]}
+    return {k: q([r.get(k) for r in rows]) for k in ("latency_s", "ttft_s", "completion_tokens", "decode_tok_s")}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -73,10 +96,11 @@ def main(argv=None) -> int:
                     err = str(exc)
             except LLMError as exc:
                 err, meta = f"llm_error:{exc.code}", {}
-            rows.append({"id": p["id"], "rep": k, "valid": err is None, "error": err, "model_served": meta.get("model_served")})
+            rows.append({"id": p["id"], "rep": k, "valid": err is None, "error": err, "model_served": meta.get("model_served"),
+                         **timing(meta)})
     out = {"model": a.model, "prompts_file": str(a.prompts), "prompts_sha256": hashlib.sha256(raw).hexdigest(),
            "client": client.manifest(), "served": client.served_summary(), "repeats": a.repeats, "threshold": THRESHOLD,
-           "finished": time.time(), "summary": summarise(rows)}
+           "finished": time.time(), "summary": summarise(rows), "timing": timing_summary(rows)}
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / f"screen_gate1_{a.prompts.stem.removeprefix('prompts_')}.json").write_text(json.dumps({**out, "rows": rows}, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps(out["summary"], ensure_ascii=False, indent=1))
