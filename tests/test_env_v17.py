@@ -21,9 +21,10 @@ class EnvV17AmclTests(unittest.TestCase):
         self.assertIn("odom_topic: chassis/odom", y.split("\ncontroller_server:\n")[1].split("\n    FollowPath:")[0])
 
     def test_runner_reports_environment_17(self):
+        """Runner moved on to v1.8 (round 14); v1.7 stays in CONDITIONS.md."""
         s = (ROOT / "experiments/nav2_agent/run_m1.py").read_text()
-        self.assertIn('ENV_VERSION = "1.7"', s)
-        self.assertIn('CONDITION_VERSION = "1.7"', s)
+        self.assertIn('ENV_VERSION = "1.8"', s)
+        self.assertIn('CONDITION_VERSION = "1.8"', s)
 
 
 if __name__ == "__main__":
