@@ -34,3 +34,24 @@
 - **其他失敗照原規則處理**：已經開始跑回合之後的錯誤、check 不通過、模擬器或 Nav2 消失（由 supervisor 的一次自動復原處理）。
 - **記錄**：每次重試寫進重跑那一格的 manifest `run_note.startup_retry`，並寫入 `<OUT>/startup_retries.json` 與最終報告。
 - 實作：`experiments/v2.4/night/startup_retry.py`、`run_v24.sh`；測試 `tests/test_v24_night.py`。
+
+## E3（2026-12-16 第 16 輪，使用者決定；第一晚開跑前決定）
+
+**理由**：開發檢查期間 Nav2 停擺一次（約 09:40:40–09:40:53 UTC），原因未明。程序還在，CPU 0%，節點從 DDS discovery 中消失；原本的存活判斷（`pgrep`）偵測不到。取證見 `experiments/v2.4/night/NAV2_FREEZE_R16.md`。
+
+**存活判斷**：
+- Nav2 算存活，三項都要符合：
+  - 程序存在；
+  - 看得到 `/carter1/map` 的發布者；
+  - 讀得到執行中參數（amcl、map_server、controller_server、planner_server、bt_navigator 的 GetParameters）。
+- 由一個整晚常駐的監看程序 `nav2_watch.py` 每 15 s 檢查一次，記到 `nav2_alive.jsonl`。只用一個 DDS participant，不在夜裡反覆加入、離開。
+- 連續兩次（間隔 15 秒）不符合，才判定為停擺。
+
+**自動復原**：
+- 今晚上限改為**兩次**，第三次發生就停下。
+- 每次復原都重做檢查 a–f，並確認指紋 `43d7473e…`，然後從中斷的那一格重跑。
+- 停擺時先存證據，再重啟：每個執行緒的狀態（`/proc/<pid>/task/*/{comm,wchan,stat}`，ptrace 受限所以沒有堆疊）與 Nav2 log 最後 300 行。
+
+**整晚的紀錄**：
+- 每次檢查失敗、恢復、判定停擺，都記下時間、模擬器與 Nav2 程序的狀態、最後一筆監看結果、當時的格（`liveness_events.jsonl`）。
+- 監看檔本身每 15 s 一筆。

@@ -223,3 +223,45 @@ class StartupRetry(unittest.TestCase):
             self.assertEqual(m["run_note"]["startup_retry"]["retry_no"], 1)
             nk = json.loads(next((t / "out/rep1_stage3/nk").glob("*/manifest.json")).read_text())
             self.assertNotIn("run_note", nk)            # the note belongs to the retried cell only
+
+
+import nav2_watch as NW  # noqa: E402
+
+
+class Liveness(unittest.TestCase):
+    """Errata E3 (round 16, user decision 2026-12-16): Nav2 alive = process + /carter1/map publisher + parameters
+    readable; two failing checks 15 s apart = stalled; at most two recoveries a night."""
+
+    def test_judge(self):
+        ok = {n: True for n in NW.NODES}
+        self.assertTrue(NW.judge(1, ok))
+        self.assertFalse(NW.judge(0, ok))
+        self.assertFalse(NW.judge(1, dict(ok, amcl=False)))
+        self.assertFalse(NW.judge(1, {}))
+
+    def test_status_fresh_stale_missing(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "w.jsonl"
+            self.assertEqual(NW.status(f), 2)
+            f.write_text(json.dumps({"t": "2026-12-16T10:00:00Z", "ok": True}) + "\n")
+            t0 = 1797415200.0                       # 2026-12-16T10:00:00Z
+            self.assertEqual(NW.status(f, 40, now=t0 + 10), 0)
+            self.assertEqual(NW.status(f, 40, now=t0 + 60), 2)
+            with f.open("a") as h:
+                h.write(json.dumps({"t": "2026-12-16T10:00:15Z", "ok": False}) + "\n")
+            self.assertEqual(NW.status(f, 40, now=t0 + 20), 1)
+
+    def test_supervisor_rules(self):
+        src = (ROOT / "experiments/v2.4/night/night_supervisor.sh").read_text()
+        self.assertIn('cd "$(dirname "$0")/../../.."', src)          # repo root from experiments/v2.4/night
+        self.assertIn("MAX_RECOV=${MAX_RECOV:-2}", src)
+        self.assertIn("nav2_watch.py status", src)
+        self.assertIn("save_stall_evidence", src)
+        self.assertIn("liveness_events.jsonl", src)
+        loop = src.split("while kill -0 $CH")[1].split("done")[0]
+        self.assertEqual(loop.count("nav_up"), 2)                  # two checks 15 s apart
+        self.assertIn("sleep 15", loop)
+        for rel in ("experiments/v2.4/night/run_v24.sh", "experiments/v2.3/recovery_checks.py",
+                    "experiments/v2.3/formal_cleanup.sh", "experiments/v2.4/night/nav2_watch.py",
+                    "experiments/v2.3/env_v1.8/check_snap.json"):
+            self.assertTrue((ROOT / rel).exists(), rel)
