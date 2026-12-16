@@ -32,7 +32,7 @@ def problems(run: Path, group: str, L: float, part: str, env=os.environ) -> list
         out.append(f"toolset {a.get('toolset')}/{a.get('toolset_name')}/{a.get('version')} != m1n/{want_v}")
     if a.get("prompt_sha256") != hashlib.sha256(SYSTEM_M1N.encode()).hexdigest():
         out.append("prompt sha != SYSTEM_M1N")
-    if a["llm"]["latency_control"]["target_s"] != L:
+    if (a["llm"].get("latency_control") or {}).get("target_s") != L:   # absent: reported, no KeyError (round 15)
         out.append("target latency")
     if m["git_state"]["dirty"] is not False:
         out.append("dirty tree")
