@@ -1,0 +1,568 @@
+{
+ "label": "offline check (static map + keepout costmap; inference until probed)",
+ "F": {
+  "F1": {
+   "v1": [
+    {
+     "id": "SM_ChairOffice_A31",
+     "label": "chair",
+     "distance_m": 5.2,
+     "z": [
+      -3.3,
+      -2.115
+     ]
+    },
+    {
+     "id": "SM_ChairOffice_A32",
+     "label": "chair",
+     "distance_m": 6.6,
+     "z": [
+      -3.3,
+      -2.115
+     ]
+    },
+    {
+     "id": "SM_ChairOffice_A33",
+     "label": "chair",
+     "distance_m": 8.5,
+     "z": [
+      -3.3,
+      -2.115
+     ]
+    }
+   ],
+   "v2.1": [
+    {
+     "id": "SM_Chair22",
+     "label": "chair",
+     "distance_m": 18.7,
+     "z": [
+      0.0,
+      0.877
+     ]
+    },
+    {
+     "id": "SM_Chair21",
+     "label": "chair",
+     "distance_m": 20.0,
+     "z": [
+      0.0,
+      0.877
+     ]
+    },
+    {
+     "id": "SM_Chair2",
+     "label": "chair",
+     "distance_m": 22.4,
+     "z": [
+      0.0,
+      0.877
+     ]
+    }
+   ]
+  },
+  "F2": {
+   "v1": [
+    {
+     "id": "SM_TableWorkSecurity7",
+     "label": "table",
+     "distance_m": 4.5,
+     "z": [
+      -3.3,
+      -2.553
+     ]
+    },
+    {
+     "id": "SM_TableWorkSecurity8",
+     "label": "table",
+     "distance_m": 6.2,
+     "z": [
+      -3.3,
+      -2.553
+     ]
+    },
+    {
+     "id": "SM_TableWorkSecurity9",
+     "label": "table",
+     "distance_m": 7.9,
+     "z": [
+      -3.3,
+      -2.553
+     ]
+    }
+   ],
+   "v2.1": [
+    {
+     "id": "SM_TableRound_corner4",
+     "label": "table",
+     "distance_m": 9.7,
+     "z": [
+      0.0,
+      0.75
+     ]
+    },
+    {
+     "id": "SM_TableRound_corner_27",
+     "label": "table",
+     "distance_m": 10.2,
+     "z": [
+      0.0,
+      0.75
+     ]
+    },
+    {
+     "id": "SM_TableRoundOverlay5",
+     "label": "table",
+     "distance_m": 10.7,
+     "z": [
+      0.75,
+      0.752
+     ]
+    }
+   ]
+  },
+  "F3": {
+   "v1": [
+    {
+     "id": "SM_WaterCooler6_304",
+     "label": "water cooler",
+     "distance_m": 11.4,
+     "z": [
+      -3.3,
+      -2.2
+     ]
+    },
+    {
+     "id": "SM_WaterCooler5_381",
+     "label": "water cooler",
+     "distance_m": 43.2,
+     "z": [
+      -0.0,
+      1.1
+     ]
+    }
+   ],
+   "v2.1": [
+    {
+     "id": "SM_WaterCooler5_381",
+     "label": "water cooler",
+     "distance_m": 43.2,
+     "z": [
+      -0.0,
+      1.1
+     ]
+    }
+   ]
+  }
+ },
+ "M": {
+  "M1": {
+   "first": "SM_InformationDesk_A_232",
+   "first_approach": [
+    -8.75,
+    -11.1
+   ],
+   "second_from_instruction": [
+    {
+     "id": "SM_Sofa9_331",
+     "label": "sofa",
+     "distance_m": 2.3
+    },
+    {
+     "id": "SM_Sofa6_328",
+     "label": "sofa",
+     "distance_m": 2.6
+    },
+    {
+     "id": "SM_Sofa5_327",
+     "label": "sofa",
+     "distance_m": 2.8
+    }
+   ],
+   "second_from_first_arrival": [
+    {
+     "id": "SM_Sofa7_329",
+     "label": "sofa",
+     "distance_m": 3.4
+    },
+    {
+     "id": "SM_Sofa6_328",
+     "label": "sofa",
+     "distance_m": 5.9
+    },
+    {
+     "id": "SM_Sofa5_327",
+     "label": "sofa",
+     "distance_m": 6.8
+    }
+   ],
+   "instruction_choice_dist_from_first_m": 9.15,
+   "committed_choice_dist_from_first_m": 3.35
+  },
+  "M2": {
+   "first": "SM_ReceptionInscription2",
+   "first_approach": [
+    -1.45,
+    -0.8
+   ],
+   "second_from_instruction": [
+    {
+     "id": "SM_Plant7_463",
+     "label": "plant",
+     "distance_m": 4.7
+    },
+    {
+     "id": "SM_Plant8",
+     "label": "plant",
+     "distance_m": 4.8
+    },
+    {
+     "id": "SM_Plant15",
+     "label": "plant",
+     "distance_m": 6.5
+    }
+   ],
+   "second_from_first_arrival": [
+    {
+     "id": "SM_Plant15",
+     "label": "plant",
+     "distance_m": 2.6
+    },
+    {
+     "id": "SM_Plant14",
+     "label": "plant",
+     "distance_m": 3.6
+    },
+    {
+     "id": "SM_Plant8",
+     "label": "plant",
+     "distance_m": 6.1
+    }
+   ],
+   "instruction_choice_dist_from_first_m": 7.17,
+   "committed_choice_dist_from_first_m": 2.56
+  }
+ },
+ "P1": {
+  "n": 0,
+  "by_object": {},
+  "top": []
+ },
+ "P1_scans": [
+  {
+   "pose": "info-desk_1",
+   "start": [
+    -3.98,
+    -6.32,
+    -149
+   ],
+   "object": "SM_ReceptionTableCornerOutside5",
+   "d_obj": 2.0,
+   "ring": {
+    "x": -3.25,
+    "y": -4.65,
+    "path_m": 1.66
+   },
+   "path-binned": {
+    "x": -2.3,
+    "y": -4.65,
+    "path_m": 1.96
+   },
+   "differ": false
+  },
+  {
+   "pose": "info-desk_2",
+   "start": [
+    -4.77,
+    -6.88,
+    -146
+   ],
+   "object": "SM_ReceptionTableCornerOutside5",
+   "d_obj": 2.7,
+   "ring": {
+    "x": -3.25,
+    "y": -4.65,
+    "path_m": 2.3
+   },
+   "path-binned": {
+    "x": -1.8,
+    "y": -4.65,
+    "path_m": 2.98
+   },
+   "differ": true
+  },
+  {
+   "pose": "info-desk_3",
+   "start": [
+    -5.62,
+    -7.4,
+    -150
+   ],
+   "object": "SM_ReceptionTableCornerOutside4_454",
+   "d_obj": 3.1,
+   "ring": {
+    "x": -7.35,
+    "y": -4.65,
+    "path_m": 2.75
+   },
+   "path-binned": {
+    "x": -7.85,
+    "y": -4.65,
+    "path_m": 2.83
+   },
+   "differ": false
+  },
+  {
+   "pose": "info-desk_4",
+   "start": [
+    -6.51,
+    -7.94,
+    -146
+   ],
+   "object": "SM_ReceptionTableCornerOutside4_454",
+   "d_obj": 3.6,
+   "ring": {
+    "x": -7.9,
+    "y": -4.65,
+    "path_m": 3.3
+   },
+   "path-binned": {
+    "x": -7.9,
+    "y": -4.65,
+    "path_m": 3.3
+   },
+   "differ": false
+  },
+  {
+   "pose": "info-desk_5",
+   "start": [
+    -7.3,
+    -8.55,
+    -139
+   ],
+   "object": "SM_ReceptionTableCornerOutside4_454",
+   "d_obj": 4.2,
+   "ring": {
+    "x": -7.9,
+    "y": -4.65,
+    "path_m": 3.9
+   },
+   "path-binned": {
+    "x": -7.9,
+    "y": -4.65,
+    "path_m": 3.9
+   },
+   "differ": false
+  },
+  {
+   "pose": "info-desk_6",
+   "start": [
+    -8.01,
+    -9.25,
+    -130
+   ],
+   "object": "SM_ReceptionTableCornerOutside4_454",
+   "d_obj": 4.9,
+   "ring": {
+    "x": -7.9,
+    "y": -4.65,
+    "path_m": 4.6
+   },
+   "path-binned": {
+    "x": -7.9,
+    "y": -4.65,
+    "path_m": 4.6
+   },
+   "differ": false
+  },
+  {
+   "pose": "info-desk_7",
+   "start": [
+    -8.5,
+    -10.07,
+    -108
+   ],
+   "object": "SM_ReceptionTableCornerOutside4_454",
+   "d_obj": 5.8,
+   "ring": {
+    "x": -7.9,
+    "y": -4.65,
+    "path_m": 5.4
+   },
+   "path-binned": {
+    "x": -7.9,
+    "y": -4.65,
+    "path_m": 5.4
+   },
+   "differ": false
+  },
+  {
+   "pose": "sofa-from-c2_1",
+   "start": [
+    1.59,
+    -0.2,
+    -135
+   ],
+   "object": "SM_ReceptionInscription2",
+   "d_obj": 3.4,
+   "ring": {
+    "x": -2.45,
+    "y": 0.6,
+    "path_m": 10.33
+   },
+   "path-binned": {
+    "x": -1.35,
+    "y": -0.85,
+    "path_m": 2.95
+   },
+   "differ": true
+  },
+  {
+   "pose": "sofa-from-c2_2",
+   "start": [
+    1.06,
+    -1.04,
+    -121
+   ],
+   "object": "SM_ReceptionTableStraight5",
+   "d_obj": 2.9,
+   "ring": {
+    "x": -1.45,
+    "y": -1.7,
+    "path_m": 2.5
+   },
+   "path-binned": {
+    "x": -1.45,
+    "y": -1.7,
+    "path_m": 2.5
+   },
+   "differ": false
+  },
+  {
+   "pose": "sofa-from-c2_3",
+   "start": [
+    0.43,
+    -1.87,
+    -131
+   ],
+   "object": "SM_ReceptionTableStraight5",
+   "d_obj": 2.2,
+   "ring": {
+    "x": -1.45,
+    "y": -1.7,
+    "path_m": 1.9
+   },
+   "path-binned": {
+    "x": -1.45,
+    "y": -1.7,
+    "path_m": 1.9
+   },
+   "differ": false
+  },
+  {
+   "pose": "sofa-from-c2_4",
+   "start": [
+    -0.18,
+    -2.61,
+    -124
+   ],
+   "object": "SM_ReceptionTableCornerOutside5",
+   "d_obj": 1.6,
+   "ring": {
+    "x": -1.45,
+    "y": -2.85,
+    "path_m": 1.25
+   },
+   "path-binned": {
+    "x": -1.45,
+    "y": -4.25,
+    "path_m": 1.79
+   },
+   "differ": true
+  },
+  {
+   "pose": "sofa-from-c2_5",
+   "start": [
+    -0.62,
+    -3.51,
+    -111
+   ],
+   "object": "SM_ReceptionTableCornerOutside5",
+   "d_obj": 1.2,
+   "ring": {
+    "x": -1.45,
+    "y": -3.55,
+    "path_m": 0.85
+   },
+   "path-binned": {
+    "x": -1.45,
+    "y": -3.95,
+    "path_m": 0.96
+   },
+   "differ": false
+  },
+  {
+   "pose": "sofa-from-c2_6",
+   "start": [
+    -1.0,
+    -4.48,
+    -114
+   ],
+   "object": "SM_ReceptionTableCornerOutside5",
+   "d_obj": 0.8,
+   "ring": {
+    "x": -1.45,
+    "y": -4.4,
+    "path_m": 0.46
+   },
+   "path-binned": {
+    "x": -1.45,
+    "y": -4.4,
+    "path_m": 0.46
+   },
+   "differ": false
+  },
+  {
+   "pose": "sofa-from-c2_7",
+   "start": [
+    -1.43,
+    -5.34,
+    -114
+   ],
+   "object": "SM_ReceptionTableCornerOutside5",
+   "d_obj": 1.1,
+   "ring": {
+    "x": -1.65,
+    "y": -4.65,
+    "path_m": 0.73
+   },
+   "path-binned": {
+    "x": -1.65,
+    "y": -4.65,
+    "path_m": 0.73
+   },
+   "differ": false
+  },
+  {
+   "pose": "sofa-from-c2_8",
+   "start": [
+    -1.57,
+    -6.34,
+    -79
+   ],
+   "object": "SM_ReceptionTableCornerOutside5",
+   "d_obj": 2.0,
+   "ring": {
+    "x": -1.9,
+    "y": -4.65,
+    "path_m": 1.7
+   },
+   "path-binned": {
+    "x": -1.9,
+    "y": -4.65,
+    "path_m": 1.7
+   },
+   "differ": false
+  }
+ ]
+}

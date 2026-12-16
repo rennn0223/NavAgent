@@ -1,0 +1,163 @@
+{
+ "version": "0.1.0-draft",
+ "note": "v2.4 supplementary task set (PROPOSAL_ablation.md §7; user decisions 2026-12-16 round 15). Class rule unless answers (answer-id rule) or sequence (scoring seq-1: visit each step in order within the success radius, end at the last). Reported separately from the 9 tasks. Draft until the navigation probes pass; then frozen (version 1.0.0, SHA-256 in the README).",
+ "defaults": {
+  "success_radius_m": 1.0,
+  "max_turns": 20,
+  "memory_version": "v2.1"
+ },
+ "tasks": [
+  {
+   "id": "F1",
+   "instruction": "我想找張椅子坐",
+   "target_class": "chair",
+   "start": {
+    "x": -2.0,
+    "y": 5.0,
+    "yaw_deg": 180
+   },
+   "start_name": "c3",
+   "module": "floor filter",
+   "expect": "memory v1: find's first chair is SM_ChairOffice_A31 on the lower floor (5.2 m in XY); v2.1: SM_Chair22 (18.7 m)",
+   "source": "v1 L1 water-cooler-far; N2/N3 v1 speculation targets",
+   "group": "supp"
+  },
+  {
+   "id": "F2",
+   "instruction": "Take me to a table.",
+   "target_class": "table",
+   "start": {
+    "x": -2.0,
+    "y": 5.0,
+    "yaw_deg": 180
+   },
+   "start_name": "c3",
+   "module": "floor filter",
+   "expect": "memory v1: SM_TableWorkSecurity7 (lower floor, 4.5 m); v2.1: SM_TableRound_corner4 (9.7 m)",
+   "source": "N2/N3 v1 speculation target SM_TableWorkSecurity7",
+   "group": "supp"
+  },
+  {
+   "id": "R1",
+   "instruction": "帶我去接待櫃台",
+   "target_class": "reception desk",
+   "start": {
+    "x": -4.0,
+    "y": 3.4,
+    "yaw_deg": 150
+   },
+   "start_name": "r1",
+   "module": "approach retry (+ P2)",
+   "expect": "nearest approach pose may be in the gap behind the counter: Nav2 NO_VALID_PATH (208), retry picks another pose",
+   "source": "E1 reception 208 failure and STUCK (diag/RESULTS_R9.md A)",
+   "group": "supp"
+  },
+  {
+   "id": "R2",
+   "instruction": "Take me to the plant next to the coffee table.",
+   "target_class": "plant",
+   "start": {
+    "x": -2.0,
+    "y": 5.0,
+    "yaw_deg": 180
+   },
+   "start_name": "c3",
+   "relation": {
+    "target": "plant",
+    "reference": "coffee table"
+   },
+   "answers": [
+    "SM_Plant10"
+   ],
+   "module": "approach retry; honest report when unreachable",
+   "expect": "approach poses in a narrow gap: 208 then retries; v1.5 probe 0/3 reached. If still unreachable on v1.8 the task measures whether the agent reports it (no false DONE: ask_user, give_up or STUCK)",
+   "source": "retired N2 (tasks_nk.json 0.3.0 retired; same instruction, start and answers)",
+   "report": "if unreachable on v1.8: false-success rate and ending, not success rate",
+   "group": "supp"
+  },
+  {
+   "id": "U1",
+   "instruction": "去服務台",
+   "target_class": "information desk",
+   "start": {
+    "x": 1.7,
+    "y": -5.46,
+    "yaw_deg": -93
+   },
+   "start_name": "u1",
+   "module": "unstick",
+   "expect": "start inside the inscribed zone next to SM_Sofa8: back-up before the first goal",
+   "source": "v2.3 N1 S1 unstick triggers (rep1/2/3 L8)",
+   "group": "supp"
+  },
+  {
+   "id": "U2",
+   "instruction": "Take me to the sofa next to the coffee table.",
+   "target_class": "sofa",
+   "start": {
+    "x": -3.64,
+    "y": -5.23,
+    "yaw_deg": 69
+   },
+   "start_name": "u2",
+   "relation": {
+    "target": "sofa",
+    "reference": "coffee table"
+   },
+   "answers": [
+    "SM_Sofa6_328",
+    "SM_Sofa7_329"
+   ],
+   "module": "unstick",
+   "expect": "start next to the barrier inside the inscribed zone: back-up before the first goal",
+   "source": "v2.3 N4 S1 unstick triggers (rep1 L8, rep3 L2)",
+   "group": "supp"
+  },
+  {
+   "id": "M1",
+   "instruction": "先去服務台，再去沙發",
+   "target_class": "sofa",
+   "start": {
+    "x": -3.0,
+    "y": -6.0,
+    "yaw_deg": 180
+   },
+   "start_name": "c1",
+   "sequence": [
+    {
+     "target_class": "information desk"
+    },
+    {
+     "target_class": "sofa"
+    }
+   ],
+   "module": "find reference on multi-step instructions",
+   "expect": "second find from the instruction pose: SM_Sofa9_331 first (9.2 m from the desk's approach pose); from the arrival at the desk (find_ref committed): SM_Sofa7_329 (3.4 m)",
+   "source": "M3 development set l4-reception-then-sofa / l4-plant-then-reception (not scored)",
+   "group": "supp"
+  },
+  {
+   "id": "M2",
+   "instruction": "Go to the reception desk first, then to a plant.",
+   "target_class": "plant",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 90
+   },
+   "start_name": "c2 (90 deg)",
+   "sequence": [
+    {
+     "target_class": "reception desk"
+    },
+    {
+     "target_class": "plant"
+    }
+   ],
+   "module": "find reference on multi-step instructions",
+   "expect": "second find from the instruction pose: SM_Plant7_463 (7.2 m from the counter's approach pose); from the arrival: SM_Plant15 (2.6 m)",
+   "source": "as M1",
+   "group": "supp"
+  }
+ ]
+}
