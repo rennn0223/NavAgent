@@ -226,6 +226,21 @@
    "expect": "second find from the instruction pose: SM_Plant7_463 (11.1 m from SM_Sofa8_330); from the arrival: SM_Plant8 (0.8 m)",
    "source": "as M1",
    "group": "supp"
+  },
+  {
+   "id": "P1",
+   "instruction": "帶我去接待櫃台",
+   "target_class": "reception desk",
+   "start": {
+    "x": 2.0,
+    "y": 1.0,
+    "yaw_deg": -167.0
+   },
+   "start_name": "p1",
+   "group": "supp",
+   "module": "approach sort P2",
+   "expect": "ring picks a pose needing a detour; P2 switches side",
+   "source": "reception ring 1/5 vs P2 5/5 (round 10)"
   }
  ]
 }
