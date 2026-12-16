@@ -40,3 +40,15 @@ def floor_filter(version: str, root: Path = ROOT):
     if got != want:
         raise ValueError(f"floor rule {version} changed since it was frozen: {got} != {want}")
     return (lambda o: fn(o["z"])), {"version": version, "files": got}
+
+
+def memory_and_score_filters(memory_version: str, score_memory: str | None = None, root: Path = ROOT) -> dict:
+    """v2.4 ablation prerequisite (user decision 2026-12-16 round 14, item 4a): the agent's oracle memory and the
+    scoring truth may use different floor versions. score_memory None (default) = the same as memory_version, i.e.
+    exactly the behaviour before the split. Answer ids and dropped tasks belong to the scoring side.
+    Returns {"memory": (keep, rule), "score": (keep, rule), "score_version": str, "split": bool}."""
+    score_version = score_memory or memory_version
+    mem = floor_filter(memory_version, root)
+    score = mem if score_version == memory_version else floor_filter(score_version, root)
+    return {"memory": mem, "score": score, "score_version": score_version, "split": score_version != memory_version}
+

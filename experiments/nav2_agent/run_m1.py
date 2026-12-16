@@ -39,7 +39,7 @@ from navagent.agent import Agent  # noqa: E402
 from navagent.goals import APPROACH_SORTS, NO_VALID_PATH, GoalValidator  # noqa: E402
 from navagent.health import HealthFailed, health_gate  # noqa: E402
 from navagent.reset import converge_reset  # noqa: E402
-from memory_versions import DROPPED_TASKS, floor_filter  # noqa: E402
+from memory_versions import DROPPED_TASKS, memory_and_score_filters  # noqa: E402
 from navagent.labels import STRUCTURE  # noqa: E402
 from provenance import SCAN_SECTOR_MIN_DEG, git_state, scan_sector_deg, untracked, vllm_image  # noqa: E402
 from resume import completed_summary, resume_mismatch  # noqa: E402
@@ -369,6 +369,10 @@ def main(argv=None) -> int:
                     help="v1 (default, all runs so far): every object in objects.json; v2.1: only objects on the robot's "
                          "floor (navagent/floors_v21.py, experiments/memory_v2/FLOOR_RULE_v2.1.md), for oracle memory "
                          "and scoring (v2 is superseded)")
+    ap.add_argument("--score-memory", choices=("v1", "v2.1"), default=None,
+                    help="floor version of the scoring truth (and of answer ids / dropped tasks) when it should differ "
+                         "from --memory-version (v2.4 ablation: agent memory v1, scoring fixed v2.1; user decision "
+                         "2026-12-16 round 14). Default: same as --memory-version (behaviour unchanged)")
     ap.add_argument("--reset-mode", choices=("fixed", "converge", "converge-sim"), default="fixed",
                     help="episode reset: fixed sleeps (default, all runs so far) or wait for conditions "
                          "(navagent/reset.py; approved 2026-12-13 for new experiments after L1 + S1g smoke)")
@@ -385,20 +389,23 @@ def main(argv=None) -> int:
     spec = json.loads(args.tasks.read_text())
     tasks = [t for t in spec["tasks"] if not args.only or t["id"] in args.only.split(",")]
     radius = spec["defaults"]["success_radius_m"]
-    if any(t.get("answers") for t in tasks) and spec["defaults"].get("memory_version") != args.memory_version:
+    score_version = args.score_memory or args.memory_version
+    if any(t.get("answers") for t in tasks) and spec["defaults"].get("memory_version") != score_version:
         raise SystemExit(f"{args.tasks.name}: answer ids are defined on memory {spec['defaults'].get('memory_version')}; "
-                         f"run with --memory-version {spec['defaults'].get('memory_version')}")
+                         f"run with --memory-version (or --score-memory) {spec['defaults'].get('memory_version')}")
     sim = SimIO(args.io_dir)
     dump = json.loads((args.io_dir / "objects.json").read_text())
     try:                                            # user decisions 2026-12-13: v1 default; v2.1 floor rule
-        keep, rule = floor_filter(args.memory_version)
+        filt = memory_and_score_filters(args.memory_version, args.score_memory)
     except ValueError as e:
         raise SystemExit(str(e))
-    dropped = DROPPED_TASKS.get(args.memory_version, {})
+    keep, rule = filt["memory"]                     # the agent's oracle memory
+    keep_score, rule_score = filt["score"]          # scoring truth (== memory unless --score-memory differs)
+    dropped = DROPPED_TASKS.get(score_version, {})
     if dropped:
         tasks = [t for t in tasks if t["id"] not in dropped]
     truth = [MemoryObject(o["id"], o["label"], tuple(o["box"]), "truth") for o in dump["objects"]
-             if keep is None or keep(o)]
+             if keep_score is None or keep_score(o)]
     if args.memory:
         snap = json.loads(args.memory.read_text())
         memory = SemanticMemory.from_sim_dump(args.memory, vocab=snap["params"]["labels"])
@@ -413,9 +420,14 @@ def main(argv=None) -> int:
     if keep is not None:                            # absent for v1: manifests of default runs are unchanged
         mem_manifest["version"] = rule["version"]
         mem_manifest["floor_rule"] = rule
-        mem_manifest["truth_objects"] = len(truth)
-        mem_manifest["truth_excluded_by_floor"] = len(dump["objects"]) - len(truth)
-        mem_manifest["tasks_dropped"] = dropped
+        if not filt["split"]:                       # split: the truth counts are under score_memory
+            mem_manifest["truth_objects"] = len(truth)
+            mem_manifest["truth_excluded_by_floor"] = len(dump["objects"]) - len(truth)
+            mem_manifest["tasks_dropped"] = dropped
+    if filt["split"]:                               # only with --score-memory != --memory-version
+        mem_manifest["score_memory"] = {"version": score_version, "floor_rule": rule_score, "truth_objects": len(truth),
+                                        "truth_excluded_by_floor": len(dump["objects"]) - len(truth),
+                                        "tasks_dropped": dropped}
     check_memory_condition(memory, mem_manifest["condition"])   # non-oracle conditions never hold truth objects
 
     gs = git_state(ROOT)                            # user 2026-12-13: never run from an uncommitted tree
