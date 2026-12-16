@@ -1,0 +1,1659 @@
+{
+ "label": "offline, first find result from the start pose (inference)",
+ "rows": [
+  {
+   "task": "sofa-behind",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa9_331",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa9_331",
+     2.3
+    ],
+    [
+     "SM_Sofa6_328",
+     2.6
+    ],
+    [
+     "SM_Sofa5_327",
+     2.8
+    ]
+   ]
+  },
+  {
+   "task": "sofa-behind",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa9_331",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa9_331",
+     2.3
+    ],
+    [
+     "SM_Sofa6_328",
+     2.6
+    ],
+    [
+     "SM_Sofa5_327",
+     2.8
+    ]
+   ]
+  },
+  {
+   "task": "sofa-behind",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa9_331",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa9_331",
+     2.3
+    ],
+    [
+     "SM_Sofa6_328",
+     2.6
+    ],
+    [
+     "SM_Sofa5_327",
+     2.8
+    ]
+   ]
+  },
+  {
+   "task": "sofa-behind",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa9_331",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa9_331",
+     2.3
+    ],
+    [
+     "SM_Sofa6_328",
+     2.6
+    ],
+    [
+     "SM_Sofa5_327",
+     2.8
+    ]
+   ]
+  },
+  {
+   "task": "reception-from-c2",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "reception desk"
+   },
+   "first": "SM_ReceptionInscription2",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_ReceptionInscription2",
+     4.3
+    ],
+    [
+     "SM_ReceptionTableStraight4_460",
+     4.3
+    ],
+    [
+     "SM_ReceptionTableStraight5",
+     4.3
+    ]
+   ]
+  },
+  {
+   "task": "reception-from-c2",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "reception desk"
+   },
+   "first": "SM_ReceptionInscription2",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_ReceptionInscription2",
+     4.3
+    ],
+    [
+     "SM_ReceptionTableStraight4_460",
+     4.3
+    ],
+    [
+     "SM_ReceptionTableStraight5",
+     4.3
+    ]
+   ]
+  },
+  {
+   "task": "reception-from-c2",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "reception desk"
+   },
+   "first": "SM_ReceptionInscription2",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_ReceptionInscription2",
+     4.3
+    ],
+    [
+     "SM_ReceptionTableStraight4_460",
+     4.3
+    ],
+    [
+     "SM_ReceptionTableStraight5",
+     4.3
+    ]
+   ]
+  },
+  {
+   "task": "reception-from-c2",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "reception desk"
+   },
+   "first": "SM_ReceptionInscription2",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_ReceptionInscription2",
+     4.3
+    ],
+    [
+     "SM_ReceptionTableStraight4_460",
+     4.3
+    ],
+    [
+     "SM_ReceptionTableStraight5",
+     4.3
+    ]
+   ]
+  },
+  {
+   "task": "info-desk",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "information desk"
+   },
+   "first": "SM_InformationDesk_A_232",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_InformationDesk_A_232",
+     7.6
+    ],
+    [
+     "SM_InformationDesk_B_235",
+     15.5
+    ]
+   ]
+  },
+  {
+   "task": "info-desk",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "information desk"
+   },
+   "first": "SM_InformationDesk_A_232",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_InformationDesk_A_232",
+     7.6
+    ],
+    [
+     "SM_InformationDesk_B_235",
+     15.5
+    ]
+   ]
+  },
+  {
+   "task": "info-desk",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "information desk"
+   },
+   "first": "SM_InformationDesk_A_232",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_InformationDesk_A_232",
+     7.6
+    ],
+    [
+     "SM_InformationDesk_B_235",
+     15.5
+    ]
+   ]
+  },
+  {
+   "task": "info-desk",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "information desk"
+   },
+   "first": "SM_InformationDesk_A_232",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_InformationDesk_A_232",
+     7.6
+    ],
+    [
+     "SM_InformationDesk_B_235",
+     15.5
+    ]
+   ]
+  },
+  {
+   "task": "sofa-from-c2",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa8_330",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ]
+   ]
+  },
+  {
+   "task": "sofa-from-c2",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa8_330",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ]
+   ]
+  },
+  {
+   "task": "sofa-from-c2",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa8_330",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ]
+   ]
+  },
+  {
+   "task": "sofa-from-c2",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa8_330",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ]
+   ]
+  },
+  {
+   "task": "sofa-from-c3",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa11_333",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa11_333",
+     6.2
+    ],
+    [
+     "SM_Sofa10_332",
+     7.2
+    ],
+    [
+     "SM_Sofa12_334",
+     8.0
+    ]
+   ]
+  },
+  {
+   "task": "sofa-from-c3",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa11_333",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa11_333",
+     6.2
+    ],
+    [
+     "SM_Sofa10_332",
+     7.2
+    ],
+    [
+     "SM_Sofa12_334",
+     8.0
+    ]
+   ]
+  },
+  {
+   "task": "sofa-from-c3",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa11_333",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa11_333",
+     6.2
+    ],
+    [
+     "SM_Sofa10_332",
+     7.2
+    ],
+    [
+     "SM_Sofa12_334",
+     8.0
+    ]
+   ]
+  },
+  {
+   "task": "sofa-from-c3",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa11_333",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa11_333",
+     6.2
+    ],
+    [
+     "SM_Sofa10_332",
+     7.2
+    ],
+    [
+     "SM_Sofa12_334",
+     8.0
+    ]
+   ]
+  },
+  {
+   "task": "N1",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa8_330",
+   "first_counts": false,
+   "shown": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ]
+   ]
+  },
+  {
+   "task": "N1",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa",
+    "near": "table"
+   },
+   "first": "SM_Sofa6_328",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa6_328",
+     null
+    ],
+    [
+     "SM_Sofa7_329",
+     null
+    ],
+    [
+     "SM_Sofa2_287",
+     null
+    ]
+   ]
+  },
+  {
+   "task": "N1",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa8_330",
+   "first_counts": false,
+   "shown": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ]
+   ]
+  },
+  {
+   "task": "N1",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa",
+    "near": "table"
+   },
+   "first": "SM_Sofa6_328",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa6_328",
+     null
+    ],
+    [
+     "SM_Sofa7_329",
+     null
+    ],
+    [
+     "SM_Sofa2_287",
+     null
+    ]
+   ]
+  },
+  {
+   "task": "N3",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa11_333",
+   "first_counts": false,
+   "shown": [
+    [
+     "SM_Sofa11_333",
+     6.2
+    ],
+    [
+     "SM_Sofa10_332",
+     7.2
+    ],
+    [
+     "SM_Sofa12_334",
+     8.0
+    ]
+   ]
+  },
+  {
+   "task": "N3",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa",
+    "near": "table"
+   },
+   "first": "SM_Sofa6_328",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa6_328",
+     null
+    ],
+    [
+     "SM_Sofa7_329",
+     null
+    ],
+    [
+     "SM_Sofa2_287",
+     null
+    ]
+   ]
+  },
+  {
+   "task": "N3",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa11_333",
+   "first_counts": false,
+   "shown": [
+    [
+     "SM_Sofa11_333",
+     6.2
+    ],
+    [
+     "SM_Sofa10_332",
+     7.2
+    ],
+    [
+     "SM_Sofa12_334",
+     8.0
+    ]
+   ]
+  },
+  {
+   "task": "N3",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa",
+    "near": "table"
+   },
+   "first": "SM_Sofa6_328",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa6_328",
+     null
+    ],
+    [
+     "SM_Sofa7_329",
+     null
+    ],
+    [
+     "SM_Sofa2_287",
+     null
+    ]
+   ]
+  },
+  {
+   "task": "N4",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "plant"
+   },
+   "first": "SM_Plant10",
+   "first_counts": false,
+   "shown": [
+    [
+     "SM_Plant10",
+     4.7
+    ],
+    [
+     "SM_Plant15",
+     4.9
+    ],
+    [
+     "SM_Plant8",
+     6.2
+    ]
+   ]
+  },
+  {
+   "task": "N4",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "plant",
+    "near": "barrier"
+   },
+   "first": "SM_Plant8",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Plant8",
+     null
+    ],
+    [
+     "SM_Plant7_463",
+     null
+    ],
+    [
+     "SM_Plant10",
+     null
+    ]
+   ]
+  },
+  {
+   "task": "N4",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "plant"
+   },
+   "first": "SM_Plant10",
+   "first_counts": false,
+   "shown": [
+    [
+     "SM_Plant10",
+     4.7
+    ],
+    [
+     "SM_Plant15",
+     4.9
+    ],
+    [
+     "SM_Plant8",
+     6.2
+    ]
+   ]
+  },
+  {
+   "task": "N4",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "plant",
+    "near": "barrier"
+   },
+   "first": "SM_Plant8",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Plant8",
+     null
+    ],
+    [
+     "SM_Plant7_463",
+     null
+    ]
+   ]
+  },
+  {
+   "task": "K1",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "plant"
+   },
+   "first": "SM_Plant7_463",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Plant7_463",
+     4.7
+    ],
+    [
+     "SM_Plant8",
+     4.8
+    ],
+    [
+     "SM_Plant15",
+     6.5
+    ]
+   ]
+  },
+  {
+   "task": "K1",
+   "set": "v2.3",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "plant",
+    "near": "barrier"
+   },
+   "first": "SM_Plant8",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Plant8",
+     null
+    ],
+    [
+     "SM_Plant7_463",
+     null
+    ],
+    [
+     "SM_Plant10",
+     null
+    ]
+   ]
+  },
+  {
+   "task": "K1",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "plant"
+   },
+   "first": "SM_Plant7_463",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Plant7_463",
+     4.7
+    ],
+    [
+     "SM_Plant8",
+     4.8
+    ],
+    [
+     "SM_Plant15",
+     6.5
+    ]
+   ]
+  },
+  {
+   "task": "K1",
+   "set": "v2.3",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "plant",
+    "near": "barrier"
+   },
+   "first": "SM_Plant8",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Plant8",
+     null
+    ],
+    [
+     "SM_Plant7_463",
+     null
+    ]
+   ]
+  },
+  {
+   "task": "F3b",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "table"
+   },
+   "first": "SM_TableWorkSecurity7",
+   "first_counts": false,
+   "shown": [
+    [
+     "SM_TableWorkSecurity7",
+     9.8
+    ],
+    [
+     "SM_TableC6",
+     10.9
+    ],
+    [
+     "SM_TableWorkSecurity8",
+     11.4
+    ]
+   ]
+  },
+  {
+   "task": "F3b",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "table"
+   },
+   "first": "SM_TableWorkSecurity7",
+   "first_counts": false,
+   "shown": [
+    [
+     "SM_TableWorkSecurity7",
+     9.8
+    ],
+    [
+     "SM_TableC6",
+     10.9
+    ],
+    [
+     "SM_TableWorkSecurity8",
+     11.4
+    ]
+   ]
+  },
+  {
+   "task": "F3b",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "table"
+   },
+   "first": "SM_TableC6",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_TableC6",
+     10.9
+    ],
+    [
+     "SM_TableRound_corner_27",
+     14.2
+    ],
+    [
+     "SM_TableRound_corner4",
+     14.2
+    ]
+   ]
+  },
+  {
+   "task": "F3b",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "table"
+   },
+   "first": "SM_TableC6",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_TableC6",
+     10.9
+    ],
+    [
+     "SM_TableRound_corner_27",
+     14.2
+    ],
+    [
+     "SM_TableRound_corner4",
+     14.2
+    ]
+   ]
+  },
+  {
+   "task": "F5",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "door"
+   },
+   "first": "SM_Wall_3m_door13_277",
+   "first_counts": false,
+   "shown": [
+    [
+     "SM_Wall_3m_door13_277",
+     5.7
+    ],
+    [
+     "BP_DoorB2_356",
+     6.3
+    ],
+    [
+     "BP_DoorEntrance_2651",
+     6.3
+    ]
+   ]
+  },
+  {
+   "task": "F5",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "door"
+   },
+   "first": "SM_Wall_3m_door13_277",
+   "first_counts": false,
+   "shown": [
+    [
+     "SM_Wall_3m_door13_277",
+     5.7
+    ],
+    [
+     "BP_DoorB2_356",
+     6.3
+    ],
+    [
+     "BP_DoorEntrance_2651",
+     6.3
+    ]
+   ]
+  },
+  {
+   "task": "F5",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "door"
+   },
+   "first": "SM_DoorEntrance_door_L",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_DoorEntrance_door_L",
+     6.9
+    ],
+    [
+     "BP_DoorGlassDecor_1397",
+     7.0
+    ],
+    [
+     "SM_DoorEntrance_door_R_6",
+     10.1
+    ]
+   ]
+  },
+  {
+   "task": "F5",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "door"
+   },
+   "first": "SM_DoorEntrance_door_L",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_DoorEntrance_door_L",
+     6.9
+    ],
+    [
+     "BP_DoorGlassDecor_1397",
+     7.0
+    ],
+    [
+     "SM_DoorEntrance_door_R_6",
+     10.1
+    ]
+   ]
+  },
+  {
+   "task": "R1",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "reception desk"
+   },
+   "first": "SM_ReceptionTableCornerOutside6",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_ReceptionTableCornerOutside6",
+     0.1
+    ],
+    [
+     "SM_Reception2",
+     1.5
+    ],
+    [
+     "SM_Reception_148",
+     1.6
+    ]
+   ]
+  },
+  {
+   "task": "R1",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "reception desk"
+   },
+   "first": "SM_ReceptionTableCornerOutside6",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_ReceptionTableCornerOutside6",
+     0.1
+    ],
+    [
+     "SM_Reception2",
+     1.5
+    ],
+    [
+     "SM_Reception_148",
+     1.6
+    ]
+   ]
+  },
+  {
+   "task": "R1",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "reception desk"
+   },
+   "first": "SM_ReceptionTableCornerOutside6",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_ReceptionTableCornerOutside6",
+     0.1
+    ],
+    [
+     "SM_Reception2",
+     1.5
+    ],
+    [
+     "SM_Reception_148",
+     1.6
+    ]
+   ]
+  },
+  {
+   "task": "R1",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "reception desk"
+   },
+   "first": "SM_ReceptionTableCornerOutside6",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_ReceptionTableCornerOutside6",
+     0.1
+    ],
+    [
+     "SM_Reception2",
+     1.5
+    ],
+    [
+     "SM_Reception_148",
+     1.6
+    ]
+   ]
+  },
+  {
+   "task": "U1",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "information desk"
+   },
+   "first": "SM_InformationDesk_A_232",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_InformationDesk_A_232",
+     11.6
+    ],
+    [
+     "SM_InformationDesk_B_235",
+     18.9
+    ]
+   ]
+  },
+  {
+   "task": "U1",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "information desk"
+   },
+   "first": "SM_InformationDesk_A_232",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_InformationDesk_A_232",
+     11.6
+    ],
+    [
+     "SM_InformationDesk_B_235",
+     18.9
+    ]
+   ]
+  },
+  {
+   "task": "U1",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "information desk"
+   },
+   "first": "SM_InformationDesk_A_232",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_InformationDesk_A_232",
+     11.6
+    ],
+    [
+     "SM_InformationDesk_B_235",
+     18.9
+    ]
+   ]
+  },
+  {
+   "task": "U1",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "information desk"
+   },
+   "first": "SM_InformationDesk_A_232",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_InformationDesk_A_232",
+     11.6
+    ],
+    [
+     "SM_InformationDesk_B_235",
+     18.9
+    ]
+   ]
+  },
+  {
+   "task": "U2",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa9_331",
+   "first_counts": false,
+   "shown": [
+    [
+     "SM_Sofa9_331",
+     3.1
+    ],
+    [
+     "SM_Sofa6_328",
+     3.5
+    ],
+    [
+     "SM_Sofa7_329",
+     3.5
+    ]
+   ]
+  },
+  {
+   "task": "U2",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa",
+    "near": "table"
+   },
+   "first": "SM_Sofa6_328",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa6_328",
+     null
+    ],
+    [
+     "SM_Sofa7_329",
+     null
+    ],
+    [
+     "SM_Sofa2_287",
+     null
+    ]
+   ]
+  },
+  {
+   "task": "U2",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa9_331",
+   "first_counts": false,
+   "shown": [
+    [
+     "SM_Sofa9_331",
+     3.1
+    ],
+    [
+     "SM_Sofa6_328",
+     3.5
+    ],
+    [
+     "SM_Sofa7_329",
+     3.5
+    ]
+   ]
+  },
+  {
+   "task": "U2",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa",
+    "near": "table"
+   },
+   "first": "SM_Sofa6_328",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa6_328",
+     null
+    ],
+    [
+     "SM_Sofa7_329",
+     null
+    ],
+    [
+     "SM_Sofa2_287",
+     null
+    ]
+   ]
+  },
+  {
+   "task": "M1",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "information desk"
+   },
+   "first": "SM_InformationDesk_A_232",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_InformationDesk_A_232",
+     7.6
+    ],
+    [
+     "SM_InformationDesk_B_235",
+     15.5
+    ]
+   ]
+  },
+  {
+   "task": "M1",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "information desk"
+   },
+   "first": "SM_InformationDesk_A_232",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_InformationDesk_A_232",
+     7.6
+    ],
+    [
+     "SM_InformationDesk_B_235",
+     15.5
+    ]
+   ]
+  },
+  {
+   "task": "M1",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "information desk"
+   },
+   "first": "SM_InformationDesk_A_232",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_InformationDesk_A_232",
+     7.6
+    ],
+    [
+     "SM_InformationDesk_B_235",
+     15.5
+    ]
+   ]
+  },
+  {
+   "task": "M1",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "information desk"
+   },
+   "first": "SM_InformationDesk_A_232",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_InformationDesk_A_232",
+     7.6
+    ],
+    [
+     "SM_InformationDesk_B_235",
+     15.5
+    ]
+   ]
+  },
+  {
+   "task": "M3",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa8_330",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ]
+   ]
+  },
+  {
+   "task": "M3",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa8_330",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ]
+   ]
+  },
+  {
+   "task": "M3",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa8_330",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ]
+   ]
+  },
+  {
+   "task": "M3",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "sofa"
+   },
+   "first": "SM_Sofa8_330",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_Sofa8_330",
+     6.0
+    ],
+    [
+     "SM_Sofa9_331",
+     6.1
+    ],
+    [
+     "SM_Sofa4_326",
+     8.6
+    ]
+   ]
+  },
+  {
+   "task": "P1",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1",
+   "args": {
+    "label": "reception desk"
+   },
+   "first": "SM_ReceptionTableStraight4_460",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_ReceptionTableStraight4_460",
+     3.8
+    ],
+    [
+     "SM_ReceptionInscription2",
+     3.8
+    ],
+    [
+     "SM_ReceptionStandB5",
+     3.9
+    ]
+   ]
+  },
+  {
+   "task": "P1",
+   "set": "supp",
+   "memory": "v1",
+   "toolset": "m1n",
+   "args": {
+    "label": "reception desk"
+   },
+   "first": "SM_ReceptionTableStraight4_460",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_ReceptionTableStraight4_460",
+     3.8
+    ],
+    [
+     "SM_ReceptionInscription2",
+     3.8
+    ],
+    [
+     "SM_ReceptionStandB5",
+     3.9
+    ]
+   ]
+  },
+  {
+   "task": "P1",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1",
+   "args": {
+    "label": "reception desk"
+   },
+   "first": "SM_ReceptionTableStraight4_460",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_ReceptionTableStraight4_460",
+     3.8
+    ],
+    [
+     "SM_ReceptionInscription2",
+     3.8
+    ],
+    [
+     "SM_ReceptionStandB5",
+     3.9
+    ]
+   ]
+  },
+  {
+   "task": "P1",
+   "set": "supp",
+   "memory": "v2.1",
+   "toolset": "m1n",
+   "args": {
+    "label": "reception desk"
+   },
+   "first": "SM_ReceptionTableStraight4_460",
+   "first_counts": true,
+   "shown": [
+    [
+     "SM_ReceptionTableStraight4_460",
+     3.8
+    ],
+    [
+     "SM_ReceptionInscription2",
+     3.8
+    ],
+    [
+     "SM_ReceptionStandB5",
+     3.9
+    ]
+   ]
+  }
+ ]
+}
