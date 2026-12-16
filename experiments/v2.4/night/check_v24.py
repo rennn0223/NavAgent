@@ -1,4 +1,7 @@
 """Per-run check for the v2.4 ablation nights (round 16, user approval 2026-12-16; PROPOSAL_ablation.md §3). Stdlib.
+Night 2 (anchor + 7 leave-one-out groups, 9 tasks) and night 3 (supplementary set tasks_supp_v24.json 1.0.0: the night-2
+groups + stage 0, part "supp"; old-rule control group "Ainstr" = anchor with find_ref instruction, M1 and M3 only, part
+"ctl") added in round 17 (user approval 2026-12-17; PREDICTIONS_v24.md night 2 / night 3).
 
 Checks the manifest flags of one runner call against the stage it belongs to, the environment (v1.8 fingerprint,
 360 deg scan, contacts, converge-sim reset, latency control L), the episode count and the end states. CONTRACT_ERROR
@@ -18,9 +21,13 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 FP_V18 = "43d7473e634d522c48e9afdf82c8a0374a793a3c8d377a268010469f05bda936"
 L = 4.0
-N_EPISODES = {"m1": 5, "nk": 4}
+N_EPISODES = {"m1": 5, "nk": 4, "supp": 8, "ctl": 2}
 M1_TASKS = {"sofa-behind", "reception-from-c2", "sofa-from-c2", "sofa-from-c3", "info-desk"}
 NK_TASKS = {"N1", "N3", "N4", "K1"}
+SUPP_TASKS = {"F3b", "F5", "R1", "U1", "U2", "M1", "M3", "P1"}
+CTL_TASKS = {"M1", "M3"}
+SEQ_TASKS = {"M1", "M3"}
+PART_TASKS = {"m1": M1_TASKS, "nk": NK_TASKS, "supp": SUPP_TASKS, "ctl": CTL_TASKS}
 
 # stage -> (memory, toolset, approach sort, retry, unstick, arrival_poll, strategy, find_ref)
 STAGES = {
@@ -34,6 +41,17 @@ STAGES = {
     "7": ("v2.1", "m1n", "path-binned", 2, True, True, "S1", "current"),
     "8": ("v2.1", "m1n", "path-binned", 2, True, True, "S1", "committed"),
     "8g": ("v2.1", "m1n", "path-binned", 2, True, True, "S1g", "committed"),
+    # night 2 / 3 (PROPOSAL_ablation.md §3): anchor A = 8g; each "x" group differs from A in exactly one flag
+    "A": ("v2.1", "m1n", "path-binned", 2, True, True, "S1g", "committed"),
+    "xfloor": ("v1", "m1n", "path-binned", 2, True, True, "S1g", "committed"),
+    "xnear": ("v2.1", "m1", "path-binned", 2, True, True, "S1g", "committed"),
+    "xP2": ("v2.1", "m1n", "ring", 2, True, True, "S1g", "committed"),
+    "xretry": ("v2.1", "m1n", "path-binned", 0, True, True, "S1g", "committed"),
+    "xunstick": ("v2.1", "m1n", "path-binned", 2, False, True, "S1g", "committed"),
+    "xpoll": ("v2.1", "m1n", "path-binned", 2, True, False, "S1g", "committed"),
+    "xref": ("v2.1", "m1n", "path-binned", 2, True, True, "S1g", "current"),
+    # night 3 old-rule control (PREDICTIONS_v24.md C4): anchor with find_ref instruction, M1 and M3 only
+    "Ainstr": ("v2.1", "m1n", "path-binned", 2, True, True, "S1g", "instruction"),
 }
 
 
@@ -108,10 +126,12 @@ def problems(run: Path, stage: str, part: str, dev: bool = False, env=os.environ
             out.append(f"{f.name}: LLM_ERROR")
         st = next((x for x in ev if x["event"] == "start"), {})
         tid = st.get("task", {}).get("id")
-        if tid not in (M1_TASKS if part == "m1" else NK_TASKS):
+        if tid not in PART_TASKS[part]:
             out.append(f"{f.name}: task {tid} not in part {part}")
         if part == "nk" and last.get("scoring") != "answer_id":
             out.append(f"{f.name}: not scored by answer id")
+        if tid in SEQ_TASKS and part in ("supp", "ctl") and not last.get("sequence"):
+            out.append(f"{f.name}: sequence task without sequence scoring")
         if unstick and any(x["event"] == "goal" for x in ev) and not any(x["event"] == "unstick" for x in ev):
             out.append(f"{f.name}: goals sent but no unstick record")
         if "contacts" not in last:

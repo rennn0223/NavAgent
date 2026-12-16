@@ -16,7 +16,7 @@ import check_v24 as C  # noqa: E402
 from navagent.agent import SYSTEM, SYSTEM_M1N, TOOLSET_VERSION  # noqa: E402
 
 
-def fake_run(tmp, stage, part="nk", n=None, status="DONE", note=None, **over):
+def fake_run(tmp, stage, part="nk", n=None, status="DONE", note=None, seq=True, **over):
     mem, ts, sort, retry, unstick, poll, strat, ref = C.STAGES[stage]
     agent = {"strategy": strat, "toolset": ts, "version": TOOLSET_VERSION[ts],
              "prompt_sha256": hashlib.sha256((SYSTEM_M1N if ts == "m1n" else SYSTEM).encode()).hexdigest(),
@@ -42,10 +42,13 @@ def fake_run(tmp, stage, part="nk", n=None, status="DONE", note=None, **over):
     d = Path(tmp)
     (d / "manifest.json").write_text(json.dumps(m))
     (d / "summary.json").write_text(json.dumps({"llm_served": {}}))
-    tasks = ["N1", "N3", "N4", "K1"] if part == "nk" else sorted(C.M1_TASKS)
+    tasks = ["N1", "N3", "N4", "K1"] if part == "nk" else sorted(C.PART_TASKS[part])
     for t in tasks[: n if n is not None else len(tasks)]:
+        extra = {"scoring": "answer_id"} if part == "nk" else {}
+        if part in ("supp", "ctl") and t in C.SEQ_TASKS and seq:
+            extra = {"scoring": "seq-1", "sequence": [{"step": 1}, {"step": 2}]}
         ev = [{"event": "start", "task": {"id": t}}, {"event": "goal"}, {"event": "unstick", "goals": []},
-              {"event": "summary", "status": status, "contacts": {}, **({"scoring": "answer_id"} if part == "nk" else {})}]
+              {"event": "summary", "status": status, "contacts": {}, **extra}]
         (d / f"{t}_t0.jsonl").write_text("\n".join(json.dumps(e) for e in ev) + "\n")
     return d
 
@@ -124,7 +127,8 @@ class Scripts(unittest.TestCase):
         src = (ROOT / "experiments/v2.4/night/night_supervisor.sh").read_text()
         self.assertIn("RECOVERY_EXPECT_FP=" + C.FP_V18, src)
         self.assertIn("env_v1.8/check_snap.json", src)
-        self.assertIn("V24 NIGHT1 DONE", src)
+        self.assertIn('"^V24 NIGHT$NIGHT DONE"', src)
+        self.assertIn("export NIGHT=${NIGHT:-1}", src)
 
     def test_recovery_checks_default_unchanged_and_override(self):
         code = "import sys; sys.path.insert(0, 'experiments/v2.3'); import recovery_checks as R; print(R.EXPECT[:8], R.REF_SNAP.parent.name)"
@@ -223,6 +227,131 @@ class StartupRetry(unittest.TestCase):
             self.assertEqual(m["run_note"]["startup_retry"]["retry_no"], 1)
             nk = json.loads(next((t / "out/rep1_stage3/nk").glob("*/manifest.json")).read_text())
             self.assertNotIn("run_note", nk)            # the note belongs to the retried cell only
+
+
+class Nights23(unittest.TestCase):
+    """Round 17 (user approval 2026-12-17): night 2 = anchor A + 7 leave-one-out groups on the 9 tasks x 4;
+    night 3 = night-2 groups + stage 0 on tasks_supp_v24.json x 3 plus the old-rule control Ainstr (M1, M3)
+    (PROPOSAL_ablation.md §3, PREDICTIONS_v24.md night 2 / night 3)."""
+    GROUPS = {"xfloor": (0, "v1"), "xnear": (1, "m1"), "xP2": (2, "ring"), "xretry": (3, 0), "xunstick": (4, False),
+              "xpoll": (5, False), "xref": (7, "current")}
+
+    def test_anchor_is_8g_and_each_group_drops_one_module(self):
+        self.assertEqual(C.STAGES["A"], C.STAGES["8g"])
+        for g, (i, v) in self.GROUPS.items():
+            diff = [k for k, (x, y) in enumerate(zip(C.STAGES["A"], C.STAGES[g])) if x != y]
+            self.assertEqual(diff, [i], g)
+            self.assertEqual(C.STAGES[g][i], v, g)
+
+    def test_control_is_anchor_with_find_ref_instruction(self):
+        diff = [k for k, (x, y) in enumerate(zip(C.STAGES["A"], C.STAGES["Ainstr"])) if x != y]
+        self.assertEqual(diff, [7])
+        self.assertEqual(C.STAGES["Ainstr"][7], "instruction")
+        self.assertIn("--find-ref instruction", C.runner_args("Ainstr"))
+
+    def test_supp_and_ctl_parts(self):
+        for g in ("A", "xfloor", "0"):
+            with tempfile.TemporaryDirectory() as t:
+                self.assertEqual(C.problems(fake_run(t, g, "supp"), g, "supp", env={}), [], g)
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(C.problems(fake_run(t, "Ainstr", "ctl"), "Ainstr", "ctl", env={}), [])
+        with tempfile.TemporaryDirectory() as t:
+            p = C.problems(fake_run(t, "A", "supp", seq=False), "A", "supp", env={})
+            self.assertTrue(any("sequence scoring" in x for x in p), p)
+        with tempfile.TemporaryDirectory() as t:
+            p = C.problems(fake_run(t, "A", "supp"), "A", "ctl", env={})
+            self.assertTrue(any("not in part ctl" in x for x in p) and any("episode logs" in x for x in p), p)
+
+    def _night(self, night):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            fake = t / "fake_runner.py"
+            fake.write_text(
+                "import sys, re\nfrom pathlib import Path\n"
+                f"sys.path.insert(0, {str(ROOT)!r})\n"
+                "from tests.test_v24_night import fake_run\n"
+                "out = Path(sys.argv[sys.argv.index('--out') + 1])\n"
+                "g = re.match(r'rep\\d+_stage(\\w+)', out.parent.name).group(1)\n"
+                "run = out / 'r1'; run.mkdir(parents=True)\n"
+                "fake_run(run, g, out.name)\n"
+                "print(' '.join(sys.argv[1:]))\n")
+            env = dict(os.environ, NO_ROS="1", RUNNER=str(fake), NIGHT=str(night), LOCK=str(t / "lock.json"),
+                       EXPECT_FP=C.FP_V18)
+            env.pop("NAVAGENT_RUN_NOTE", None)
+            r = subprocess.run(["bash", str(ROOT / "experiments/v2.4/night/run_v24.sh"), str(t / "io"), str(t / "out")],
+                               cwd=ROOT, env=env, capture_output=True, text=True, timeout=300)
+            self.assertIn(f"V24 NIGHT{night} DONE", r.stdout, r.stdout + r.stderr)
+            cells = sorted(str(p.relative_to(t / "out")) for p in (t / "out").glob("rep*_stage*/*"))
+            logs = {c: (t / "out" / c / "run.log").read_text() for c in cells}
+            return cells, logs
+
+    def test_night2_cells(self):
+        cells, logs = self._night(2)
+        groups = ["A", "xfloor", "xnear", "xP2", "xretry", "xunstick", "xpoll", "xref"]
+        self.assertEqual(cells, sorted(f"rep{r}_stage{g}/{p}" for r in (1, 2, 3, 4) for g in groups for p in ("m1", "nk")))
+        self.assertIn("tasks_nk.json", logs["rep1_stageA/nk"])
+        self.assertIn("--find-ref current", logs["rep2_stagexref/m1"])
+
+    def test_night3_cells(self):
+        cells, logs = self._night(3)
+        groups = ["A", "xfloor", "xnear", "xP2", "xretry", "xunstick", "xpoll", "xref", "0"]
+        want = [f"rep{r}_stage{g}/supp" for r in (1, 2, 3) for g in groups] + [f"rep{r}_stageAinstr/ctl" for r in (1, 2, 3)]
+        self.assertEqual(cells, sorted(want))
+        self.assertIn("tasks_supp_v24.json", logs["rep1_stage0/supp"])
+        self.assertNotIn("--only", logs["rep1_stage0/supp"])
+        self.assertIn("--only M1,M3", logs["rep3_stageAinstr/ctl"])
+        self.assertIn("--find-ref instruction", logs["rep3_stageAinstr/ctl"])
+
+    def test_night3_order_positions(self):
+        base = ["A", "xfloor", "xnear", "xP2", "xretry", "xunstick", "xpoll", "xref", "0", "Ainstr"]
+        for s in base:
+            self.assertEqual(len({(base.index(s) - k) % 10 for k in (0, 3, 6)}), 3)
+
+
+class Chain(unittest.TestCase):
+    """Round 17 (user decision 2026-12-17): night 3 runs only if night 2 ended normally and used fewer than two
+    automatic recoveries; every night starts with its dev checks, a failing dev check stops."""
+
+    def _chain(self, plan):
+        # plan: state-dir name -> (exit code, recoveries)
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            fake = t / "fake_sup.sh"
+            fake.write_text("#!/bin/bash\nst=$3; mkdir -p $st; n=$(basename $st)\n"
+                            "echo \"$n NIGHT=$NIGHT DEV=${DEV:-0} MAX_RECOV=${MAX_RECOV:-x} SUPP_ONLY=${SUPP_ONLY:-}\" >> $(dirname $st)/calls\n"
+                            + "".join(f"[ $n = {k} ] && {{ for i in $(seq 1 {r}); do touch $st/recovery_$i.json; done; exit {c}; }}\n"
+                                      for k, (c, r) in plan.items()) + "exit 0\n")
+            fake.chmod(0o755)
+            env = dict(os.environ, SUP=str(fake), RUNS=str(t / "runs"))
+            r = subprocess.run(["bash", str(ROOT / "experiments/v2.4/night/chain_n23.sh"), "io", str(t / "st"), "E2", "E3"],
+                               cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
+            calls = (t / "st/calls").read_text().splitlines() if (t / "st/calls").exists() else []
+            return r.returncode, calls
+
+    def test_all_good_runs_four_supervisors(self):
+        rc, calls = self._chain({})
+        self.assertEqual(rc, 0)
+        self.assertEqual([c.split()[0] for c in calls], ["dev2", "night2", "dev3", "night3"])
+        self.assertIn("NIGHT=3 DEV=1", calls[2])
+        self.assertIn("SUPP_ONLY=M1,F5", calls[2])
+        self.assertIn("MAX_RECOV=2", calls[1])
+
+    def test_night3_skipped_after_a_stop_or_two_recoveries(self):
+        rc, calls = self._chain({"night2": (2, 0)})
+        self.assertEqual((rc, [c.split()[0] for c in calls]), (3, ["dev2", "night2"]))
+        rc, calls = self._chain({"night2": (0, 2)})
+        self.assertEqual((rc, [c.split()[0] for c in calls]), (3, ["dev2", "night2"]))
+        rc, calls = self._chain({"dev2": (0, 1), "night2": (0, 1)})
+        self.assertEqual(rc, 3)
+        self.assertIn("MAX_RECOV=1", calls[1])
+        rc, calls = self._chain({"night2": (0, 1)})
+        self.assertEqual([c.split()[0] for c in calls], ["dev2", "night2", "dev3", "night3"])
+
+    def test_failing_dev_check_stops(self):
+        rc, calls = self._chain({"dev2": (2, 0)})
+        self.assertEqual((rc, len(calls)), (2, 1))
+        rc, calls = self._chain({"dev3": (2, 0)})
+        self.assertEqual((rc, [c.split()[0] for c in calls]), (2, ["dev2", "night2", "dev3"]))
 
 
 import nav2_watch as NW  # noqa: E402

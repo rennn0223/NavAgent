@@ -4,16 +4,24 @@
 # environment v1.8, 35B only -> 360 episodes. Each repeat runs every stage once (m1 part then nk part); the stage order
 # of repeat r is the base order cyclically shifted by SHIFT[r] (0, 5, 2, 7: every stage takes a different position).
 #   experiments/v2.4/night/run_v24.sh IO_DIR [OUT]     env: REPS="1 2 3 4", STAGES_ONLY (dev check), DEV=1, LOCK, END_EST
+# NIGHT=2 (round 17, user approval 2026-12-17): anchor A + 7 leave-one-out groups x the same 9 tasks x 4 -> 288.
+# NIGHT=3: night-2 groups + stage 0 x tasks_supp_v24.json (8 tasks, part supp) x 3 -> 216, plus the old-rule control
+# Ainstr (M1, M3; part ctl) once per repeat -> 6; 222 in total. Same per-cell rules, checks and retries as night 1.
 # Stops on: runner exit != 0 (except one startup-connection retry, startup_retry.py; errata E2), a Python traceback,
 # or a check_v24.py failure. Finished cells are skipped; a cell with
 # output but no summary.json is moved aside and rerun. Never starts or stops the model service or the simulator
 # (one recovery of the simulator / Nav2 is night_supervisor.sh's job).
 set -u
 IO=$1
-OUT=${2:-experiments/nav2_agent/runs/v24_night1}
-REPS=${REPS:-"1 2 3 4"}
-BASE=(0 1 2 3 4 5 6 7 8 8g)
-declare -A SHIFT=([1]=0 [2]=5 [3]=2 [4]=7)
+NIGHT=${NIGHT:-1}
+OUT=${2:-experiments/nav2_agent/runs/v24_night$NIGHT}
+case $NIGHT in
+  1) BASE=(0 1 2 3 4 5 6 7 8 8g); DREPS="1 2 3 4"; declare -A SHIFT=([1]=0 [2]=5 [3]=2 [4]=7) ;;
+  2) BASE=(A xfloor xnear xP2 xretry xunstick xpoll xref); DREPS="1 2 3 4"; declare -A SHIFT=([1]=0 [2]=5 [3]=2 [4]=7) ;;
+  3) BASE=(A xfloor xnear xP2 xretry xunstick xpoll xref 0 Ainstr); DREPS="1 2 3"; declare -A SHIFT=([1]=0 [2]=3 [3]=6) ;;
+  *) echo "STOP: unknown NIGHT $NIGHT"; exit 2 ;;
+esac
+REPS=${REPS:-$DREPS}
 export EXPECT_FP=43d7473e634d522c48e9afdf82c8a0374a793a3c8d377a268010469f05bda936
 RUNNER=${RUNNER:-experiments/nav2_agent/run_m1.py}
 CHECK=experiments/v2.4/night/check_v24.py
@@ -27,6 +35,11 @@ set +u; [ -z "${NO_ROS:-}" ] && source /opt/ros/jazzy/setup.bash; set -u
 COMMON="--reset-mode converge-sim --contacts --trials 1 --target-latency 4"
 M1_ONLY=${M1_ONLY:-"sofa-behind,reception-from-c2,sofa-from-c2,sofa-from-c3,info-desk"}
 NK_ONLY=${NK_ONLY:-""}
+SUPP_ONLY=${SUPP_ONLY:-""}
+CTL_ONLY=${CTL_ONLY:-"M1,M3"}
+parts() {   # parts of group $1 on this night
+  if [ $NIGHT != 3 ]; then echo "m1 nk"; elif [ $1 = Ainstr ]; then echo ctl; else echo supp; fi
+}
 order() {   # stage order of repeat $1
   local s=${SHIFT[$1]:-0} n=${#BASE[@]} i
   for ((i = 0; i < n; i++)); do echo -n "${BASE[$(((i + s) % n))]} "; done
@@ -34,17 +47,21 @@ order() {   # stage order of repeat $1
 for rep in $REPS; do
   for st in $(order $rep); do
     if [ -n "${STAGES_ONLY:-}" ] && [[ " $STAGES_ONLY " != *" $st "* ]]; then continue; fi
-    for part in m1 nk; do
+    for part in $(parts $st); do
       d=$OUT/rep${rep}_stage${st}/$part
       if ls $d/*/summary.json >/dev/null 2>&1; then echo "== rep$rep stage$st $part: done"; continue; fi
       if [ -d $d ] && [ -n "$(ls -A $d 2>/dev/null)" ]; then
         mv $d ${d}_interrupted_$(date -u +%Y%m%dT%H%M%SZ); echo "== rep$rep stage$st $part: partial output moved aside"
       fi
       mkdir -p $d
-      printf '{"what": "v2.4 ablation night 1", "started": "%s", "expected_end": "%s", "cell": "rep%s_stage%s/%s", "cell_started": "%s", "out": "%s"}\n' \
+      printf '{"what": "v2.4 ablation night '"$NIGHT"'", "started": "%s", "expected_end": "%s", "cell": "rep%s_stage%s/%s", "cell_started": "%s", "out": "%s"}\n' \
         "${RUN_STARTED:-unknown}" "$END_EST" $rep $st $part "$(date -u +%FT%TZ)" "$OUT" > "$LOCK"
-      if [ $part = m1 ]; then TA="--tasks $PWD/experiments/nav2_agent/tasks_m1.json --only $M1_ONLY"
-      else TA="--tasks $PWD/experiments/tasks/tasks_nk.json"; [ -n "$NK_ONLY" ] && TA="$TA --only $NK_ONLY"; fi
+      case $part in
+        m1) TA="--tasks $PWD/experiments/nav2_agent/tasks_m1.json --only $M1_ONLY" ;;
+        nk) TA="--tasks $PWD/experiments/tasks/tasks_nk.json"; [ -n "$NK_ONLY" ] && TA="$TA --only $NK_ONLY" ;;
+        supp) TA="--tasks $PWD/experiments/tasks/tasks_supp_v24.json"; [ -n "$SUPP_ONLY" ] && TA="$TA --only $SUPP_ONLY" ;;
+        ctl) TA="--tasks $PWD/experiments/tasks/tasks_supp_v24.json --only $CTL_ONLY" ;;
+      esac
       echo "== rep$rep stage$st $part: start $(date -u +%FT%TZ)"
       NOTE0=${NAVAGENT_RUN_NOTE:-}
       while true; do
@@ -68,4 +85,4 @@ for rep in $REPS; do
     done
   done
 done
-echo "V24 NIGHT1 DONE $(date -u +%FT%TZ)"
+echo "V24 NIGHT$NIGHT DONE $(date -u +%FT%TZ)"
