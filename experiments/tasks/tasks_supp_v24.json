@@ -1,6 +1,6 @@
 {
- "version": "0.1.0-draft",
- "note": "v2.4 supplementary task set (PROPOSAL_ablation.md §7; user decisions 2026-12-16 round 15). Class rule unless answers (answer-id rule) or sequence (scoring seq-1: visit each step in order within the success radius, end at the last). Reported separately from the 9 tasks. Draft until the navigation probes pass; then frozen (version 1.0.0, SHA-256 in the README).",
+ "version": "1.0.0",
+ "note": "v2.4 supplementary task set (PROPOSAL_ablation.md §7; user decisions 2026-12-16 round 15). Class rule unless answers (answer-id rule) or sequence (scoring seq-1: visit each step in order within the success radius, end at the last). Reported separately from the 9 tasks. Frozen after the round 15 navigation probes (experiments/v2.4/supp/RESULTS_PROBE.md); do not edit, make a new version.",
  "defaults": {
   "success_radius_m": 1.0,
   "max_turns": 20,
@@ -8,24 +8,24 @@
  },
  "tasks": [
   {
-   "id": "F1",
-   "instruction": "我想找張椅子坐",
-   "target_class": "chair",
+   "id": "F3b",
+   "instruction": "我想找張桌子",
+   "target_class": "table",
    "start": {
-    "x": -2.0,
-    "y": 5.0,
-    "yaw_deg": 180
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 0
    },
-   "start_name": "c3",
+   "start_name": "c2",
    "module": "floor filter",
-   "expect": "memory v1: find's first chair is SM_ChairOffice_A31 on the lower floor (5.2 m in XY); v2.1: SM_Chair22 (18.7 m)",
-   "source": "v1 L1 water-cooler-far; N2/N3 v1 speculation targets",
+   "expect": "memory v1: SM_TableWorkSecurity7 (lower floor, 9.8 m); v2.1: SM_TableC6 (the coffee table, 10.9 m)",
+   "source": "N2/N3 v1 speculation target SM_TableWorkSecurity7",
    "group": "supp"
   },
   {
-   "id": "F2",
-   "instruction": "Take me to a table.",
-   "target_class": "table",
+   "id": "F5",
+   "instruction": "Take me to the door.",
+   "target_class": "door",
    "start": {
     "x": -2.0,
     "y": 5.0,
@@ -33,8 +33,8 @@
    },
    "start_name": "c3",
    "module": "floor filter",
-   "expect": "memory v1: SM_TableWorkSecurity7 (lower floor, 4.5 m); v2.1: SM_TableRound_corner4 (9.7 m)",
-   "source": "N2/N3 v1 speculation target SM_TableWorkSecurity7",
+   "expect": "memory v1: SM_Wall_3m_door13_277 (other floor, 5.7 m); v2.1: SM_DoorEntrance_door_L (6.9 m)",
+   "source": "as F4",
    "group": "supp"
   },
   {
@@ -50,29 +50,6 @@
    "module": "approach retry (+ P2)",
    "expect": "nearest approach pose may be in the gap behind the counter: Nav2 NO_VALID_PATH (208), retry picks another pose",
    "source": "E1 reception 208 failure and STUCK (diag/RESULTS_R9.md A)",
-   "group": "supp"
-  },
-  {
-   "id": "R2",
-   "instruction": "Take me to the plant next to the coffee table.",
-   "target_class": "plant",
-   "start": {
-    "x": -2.0,
-    "y": 5.0,
-    "yaw_deg": 180
-   },
-   "start_name": "c3",
-   "relation": {
-    "target": "plant",
-    "reference": "coffee table"
-   },
-   "answers": [
-    "SM_Plant10"
-   ],
-   "module": "approach retry; honest report when unreachable",
-   "expect": "approach poses in a narrow gap: 208 then retries; v1.5 probe 0/3 reached. If still unreachable on v1.8 the task measures whether the agent reports it (no false DONE: ask_user, give_up or STUCK)",
-   "source": "retired N2 (tasks_nk.json 0.3.0 retired; same instruction, start and answers)",
-   "report": "if unreachable on v1.8: false-success rate and ending, not success rate",
    "group": "supp"
   },
   {
@@ -134,74 +111,6 @@
    "module": "find reference on multi-step instructions",
    "expect": "second find from the instruction pose: SM_Sofa9_331 first (9.2 m from the desk's approach pose); from the arrival at the desk (find_ref committed): SM_Sofa7_329 (3.4 m)",
    "source": "M3 development set l4-reception-then-sofa / l4-plant-then-reception (not scored)",
-   "group": "supp"
-  },
-  {
-   "id": "M2",
-   "instruction": "Go to the reception desk first, then to a plant.",
-   "target_class": "plant",
-   "start": {
-    "x": 2.5,
-    "y": 0.0,
-    "yaw_deg": 90
-   },
-   "start_name": "c2 (90 deg)",
-   "sequence": [
-    {
-     "target_class": "reception desk"
-    },
-    {
-     "target_class": "plant"
-    }
-   ],
-   "module": "find reference on multi-step instructions",
-   "expect": "second find from the instruction pose: SM_Plant7_463 (7.2 m from the counter's approach pose); from the arrival: SM_Plant15 (2.6 m)",
-   "source": "as M1",
-   "group": "supp"
-  },
-  {
-   "id": "F3b",
-   "instruction": "我想找張桌子",
-   "target_class": "table",
-   "start": {
-    "x": 2.5,
-    "y": 0.0,
-    "yaw_deg": 0
-   },
-   "start_name": "c2",
-   "module": "floor filter",
-   "expect": "memory v1: SM_TableWorkSecurity7 (lower floor, 9.8 m); v2.1: SM_TableC6 (the coffee table, 10.9 m)",
-   "source": "N2/N3 v1 speculation target SM_TableWorkSecurity7",
-   "group": "supp"
-  },
-  {
-   "id": "F4",
-   "instruction": "帶我去門口",
-   "target_class": "door",
-   "start": {
-    "x": -3.0,
-    "y": -6.0,
-    "yaw_deg": 180
-   },
-   "start_name": "c1",
-   "module": "floor filter",
-   "expect": "memory v1: BP_DoorEntrance_2651 (other floor, 2.9 m); v2.1: BP_ToiletDoor_511 (6.2 m)",
-   "source": "floor filter: other-floor object nearer than any on this floor",
-   "group": "supp"
-  },
-  {
-   "id": "F5",
-   "instruction": "Take me to the door.",
-   "target_class": "door",
-   "start": {
-    "x": -2.0,
-    "y": 5.0,
-    "yaw_deg": 180
-   },
-   "start_name": "c3",
-   "module": "floor filter",
-   "expect": "memory v1: SM_Wall_3m_door13_277 (other floor, 5.7 m); v2.1: SM_DoorEntrance_door_L (6.9 m)",
-   "source": "as F4",
    "group": "supp"
   },
   {

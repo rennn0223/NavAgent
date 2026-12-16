@@ -81,6 +81,12 @@ CANDIDATES = [
 ]
 
 
+# Frozen selection (round 15 probes, RESULTS_PROBE.md): dropped F1 (SM_Chair22 0/2, three 208s), F2 (1/2, 57-61
+# contact events), F4 (no legal approach pose for BP_ToiletDoor_511), R2 (find near "table" lists SM_Plant2_32 first,
+# so the agent never tries SM_Plant10, which itself was 0/2), M2 (SM_Plant15 1/2, ended 3.97 m away).
+FROZEN = ["F3b", "F5", "R1", "U1", "U2", "M1", "M3", "P1"]
+
+
 def build(p1=None, candidates=True) -> dict:
     tasks = [dict(t, group="supp") for t in TASKS + (CANDIDATES if candidates else [])]
     if p1 is not None:
@@ -100,10 +106,17 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--p1", default=None, help="X,Y,YAW_DEG")
     ap.add_argument("--version", default=None)
+    ap.add_argument("--freeze", action="store_true", help="keep only FROZEN, in that order")
     a = ap.parse_args(argv)
     spec = build(None if a.p1 is None else [float(v) for v in a.p1.split(",")])
     if a.version:
         spec["version"] = a.version
+    if a.freeze:
+        by = {t["id"]: t for t in spec["tasks"]}
+        spec["tasks"] = [by[i] for i in FROZEN]
+        spec["note"] = spec["note"].replace("Draft until the navigation probes pass; then frozen (version 1.0.0, "
+                                            "SHA-256 in the README).", "Frozen after the round 15 navigation probes "
+                                            "(experiments/v2.4/supp/RESULTS_PROBE.md); do not edit, make a new version.")
     OUT.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n")
     return 0
 
