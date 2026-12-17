@@ -346,6 +346,12 @@ such.
 - The program runs each step through the same tool code as the LLM (find from the committed reference with `near` = ref → go_to the first result → wait → done at the last step); speculation (S1/S1g), approach retry, unstick, proximity arrival and STUCK detection are unchanged. Logged as `si_intent`, `si_step`, `si_fallback`.
 - Fallback to the multi-turn m1n loop (first prompt = the usual observation plus `single_intent`: intent, executed steps, failure code, excluded ids; from the current pose; turns continue from 2): `F-INVALID` (reply not valid), `F-NOTFOUND` (find error or no object), `F-NOPATH` (go_to error, or the drive failed with 208 after the retries), `F-STUCK` (STUCK rule fired, or the drive failed otherwise), `F-TIMEOUT` (one step longer than 120 s wall = 6 × WAIT_TIMEOUT_S; the multiple is chosen here, the proposal left it open), `F-NOTTHERE` (done rejected; not in the proposal, added because done can refuse). `unanswerable` ends the episode as NOT_FOUND without driving (no fallback).
 - Summary: `single_intent: {fallback, unanswerable}` (single-intent runs only); `turns` counts LLM calls.
+- **si 1.1.0** (round 21, user approval 2026-12-18; validation only, prompt unchanged: same `SYSTEM_SI`, SHA-256
+  `73fb2788…` as 1.0.1): a reply whose only key is `unanswerable` with a non-empty string (no `steps` key) is a
+  refusal (NOT_FOUND without driving, no fallback), not `F-INVALID`. Everything else that was invalid under 1.0.1
+  stays invalid (e.g. `"steps": null`, an empty reason, extra keys). Reason: round 20 bank12 B1431, where 35B wrote
+  `{"unanswerable": "..."}` in 6/6 SI episodes and the F-INVALID fallback drove to a desk. Runs up to round 20 used
+  1.0.1. Test: `tests/test_single_intent.py` (`ParseIntentMissingSteps`).
 
 ## Round-19 night groups (user approval 2026-12-17; `experiments/v2.5/night/check_r19.py`)
 

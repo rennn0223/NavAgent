@@ -89,7 +89,7 @@ SYSTEM_M1N = SYSTEM.replace(
 # 0.3.0 (user decision 2026-12-14 round 5, Gate 1 item 1): the find line gained a standard-format example with "near",
 # after Gate 1 m1n v1 flagged replies that used the tool name as the key ({"find": {...}}). The parser is unchanged.
 assert SYSTEM_M1N != SYSTEM
-TOOLSET_VERSION = {"m1": AGENT_VERSION, "m1n": "0.3.0", "m3": "0.2.0", "si": "1.0.1"}
+TOOLSET_VERSION = {"m1": AGENT_VERSION, "m1n": "0.3.0", "m3": "0.2.0", "si": "1.1.0"}
 # Single-intent mode (v2.5, round 18, user approval 2026-12-17; PROPOSAL_single_intent.md section 2): one LLM call
 # returns the intent (classes, near reference, order); the program runs find -> go_to first result -> wait -> done per
 # step. Any of SI_FALLBACKS hands the episode to the multi-turn m1n loop, which gets the executed steps, the failure
@@ -107,6 +107,9 @@ Read the user's instruction and reply with exactly ONE JSON object that says whe
 For each step the program picks the nearest object of that class (with a relation: the one closest to an object of the ref class). Example reply: {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}"""
 # si 1.0.1 (round 18, tuning part of the v2.5 bank only): the "another floor" sentence added after 1.0.0 read
 # 「去樓上的沙發」 as a sofa on this floor (3/3); experiments/v2.5/RESULTS_SI_TUNE.md.
+# si 1.1.0 (round 21, user approval 2026-12-18): validation only, prompt unchanged (same SHA-256 as 1.0.1). A reply whose
+# only key is "unanswerable" with a non-empty string (no "steps" key) is a refusal, not F-INVALID. Round 20 bank12 B1431:
+# 35B wrote {"unanswerable": "..."} 6/6 in the SI groups and the F-INVALID fallback drove the robot to a desk.
 SI_MAX_STEPS = 3
 SI_STEP_TIMEOUT_S = 6 * 20.0   # wall s per step = 6 x WAIT_TIMEOUT_S (proposal: "a multiple of WAIT_TIMEOUT", chosen here)
 SI_FALLBACKS = ("F-INVALID", "F-NOTFOUND", "F-NOPATH", "F-STUCK", "F-TIMEOUT", "F-NOTTHERE")
@@ -200,11 +203,15 @@ def parse_reply(text: str, tools=TOOLS) -> dict:
 def parse_intent(text: str, labels) -> dict:
     """Single-intent reply -> {"steps": [{"class", "relation": None | {"type": "near", "ref"}}], "unanswerable"}.
     ContractError (fallback F-INVALID) for anything else: not JSON, unknown keys, a class or ref that is not a memory
-    label, 0 or more than SI_MAX_STEPS steps on an answerable instruction, or steps together with unanswerable."""
+    label, 0 or more than SI_MAX_STEPS steps on an answerable instruction, or steps together with unanswerable.
+    si 1.1.0: an object whose only key is "unanswerable" (non-empty string) is a refusal like {"steps": [], ...}."""
     try:
         obj = json.loads(text, parse_constant=lambda c: (_ for _ in ()).throw(ContractError(f"constant {c}")))
     except ValueError:
         raise ContractError("not JSON") from None
+    if isinstance(obj, dict) and set(obj) == {"unanswerable"} and isinstance(obj["unanswerable"], str) \
+            and obj["unanswerable"].strip():
+        return {"steps": [], "unanswerable": obj["unanswerable"].strip()[:MAX_NOTE]}
     if not isinstance(obj, dict) or "steps" not in obj or set(obj) - {"steps", "unanswerable"}:
         raise ContractError("expected an object with keys steps, unanswerable")
     steps, why = obj["steps"], obj.get("unanswerable")

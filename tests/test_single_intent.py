@@ -82,6 +82,28 @@ class ParseIntent(unittest.TestCase):
                 parse_intent(t, LABELS)
 
 
+class ParseIntentMissingSteps(unittest.TestCase):
+    """si 1.1.0 (round 21, user approval 2026-12-18): unanswerable text without a steps key is a refusal."""
+
+    def test_unanswerable_only_is_refusal(self):
+        self.assertEqual(parse_intent('{"unanswerable": " desk is on another floor "}', LABELS),
+                         {"steps": [], "unanswerable": "desk is on another floor"})
+
+    def test_still_invalid_without_text_or_with_other_keys(self):
+        for t in ('{"unanswerable": ""}', '{"unanswerable": null}', '{"unanswerable": true}', '{}',
+                  '{"unanswerable": "x", "note": "y"}', '{"unanswerable": "x", "steps": null}'):
+            with self.subTest(t=t), self.assertRaises(ContractError):
+                parse_intent(t, LABELS)
+
+    def test_episode_ends_not_found_without_driving(self):
+        """The refusal takes the same path as {"steps": [], "unanswerable": ...}: NOT_FOUND, no goal, no fallback."""
+        out, llm, events, ag, nav = run([{"unanswerable": "the second floor is not in memory"}])
+        self.assertEqual(out["status"], "NOT_FOUND")
+        self.assertEqual(len(llm.calls), 1)
+        self.assertEqual(nav.goals, [])
+        self.assertFalse([d for e, d in events if e == "si_fallback"])
+
+
 class SingleIntent(unittest.TestCase):
     def test_one_call_one_step(self):
         out, llm, events, ag, nav = run([intent(("sofa", None))])
@@ -92,7 +114,7 @@ class SingleIntent(unittest.TestCase):
         self.assertEqual(len(nav.goals), 1)
         m = ag.manifest()
         self.assertEqual(m["mode"], "single-intent")
-        self.assertEqual(m["single_intent"]["version"], "1.0.1")
+        self.assertEqual(m["single_intent"]["version"], "1.1.0")
         self.assertEqual(m["single_intent"]["prompt_sha256"], hashlib.sha256(AG.SYSTEM_SI.encode()).hexdigest())
 
     def test_two_steps_second_find_from_arrival(self):

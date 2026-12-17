@@ -1,0 +1,29 @@
+{
+ "note": "post-hoc (round 21); 1.0.1 results and prediction verdicts unchanged",
+ "runs": {
+  "35B": {
+   "n": 967,
+   "correct_1.0.1": 963,
+   "possibly_changed_ids": [
+    "B1431"
+   ],
+   "correct_1.1.0_lower": 963,
+   "correct_1.1.0_upper": 964,
+   "unanswerable_1.0.1": "39/42",
+   "unanswerable_1.1.0_upper": "40/42",
+   "invalid_1.0.1": 1,
+   "invalid_1.1.0_lower": 0
+  },
+  "4B": {
+   "n": 967,
+   "correct_1.0.1": 904,
+   "possibly_changed_ids": [],
+   "correct_1.1.0_lower": 904,
+   "correct_1.1.0_upper": 904,
+   "unanswerable_1.0.1": "10/42",
+   "unanswerable_1.1.0_upper": "10/42",
+   "invalid_1.0.1": 34,
+   "invalid_1.1.0_lower": 34
+  }
+ }
+}
