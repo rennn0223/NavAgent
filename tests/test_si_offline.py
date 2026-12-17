@@ -49,5 +49,25 @@ class Score(unittest.TestCase):
         self.assertFalse(SI.score_item(un, None, MEM)["correct"])
 
 
+class FinalTestGuard(unittest.TestCase):
+    """Round 20 (user approval 2026-12-17): the final test part needs --final-test and runs once per output file."""
+
+    def test_guard(self):
+        import json
+        import tempfile
+        doc = {"part": "test", "tasks": [{"id": "B1"}, {"id": "B2"}]}
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "o.jsonl"
+            with self.assertRaises(SystemExit):
+                SI.final_test_guard(doc, False, out)
+            SI.final_test_guard(doc, True, out)
+            out.write_text(json.dumps({"id": "B1"}) + "\n")
+            SI.final_test_guard(doc, True, out)
+            out.write_text(json.dumps({"id": "B1"}) + "\n" + json.dumps({"id": "B2"}) + "\n")
+            with self.assertRaises(SystemExit):
+                SI.final_test_guard(doc, True, out)
+            SI.final_test_guard({"part": "tune", "tasks": []}, False, out)
+
+
 if __name__ == "__main__":
     unittest.main()

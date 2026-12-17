@@ -48,11 +48,24 @@ def observation(task: dict, labels: list[str]) -> dict:
             "robot": {"x": round(task["start"]["x"], 2), "y": round(task["start"]["y"], 2)}}
 
 
+def final_test_guard(doc: dict, final_test: bool, out: Path) -> None:
+    """The final test part is sent only with --final-test (round 20: the user's 75-item sample check is done, approval
+    2026-12-17) and only once per output file: an interrupted run may resume (ids already written are skipped), a
+    complete one is refused."""
+    if doc.get("part") != "test":
+        return
+    if not final_test:
+        raise SystemExit("refused: the final test part needs --final-test (one run only, round 20)")
+    if out.exists():
+        done = {json.loads(x)["id"] for x in out.read_text().splitlines() if x.strip()}
+        if {t["id"] for t in doc["tasks"]} <= done:
+            raise SystemExit(f"refused: {out} already holds a complete final-test run (one run only)")
+
+
 def send(a) -> int:
     from navagent.llm import ChatClient, LLMError
     doc = json.loads(a.tasks.read_text())
-    if doc.get("part") == "test":
-        raise SystemExit("refused: the final test part is not run before the user's sample check (round 18)")
+    final_test_guard(doc, getattr(a, "final_test", False), a.out)
     tasks = doc["tasks"]
     labels = memory(a.objects).labels()
     system = a.prompt.read_text() if a.prompt else SYSTEM_SI
@@ -207,6 +220,7 @@ def main(argv=None) -> int:
     s.add_argument("--model", required=True)
     s.add_argument("--prompt", type=Path, default=None, help="draft system prompt (tuning); default SYSTEM_SI")
     s.add_argument("--out", type=Path, required=True)
+    s.add_argument("--final-test", action="store_true", help="allow the final test part (once; round 20)")
     k = sub.add_parser("keyword")
     k.add_argument("--tasks", type=Path, required=True)
     k.add_argument("--objects", type=Path, default=None)
