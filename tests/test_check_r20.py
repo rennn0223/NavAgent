@@ -51,6 +51,18 @@ class Cells(unittest.TestCase):
         r = subprocess.run(["bash", "-n", str(ROOT / "experiments/v2.5/night/chain_r19.sh")])
         self.assertEqual(r.returncode, 0)
 
+    def test_round20_order_and_4b_only(self):
+        """round20.sh: 4B segments, then the 4B final test, then stop the 4B and L1, then bank12; only navagent-4b is
+        started or stopped (the 35B container name never appears in a docker stop/rm)."""
+        p = ROOT / "experiments/v2.5/night/round20.sh"
+        self.assertEqual(subprocess.run(["bash", "-n", str(p)]).returncode, 0)
+        s = p.read_text()
+        order = [s.index(x) for x in ('SEGS="checkb si4b"', "final_4B.jsonl", "\nstop4b\n", "r20_L1", 'SEGS="bank12"')]
+        self.assertEqual(order, sorted(order))
+        self.assertNotIn("qwen4-vllm", s)
+        self.assertIn("--host", (ROOT / "experiments/v2.4/takeover/serve_4b.sh").read_text())
+        self.assertIn("--host 127.0.0.1 --port 8002", (ROOT / "experiments/v2.4/takeover/serve_4b.sh").read_text())
+
 
 if __name__ == "__main__":
     unittest.main()
