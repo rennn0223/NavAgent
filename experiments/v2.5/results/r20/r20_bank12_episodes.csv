@@ -1,0 +1,145 @@
+group,L,task,rep,status,success,turns,fallback,goals,first_go_to,chosen_id,episode_sim_s,wall_s,post_arrival_wait_s,latency_sum_s,unstick_triggered,contact_class,spec,first_find_near,relation_check_blocks,next_find_has_near,no_approach,si_valid,sent_any_goal
+AS0,4,B0005,1,STUCK,False,4,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,43.55,64.3,,27.04,False,none,,,0,,0,,True
+AS0,4,B0265,1,GAVE_UP,False,8,,[],,,32.65,56.8,,55.85,False,none,,,0,,6,,False
+AS0,4,B0272,1,GAVE_UP,False,9,,[],,,36.85,62.9,,61.87,False,none,,,0,,6,,False
+AS0,4,B0370,1,GAVE_UP,False,4,,[],,,16.6,29.2,,28.2,False,none,,,0,,2,,False
+AS0,4,B0422,1,DONE,False,8,,"[""SM_ReceptionClosets3""]",SM_ReceptionClosets3,SM_ReceptionClosets3,73.9,111.0,4.66,54.3,False,contact,,chair,0,,2,,True
+AS0,4,B0691,1,DONE,True,10,,"[""SM_Wall_3m_door2""]",SM_Wall_3m_door2,SM_Wall_3m_door2,119.95,180.2,4.63,70.04,False,contact,,shelf,0,,1,,True
+AS0,4,B1053,1,GAVE_UP,False,4,,[],,,16.65,29.7,,28.78,False,none,,water cooler,0,,2,,False
+AS0,4,B1075,1,DONE,True,5,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,35.25,56.6,6.2,35.59,False,none,,door,0,,0,,True
+AS0,4,B1350,1,DONE,True,5,,"[""SM_DoorEntrance_door_L""]",SM_DoorEntrance_door_L,SM_DoorEntrance_door_L,35.0,56.6,5.18,35.53,False,none,,,0,,0,,True
+AS0,4,B1357,1,ASKED,False,1,,[],,,4.65,9.6,,8.62,False,none,,,0,,0,,False
+AS0,4,B1384,1,ASKED,True,1,,[],,,4.75,9.8,,8.79,False,none,,,0,,0,,False
+AS0,4,B1431,1,DONE,False,6,,"[""SM_SecretaryDeskA_401""]",SM_SecretaryDeskA_401,SM_SecretaryDeskA_401,53.4,82.4,5.98,41.0,False,contact,,,0,,0,,True
+A,4,B0005,1,DONE,True,4,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,17.85,30.2,4.6,27.68,False,none,SM_Personenleitsystem_A_238,,0,,0,,True
+A,4,B0265,1,GAVE_UP,False,8,,[],,,32.75,61.5,,60.49,False,none,,,0,,6,,False
+A,4,B0272,1,GAVE_UP,False,8,,[],,,32.8,56.8,,55.75,False,none,,,0,,6,,False
+A,4,B0370,1,GAVE_UP,False,4,,[],,,16.7,31.1,,30.1,False,none,,,0,,2,,False
+A,4,B0422,1,DONE,False,9,,"[""SM_ReceptionClosets3""]",SM_ReceptionClosets3,SM_ReceptionClosets3,78.1,120.5,4.65,62.64,False,contact,,chair,0,,3,,True
+A,4,B0691,1,DONE,True,10,,"[""SM_Wall_3m_door2""]",SM_Wall_3m_door2,SM_Wall_3m_door2,117.85,177.1,4.61,70.54,False,contact,,shelf,0,,1,,True
+A,4,B1053,1,GAVE_UP,False,4,,[],,,16.75,30.1,,29.16,False,none,,water cooler,0,,2,,False
+A,4,B1075,1,DONE,True,5,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,35.3,57.8,5.98,36.81,False,none,,door,0,,0,,True
+A,4,B1350,1,DONE,True,5,,"[""SM_DoorEntrance_door_L""]",SM_DoorEntrance_door_L,SM_DoorEntrance_door_L,35.05,57.6,4.55,36.2,False,none,,,0,,0,,True
+A,4,B1357,1,ASKED,False,1,,[],,,4.7,9.6,,8.62,False,none,,,0,,0,,False
+A,4,B1384,1,ASKED,True,1,,[],,,4.75,8.9,,7.98,False,none,,,0,,0,,False
+A,4,B1431,1,STUCK,False,6,,"[""SM_SecretaryDeskA_401""]",SM_SecretaryDeskA_401,SM_SecretaryDeskA_401,71.5,107.3,,40.73,False,contact,,,0,,0,,True
+SIS0,4,B0005,1,DONE,True,1,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,12.25,17.5,0.7,6.54,False,none,,,0,,0,True,True
+SIS0,4,B0265,1,GAVE_UP,False,8,F-NOPATH,[],,,32.75,61.2,,60.16,False,none,,,0,,6,True,False
+SIS0,4,B0272,1,GAVE_UP,False,7,F-NOPATH,[],,,28.65,49.3,,48.33,False,none,,,0,,5,True,False
+SIS0,4,B0370,1,GAVE_UP,False,3,F-NOPATH,[],,,12.65,23.2,,22.2,False,none,,,0,,1,True,False
+SIS0,4,B0422,1,DONE,False,8,F-NOPATH,"[""SM_ReceptionClosets3""]",SM_ReceptionClosets3,SM_ReceptionClosets3,73.8,113.2,4.71,55.37,False,contact,,chair,0,,2,True,True
+SIS0,4,B0691,1,DONE,True,10,F-NOPATH,"[""SM_Wall_3m_door2""]",SM_Wall_3m_door2,SM_Wall_3m_door2,119.15,179.9,4.66,70.87,False,contact,,shelf,0,,1,True,True
+SIS0,4,B1053,1,GAVE_UP,False,3,F-NOPATH,[],,,12.75,22.8,,21.85,False,none,,water cooler,0,,1,True,False
+SIS0,4,B1075,1,DONE,True,1,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,26.05,37.6,0.63,7.12,False,none,,,0,,0,True,True
+SIS0,4,B1350,1,DONE,True,1,,"[""SM_DoorEntrance_door_L""]",SM_DoorEntrance_door_L,SM_DoorEntrance_door_L,26.85,38.8,0.65,6.33,False,none,,,0,,0,True,True
+SIS0,4,B1357,1,STUCK,False,5,F-STUCK,"[""SM_Personenleitsystem_A_238"", ""SM_Personenleitsystem_A1_241""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A1_241,76.8,111.1,,33.64,False,none,,,0,,0,True,True
+SIS0,4,B1384,1,NOT_FOUND,True,1,,[],,,4.75,7.5,,6.5,False,none,,,0,,0,True,False
+SIS0,4,B1431,1,DONE,False,7,F-INVALID,"[""SM_SecretaryDeskA_401""]",SM_SecretaryDeskA_401,SM_SecretaryDeskA_401,59.6,91.5,4.6,47.16,False,contact,,,0,,0,False,True
+SIS1g,4,B0005,1,STUCK,False,5,F-STUCK,"[""SM_Personenleitsystem_A_238"", ""SM_Personenleitsystem_A1_241""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A1_241,74.4,108.5,,34.09,False,none,SM_Personenleitsystem_A_238,,0,,0,True,True
+SIS1g,4,B0265,1,GAVE_UP,False,7,F-NOPATH,[],,,28.7,54.7,,53.66,False,none,,,0,,5,True,False
+SIS1g,4,B0272,1,GAVE_UP,False,7,F-NOPATH,[],,,28.9,50.5,,49.49,False,none,,,0,,5,True,False
+SIS1g,4,B0370,1,GAVE_UP,False,3,F-NOPATH,[],,,12.65,24.6,,23.61,False,none,,,0,,1,True,False
+SIS1g,4,B0422,1,DONE,False,8,F-NOPATH,"[""SM_ReceptionClosets3""]",SM_ReceptionClosets3,SM_ReceptionClosets3,74.2,114.3,4.71,56.43,False,contact,,chair,0,,2,True,True
+SIS1g,4,B0691,1,STUCK,False,8,F-NOPATH,"[""SM_Wall_3m_door2""]",SM_Wall_3m_door2,SM_Wall_3m_door2,92.35,138.6,,57.23,True,contact,,shelf,0,,1,True,True
+SIS1g,4,B1053,1,GAVE_UP,False,4,F-NOPATH,[],,,16.75,29.2,,28.27,False,none,,water cooler,0,,2,True,False
+SIS1g,4,B1075,1,DONE,True,1,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,25.85,37.8,0.58,6.98,False,none,,,0,,0,True,True
+SIS1g,4,B1350,1,DONE,True,1,,"[""SM_DoorEntrance_door_L""]",SM_DoorEntrance_door_L,SM_DoorEntrance_door_L,26.5,38.3,0.61,6.32,False,none,,,0,,0,True,True
+SIS1g,4,B1357,1,DONE,True,1,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,12.3,17.4,0.71,6.25,False,none,,,0,,0,True,True
+SIS1g,4,B1384,1,NOT_FOUND,True,1,,[],,,4.75,7.8,,6.78,False,none,,,0,,0,True,False
+SIS1g,4,B1431,1,DONE,False,6,F-INVALID,"[""SM_SecretaryDeskA_401""]",SM_SecretaryDeskA_401,SM_SecretaryDeskA_401,51.85,80.0,4.68,40.66,False,contact,,,0,,0,False,True
+AS0,4,B0005,2,STUCK,False,4,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,43.6,64.2,,27.02,False,none,,,0,,0,,True
+AS0,4,B0265,2,GAVE_UP,False,9,,[],,,36.65,67.5,,66.51,False,none,,,0,,6,,False
+AS0,4,B0272,2,GAVE_UP,False,8,,[],,,32.85,56.7,,55.66,False,none,,,0,,6,,False
+AS0,4,B0370,2,GAVE_UP,False,4,,[],,,16.6,31.1,,30.11,False,none,,,0,,2,,False
+AS0,4,B0422,2,DONE,False,9,,"[""SM_ReceptionClosets3""]",SM_ReceptionClosets3,SM_ReceptionClosets3,78.05,117.7,4.66,60.95,False,contact,,chair,0,,3,,True
+AS0,4,B0691,2,DONE,True,10,,"[""SM_Wall_3m_door2""]",SM_Wall_3m_door2,SM_Wall_3m_door2,116.8,175.7,4.63,70.48,False,contact,,shelf,0,,1,,True
+AS0,4,B1053,2,GAVE_UP,False,4,,[],,,16.7,30.3,,29.39,False,none,,water cooler,0,,2,,False
+AS0,4,B1075,2,DONE,True,5,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,35.15,57.3,5.95,36.25,False,none,,door,0,,0,,True
+AS0,4,B1350,2,DONE,True,5,,"[""SM_DoorEntrance_door_L""]",SM_DoorEntrance_door_L,SM_DoorEntrance_door_L,34.95,56.8,4.78,35.67,False,none,,,0,,0,,True
+AS0,4,B1357,2,ASKED,False,1,,[],,,4.65,8.8,,7.86,False,none,,,0,,0,,False
+AS0,4,B1384,2,ASKED,True,1,,[],,,4.75,8.7,,7.75,False,none,,,0,,0,,False
+AS0,4,B1431,2,DONE,False,6,,"[""SM_SecretaryDeskA_401""]",SM_SecretaryDeskA_401,SM_SecretaryDeskA_401,53.5,82.6,8.11,41.32,False,contact,,,0,,0,,True
+A,4,B0005,2,STUCK,False,4,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,35.3,53.2,,27.02,False,none,SM_Personenleitsystem_A_238,,0,,0,,True
+A,4,B0265,2,GAVE_UP,False,8,,[],,,32.65,61.2,,60.19,False,none,,,0,,6,,False
+A,4,B0272,2,GAVE_UP,False,8,,[],,,32.9,55.7,,54.59,False,none,,,0,,6,,False
+A,4,B0370,2,GAVE_UP,False,4,,[],,,16.7,31.0,,30.01,False,none,,,0,,2,,False
+A,4,B0422,2,DONE,False,9,,"[""SM_ReceptionClosets3""]",SM_ReceptionClosets3,SM_ReceptionClosets3,77.95,118.4,4.7,61.45,False,contact,,chair,0,,3,,True
+A,4,B0691,2,DONE,True,10,,"[""SM_Wall_3m_door2""]",SM_Wall_3m_door2,SM_Wall_3m_door2,118.15,176.6,4.65,70.27,False,contact,,shelf,0,,1,,True
+A,4,B1053,2,GAVE_UP,False,4,,[],,,16.7,30.3,,29.21,False,none,,water cooler,0,,2,,False
+A,4,B1075,2,DONE,True,5,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,35.15,57.5,5.83,36.45,False,none,,door,0,,0,,True
+A,4,B1350,2,DONE,True,5,,"[""SM_DoorEntrance_door_L""]",SM_DoorEntrance_door_L,SM_DoorEntrance_door_L,34.75,56.3,4.9,35.17,False,none,,,0,,0,,True
+A,4,B1357,2,ASKED,False,1,,[],,,4.7,9.1,,8.09,False,none,,,0,,0,,False
+A,4,B1384,2,ASKED,True,1,,[],,,4.75,9.5,,8.57,False,none,,,0,,0,,False
+A,4,B1431,2,DONE,False,5,,"[""SM_SecretaryDeskA_401""]",SM_SecretaryDeskA_401,SM_SecretaryDeskA_401,46.95,72.0,4.6,33.99,False,contact,,,0,,0,,True
+SIS0,4,B0005,2,STUCK,False,6,F-STUCK,"[""SM_Personenleitsystem_A_238"", ""SM_Personenleitsystem_A1_241""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A1_241,87.5,128.5,,42.1,True,contact,,,0,,0,True,True
+SIS0,4,B0265,2,GAVE_UP,False,7,F-NOPATH,[],,,28.7,54.6,,53.58,False,none,,,0,,5,True,False
+SIS0,4,B0272,2,GAVE_UP,False,7,F-NOPATH,[],,,28.75,50.5,,49.47,False,none,,,0,,5,True,False
+SIS0,4,B0370,2,GAVE_UP,False,3,F-NOPATH,[],,,12.7,23.8,,22.77,False,none,,,0,,1,True,False
+SIS0,4,B0422,2,DONE,False,9,F-NOPATH,"[""SM_ReceptionClosets3""]",SM_ReceptionClosets3,SM_ReceptionClosets3,77.5,119.0,4.6,62.4,False,contact,,chair,0,,3,True,True
+SIS0,4,B0691,2,DONE,True,10,F-NOPATH,"[""SM_Wall_3m_door2""]",SM_Wall_3m_door2,SM_Wall_3m_door2,117.75,176.6,4.6,70.49,False,contact,,shelf,0,,1,True,True
+SIS0,4,B1053,2,GAVE_UP,False,3,F-NOPATH,[],,,12.7,22.9,,21.96,False,none,,water cooler,0,,1,True,False
+SIS0,4,B1075,2,DONE,True,1,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,25.95,37.9,0.6,7.08,False,none,,,0,,0,True,True
+SIS0,4,B1350,2,DONE,True,1,,"[""SM_DoorEntrance_door_L""]",SM_DoorEntrance_door_L,SM_DoorEntrance_door_L,26.7,38.4,0.58,6.46,False,none,,,0,,0,True,True
+SIS0,4,B1357,2,STUCK,False,5,F-STUCK,"[""SM_Personenleitsystem_A_238"", ""SM_Personenleitsystem_A1_241""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A1_241,76.25,110.2,,33.74,False,none,,,0,,0,True,True
+SIS0,4,B1384,2,NOT_FOUND,True,1,,[],,,4.75,7.5,,6.49,False,none,,,0,,0,True,False
+SIS0,4,B1431,2,DONE,False,6,F-INVALID,"[""SM_SecretaryDeskA_401""]",SM_SecretaryDeskA_401,SM_SecretaryDeskA_401,52.65,81.3,4.7,40.66,False,contact,,,0,,0,False,True
+SIS1g,4,B0005,2,DONE,True,1,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,8.25,12.3,0.58,6.45,False,none,SM_Personenleitsystem_A_238,,0,,0,True,True
+SIS1g,4,B0265,2,GAVE_UP,False,7,F-NOPATH,[],,,28.7,54.0,,52.96,False,none,,,0,,5,True,False
+SIS1g,4,B0272,2,GAVE_UP,False,8,F-NOPATH,[],,,32.85,57.5,,56.5,False,none,,,0,,6,True,False
+SIS1g,4,B0370,2,GAVE_UP,False,5,F-NOPATH,[],,,20.7,38.3,,37.2,False,none,,,0,,2,True,False
+SIS1g,4,B0422,2,DONE,False,8,F-NOPATH,"[""SM_ReceptionClosets3""]",SM_ReceptionClosets3,SM_ReceptionClosets3,74.1,113.1,4.7,55.58,False,contact,,chair,0,,2,True,True
+SIS1g,4,B0691,2,DONE,True,10,F-NOPATH,"[""SM_Wall_3m_door2""]",SM_Wall_3m_door2,SM_Wall_3m_door2,117.75,177.4,4.61,70.75,False,contact,,shelf,0,,1,True,True
+SIS1g,4,B1053,2,GAVE_UP,False,3,F-NOPATH,[],,,12.6,23.2,,22.25,False,none,,water cooler,0,,1,True,False
+SIS1g,4,B1075,2,DONE,True,1,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,25.95,37.5,0.6,7.07,False,none,,,0,,0,True,True
+SIS1g,4,B1350,2,DONE,True,1,,"[""SM_DoorEntrance_door_L""]",SM_DoorEntrance_door_L,SM_DoorEntrance_door_L,26.9,38.9,0.61,6.21,False,none,,,0,,0,True,True
+SIS1g,4,B1357,2,DONE,True,1,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,12.15,17.6,0.66,6.4,False,none,,,0,,0,True,True
+SIS1g,4,B1384,2,NOT_FOUND,True,1,,[],,,4.75,7.6,,6.66,False,none,,,0,,0,True,False
+SIS1g,4,B1431,2,DONE,False,7,F-INVALID,"[""SM_SecretaryDeskA_401""]",SM_SecretaryDeskA_401,SM_SecretaryDeskA_401,65.75,100.3,4.65,46.98,False,contact,,,0,,0,False,True
+AS0,4,B0005,3,DONE,True,4,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,20.1,33.1,4.63,27.67,False,none,,,0,,0,,True
+AS0,4,B0265,3,GAVE_UP,False,8,,[],,,32.7,61.6,,60.57,False,none,,,0,,6,,False
+AS0,4,B0272,3,GAVE_UP,False,9,,[],,,36.85,62.4,,61.41,False,none,,,0,,6,,False
+AS0,4,B0370,3,GAVE_UP,False,4,,[],,,16.7,31.3,,30.32,False,none,,,0,,2,,False
+AS0,4,B0422,3,DONE,False,8,,"[""SM_ReceptionClosets3""]",SM_ReceptionClosets3,SM_ReceptionClosets3,74.55,111.7,4.61,53.96,False,contact,,chair,0,,2,,True
+AS0,4,B0691,3,DONE,True,10,,"[""SM_Wall_3m_door2""]",SM_Wall_3m_door2,SM_Wall_3m_door2,120.1,180.8,4.73,69.55,False,contact,,shelf,0,,1,,True
+AS0,4,B1053,3,GAVE_UP,False,5,,[],,,20.75,36.7,,35.7,False,none,,water cooler,0,,2,,False
+AS0,4,B1075,3,DONE,True,5,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,35.15,56.2,6.08,35.19,False,none,,door,0,,0,,True
+AS0,4,B1350,3,DONE,True,5,,"[""SM_DoorEntrance_door_L""]",SM_DoorEntrance_door_L,SM_DoorEntrance_door_L,35.45,57.9,4.75,36.09,False,none,,,0,,0,,True
+AS0,4,B1357,3,ASKED,False,1,,[],,,4.65,9.2,,8.21,False,none,,,0,,0,,False
+AS0,4,B1384,3,ASKED,True,1,,[],,,4.7,9.0,,8.11,False,none,,,0,,0,,False
+AS0,4,B1431,3,STUCK,False,6,,"[""SM_SecretaryDeskA_401""]",SM_SecretaryDeskA_401,SM_SecretaryDeskA_401,71.85,107.7,,40.41,False,contact,,,0,,0,,True
+A,4,B0005,3,STUCK,False,4,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,35.3,53.0,,26.8,False,none,SM_Personenleitsystem_A_238,,0,,0,,True
+A,4,B0265,3,GAVE_UP,False,8,,[],,,32.7,61.9,,60.94,False,none,,,0,,6,,False
+A,4,B0272,3,GAVE_UP,False,9,,[],,,36.7,64.9,,63.95,False,none,,,0,,6,,False
+A,4,B0370,3,GAVE_UP,False,4,,[],,,16.65,31.1,,30.16,False,none,,,0,,2,,False
+A,4,B0422,3,DONE,False,8,,"[""SM_ReceptionClosets3""]",SM_ReceptionClosets3,SM_ReceptionClosets3,74.1,111.5,4.65,54.22,False,contact,,chair,0,,2,,True
+A,4,B0691,3,DONE,True,10,,"[""SM_Wall_3m_door2""]",SM_Wall_3m_door2,SM_Wall_3m_door2,119.0,178.7,4.71,70.5,False,contact,,shelf,0,,1,,True
+A,4,B1053,3,GAVE_UP,False,5,,[],,,20.8,37.2,,36.22,False,none,,water cooler,0,,2,,False
+A,4,B1075,3,DONE,True,5,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,35.25,56.7,6.26,35.58,False,none,,door,0,,0,,True
+A,4,B1350,3,DONE,True,5,,"[""SM_DoorEntrance_door_L""]",SM_DoorEntrance_door_L,SM_DoorEntrance_door_L,35.15,56.5,4.63,35.27,False,none,,,0,,0,,True
+A,4,B1357,3,ASKED,False,1,,[],,,4.7,9.2,,8.3,False,none,,,0,,0,,False
+A,4,B1384,3,ASKED,True,1,,[],,,4.7,10.0,,9.06,False,none,,,0,,0,,False
+A,4,B1431,3,DONE,False,6,,"[""SM_SecretaryDeskA_401""]",SM_SecretaryDeskA_401,SM_SecretaryDeskA_401,53.55,82.5,6.88,41.12,False,contact,,,0,,0,,True
+SIS0,4,B0005,3,DONE,True,1,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,14.75,21.2,0.56,6.5,False,none,,,0,,0,True,True
+SIS0,4,B0265,3,GAVE_UP,False,7,F-NOPATH,[],,,28.6,54.6,,53.67,False,none,,,0,,5,True,False
+SIS0,4,B0272,3,GAVE_UP,False,8,F-NOPATH,[],,,32.8,58.1,,57.05,False,none,,,0,,5,True,False
+SIS0,4,B0370,3,GAVE_UP,False,3,F-NOPATH,[],,,12.6,24.4,,23.42,False,none,,,0,,1,True,False
+SIS0,4,B0422,3,DONE,False,8,F-NOPATH,"[""SM_ReceptionClosets3""]",SM_ReceptionClosets3,SM_ReceptionClosets3,74.5,113.0,4.71,55.93,False,contact,,chair,0,,2,True,True
+SIS0,4,B0691,3,DONE,True,10,F-NOPATH,"[""SM_Wall_3m_door2""]",SM_Wall_3m_door2,SM_Wall_3m_door2,118.65,177.9,4.8,70.61,False,contact,,shelf,0,,1,True,True
+SIS0,4,B1053,3,GAVE_UP,False,3,F-NOPATH,[],,,12.75,23.2,,22.25,False,none,,water cooler,0,,1,True,False
+SIS0,4,B1075,3,DONE,True,1,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,25.6,37.7,0.46,7.36,False,none,,,0,,0,True,True
+SIS0,4,B1350,3,DONE,True,1,,"[""SM_DoorEntrance_door_L""]",SM_DoorEntrance_door_L,SM_DoorEntrance_door_L,26.7,38.7,0.65,6.23,False,none,,,0,,0,True,True
+SIS0,4,B1357,3,DONE,True,1,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,12.4,17.6,0.63,6.52,False,none,,,0,,0,True,True
+SIS0,4,B1384,3,NOT_FOUND,True,1,,[],,,4.65,7.5,,6.59,False,none,,,0,,0,True,False
+SIS0,4,B1431,3,DONE,False,6,F-INVALID,"[""SM_SecretaryDeskA_401""]",SM_SecretaryDeskA_401,SM_SecretaryDeskA_401,51.15,79.2,4.58,40.6,False,contact,,,0,,0,False,True
+SIS1g,4,B0005,3,STUCK,False,5,F-STUCK,"[""SM_Personenleitsystem_A_238"", ""SM_Personenleitsystem_A1_241""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A1_241,73.25,106.9,,34.52,False,none,SM_Personenleitsystem_A_238,,0,,0,True,True
+SIS1g,4,B0265,3,GAVE_UP,False,8,F-NOPATH,[],,,32.8,55.9,,54.85,False,none,,,0,,6,True,False
+SIS1g,4,B0272,3,GAVE_UP,False,8,F-NOPATH,[],,,32.85,57.1,,55.99,False,none,,,0,,5,True,False
+SIS1g,4,B0370,3,GAVE_UP,False,3,F-NOPATH,[],,,12.6,22.3,,21.32,False,none,,,0,,1,True,False
+SIS1g,4,B0422,3,DONE,False,8,F-NOPATH,"[""SM_ReceptionClosets3""]",SM_ReceptionClosets3,SM_ReceptionClosets3,73.75,111.6,4.71,54.95,False,contact,,chair,0,,2,True,True
+SIS1g,4,B0691,3,DONE,True,10,F-NOPATH,"[""SM_Wall_3m_door2""]",SM_Wall_3m_door2,SM_Wall_3m_door2,117.25,177.2,4.75,71.09,False,contact,,shelf,0,,1,True,True
+SIS1g,4,B1053,3,GAVE_UP,False,4,F-NOPATH,[],,,16.7,30.0,,29.07,False,none,,water cooler,0,,2,True,False
+SIS1g,4,B1075,3,DONE,True,1,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,26.1,37.6,0.61,7.01,False,none,,,0,,0,True,True
+SIS1g,4,B1350,3,DONE,True,1,,"[""SM_DoorEntrance_door_L""]",SM_DoorEntrance_door_L,SM_DoorEntrance_door_L,26.6,38.5,0.5,6.3,False,none,,,0,,0,True,True
+SIS1g,4,B1357,3,DONE,True,1,,"[""SM_Personenleitsystem_A_238""]",SM_Personenleitsystem_A_238,SM_Personenleitsystem_A_238,12.25,17.7,0.61,6.46,False,none,,,0,,0,True,True
+SIS1g,4,B1384,3,NOT_FOUND,True,1,,[],,,4.8,7.6,,6.58,False,none,,,0,,0,True,False
+SIS1g,4,B1431,3,DONE,False,7,F-INVALID,"[""SM_SecretaryDeskA_401""]",SM_SecretaryDeskA_401,SM_SecretaryDeskA_401,64.3,98.1,4.63,47.21,False,contact,,,0,,0,False,True

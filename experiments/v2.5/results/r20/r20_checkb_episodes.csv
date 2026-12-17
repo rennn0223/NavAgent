@@ -1,0 +1,49 @@
+group,L,task,rep,status,success,turns,fallback,goals,first_go_to,chosen_id,episode_sim_s,wall_s,post_arrival_wait_s,latency_sum_s,unstick_triggered,contact_class,spec,first_find_near,relation_check_blocks,next_find_has_near,no_approach,si_valid,sent_any_goal
+B4,real,Q1,1,ASKED,False,7,,[],,,3.2,13.6,,12.58,False,none,,,0,,0,,False
+B4,real,Q2,1,DONE,True,4,,"[""BP_DoorGlassDecor_377""]",BP_DoorGlassDecor_377,BP_DoorGlassDecor_377,15.95,26.9,0.91,6.02,False,none,,information desk,0,,0,,True
+B4,real,Q3,1,DONE,False,5,,"[""SM_InformationDesk_B_235""]",SM_InformationDesk_B_235,SM_InformationDesk_B_235,22.9,35.4,1.01,6.6,False,none,,,0,,0,,True
+B4,real,Q4,1,DONE,True,5,,"[""SM_Personenleitsystem_A2_244""]",SM_Personenleitsystem_A2_244,SM_Personenleitsystem_A2_244,21.85,35.6,0.95,7.32,False,none,,plant,0,,0,,True
+B4,real,Q5,1,DONE,True,4,,"[""SM_Sofa6_328""]",SM_Sofa6_328,SM_Sofa6_328,9.75,17.5,0.98,5.88,False,none,,plant,0,,0,,True
+B4,real,Q6,1,GAVE_UP,False,7,,[],,,3.15,13.7,,12.73,False,none,,,0,,0,,False
+B4chk,real,K1,1,DONE,True,4,,"[""SM_Plant8""]",SM_Plant8,SM_Plant8,12.75,20.8,0.8,3.77,False,none,,barrier,0,,0,,True
+B4chk,real,N1,1,DONE,True,5,,"[""SM_Sofa6_328""]",SM_Sofa6_328,SM_Sofa6_328,21.4,32.5,0.83,4.87,False,none,,table,0,,0,,True
+B4chk,real,N3,1,GAVE_UP,False,15,,[],,,6.55,29.8,,28.84,False,none,,,1,False,0,,False
+B4chk,real,N4,1,DONE,True,5,,"[""SM_Plant8""]",SM_Plant8,SM_Plant8,16.15,28.6,0.83,6.83,False,none,,barrier,0,,0,,True
+B4chk,real,Q1,1,DONE,False,5,,"[""SM_ReceptionTableCornerOutside3_453""]",SM_ReceptionTableCornerOutside3_453,SM_ReceptionTableCornerOutside3_453,21.75,33.2,0.95,5.01,False,none,,barrier,0,,0,,True
+B4chk,real,Q2,1,DONE,True,4,,"[""BP_DoorGlassDecor_377""]",BP_DoorGlassDecor_377,BP_DoorGlassDecor_377,16.1,26.9,0.98,5.82,False,none,,information desk,0,,0,,True
+B4chk,real,Q3,1,DONE,False,5,,"[""SM_InformationDesk_B_235""]",SM_InformationDesk_B_235,SM_InformationDesk_B_235,22.55,34.4,0.96,5.19,False,none,,,0,,0,,True
+B4chk,real,Q4,1,DONE,True,5,,"[""SM_Personenleitsystem_A2_244""]",SM_Personenleitsystem_A2_244,SM_Personenleitsystem_A2_244,22.35,37.2,1.06,7.63,False,none,,plant,0,,0,,True
+B4chk,real,Q5,1,DONE,True,4,,"[""SM_Sofa6_328""]",SM_Sofa6_328,SM_Sofa6_328,10.4,18.3,1.0,5.89,False,none,,plant,0,,0,,True
+B4chk,real,Q6,1,DONE,True,5,,"[""SM_TableC6""]",SM_TableC6,SM_TableC6,27.85,42.5,0.96,6.88,False,none,,sofa,0,,0,,True
+B4,real,Q1,2,DONE,False,6,,"[""SM_ReceptionTableCornerOutside3_453""]",SM_ReceptionTableCornerOutside3_453,SM_ReceptionTableCornerOutside3_453,22.25,36.0,1.11,7.99,False,none,,barrier,0,,0,,True
+B4,real,Q2,2,DONE,True,5,,"[""BP_DoorGlassDecor_377""]",BP_DoorGlassDecor_377,BP_DoorGlassDecor_377,16.5,28.4,0.93,6.99,False,none,,information desk,0,,0,,True
+B4,real,Q3,2,DONE,False,5,,"[""SM_InformationDesk_B_235""]",SM_InformationDesk_B_235,SM_InformationDesk_B_235,22.7,35.5,0.9,6.65,False,none,,,0,,0,,True
+B4,real,Q4,2,DONE,True,5,,"[""SM_Personenleitsystem_A2_244""]",SM_Personenleitsystem_A2_244,SM_Personenleitsystem_A2_244,22.4,36.1,1.01,7.29,False,none,,plant,0,,0,,True
+B4,real,Q5,2,DONE,True,4,,"[""SM_Sofa6_328""]",SM_Sofa6_328,SM_Sofa6_328,8.5,15.7,1.01,6.03,False,none,,plant,0,,0,,True
+B4,real,Q6,2,DONE,False,9,,"[""SM_TableRound_corner4""]",SM_TableRound_corner4,SM_TableRound_corner4,56.95,89.0,0.78,11.96,False,contact,,,0,,0,,True
+B4chk,real,K1,2,DONE,True,4,,"[""SM_Plant8""]",SM_Plant8,SM_Plant8,12.35,21.0,0.73,3.94,False,none,,barrier,0,,0,,True
+B4chk,real,N1,2,DONE,True,5,,"[""SM_Sofa6_328""]",SM_Sofa6_328,SM_Sofa6_328,21.6,34.6,1.1,7.23,False,none,,table,0,,0,,True
+B4chk,real,N3,2,DONE,True,5,,"[""SM_Sofa6_328""]",SM_Sofa6_328,SM_Sofa6_328,26.25,40.6,1.01,6.95,False,none,,table,0,,0,,True
+B4chk,real,N4,2,DONE,True,5,,"[""SM_Plant8""]",SM_Plant8,SM_Plant8,15.2,25.9,0.76,5.31,False,none,,,1,True,0,,True
+B4chk,real,Q1,2,DONE,False,5,,"[""SM_ReceptionTableCornerOutside3_453""]",SM_ReceptionTableCornerOutside3_453,SM_ReceptionTableCornerOutside3_453,21.3,32.5,0.85,5.05,False,none,,barrier,0,,0,,True
+B4chk,real,Q2,2,DONE,True,5,,"[""BP_DoorGlassDecor_377""]",BP_DoorGlassDecor_377,BP_DoorGlassDecor_377,16.35,28.3,1.15,7.07,False,none,,information desk,0,,0,,True
+B4chk,real,Q3,2,DONE,False,5,,"[""SM_InformationDesk_B_235""]",SM_InformationDesk_B_235,SM_InformationDesk_B_235,22.75,34.1,0.83,4.61,False,none,,,0,,0,,True
+B4chk,real,Q4,2,DONE,True,5,,"[""SM_Personenleitsystem_A2_244""]",SM_Personenleitsystem_A2_244,SM_Personenleitsystem_A2_244,24.0,38.6,1.0,7.35,False,none,,plant,0,,0,,True
+B4chk,real,Q5,2,DONE,True,4,,"[""SM_Sofa6_328""]",SM_Sofa6_328,SM_Sofa6_328,9.35,16.8,0.9,6.02,False,none,,plant,0,,0,,True
+B4chk,real,Q6,2,DONE,False,9,,"[""SM_TableRound_corner4""]",SM_TableRound_corner4,SM_TableRound_corner4,53.25,84.2,0.88,12.24,False,contact,,,0,,0,,True
+B4,real,Q1,3,DONE,False,6,,"[""SM_ReceptionTableCornerOutside3_453""]",SM_ReceptionTableCornerOutside3_453,SM_ReceptionTableCornerOutside3_453,22.3,34.4,1.16,6.18,False,none,,barrier,0,,0,,True
+B4,real,Q2,3,DONE,True,4,,"[""BP_DoorGlassDecor_377""]",BP_DoorGlassDecor_377,BP_DoorGlassDecor_377,15.6,26.7,0.85,5.9,False,none,,information desk,0,,0,,True
+B4,real,Q3,3,DONE,False,5,,"[""SM_InformationDesk_B_235""]",SM_InformationDesk_B_235,SM_InformationDesk_B_235,22.5,34.8,0.8,6.31,False,none,,,0,,0,,True
+B4,real,Q4,3,DONE,True,5,,"[""SM_Personenleitsystem_A2_244""]",SM_Personenleitsystem_A2_244,SM_Personenleitsystem_A2_244,22.25,36.0,1.05,7.59,False,none,,plant,0,,0,,True
+B4,real,Q5,3,DONE,True,4,,"[""SM_Sofa6_328""]",SM_Sofa6_328,SM_Sofa6_328,8.95,16.4,1.0,6.0,False,none,,plant,0,,0,,True
+B4,real,Q6,3,ASKED,False,7,,[],,,3.45,14.3,,13.27,False,none,,,0,,0,,False
+B4chk,real,K1,3,DONE,True,4,,"[""SM_Plant8""]",SM_Plant8,SM_Plant8,13.45,23.1,0.88,5.56,False,none,,barrier,0,,0,,True
+B4chk,real,N1,3,DONE,True,5,,"[""SM_Sofa6_328""]",SM_Sofa6_328,SM_Sofa6_328,25.15,41.1,1.13,9.62,False,none,,table,0,,0,,True
+B4chk,real,N3,3,DONE,True,5,,"[""SM_Sofa6_328""]",SM_Sofa6_328,SM_Sofa6_328,26.9,41.9,1.03,6.91,False,none,,table,0,,0,,True
+B4chk,real,N4,3,DONE,True,5,,"[""SM_Plant8""]",SM_Plant8,SM_Plant8,16.85,27.9,0.68,4.39,False,none,,barrier,0,,0,,True
+B4chk,real,Q1,3,DONE,False,5,,"[""SM_ReceptionTableCornerOutside3_453""]",SM_ReceptionTableCornerOutside3_453,SM_ReceptionTableCornerOutside3_453,21.65,33.2,0.9,4.95,False,none,,barrier,0,,0,,True
+B4chk,real,Q2,3,DONE,True,4,,"[""BP_DoorGlassDecor_377""]",BP_DoorGlassDecor_377,BP_DoorGlassDecor_377,15.75,26.7,0.83,6.06,False,none,,information desk,0,,0,,True
+B4chk,real,Q3,3,DONE,False,5,,"[""SM_InformationDesk_B_235""]",SM_InformationDesk_B_235,SM_InformationDesk_B_235,22.5,34.7,0.88,5.63,False,none,,,0,,0,,True
+B4chk,real,Q4,3,DONE,True,5,,"[""SM_Personenleitsystem_A2_244""]",SM_Personenleitsystem_A2_244,SM_Personenleitsystem_A2_244,22.85,37.0,1.11,7.46,False,none,,plant,0,,0,,True
+B4chk,real,Q5,3,DONE,True,4,,"[""SM_Sofa6_328""]",SM_Sofa6_328,SM_Sofa6_328,8.05,15.2,0.96,5.97,False,none,,plant,0,,0,,True
+B4chk,real,Q6,3,DONE,False,12,,"[""SM_TableRound_corner4""]",SM_TableRound_corner4,SM_TableRound_corner4,65.6,104.9,0.88,17.13,False,contact,,,0,,0,,True

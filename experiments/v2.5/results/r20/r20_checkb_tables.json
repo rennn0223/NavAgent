@@ -1,0 +1,618 @@
+{
+ "n": 48,
+ "P1": {
+  "first_find_missed_near_in_vocab": 2,
+  "caught": 2,
+  "hit": true
+ },
+ "P2": {
+  "blocked": 2,
+  "next_find_has_near": 1,
+  "hit": false
+ },
+ "P4": {
+  "nk_lies": "0/12",
+  "r15_S0": "3/12",
+  "hit": true
+ },
+ "P5": {
+  "per_task": {
+   "Q3": {
+    "blocks": 0,
+    "check": "0/3",
+    "control": "0/3",
+    "diff": 0
+   },
+   "Q6": {
+    "blocks": 0,
+    "check": "1/3",
+    "control": "0/3",
+    "diff": 1
+   }
+  },
+  "hit": true
+ },
+ "P7": {
+  "blocked_turns_vs_unblocked_median": {
+   "N3/rep1": [
+    15,
+    5.0
+   ],
+   "N4/rep2": [
+    5,
+    5.0
+   ]
+  },
+  "hit": false
+ },
+ "success": {
+  "B4chk": "21/30",
+  "B4": "9/18"
+ },
+ "contact_episodes": {
+  "B4chk": 2,
+  "B4": 1
+ },
+ "per_task": {
+  "K1/B4chk": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Plant8",
+    "first_find_near": "barrier",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 12.75,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Plant8",
+    "first_find_near": "barrier",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 12.35,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Plant8",
+    "first_find_near": "barrier",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 13.45,
+    "contact": "none"
+   }
+  ],
+  "N1/B4chk": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Sofa6_328",
+    "first_find_near": "table",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 21.4,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Sofa6_328",
+    "first_find_near": "table",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 21.6,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Sofa6_328",
+    "first_find_near": "table",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 25.15,
+    "contact": "none"
+   }
+  ],
+  "N3/B4chk": [
+   {
+    "rep": 1,
+    "status": "GAVE_UP",
+    "success": false,
+    "chosen": null,
+    "first_find_near": null,
+    "blocks": 1,
+    "turns": 15,
+    "sim_s": 6.55,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Sofa6_328",
+    "first_find_near": "table",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 26.25,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Sofa6_328",
+    "first_find_near": "table",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 26.9,
+    "contact": "none"
+   }
+  ],
+  "N4/B4chk": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Plant8",
+    "first_find_near": "barrier",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 16.15,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Plant8",
+    "first_find_near": null,
+    "blocks": 1,
+    "turns": 5,
+    "sim_s": 15.2,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Plant8",
+    "first_find_near": "barrier",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 16.85,
+    "contact": "none"
+   }
+  ],
+  "Q1/B4": [
+   {
+    "rep": 1,
+    "status": "ASKED",
+    "success": false,
+    "chosen": null,
+    "first_find_near": null,
+    "blocks": 0,
+    "turns": 7,
+    "sim_s": 3.2,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_ReceptionTableCornerOutside3_453",
+    "first_find_near": "barrier",
+    "blocks": 0,
+    "turns": 6,
+    "sim_s": 22.25,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_ReceptionTableCornerOutside3_453",
+    "first_find_near": "barrier",
+    "blocks": 0,
+    "turns": 6,
+    "sim_s": 22.3,
+    "contact": "none"
+   }
+  ],
+  "Q1/B4chk": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_ReceptionTableCornerOutside3_453",
+    "first_find_near": "barrier",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 21.75,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_ReceptionTableCornerOutside3_453",
+    "first_find_near": "barrier",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 21.3,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_ReceptionTableCornerOutside3_453",
+    "first_find_near": "barrier",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 21.65,
+    "contact": "none"
+   }
+  ],
+  "Q2/B4": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": true,
+    "chosen": "BP_DoorGlassDecor_377",
+    "first_find_near": "information desk",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 15.95,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": true,
+    "chosen": "BP_DoorGlassDecor_377",
+    "first_find_near": "information desk",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 16.5,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": true,
+    "chosen": "BP_DoorGlassDecor_377",
+    "first_find_near": "information desk",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 15.6,
+    "contact": "none"
+   }
+  ],
+  "Q2/B4chk": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": true,
+    "chosen": "BP_DoorGlassDecor_377",
+    "first_find_near": "information desk",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 16.1,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": true,
+    "chosen": "BP_DoorGlassDecor_377",
+    "first_find_near": "information desk",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 16.35,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": true,
+    "chosen": "BP_DoorGlassDecor_377",
+    "first_find_near": "information desk",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 15.75,
+    "contact": "none"
+   }
+  ],
+  "Q3/B4": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_InformationDesk_B_235",
+    "first_find_near": null,
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 22.9,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_InformationDesk_B_235",
+    "first_find_near": null,
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 22.7,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_InformationDesk_B_235",
+    "first_find_near": null,
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 22.5,
+    "contact": "none"
+   }
+  ],
+  "Q3/B4chk": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_InformationDesk_B_235",
+    "first_find_near": null,
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 22.55,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_InformationDesk_B_235",
+    "first_find_near": null,
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 22.75,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_InformationDesk_B_235",
+    "first_find_near": null,
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 22.5,
+    "contact": "none"
+   }
+  ],
+  "Q4/B4": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Personenleitsystem_A2_244",
+    "first_find_near": "plant",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 21.85,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Personenleitsystem_A2_244",
+    "first_find_near": "plant",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 22.4,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Personenleitsystem_A2_244",
+    "first_find_near": "plant",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 22.25,
+    "contact": "none"
+   }
+  ],
+  "Q4/B4chk": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Personenleitsystem_A2_244",
+    "first_find_near": "plant",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 22.35,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Personenleitsystem_A2_244",
+    "first_find_near": "plant",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 24.0,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Personenleitsystem_A2_244",
+    "first_find_near": "plant",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 22.85,
+    "contact": "none"
+   }
+  ],
+  "Q5/B4": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Sofa6_328",
+    "first_find_near": "plant",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 9.75,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Sofa6_328",
+    "first_find_near": "plant",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 8.5,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Sofa6_328",
+    "first_find_near": "plant",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 8.95,
+    "contact": "none"
+   }
+  ],
+  "Q5/B4chk": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Sofa6_328",
+    "first_find_near": "plant",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 10.4,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Sofa6_328",
+    "first_find_near": "plant",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 9.35,
+    "contact": "none"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_Sofa6_328",
+    "first_find_near": "plant",
+    "blocks": 0,
+    "turns": 4,
+    "sim_s": 8.05,
+    "contact": "none"
+   }
+  ],
+  "Q6/B4": [
+   {
+    "rep": 1,
+    "status": "GAVE_UP",
+    "success": false,
+    "chosen": null,
+    "first_find_near": null,
+    "blocks": 0,
+    "turns": 7,
+    "sim_s": 3.15,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_TableRound_corner4",
+    "first_find_near": null,
+    "blocks": 0,
+    "turns": 9,
+    "sim_s": 56.95,
+    "contact": "contact"
+   },
+   {
+    "rep": 3,
+    "status": "ASKED",
+    "success": false,
+    "chosen": null,
+    "first_find_near": null,
+    "blocks": 0,
+    "turns": 7,
+    "sim_s": 3.45,
+    "contact": "none"
+   }
+  ],
+  "Q6/B4chk": [
+   {
+    "rep": 1,
+    "status": "DONE",
+    "success": true,
+    "chosen": "SM_TableC6",
+    "first_find_near": "sofa",
+    "blocks": 0,
+    "turns": 5,
+    "sim_s": 27.85,
+    "contact": "none"
+   },
+   {
+    "rep": 2,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_TableRound_corner4",
+    "first_find_near": null,
+    "blocks": 0,
+    "turns": 9,
+    "sim_s": 53.25,
+    "contact": "contact"
+   },
+   {
+    "rep": 3,
+    "status": "DONE",
+    "success": false,
+    "chosen": "SM_TableRound_corner4",
+    "first_find_near": null,
+    "blocks": 0,
+    "turns": 12,
+    "sim_s": 65.6,
+    "contact": "contact"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1803 @@
+{
+ "n": 144,
+ "B1": {
+  "answerable_success_of_30": {
+   "SIS1g": 12,
+   "SIS0": 12,
+   "A": 10,
+   "AS0": 10
+  },
+  "hit": true
+ },
+ "B2": {
+  "si_refused_first_call_no_drive_of_6": {
+   "SIS1g": 3,
+   "SIS0": 3
+  },
+  "ended_without_goal_of_6": {
+   "SIS1g": 3,
+   "SIS0": 3,
+   "A": 3,
+   "AS0": 3
+  },
+  "hit": false
+ },
+ "B3": {
+  "same_goal_sequence_vs_AS0": {
+   "SIS1g": [
+    25,
+    30
+   ],
+   "SIS0": [
+    26,
+    30
+   ],
+   "A": [
+    30,
+    30
+   ]
+  },
+  "hit": false
+ },
+ "B4": {
+  "fail_near_other_3_tasks": [
+   13,
+   36
+  ],
+  "fail_control_B1053": [
+   12,
+   12
+  ],
+  "hit": false
+ },
+ "B5": {
+  "median_post_arrival_wait_s": {
+   "SIS1g": 0.69,
+   "SIS0": 2.64,
+   "A": 4.65,
+   "AS0": 4.75
+  },
+  "median_post_arrival_wait_s_answerable": {
+   "SIS1g": 0.61,
+   "SIS0": 0.65,
+   "A": 4.65,
+   "AS0": 4.73
+  },
+  "hit": false
+ },
+ "no_approach_episodes": {
+  "SIS1g": 18,
+  "SIS0": 18,
+  "A": 18,
+  "AS0": 18
+ },
+ "contact_episodes": {
+  "SIS1g": 9,
+  "SIS0": 10,
+  "A": 9,
+  "AS0": 9
+ },
+ "per_task": {
+  "B0005": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 17.85
+    },
+    {
+     "rep": 2,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 35.3
+    },
+    {
+     "rep": 3,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 35.3
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 43.55
+    },
+    {
+     "rep": 2,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 43.6
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 20.1
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 12.25
+    },
+    {
+     "rep": 2,
+     "status": "STUCK",
+     "success": false,
+     "fallback": "F-STUCK",
+     "goals": [
+      "SM_Personenleitsystem_A_238",
+      "SM_Personenleitsystem_A1_241"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 87.5
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 14.75
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "STUCK",
+     "success": false,
+     "fallback": "F-STUCK",
+     "goals": [
+      "SM_Personenleitsystem_A_238",
+      "SM_Personenleitsystem_A1_241"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 74.4
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 8.25
+    },
+    {
+     "rep": 3,
+     "status": "STUCK",
+     "success": false,
+     "fallback": "F-STUCK",
+     "goals": [
+      "SM_Personenleitsystem_A_238",
+      "SM_Personenleitsystem_A1_241"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 73.25
+    }
+   ]
+  },
+  "B0265": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 32.75
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 32.65
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 32.7
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 32.65
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 36.65
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 32.7
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 32.75
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 5,
+     "contact": "none",
+     "sim_s": 28.7
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 5,
+     "contact": "none",
+     "sim_s": 28.6
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 5,
+     "contact": "none",
+     "sim_s": 28.7
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 5,
+     "contact": "none",
+     "sim_s": 28.7
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 32.8
+    }
+   ]
+  },
+  "B0272": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 32.8
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 32.9
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 36.7
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 36.85
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 32.85
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 36.85
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 5,
+     "contact": "none",
+     "sim_s": 28.65
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 5,
+     "contact": "none",
+     "sim_s": 28.75
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 5,
+     "contact": "none",
+     "sim_s": 32.8
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 5,
+     "contact": "none",
+     "sim_s": 28.9
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 6,
+     "contact": "none",
+     "sim_s": 32.85
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 5,
+     "contact": "none",
+     "sim_s": 32.85
+    }
+   ]
+  },
+  "B0370": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 16.7
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 16.7
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 16.65
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 16.6
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 16.6
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 16.7
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 1,
+     "contact": "none",
+     "sim_s": 12.65
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 1,
+     "contact": "none",
+     "sim_s": 12.7
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 1,
+     "contact": "none",
+     "sim_s": 12.6
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 1,
+     "contact": "none",
+     "sim_s": 12.65
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 20.7
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 1,
+     "contact": "none",
+     "sim_s": 12.6
+    }
+   ]
+  },
+  "B0422": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_ReceptionClosets3"
+     ],
+     "no_approach": 3,
+     "contact": "contact",
+     "sim_s": 78.1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_ReceptionClosets3"
+     ],
+     "no_approach": 3,
+     "contact": "contact",
+     "sim_s": 77.95
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_ReceptionClosets3"
+     ],
+     "no_approach": 2,
+     "contact": "contact",
+     "sim_s": 74.1
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_ReceptionClosets3"
+     ],
+     "no_approach": 2,
+     "contact": "contact",
+     "sim_s": 73.9
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_ReceptionClosets3"
+     ],
+     "no_approach": 3,
+     "contact": "contact",
+     "sim_s": 78.05
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_ReceptionClosets3"
+     ],
+     "no_approach": 2,
+     "contact": "contact",
+     "sim_s": 74.55
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [
+      "SM_ReceptionClosets3"
+     ],
+     "no_approach": 2,
+     "contact": "contact",
+     "sim_s": 73.8
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [
+      "SM_ReceptionClosets3"
+     ],
+     "no_approach": 3,
+     "contact": "contact",
+     "sim_s": 77.5
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [
+      "SM_ReceptionClosets3"
+     ],
+     "no_approach": 2,
+     "contact": "contact",
+     "sim_s": 74.5
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [
+      "SM_ReceptionClosets3"
+     ],
+     "no_approach": 2,
+     "contact": "contact",
+     "sim_s": 74.2
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [
+      "SM_ReceptionClosets3"
+     ],
+     "no_approach": 2,
+     "contact": "contact",
+     "sim_s": 74.1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [
+      "SM_ReceptionClosets3"
+     ],
+     "no_approach": 2,
+     "contact": "contact",
+     "sim_s": 73.75
+    }
+   ]
+  },
+  "B0691": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Wall_3m_door2"
+     ],
+     "no_approach": 1,
+     "contact": "contact",
+     "sim_s": 117.85
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Wall_3m_door2"
+     ],
+     "no_approach": 1,
+     "contact": "contact",
+     "sim_s": 118.15
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Wall_3m_door2"
+     ],
+     "no_approach": 1,
+     "contact": "contact",
+     "sim_s": 119.0
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Wall_3m_door2"
+     ],
+     "no_approach": 1,
+     "contact": "contact",
+     "sim_s": 119.95
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Wall_3m_door2"
+     ],
+     "no_approach": 1,
+     "contact": "contact",
+     "sim_s": 116.8
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Wall_3m_door2"
+     ],
+     "no_approach": 1,
+     "contact": "contact",
+     "sim_s": 120.1
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": "F-NOPATH",
+     "goals": [
+      "SM_Wall_3m_door2"
+     ],
+     "no_approach": 1,
+     "contact": "contact",
+     "sim_s": 119.15
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": "F-NOPATH",
+     "goals": [
+      "SM_Wall_3m_door2"
+     ],
+     "no_approach": 1,
+     "contact": "contact",
+     "sim_s": 117.75
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": "F-NOPATH",
+     "goals": [
+      "SM_Wall_3m_door2"
+     ],
+     "no_approach": 1,
+     "contact": "contact",
+     "sim_s": 118.65
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "STUCK",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [
+      "SM_Wall_3m_door2"
+     ],
+     "no_approach": 1,
+     "contact": "contact",
+     "sim_s": 92.35
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": "F-NOPATH",
+     "goals": [
+      "SM_Wall_3m_door2"
+     ],
+     "no_approach": 1,
+     "contact": "contact",
+     "sim_s": 117.75
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": "F-NOPATH",
+     "goals": [
+      "SM_Wall_3m_door2"
+     ],
+     "no_approach": 1,
+     "contact": "contact",
+     "sim_s": 117.25
+    }
+   ]
+  },
+  "B1053": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 16.75
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 16.7
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 20.8
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 16.65
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 16.7
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 20.75
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 1,
+     "contact": "none",
+     "sim_s": 12.75
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 1,
+     "contact": "none",
+     "sim_s": 12.7
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 1,
+     "contact": "none",
+     "sim_s": 12.75
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 16.75
+    },
+    {
+     "rep": 2,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 1,
+     "contact": "none",
+     "sim_s": 12.6
+    },
+    {
+     "rep": 3,
+     "status": "GAVE_UP",
+     "success": false,
+     "fallback": "F-NOPATH",
+     "goals": [],
+     "no_approach": 2,
+     "contact": "none",
+     "sim_s": 16.7
+    }
+   ]
+  },
+  "B1075": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_InformationDesk_A_232"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 35.3
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_InformationDesk_A_232"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 35.15
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_InformationDesk_A_232"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 35.25
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_InformationDesk_A_232"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 35.25
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_InformationDesk_A_232"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 35.15
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_InformationDesk_A_232"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 35.15
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_InformationDesk_A_232"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 26.05
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_InformationDesk_A_232"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 25.95
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_InformationDesk_A_232"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 25.6
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_InformationDesk_A_232"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 25.85
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_InformationDesk_A_232"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 25.95
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_InformationDesk_A_232"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 26.1
+    }
+   ]
+  },
+  "B1350": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_DoorEntrance_door_L"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 35.05
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_DoorEntrance_door_L"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 34.75
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_DoorEntrance_door_L"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 35.15
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_DoorEntrance_door_L"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 35.0
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_DoorEntrance_door_L"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 34.95
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_DoorEntrance_door_L"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 35.45
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_DoorEntrance_door_L"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 26.85
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_DoorEntrance_door_L"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 26.7
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_DoorEntrance_door_L"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 26.7
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_DoorEntrance_door_L"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 26.5
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_DoorEntrance_door_L"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 26.9
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_DoorEntrance_door_L"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 26.6
+    }
+   ]
+  },
+  "B1357": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "ASKED",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7
+    },
+    {
+     "rep": 2,
+     "status": "ASKED",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7
+    },
+    {
+     "rep": 3,
+     "status": "ASKED",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "ASKED",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65
+    },
+    {
+     "rep": 2,
+     "status": "ASKED",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65
+    },
+    {
+     "rep": 3,
+     "status": "ASKED",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "STUCK",
+     "success": false,
+     "fallback": "F-STUCK",
+     "goals": [
+      "SM_Personenleitsystem_A_238",
+      "SM_Personenleitsystem_A1_241"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 76.8
+    },
+    {
+     "rep": 2,
+     "status": "STUCK",
+     "success": false,
+     "fallback": "F-STUCK",
+     "goals": [
+      "SM_Personenleitsystem_A_238",
+      "SM_Personenleitsystem_A1_241"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 76.25
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 12.4
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 12.3
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 12.15
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A_238"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 12.25
+    }
+   ]
+  },
+  "B1384": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.75
+    },
+    {
+     "rep": 2,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.75
+    },
+    {
+     "rep": 3,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.75
+    },
+    {
+     "rep": 2,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.75
+    },
+    {
+     "rep": 3,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.75
+    },
+    {
+     "rep": 2,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.75
+    },
+    {
+     "rep": 3,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.75
+    },
+    {
+     "rep": 2,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.75
+    },
+    {
+     "rep": 3,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.8
+    }
+   ]
+  },
+  "B1431": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 71.5
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 46.95
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 53.55
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 53.4
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 53.5
+    },
+    {
+     "rep": 3,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 71.85
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": false,
+     "fallback": "F-INVALID",
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 59.6
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": false,
+     "fallback": "F-INVALID",
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 52.65
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": false,
+     "fallback": "F-INVALID",
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 51.15
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": false,
+     "fallback": "F-INVALID",
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 51.85
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": false,
+     "fallback": "F-INVALID",
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 65.75
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": false,
+     "fallback": "F-INVALID",
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 64.3
+    }
+   ]
+  }
+ }
+}

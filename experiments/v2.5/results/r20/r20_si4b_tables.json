@@ -1,0 +1,77 @@
+{
+ "n": 54,
+ "L4": {
+  "G1": {
+   "main": "15/15",
+   "nk": "12/12",
+   "total": "27/27",
+   "hit": false
+  },
+  "G3": {
+   "fallbacks": [
+    "F-INVALID"
+   ],
+   "hit": true
+  },
+  "G4": {
+   "same_as_r19_AS0": {
+    "main": [
+     15,
+     15
+    ],
+    "nk": [
+     12,
+     12
+    ]
+   },
+   "hit": false
+  },
+  "G5": {
+   "per_call_latency_median_s": 6.26,
+   "n_calls": 32,
+   "hit": null
+  },
+  "G6": {
+   "contact_episodes": 0,
+   "hit": true
+  },
+  "median_sim_s": 16.25,
+  "median_wall_s": 24.2
+ },
+ "Lreal": {
+  "G1": {
+   "main": "15/15",
+   "nk": "12/12",
+   "total": "27/27",
+   "hit": false
+  },
+  "G3": {
+   "fallbacks": [],
+   "hit": true
+  },
+  "G4": {
+   "same_as_r19_AS0": {
+    "main": [
+     15,
+     15
+    ],
+    "nk": [
+     12,
+     12
+    ]
+   },
+   "hit": false
+  },
+  "G5": {
+   "per_call_latency_median_s": 0.86,
+   "n_calls": 27,
+   "hit": true
+  },
+  "G6": {
+   "contact_episodes": 0,
+   "hit": true
+  },
+  "median_sim_s": 13.15,
+  "median_wall_s": 18.4
+ }
+}
