@@ -358,6 +358,19 @@ such.
 - Predictions: `experiments/v2.4/supp11/PREDICTIONS_v24_supp11.md`, `experiments/v2.5/ref/PREDICTIONS_ref_v25.md`,
   `experiments/v2.5/PREDICTIONS_v25_si9.md`, `experiments/v2.5/PREDICTIONS_v25_real.md` (SHA-256 files beside them).
 
+## Round-20 groups (user approval 2026-12-17; `experiments/v2.5/night/check_r20.py`)
+
+- Model 4B (`Qwen/Qwen3.5-4B`, revision `851bf6e8…`, 127.0.0.1:8002, container `navagent-4b`) started once for this
+  round with `experiments/v2.4/takeover/serve_4b.sh` unchanged (record: `experiments/v2.5/fourb/LAUNCH_r20.md`);
+  stopped and deleted after the 4B segments and the 4B final-test run. The 35B service is not touched.
+- B4chk = AS0 settings on the 4B with `--relation-check`, no latency control; B4 = the same without the check.
+  Segment checkb: B4chk x (tasks_nk N1 N3 N4 K1 + tasks_rel_v24 1.0.1 Q1-Q6), B4 x Q1-Q6, 3 reps -> 48.
+- SI4B = SIS1g settings on the 4B. Segment si4b: the 9 formal tasks x L {4, none} x 3 reps -> 54.
+- Final test set (`tasks_bank_v25_test.json` 1.0.0, 967 items) sent once per model (35B, 4B) with si 1.0.1 by
+  `experiments/v2.5/si_offline.py send --final-test`, plus the keyword baseline.
+- Predictions: `experiments/v2.4/checkb/PREDICTIONS_checkb_4b.md`, `experiments/v2.5/PREDICTIONS_v25_si4b.md`,
+  `experiments/v2.5/PREDICTIONS_v25_final_test.md` (SHA-256 files beside them).
+
 ## Approach-pose options and the N2 keep/retire rule (round 9, user decision 2026-12-15)
 - The approach rule is unchanged: no cost threshold, standoff 0.30–0.50 m (2026-12-12). Two opt-in variants, both off by default; a run that uses one records `"approach"` in its manifest (absent otherwise):
   - `run_m1.py --approach-sort path` (variant P): order candidates by path length, then the 0.1 m ring, then cost (default `ring`: ring, path, cost).

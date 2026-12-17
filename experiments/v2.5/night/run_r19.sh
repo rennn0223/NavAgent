@@ -4,13 +4,15 @@
 # startup-connection retry per cell (startup_retry.py, errata E2); stops on runner exit != 0, a Python traceback, or
 # a check failure. Never starts or stops the model service, the simulator or Nav2 (night_supervisor.sh's job).
 #   experiments/v2.5/night/run_r19.sh IO_DIR OUT     env: SEG (supp11 | ref | si9 | real), DEV=1, LOCK, END_EST
+# Round 20: CHECK (cell/check module, default check_r19.py) and ROUND (lock text and done mark, default 19).
 set -u
 IO=$1
 OUT=$2
 SEG=${SEG:?SEG}
 export EXPECT_FP=43d7473e634d522c48e9afdf82c8a0374a793a3c8d377a268010469f05bda936
 RUNNER=${RUNNER:-experiments/nav2_agent/run_m1.py}
-CHECK=experiments/v2.5/night/check_r19.py
+CHECK=${CHECK:-experiments/v2.5/night/check_r19.py}
+ROUND=${ROUND:-19}
 RETRY=${RETRY:-experiments/v2.4/night/startup_retry.py}
 RETRY_STATE=${RETRY_STATE:-$OUT/startup_retries.json}
 LOCK=${LOCK:-$HOME/navagent_experiment.lock}
@@ -27,8 +29,8 @@ while read -r name group L part tasks only n; do
     mv $d ${d}_interrupted_$(date -u +%Y%m%dT%H%M%SZ); echo "== $name: partial output moved aside"
   fi
   mkdir -p $d
-  printf '{"what": "round 19 night, segment %s", "started": "%s", "expected_end": "%s", "cell": "%s", "cell_started": "%s", "out": "%s"}\n' \
-    "$SEG" "${RUN_STARTED:-unknown}" "$END_EST" "$name" "$(date -u +%FT%TZ)" "$OUT" > "$LOCK"
+  printf '{"what": "round %s night, segment %s", "started": "%s", "expected_end": "%s", "cell": "%s", "cell_started": "%s", "out": "%s"}\n' \
+    "$ROUND" "$SEG" "${RUN_STARTED:-unknown}" "$END_EST" "$name" "$(date -u +%FT%TZ)" "$OUT" > "$LOCK"
   TA="--tasks $PWD/$tasks"; [ "$only" != "-" ] && TA="$TA --only $only"
   echo "== $name: start $(date -u +%FT%TZ)"
   NOTE0=${NAVAGENT_RUN_NOTE:-}
@@ -49,4 +51,4 @@ while read -r name group L part tasks only n; do
   if ! /usr/bin/python3 $CHECK $d/*/ $group $L $part $n $DEVFLAG < /dev/null; then echo "STOP: check failed ($d)"; exit 2; fi
   tail -1 $d/run.log
 done < "$OUT/cells.txt"
-echo "R19 $SEG DONE $(date -u +%FT%TZ)"
+echo "R$ROUND $SEG DONE $(date -u +%FT%TZ)"
