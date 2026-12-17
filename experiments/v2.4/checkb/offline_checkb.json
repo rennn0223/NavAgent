@@ -1,0 +1,101 @@
+{
+ "words": [
+  "旁邊",
+  "旁的",
+  "附近",
+  "next to",
+  "near",
+  "beside",
+  "by the"
+ ],
+ "instructions": {
+  "K1": [
+   "旁邊"
+  ],
+  "N1": [
+   "旁邊"
+  ],
+  "N3": [
+   "by the"
+  ],
+  "N4": [
+   "旁邊"
+  ],
+  "info-desk": [],
+  "reception-from-c2": [],
+  "sofa-behind": [],
+  "sofa-from-c2": [],
+  "sofa-from-c3": []
+ },
+ "models": {
+  "35B-formal": {
+   "first_turn": {
+    "n": 324,
+    "nonrel_n": 180,
+    "nonrel_find": 180,
+    "nonrel_blocked": 0,
+    "rel_n": 144,
+    "rel_find_with_near": 144,
+    "rel_find_with_near_blocked": 0
+   },
+   "all": {
+    "n": 1393,
+    "nonrel_n": 730,
+    "nonrel_find": 180,
+    "nonrel_blocked": 0,
+    "rel_n": 663,
+    "rel_find_with_near": 144,
+    "rel_find_with_near_blocked": 0,
+    "rel_other_tool": 519
+   }
+  },
+  "4B": {
+   "first_turn": {
+    "n": 318,
+    "nonrel_n": 174,
+    "nonrel_find": 148,
+    "nonrel_blocked": 0,
+    "invalid_or_missing": 6,
+    "rel_n": 144,
+    "rel_find_without_near": 35,
+    "rel_find_without_near_blocked": 35,
+    "rel_find_with_near": 109,
+    "rel_find_with_near_blocked": 0
+   },
+   "all": {
+    "n": 1387,
+    "nonrel_n": 724,
+    "nonrel_find": 148,
+    "nonrel_blocked": 0,
+    "invalid_or_missing": 6,
+    "rel_n": 663,
+    "rel_find_without_near": 35,
+    "rel_find_without_near_blocked": 35,
+    "rel_other_tool": 519,
+    "rel_find_with_near": 109,
+    "rel_find_with_near_blocked": 0
+   }
+  },
+  "35B-repeat": {
+   "first_turn": {
+    "n": 324,
+    "nonrel_n": 180,
+    "nonrel_find": 180,
+    "nonrel_blocked": 0,
+    "rel_n": 144,
+    "rel_find_with_near": 144,
+    "rel_find_with_near_blocked": 0
+   },
+   "all": {
+    "n": 1393,
+    "nonrel_n": 730,
+    "nonrel_find": 180,
+    "nonrel_blocked": 0,
+    "rel_n": 663,
+    "rel_find_with_near": 144,
+    "rel_find_with_near_blocked": 0,
+    "rel_other_tool": 519
+   }
+  }
+ }
+}
