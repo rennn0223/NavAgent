@@ -1,0 +1,665 @@
+{
+ "tasks": "tasks_bank_v25_tune.json",
+ "n": 466,
+ "runs": {
+  "35B-si1.0.0": {
+   "groups": {
+    "all": {
+     "n": 466,
+     "correct": 462,
+     "invalid": 1,
+     "class_ok": 448,
+     "relation_ok": 448,
+     "n_steps_ok": 448,
+     "refused": 14
+    },
+    "class": {
+     "n": 132,
+     "correct": 132,
+     "invalid": 0,
+     "class_ok": 132,
+     "relation_ok": 132,
+     "n_steps_ok": 132,
+     "refused": 0
+    },
+    "class/en": {
+     "n": 66,
+     "correct": 66,
+     "invalid": 0,
+     "class_ok": 66,
+     "relation_ok": 66,
+     "n_steps_ok": 66,
+     "refused": 0
+    },
+    "class/zh": {
+     "n": 66,
+     "correct": 66,
+     "invalid": 0,
+     "class_ok": 66,
+     "relation_ok": 66,
+     "n_steps_ok": 66,
+     "refused": 0
+    },
+    "kw_norel": {
+     "n": 38,
+     "correct": 38,
+     "invalid": 0,
+     "class_ok": 38,
+     "relation_ok": 38,
+     "n_steps_ok": 38,
+     "refused": 0
+    },
+    "kw_norel/en": {
+     "n": 19,
+     "correct": 19,
+     "invalid": 0,
+     "class_ok": 19,
+     "relation_ok": 19,
+     "n_steps_ok": 19,
+     "refused": 0
+    },
+    "kw_norel/zh": {
+     "n": 19,
+     "correct": 19,
+     "invalid": 0,
+     "class_ok": 19,
+     "relation_ok": 19,
+     "n_steps_ok": 19,
+     "refused": 0
+    },
+    "lang/en": {
+     "n": 234,
+     "correct": 233,
+     "invalid": 1,
+     "class_ok": 222,
+     "relation_ok": 222,
+     "n_steps_ok": 222,
+     "refused": 11
+    },
+    "lang/zh": {
+     "n": 232,
+     "correct": 229,
+     "invalid": 0,
+     "class_ok": 226,
+     "relation_ok": 226,
+     "n_steps_ok": 226,
+     "refused": 3
+    },
+    "rel": {
+     "n": 218,
+     "correct": 218,
+     "invalid": 0,
+     "class_ok": 218,
+     "relation_ok": 218,
+     "n_steps_ok": 218,
+     "refused": 0
+    },
+    "rel/en": {
+     "n": 107,
+     "correct": 107,
+     "invalid": 0,
+     "class_ok": 107,
+     "relation_ok": 107,
+     "n_steps_ok": 107,
+     "refused": 0
+    },
+    "rel/zh": {
+     "n": 111,
+     "correct": 111,
+     "invalid": 0,
+     "class_ok": 111,
+     "relation_ok": 111,
+     "n_steps_ok": 111,
+     "refused": 0
+    },
+    "rel_nokw": {
+     "n": 32,
+     "correct": 32,
+     "invalid": 0,
+     "class_ok": 32,
+     "relation_ok": 32,
+     "n_steps_ok": 32,
+     "refused": 0
+    },
+    "rel_nokw/en": {
+     "n": 16,
+     "correct": 16,
+     "invalid": 0,
+     "class_ok": 16,
+     "relation_ok": 16,
+     "n_steps_ok": 16,
+     "refused": 0
+    },
+    "rel_nokw/zh": {
+     "n": 16,
+     "correct": 16,
+     "invalid": 0,
+     "class_ok": 16,
+     "relation_ok": 16,
+     "n_steps_ok": 16,
+     "refused": 0
+    },
+    "seq": {
+     "n": 28,
+     "correct": 28,
+     "invalid": 0,
+     "class_ok": 28,
+     "relation_ok": 28,
+     "n_steps_ok": 28,
+     "refused": 0
+    },
+    "seq/en": {
+     "n": 14,
+     "correct": 14,
+     "invalid": 0,
+     "class_ok": 14,
+     "relation_ok": 14,
+     "n_steps_ok": 14,
+     "refused": 0
+    },
+    "seq/zh": {
+     "n": 14,
+     "correct": 14,
+     "invalid": 0,
+     "class_ok": 14,
+     "relation_ok": 14,
+     "n_steps_ok": 14,
+     "refused": 0
+    },
+    "unanswerable": {
+     "n": 18,
+     "correct": 14,
+     "invalid": 1,
+     "class_ok": 0,
+     "relation_ok": 0,
+     "n_steps_ok": 0,
+     "refused": 14
+    },
+    "unanswerable/en": {
+     "n": 12,
+     "correct": 11,
+     "invalid": 1,
+     "class_ok": 0,
+     "relation_ok": 0,
+     "n_steps_ok": 0,
+     "refused": 11
+    },
+    "unanswerable/zh": {
+     "n": 6,
+     "correct": 3,
+     "invalid": 0,
+     "class_ok": 0,
+     "relation_ok": 0,
+     "n_steps_ok": 0,
+     "refused": 3
+    }
+   },
+   "paraphrase_same_intent": [
+    28,
+    28
+   ],
+   "wrong": [
+    {
+     "id": "B1397",
+     "kind": "unanswerable",
+     "lang": "zh",
+     "valid": true,
+     "refused": false,
+     "correct": false
+    },
+    {
+     "id": "B1398",
+     "kind": "unanswerable",
+     "lang": "zh",
+     "valid": true,
+     "refused": false,
+     "correct": false
+    },
+    {
+     "id": "B1399",
+     "kind": "unanswerable",
+     "lang": "zh",
+     "valid": true,
+     "refused": false,
+     "correct": false
+    },
+    {
+     "id": "B1416",
+     "kind": "unanswerable",
+     "lang": "en",
+     "valid": false,
+     "correct": false
+    }
+   ]
+  },
+  "35B-si1.0.1": {
+   "groups": {
+    "all": {
+     "n": 466,
+     "correct": 465,
+     "invalid": 1,
+     "class_ok": 448,
+     "relation_ok": 448,
+     "n_steps_ok": 448,
+     "refused": 17
+    },
+    "class": {
+     "n": 132,
+     "correct": 132,
+     "invalid": 0,
+     "class_ok": 132,
+     "relation_ok": 132,
+     "n_steps_ok": 132,
+     "refused": 0
+    },
+    "class/en": {
+     "n": 66,
+     "correct": 66,
+     "invalid": 0,
+     "class_ok": 66,
+     "relation_ok": 66,
+     "n_steps_ok": 66,
+     "refused": 0
+    },
+    "class/zh": {
+     "n": 66,
+     "correct": 66,
+     "invalid": 0,
+     "class_ok": 66,
+     "relation_ok": 66,
+     "n_steps_ok": 66,
+     "refused": 0
+    },
+    "kw_norel": {
+     "n": 38,
+     "correct": 38,
+     "invalid": 0,
+     "class_ok": 38,
+     "relation_ok": 38,
+     "n_steps_ok": 38,
+     "refused": 0
+    },
+    "kw_norel/en": {
+     "n": 19,
+     "correct": 19,
+     "invalid": 0,
+     "class_ok": 19,
+     "relation_ok": 19,
+     "n_steps_ok": 19,
+     "refused": 0
+    },
+    "kw_norel/zh": {
+     "n": 19,
+     "correct": 19,
+     "invalid": 0,
+     "class_ok": 19,
+     "relation_ok": 19,
+     "n_steps_ok": 19,
+     "refused": 0
+    },
+    "lang/en": {
+     "n": 234,
+     "correct": 233,
+     "invalid": 1,
+     "class_ok": 222,
+     "relation_ok": 222,
+     "n_steps_ok": 222,
+     "refused": 11
+    },
+    "lang/zh": {
+     "n": 232,
+     "correct": 232,
+     "invalid": 0,
+     "class_ok": 226,
+     "relation_ok": 226,
+     "n_steps_ok": 226,
+     "refused": 6
+    },
+    "rel": {
+     "n": 218,
+     "correct": 218,
+     "invalid": 0,
+     "class_ok": 218,
+     "relation_ok": 218,
+     "n_steps_ok": 218,
+     "refused": 0
+    },
+    "rel/en": {
+     "n": 107,
+     "correct": 107,
+     "invalid": 0,
+     "class_ok": 107,
+     "relation_ok": 107,
+     "n_steps_ok": 107,
+     "refused": 0
+    },
+    "rel/zh": {
+     "n": 111,
+     "correct": 111,
+     "invalid": 0,
+     "class_ok": 111,
+     "relation_ok": 111,
+     "n_steps_ok": 111,
+     "refused": 0
+    },
+    "rel_nokw": {
+     "n": 32,
+     "correct": 32,
+     "invalid": 0,
+     "class_ok": 32,
+     "relation_ok": 32,
+     "n_steps_ok": 32,
+     "refused": 0
+    },
+    "rel_nokw/en": {
+     "n": 16,
+     "correct": 16,
+     "invalid": 0,
+     "class_ok": 16,
+     "relation_ok": 16,
+     "n_steps_ok": 16,
+     "refused": 0
+    },
+    "rel_nokw/zh": {
+     "n": 16,
+     "correct": 16,
+     "invalid": 0,
+     "class_ok": 16,
+     "relation_ok": 16,
+     "n_steps_ok": 16,
+     "refused": 0
+    },
+    "seq": {
+     "n": 28,
+     "correct": 28,
+     "invalid": 0,
+     "class_ok": 28,
+     "relation_ok": 28,
+     "n_steps_ok": 28,
+     "refused": 0
+    },
+    "seq/en": {
+     "n": 14,
+     "correct": 14,
+     "invalid": 0,
+     "class_ok": 14,
+     "relation_ok": 14,
+     "n_steps_ok": 14,
+     "refused": 0
+    },
+    "seq/zh": {
+     "n": 14,
+     "correct": 14,
+     "invalid": 0,
+     "class_ok": 14,
+     "relation_ok": 14,
+     "n_steps_ok": 14,
+     "refused": 0
+    },
+    "unanswerable": {
+     "n": 18,
+     "correct": 17,
+     "invalid": 1,
+     "class_ok": 0,
+     "relation_ok": 0,
+     "n_steps_ok": 0,
+     "refused": 17
+    },
+    "unanswerable/en": {
+     "n": 12,
+     "correct": 11,
+     "invalid": 1,
+     "class_ok": 0,
+     "relation_ok": 0,
+     "n_steps_ok": 0,
+     "refused": 11
+    },
+    "unanswerable/zh": {
+     "n": 6,
+     "correct": 6,
+     "invalid": 0,
+     "class_ok": 0,
+     "relation_ok": 0,
+     "n_steps_ok": 0,
+     "refused": 6
+    }
+   },
+   "paraphrase_same_intent": [
+    28,
+    28
+   ],
+   "wrong": [
+    {
+     "id": "B1415",
+     "kind": "unanswerable",
+     "lang": "en",
+     "valid": false,
+     "correct": false
+    }
+   ]
+  },
+  "kw": {
+   "groups": {
+    "all": {
+     "n": 466,
+     "correct": 463,
+     "invalid": 0,
+     "class_ok": 448,
+     "relation_ok": 448,
+     "n_steps_ok": 448,
+     "refused": 15
+    },
+    "class": {
+     "n": 132,
+     "correct": 132,
+     "invalid": 0,
+     "class_ok": 132,
+     "relation_ok": 132,
+     "n_steps_ok": 132,
+     "refused": 0
+    },
+    "class/en": {
+     "n": 66,
+     "correct": 66,
+     "invalid": 0,
+     "class_ok": 66,
+     "relation_ok": 66,
+     "n_steps_ok": 66,
+     "refused": 0
+    },
+    "class/zh": {
+     "n": 66,
+     "correct": 66,
+     "invalid": 0,
+     "class_ok": 66,
+     "relation_ok": 66,
+     "n_steps_ok": 66,
+     "refused": 0
+    },
+    "kw_norel": {
+     "n": 38,
+     "correct": 38,
+     "invalid": 0,
+     "class_ok": 38,
+     "relation_ok": 38,
+     "n_steps_ok": 38,
+     "refused": 0
+    },
+    "kw_norel/en": {
+     "n": 19,
+     "correct": 19,
+     "invalid": 0,
+     "class_ok": 19,
+     "relation_ok": 19,
+     "n_steps_ok": 19,
+     "refused": 0
+    },
+    "kw_norel/zh": {
+     "n": 19,
+     "correct": 19,
+     "invalid": 0,
+     "class_ok": 19,
+     "relation_ok": 19,
+     "n_steps_ok": 19,
+     "refused": 0
+    },
+    "lang/en": {
+     "n": 234,
+     "correct": 234,
+     "invalid": 0,
+     "class_ok": 222,
+     "relation_ok": 222,
+     "n_steps_ok": 222,
+     "refused": 12
+    },
+    "lang/zh": {
+     "n": 232,
+     "correct": 229,
+     "invalid": 0,
+     "class_ok": 226,
+     "relation_ok": 226,
+     "n_steps_ok": 226,
+     "refused": 3
+    },
+    "rel": {
+     "n": 218,
+     "correct": 218,
+     "invalid": 0,
+     "class_ok": 218,
+     "relation_ok": 218,
+     "n_steps_ok": 218,
+     "refused": 0
+    },
+    "rel/en": {
+     "n": 107,
+     "correct": 107,
+     "invalid": 0,
+     "class_ok": 107,
+     "relation_ok": 107,
+     "n_steps_ok": 107,
+     "refused": 0
+    },
+    "rel/zh": {
+     "n": 111,
+     "correct": 111,
+     "invalid": 0,
+     "class_ok": 111,
+     "relation_ok": 111,
+     "n_steps_ok": 111,
+     "refused": 0
+    },
+    "rel_nokw": {
+     "n": 32,
+     "correct": 32,
+     "invalid": 0,
+     "class_ok": 32,
+     "relation_ok": 32,
+     "n_steps_ok": 32,
+     "refused": 0
+    },
+    "rel_nokw/en": {
+     "n": 16,
+     "correct": 16,
+     "invalid": 0,
+     "class_ok": 16,
+     "relation_ok": 16,
+     "n_steps_ok": 16,
+     "refused": 0
+    },
+    "rel_nokw/zh": {
+     "n": 16,
+     "correct": 16,
+     "invalid": 0,
+     "class_ok": 16,
+     "relation_ok": 16,
+     "n_steps_ok": 16,
+     "refused": 0
+    },
+    "seq": {
+     "n": 28,
+     "correct": 28,
+     "invalid": 0,
+     "class_ok": 28,
+     "relation_ok": 28,
+     "n_steps_ok": 28,
+     "refused": 0
+    },
+    "seq/en": {
+     "n": 14,
+     "correct": 14,
+     "invalid": 0,
+     "class_ok": 14,
+     "relation_ok": 14,
+     "n_steps_ok": 14,
+     "refused": 0
+    },
+    "seq/zh": {
+     "n": 14,
+     "correct": 14,
+     "invalid": 0,
+     "class_ok": 14,
+     "relation_ok": 14,
+     "n_steps_ok": 14,
+     "refused": 0
+    },
+    "unanswerable": {
+     "n": 18,
+     "correct": 15,
+     "invalid": 0,
+     "class_ok": 0,
+     "relation_ok": 0,
+     "n_steps_ok": 0,
+     "refused": 15
+    },
+    "unanswerable/en": {
+     "n": 12,
+     "correct": 12,
+     "invalid": 0,
+     "class_ok": 0,
+     "relation_ok": 0,
+     "n_steps_ok": 0,
+     "refused": 12
+    },
+    "unanswerable/zh": {
+     "n": 6,
+     "correct": 3,
+     "invalid": 0,
+     "class_ok": 0,
+     "relation_ok": 0,
+     "n_steps_ok": 0,
+     "refused": 3
+    }
+   },
+   "paraphrase_same_intent": [
+    28,
+    28
+   ],
+   "wrong": [
+    {
+     "id": "B1397",
+     "kind": "unanswerable",
+     "lang": "zh",
+     "valid": true,
+     "refused": false,
+     "correct": false
+    },
+    {
+     "id": "B1398",
+     "kind": "unanswerable",
+     "lang": "zh",
+     "valid": true,
+     "refused": false,
+     "correct": false
+    },
+    {
+     "id": "B1399",
+     "kind": "unanswerable",
+     "lang": "zh",
+     "valid": true,
+     "refused": false,
+     "correct": false
+    }
+   ]
+  }
+ }
+}
