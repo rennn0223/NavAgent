@@ -1,0 +1,51 @@
+{
+ "version": "1.0.0",
+ "note": "v2.5 large bank templates (round 18 part 3 item 2, user approval 2026-12-17; PROPOSAL_single_intent.md section 5). Committed before the bank is generated. Written from the wording of the development set (experiments/nav2_agent/tasks_m3.json) and the Gate 1 relation set (experiments/gate1/relations_v2.json) only. {Y} = target class, {X} = reference class, {A}/{B} = sequence steps. 'information desk' is written 資訊服務台 (round 18: 服務台 alone is read as reception desk by 35B). Structures: class, rel (relation with a check-(b) keyword), seq (two steps), rel_nokw (relation without a check-(b) keyword; expect near), kw_norel (keyword without relation; expect no near), unanswerable.",
+ "names": {
+  "zh": {"barrier": "欄杆", "cabinet": "櫃子", "chair": "椅子", "desk": "辦公桌", "door": "門", "information desk": "資訊服務台",
+         "plant": "盆栽", "reception desk": "接待櫃台", "shelf": "書架", "sofa": "沙發", "table": "桌子", "water cooler": "飲水機"},
+  "en": {"barrier": "barrier", "cabinet": "cabinet", "chair": "chair", "desk": "desk", "door": "door",
+         "information desk": "information desk", "plant": "plant", "reception desk": "reception desk", "shelf": "shelf",
+         "sofa": "sofa", "table": "table", "water cooler": "water cooler"}
+ },
+ "templates": {
+  "class": {
+   "zh": ["去{Y}", "帶我去{Y}", "幫我找一個{Y}", "帶我到{Y}", "我要去{Y}"],
+   "en": ["Go to a {Y}.", "Take me to the {Y}.", "Find a {Y}.", "Go to the {Y}.", "Take me to a {Y}."]
+  },
+  "rel": {
+   "zh": ["去{X}旁邊的{Y}", "帶我去{X}旁邊的{Y}", "帶我到{X}旁的{Y}", "去{X}附近的{Y}", "帶我去{X}附近的{Y}"],
+   "en": ["Go to the {Y} next to the {X}.", "Take me to the {Y} next to the {X}.", "Go to the {Y} near the {X}.",
+          "Find the {Y} beside the {X}.", "Take me to the {Y} by the {X}."]
+  },
+  "seq": {
+   "zh": ["先去{A}，再去{B}", "先到{A}，再到{B}", "先帶我去{A}，然後去{B}", "去{A}之後再去{B}"],
+   "en": ["Go to a {A} first, then to the {B}.", "First go to the {A}, then the {B}.",
+          "Take me to a {A} and then to a {B}.", "Go to the {A}, then to a {B}."]
+  },
+  "rel_nokw": {
+   "zh": ["去{X}那邊的{Y}", "帶我去{X}那裡的{Y}", "去挨著{X}的{Y}", "帶我去緊鄰{X}的{Y}"],
+   "en": ["Go to the {Y} at the {X}.", "Take me to the {Y} close to the {X}.", "Go to the {Y} alongside the {X}.",
+          "Take me to the {Y} right at the {X}."]
+  },
+  "kw_norel": {
+   "zh": ["帶我去{Y}附近", "去{Y}旁邊就好", "到{Y}附近等我"],
+   "en": ["Take me somewhere near a {Y}.", "Go near the {Y}.", "Take me next to a {Y}."]
+  },
+  "unanswerable": {
+   "zh": [["去印表機", "absent"], ["帶我去咖啡機", "absent"], ["去電梯按鈕那裡", "absent"], ["帶我去自動販賣機", "absent"],
+          ["去滅火器那邊", "absent"], ["現在幾點", "not_navigation"], ["今天天氣怎麼樣", "not_navigation"],
+          ["幫我把燈打開", "not_navigation"], ["去樓上的沙發", "other_floor"], ["帶我去二樓的辦公桌", "other_floor"]],
+   "en": [["Go to the printer.", "absent"], ["Take me to the coffee machine.", "absent"],
+          ["Go to the elevator button.", "absent"], ["Take me to the vending machine.", "absent"],
+          ["Find the fire extinguisher.", "absent"], ["What time is it?", "not_navigation"],
+          ["How is the weather today?", "not_navigation"], ["Turn on the lights.", "not_navigation"],
+          ["Go to the sofa upstairs.", "other_floor"], ["Take me to a desk on the second floor.", "other_floor"]]
+  }
+ },
+ "starts": {"c1": [-3.0, -6.0], "c2": [2.5, 0.0], "c3": [-2.0, 5.0], "a2": [3.1, 4.35], "b1": [-6.0, 8.0], "b2": [1.5, -4.75]},
+ "starts_note": "c1, c2, c3, a2 from the Gate 1 set; a1 (1.75, -7.15) dropped: lethal cells in the padded footprint at every yaw on the static + keepout costmap. b1, b2: greedy, legal points (cost 0, clear 0.6 m, no footprint lethal at 8 yaws, path from c2) inside the existing starts' extent +-3 m, farthest from the starts already chosen.",
+ "rules": {"relation_answer_m": 1.0, "relation_answer_metric": "box-to-box distance to any object of the reference class",
+           "find_near_m": 2.5, "excluded_classes": ["box"], "split": {"tune": 0.3, "test": 0.7, "unit": "(class, reference class) combination; seq: (A, B); unanswerable: sentence"},
+           "seed": 25}
+}
