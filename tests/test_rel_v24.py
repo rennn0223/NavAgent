@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 F = ROOT / "experiments/tasks/tasks_rel_v24.json"
-SHA = "3dbd22731cd7679e2950059a3eca3ddea0106956417bd3aed18e4e4fb9b19210"
+SHA = "a56b72123cae1bc5013cc6366bb5e5fd98ed28d002a78deca0fb854398af8f48"
 
 
 class FrozenRelSet(unittest.TestCase):

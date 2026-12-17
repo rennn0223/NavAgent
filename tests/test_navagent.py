@@ -1912,7 +1912,7 @@ class V22Tests(unittest.TestCase):
     def test_runner_refuses_dirty_tree_and_passes_flags(self):
         src = (Path(__file__).resolve().parents[1] / "experiments/nav2_agent/run_m1.py").read_text()
         self.assertLess(src.index('if gs["dirty"] is not False:'), src.index('nav = RosNav("carter1")'))
-        self.assertEqual(src.count("find_ref=args.find_ref"), 2)
+        self.assertEqual(src.count("find_ref=args.find_ref"), 3)
         self.assertIn('if gs["dirty"] is not False:', (Path(__file__).resolve().parents[1] /
                                                          "experiments/nav2_agent/run_m3.py").read_text())
 

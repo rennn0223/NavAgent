@@ -3,8 +3,8 @@
 Segments:
   checkb  4B + check (b) (experiments/v2.4/checkb/PREDICTIONS_checkb_4b.md): S0, v2.3 agent settings, no latency
           control, 4B on 127.0.0.1:8002.
-            B4chk (with --relation-check): tasks_nk (N1 N3 N4 K1) + tasks_rel_v24 1.0.1 (Q1-Q6)
-            B4    (without):                tasks_rel_v24 1.0.1 (Q1-Q6)
+            B4chk (with --relation-check): tasks_nk (N1 N3 N4 K1) + tasks_rel_v24 1.0.2 (Q1-Q6)
+            B4    (without):                tasks_rel_v24 1.0.2 (Q1-Q6)
           3 reps -> (4 + 6 + 6) x 3 = 48
   si4b    4B single intent (PREDICTIONS_v25_si4b.md): SI4B = SIS1g on the 4B, the 9 formal tasks, L = 4 and no
           latency control ('real'), 3 reps -> 9 x 2 x 3 = 54
@@ -29,7 +29,7 @@ import check_r19 as R  # noqa: E402
 MODEL_4B = "Qwen/Qwen3.5-4B"
 ENDPOINT_4B = "http://127.0.0.1:8002/v1"
 CONTAINER_4B = "navagent-4b"
-REL_VERSION = "1.0.1"
+REL_VERSION = "1.0.2"
 TASKS_REL = "experiments/tasks/tasks_rel_v24.json"
 REL_TASKS = {"Q1", "Q2", "Q3", "Q4", "Q5", "Q6"}
 

@@ -30,7 +30,7 @@ class Round19Tasks(unittest.TestCase):
 
     def test_rel_101(self):
         d = json.loads((T / "tasks_rel_v24.json").read_text())
-        self.assertEqual(d["version"], "1.0.1")
+        self.assertEqual(d["version"], "1.0.2")
         q3 = next(t for t in d["tasks"] if t["id"] == "Q3")
         self.assertEqual(q3["instruction"], "去靠近門口的資訊服務台")
         self.assertEqual(q3["target_class"], "information desk")

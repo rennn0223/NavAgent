@@ -49,7 +49,6 @@ from navagent.latency import DelayedLLM, TargetLatencyLLM, latency_control_summa
 from navagent.llm import DEFAULT_ENDPOINT, ChatClient  # noqa: E402
 from navagent.memory import MemoryObject, SemanticMemory, check_memory_condition  # noqa: E402
 from navagent.occupancy import Grid, same_map  # noqa: E402
-from navagent.ros_backend import RosNav  # noqa: E402
 from timing import dual_metrics  # noqa: E402
 from odom_trace import odom_sample  # noqa: E402
 import scoring  # noqa: E402
@@ -234,6 +233,67 @@ def motion_metrics(samples: list[dict]) -> dict:
     }
 
 
+class _PreflightNav:
+    """Stand-in for RosNav in --preflight: reports the task's start pose, never sends anything."""
+
+    def __init__(self):
+        self.x = self.y = self.yaw = 0.0
+
+    def pose(self):
+        return self.x, self.y, self.yaw
+
+    def now(self):
+        return 0.0
+
+
+def preflight(tasks, spec, args, memory, truth, radius) -> int:
+    """--preflight: every check that does not need ROS, the model or motion, per episode of this run. Exit 0 if all
+    episodes could be set up, 1 otherwise (one JSON line per task, then a summary line)."""
+    nav = _PreflightNav()
+    llm = ChatClient(args.endpoint, args.model, stream=True)       # constructed only; no request is sent
+    if args.inject_delay > 0:
+        llm = DelayedLLM(llm, delay_s=args.inject_delay)
+    elif args.target_latency is not None:
+        llm = TargetLatencyLLM(llm, nav.now, target_s=args.target_latency)
+    bad = 0
+    if not tasks:
+        print(json.dumps({"preflight": "no tasks selected", "tasks_file": str(args.tasks)}), flush=True)
+        return 1
+    for task in tasks:
+        row = {"task": task.get("id")}
+        try:
+            st = task["start"]
+            nav.x, nav.y, nav.yaw = float(st["x"]), float(st["y"]), math.radians(float(st["yaw_deg"]))
+            targets = scoring.targets(task, truth)
+            if task.get("unanswerable"):
+                row["rule"] = scoring.UNANSWERABLE_VERSION
+            elif task.get("sequence"):
+                row["rule"] = scoring.SEQUENCE_VERSION
+                if len(task["sequence"]) < 2:
+                    raise ValueError("a sequence needs at least two steps")
+                for step in task["sequence"]:
+                    if not scoring.targets({"id": task["id"], **step}, truth):
+                        raise ValueError(f"sequence step without targets: {step}")
+            else:
+                row["rule"] = "answer_id" if task.get("answers") else "class"
+                if not targets:
+                    raise ValueError("no scoring target in the truth objects")
+            agent = Agent(llm, memory, None, nav, max_turns=spec["defaults"]["max_turns"], strategy=args.strategy,
+                          find_ref=args.find_ref, arrival_poll=args.arrival_poll, toolset=args.toolset,
+                          approach_retry=args.approach_retry, relation_check=args.relation_check, mode=args.mode)
+            obs = agent.observation(task["instruction"])
+            agent.manifest()
+            row.update(ok=True, targets=len(targets), radius_m=radius, mode=args.mode, strategy=args.strategy,
+                       known_labels=len(obs["known_labels"]))
+        except Exception as exc:  # noqa: BLE001 - reported per task, the whole preflight then fails
+            bad += 1
+            row.update(ok=False, error=f"{type(exc).__name__}: {exc}"[:300])
+        print(json.dumps(row, ensure_ascii=False), flush=True)
+    print(json.dumps({"preflight": "ok" if not bad else "FAILED", "tasks_file": str(args.tasks.name),
+                      "tasks_version": spec.get("version"), "tasks": len(tasks), "failed": bad}), flush=True)
+    return 0 if not bad else 1
+
+
 def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, radius, out: Path, results: list) -> None:
     for task in tasks:
         for trial in range(args.trials):
@@ -403,6 +463,10 @@ def main(argv=None) -> int:
                          "(navagent/reset.py; approved 2026-12-13 for new experiments after L1 + S1g smoke)")
     ap.add_argument("--resume", type=Path, default=None,
                     help="existing run dir: skip finished episodes, rerun the rest; the conditions must match")
+    ap.add_argument("--preflight", action="store_true",
+                    help="round 20 (user request 2026-12-17): load the task file and build every episode's setup (scoring "
+                         "targets and rule, agent with this run's flags, first observation at the start pose, LLM "
+                         "wrapper) without ROS, without a model request and without moving the robot; print and exit")
     ap.add_argument("--memory", type=Path, default=None,
                     help="camera memory snapshot (build_memory.py); default: oracle memory from the simulator")
     args = ap.parse_args(argv)
@@ -454,6 +518,8 @@ def main(argv=None) -> int:
                                         "truth_excluded_by_floor": len(dump["objects"]) - len(truth),
                                         "tasks_dropped": dropped}
     check_memory_condition(memory, mem_manifest["condition"])   # non-oracle conditions never hold truth objects
+    if args.preflight:
+        return preflight(tasks, spec, args, memory, truth, radius)
 
     gs = git_state(ROOT)                            # user 2026-12-13: never run from an uncommitted tree
     if gs["dirty"] is not False:
@@ -461,6 +527,7 @@ def main(argv=None) -> int:
     isaac = sim_version.isaac_sim()                 # user 2026-12-13: every run records which Isaac Sim serves it
     if not isaac["ok"]:
         raise SystemExit(f"cannot identify the running Isaac Sim (navagent_sim.py): {isaac}")
+    from navagent.ros_backend import RosNav   # round 20: imported here so --preflight and tests run without ROS
     nav = RosNav("carter1")
     shutdown.install()                              # after rclpy.init: SIGTERM ends the run cleanly (2026-12-13)
     nav.unstick = args.unstick

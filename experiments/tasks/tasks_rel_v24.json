@@ -1,6 +1,11 @@
 {
-  "version": "1.0.1",
-  "note": "Round 16 check (b) held-out relation set (user decision 2026-12-16). Frozen before check (b) was implemented; never changed. Answers: N/K rule (visible target within 1.5 m box-to-box of a visible reference, oracle memory v2.1). Scored by answer id. Not run yet: navigation probe and any simulation need user approval. 1.0.1 (user decision 2026-12-17 round 19): Q3 says 資訊服務台 instead of 服務台 (服務台 also reads as the reception desk, as U1 / M1 on night 3); the set had not been sent to a model before.",
+  "version": "1.0.2",
+  "note": "Round 16 check (b) held-out relation set (user decision 2026-12-16). Frozen before check (b) was implemented; never changed. Answers: N/K rule (visible target within 1.5 m box-to-box of a visible reference, oracle memory v2.1). Scored by answer id. Not run yet: navigation probe and any simulation need user approval. 1.0.1 (user decision 2026-12-17 round 19): Q3 says 資訊服務台 instead of 服務台 (服務台 also reads as the reception desk, as U1 / M1 on night 3); the set had not been sent to a model before. | 1.0.2 (round 20, user approval 2026-12-17): only 'defaults' added (success_radius_m 1.0, max_turns 20, memory_version v2.1, the same as tasks_nk); tasks unchanged. 1.0.1 had no defaults and could not be loaded by run_m1.py.",
+  "defaults": {
+    "success_radius_m": 1.0,
+    "max_turns": 20,
+    "memory_version": "v2.1"
+  },
   "tasks": [
     {
       "id": "Q1",
