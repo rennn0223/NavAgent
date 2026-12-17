@@ -23,7 +23,8 @@ sys.path.insert(0, str(HERE))
 import analyze_v24 as A  # noqa: E402
 
 COLS = ["stage", "task", "rep", "status", "success", "false_report", "episode_sim_s", "blocking_sim_s", "turns",
-        "first_go_to", "spec_goal", "retargets", "approach_retries", "unstick_backups", "contact_class", "min_clear_m"]
+        "first_go_to", "spec_goal", "retargets", "approach_retries", "unstick_triggered", "unstick_backups", "unstick_backups_ok", "contact_class",
+        "min_clear_m"]
 TASKS = ("sofa-behind", "sofa-from-c2", "sofa-from-c3", "reception-from-c2", "info-desk", "N1", "N3", "N4", "K1")
 PAIRS = (("6", "7"), ("7", "8"), ("8", "8g"), ("6", "8"))
 
@@ -41,7 +42,8 @@ def episode_rows(objects: Path, runs: Path) -> list[dict]:
                     "blocking_sim_s": round(e["blocking"]["sim"], 2) if e else None, "turns": r["turns"],
                     "first_go_to": r["first_go_to"], "spec_goal": spec and spec["id"],
                     "retargets": e["retargets"] if e else None, "approach_retries": r.get("retries", 0),
-                    "unstick_backups": r["unstick_backups"], "contact_class": r["contact_class"],
+                    "unstick_triggered": r["unstick_triggered"], "unstick_backups": r["unstick_backups"],
+                    "unstick_backups_ok": r["unstick_backups_ok"], "contact_class": r["contact_class"],
                     "min_clear_m": r.get("min_clear_m")})
     order = {s: i for i, s in enumerate(A.STAGES)}
     return sorted(out, key=lambda x: (order[x["stage"]], TASKS.index(x["task"]), x["rep"]))

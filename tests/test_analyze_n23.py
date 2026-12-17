@@ -33,6 +33,16 @@ class R1Split(unittest.TestCase):
         self.assertEqual(r["t_leave_s"], 3.0)
         self.assertEqual((r["start_class"], r["after_class"]), ("contact", "near"))
 
+    def test_unknown_found_time(self):
+        # night 3 (round 17): pair lines with t_found null crashed r1_split; they fall back to their own time
+        early = {"type": "pair", "sim_t": 102.0, "t_found": None, "max_impulse": 9.8, "min_separation": -0.001}
+        late = {"type": "pair", "sim_t": 105.0, "t_found": None, "max_impulse": 12.6, "min_separation": -0.001}
+        with tempfile.TemporaryDirectory() as t:
+            r = N.r1_split(r1_log(t, [early, late]))
+        self.assertEqual(r["unknown_found_pairs"], 2)
+        self.assertEqual((r["start_class"], r["after_class"]), ("contact", "contact"))
+        self.assertEqual((r["start_class_alt"], r["after_class_alt"]), ("contact", "none"))
+
     def test_no_contact(self):
         with tempfile.TemporaryDirectory() as t:
             r = N.r1_split(r1_log(t, []))

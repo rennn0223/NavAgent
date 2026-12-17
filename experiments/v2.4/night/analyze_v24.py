@@ -37,6 +37,16 @@ A1 = {"0": ((13, 16), (4, 6), (3, 4)), "3": ((15, 16), (15, 16), (3, 4)), "7": (
       "8": ((15, 16), (14, 16), (3, 4)), "8g": ((15, 16), (15, 16), (3, 4))}
 
 
+def unstick_counts(us: list[dict]) -> dict:
+    """Unstick events carry {"goals": [{"triggered", "steps": [{"error_code", ...}]}]}. Round 17 (night 3, 事後分析):
+    the earlier count read "steps"/"triggered" at the event level, which do not exist, so it was always 0.
+    unstick_backups = BackUp requests sent; unstick_backups_ok = those answered with error code 0."""
+    goals = [g for u in us for g in u.get("goals") or []]
+    steps = [s for g in goals for s in g.get("steps") or []]
+    return {"unstick_backups": len(steps), "unstick_backups_ok": sum(s.get("error_code") == 0 for s in steps),
+            "unstick_triggered": sum(bool(g.get("triggered")) for g in goals)}
+
+
 def rows(objects: Path, runs: Path) -> list[dict]:
     objs = json.loads(objects.read_text())["objects"]
     boxes = {o["id"]: o["box"] for o in objs}
@@ -62,8 +72,7 @@ def rows(objects: Path, runs: Path) -> list[dict]:
                  "false_report": bool(cls.get(task, {}).get("false_arrival")),
                  "episode_sim_s": round(e["T"]["sim"], 2) if e else None, "turns": s.get("turns"),
                  "first_go_to": next((x["id"] for x in ev if x["event"] == "goal"), None),
-                 "unstick_backups": sum(len(u.get("steps") or []) for u in us),
-                 "unstick_triggered": sum(bool(u.get("triggered")) for u in us),
+                 **unstick_counts(us),
                  "stuck": s["status"] == "STUCK"}
             r.update(ext.get(task, {}))
             r.update(e3.episode_extra(f, boxes))
@@ -92,7 +101,9 @@ def per_stage(R: list[dict]) -> dict:
                   "episode_sim_s_median": med([r["episode_sim_s"] for r in rs]),
                   "turns_median": med([r["turns"] for r in rs]),
                   "retries": sum(r.get("retries") or 0 for r in rs),
-                  "unstick_backups": sum(r["unstick_backups"] for r in rs), "stuck": sum(r["stuck"] for r in rs),
+                  "unstick_backups": sum(r["unstick_backups"] for r in rs),
+                  "unstick_backups_ok": sum(r.get("unstick_backups_ok") or 0 for r in rs),
+                  "unstick_triggered": sum(r.get("unstick_triggered") or 0 for r in rs), "stuck": sum(r["stuck"] for r in rs),
                   "contact_episodes": sum(r.get("contact_class") == "contact" for r in rs),
                   "near_contact_episodes": sum(r.get("contact_class") == "near" for r in rs),
                   "min_clear_median_m": med(mc), "min_clear_min_m": min(mc) if mc else None,

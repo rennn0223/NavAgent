@@ -1,0 +1,3098 @@
+{
+ "note": "post-hoc analysis (事後分析)",
+ "split": null,
+ "summary": {
+  "pre": {
+   "episodes": 222,
+   "unstick_on": 174,
+   "goals": 252,
+   "triggered": 96,
+   "backups": 124,
+   "backup_codes": [
+    0,
+    714
+   ],
+   "backup_moved_m": 20.865,
+   "stuck": [
+    "rep1_stage0/supp M3 triggered=0",
+    "rep1_stage0/supp P1 triggered=0",
+    "rep1_stagexP2/supp P1 triggered=2",
+    "rep1_stagexunstick/supp U1 triggered=0",
+    "rep2_stagexP2/supp P1 triggered=3",
+    "rep2_stagexunstick/supp U1 triggered=0",
+    "rep3_stage0/supp P1 triggered=0",
+    "rep3_stagexP2/supp P1 triggered=3",
+    "rep3_stagexunstick/supp M3 triggered=0"
+   ]
+  }
+ },
+ "episodes": [
+  {
+   "segment": "pre",
+   "cell": "rep1_stage0/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stage0/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stage0/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stage0/supp",
+   "task": "M3",
+   "status": "STUCK",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stage0/supp",
+   "task": "P1",
+   "status": "STUCK",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stage0/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stage0/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stage0/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stageA/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stageA/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stageA/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stageA/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.31,
+   "backup_max_elapsed_s": 3.35
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stageA/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stageA/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.02
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stageA/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.304,
+   "backup_max_elapsed_s": 3.35
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stageA/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.305,
+   "backup_max_elapsed_s": 3.33
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stageAinstr/ctl",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stageAinstr/ctl",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.307,
+   "backup_max_elapsed_s": 3.23
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexP2/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexP2/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexP2/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexP2/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.311,
+   "backup_max_elapsed_s": 3.45
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexP2/supp",
+   "task": "P1",
+   "status": "STUCK",
+   "unstick_on": true,
+   "goals": 3,
+   "triggered": 2,
+   "backups": 4,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.02
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexP2/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexP2/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.304,
+   "backup_max_elapsed_s": 3.32
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexP2/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.308,
+   "backup_max_elapsed_s": 3.35
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexfloor/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexfloor/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexfloor/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexfloor/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.308,
+   "backup_max_elapsed_s": 3.4
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexfloor/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexfloor/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.02
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexfloor/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.304,
+   "backup_max_elapsed_s": 3.35
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexfloor/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.314,
+   "backup_max_elapsed_s": 3.43
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexnear/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexnear/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexnear/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexnear/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.304,
+   "backup_max_elapsed_s": 3.38
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexnear/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexnear/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexnear/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.312,
+   "backup_max_elapsed_s": 3.4
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexnear/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.31,
+   "backup_max_elapsed_s": 3.37
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexpoll/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexpoll/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexpoll/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexpoll/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.308,
+   "backup_max_elapsed_s": 3.23
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexpoll/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexpoll/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.02
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexpoll/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.307,
+   "backup_max_elapsed_s": 3.38
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexpoll/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.314,
+   "backup_max_elapsed_s": 3.43
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexref/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexref/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexref/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexref/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.304,
+   "backup_max_elapsed_s": 3.38
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexref/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexref/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.02
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexref/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.301,
+   "backup_max_elapsed_s": 3.28
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexref/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.302,
+   "backup_max_elapsed_s": 3.32
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexretry/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexretry/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexretry/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexretry/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.307,
+   "backup_max_elapsed_s": 3.27
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexretry/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexretry/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.03
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexretry/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.309,
+   "backup_max_elapsed_s": 3.4
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexretry/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.3,
+   "backup_max_elapsed_s": 3.25
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexunstick/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexunstick/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexunstick/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexunstick/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexunstick/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexunstick/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexunstick/supp",
+   "task": "U1",
+   "status": "STUCK",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep1_stagexunstick/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stage0/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stage0/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stage0/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stage0/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stage0/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stage0/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stage0/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stage0/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stageA/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stageA/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stageA/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stageA/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.304,
+   "backup_max_elapsed_s": 3.3
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stageA/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stageA/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.02
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stageA/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.306,
+   "backup_max_elapsed_s": 3.37
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stageA/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.301,
+   "backup_max_elapsed_s": 3.32
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stageAinstr/ctl",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stageAinstr/ctl",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.306,
+   "backup_max_elapsed_s": 3.42
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexP2/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexP2/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexP2/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexP2/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.302,
+   "backup_max_elapsed_s": 3.33
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexP2/supp",
+   "task": "P1",
+   "status": "STUCK",
+   "unstick_on": true,
+   "goals": 4,
+   "triggered": 3,
+   "backups": 6,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.03
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexP2/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.02
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexP2/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.305,
+   "backup_max_elapsed_s": 3.32
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexP2/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.3,
+   "backup_max_elapsed_s": 3.27
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexfloor/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexfloor/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexfloor/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexfloor/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.313,
+   "backup_max_elapsed_s": 3.4
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexfloor/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexfloor/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.02
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexfloor/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.304,
+   "backup_max_elapsed_s": 3.35
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexfloor/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.31,
+   "backup_max_elapsed_s": 3.45
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexnear/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexnear/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexnear/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexnear/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.306,
+   "backup_max_elapsed_s": 3.3
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexnear/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexnear/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexnear/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.302,
+   "backup_max_elapsed_s": 3.4
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexnear/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 2,
+   "backups": 2,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.621,
+   "backup_max_elapsed_s": 3.4
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexpoll/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexpoll/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexpoll/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexpoll/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.311,
+   "backup_max_elapsed_s": 3.48
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexpoll/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexpoll/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexpoll/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.308,
+   "backup_max_elapsed_s": 3.4
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexpoll/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.302,
+   "backup_max_elapsed_s": 3.32
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexref/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexref/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexref/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexref/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.303,
+   "backup_max_elapsed_s": 3.2
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexref/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexref/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.02
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexref/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.313,
+   "backup_max_elapsed_s": 3.45
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexref/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.304,
+   "backup_max_elapsed_s": 3.28
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexretry/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexretry/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexretry/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexretry/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.304,
+   "backup_max_elapsed_s": 3.25
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexretry/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexretry/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.02
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexretry/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.301,
+   "backup_max_elapsed_s": 3.35
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexretry/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.303,
+   "backup_max_elapsed_s": 3.32
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexunstick/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexunstick/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexunstick/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexunstick/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexunstick/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexunstick/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexunstick/supp",
+   "task": "U1",
+   "status": "STUCK",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep2_stagexunstick/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stage0/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stage0/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stage0/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stage0/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stage0/supp",
+   "task": "P1",
+   "status": "STUCK",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stage0/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stage0/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stage0/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stageA/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stageA/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stageA/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stageA/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.3,
+   "backup_max_elapsed_s": 3.18
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stageA/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stageA/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stageA/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.309,
+   "backup_max_elapsed_s": 3.37
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stageA/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.307,
+   "backup_max_elapsed_s": 3.35
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stageAinstr/ctl",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stageAinstr/ctl",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.307,
+   "backup_max_elapsed_s": 3.25
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexP2/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexP2/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexP2/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexP2/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.313,
+   "backup_max_elapsed_s": 3.42
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexP2/supp",
+   "task": "P1",
+   "status": "STUCK",
+   "unstick_on": true,
+   "goals": 4,
+   "triggered": 3,
+   "backups": 5,
+   "backup_codes": [
+    0,
+    714
+   ],
+   "backup_moved_m": 0.305,
+   "backup_max_elapsed_s": 3.35
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexP2/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.03
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexP2/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.309,
+   "backup_max_elapsed_s": 3.35
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexP2/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.308,
+   "backup_max_elapsed_s": 3.35
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexfloor/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexfloor/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexfloor/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexfloor/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.313,
+   "backup_max_elapsed_s": 3.3
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexfloor/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexfloor/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexfloor/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.306,
+   "backup_max_elapsed_s": 3.33
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexfloor/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.305,
+   "backup_max_elapsed_s": 3.35
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexnear/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexnear/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexnear/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexnear/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.316,
+   "backup_max_elapsed_s": 3.53
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexnear/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexnear/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.02
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexnear/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.311,
+   "backup_max_elapsed_s": 3.43
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexnear/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.307,
+   "backup_max_elapsed_s": 3.33
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexpoll/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexpoll/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexpoll/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexpoll/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.305,
+   "backup_max_elapsed_s": 3.25
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexpoll/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexpoll/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexpoll/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.31,
+   "backup_max_elapsed_s": 3.3
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexpoll/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.305,
+   "backup_max_elapsed_s": 3.32
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexref/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexref/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexref/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexref/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.312,
+   "backup_max_elapsed_s": 3.5
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexref/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexref/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.02
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexref/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.3,
+   "backup_max_elapsed_s": 3.37
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexref/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.303,
+   "backup_max_elapsed_s": 3.3
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexretry/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexretry/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexretry/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexretry/supp",
+   "task": "M3",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.313,
+   "backup_max_elapsed_s": 3.32
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexretry/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexretry/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 2,
+   "backup_codes": [
+    714
+   ],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": 0.03
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexretry/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 2,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.304,
+   "backup_max_elapsed_s": 3.28
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexretry/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": true,
+   "goals": 1,
+   "triggered": 1,
+   "backups": 1,
+   "backup_codes": [
+    0
+   ],
+   "backup_moved_m": 0.315,
+   "backup_max_elapsed_s": 3.43
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexunstick/supp",
+   "task": "F3b",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexunstick/supp",
+   "task": "F5",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexunstick/supp",
+   "task": "M1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexunstick/supp",
+   "task": "M3",
+   "status": "STUCK",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexunstick/supp",
+   "task": "P1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexunstick/supp",
+   "task": "R1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexunstick/supp",
+   "task": "U1",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  },
+  {
+   "segment": "pre",
+   "cell": "rep3_stagexunstick/supp",
+   "task": "U2",
+   "status": "DONE",
+   "unstick_on": false,
+   "goals": 0,
+   "triggered": 0,
+   "backups": 0,
+   "backup_codes": [],
+   "backup_moved_m": 0,
+   "backup_max_elapsed_s": null
+  }
+ ]
+}

@@ -40,12 +40,20 @@ def r1_split(f: Path) -> dict:
     cev = next((e.get("events", []) for e in ev if e["event"] == "contacts"), [])
     st0 = next(e for e in ev if e["event"] == "start")["task"]["start"]
     t_leave = next((s["sim_t"] for s in smp if math.hypot(s["x"] - st0["x"], s["y"] - st0["y"]) > LEAVE_M), math.inf)
-    # a pair line belongs to the phase in which the pair was found (t_found); found/lost lines by their own time
-    t_of = lambda e: e.get("t_found", e["sim_t"]) if e.get("type") == "pair" else e["sim_t"]
+    # a pair line belongs to the phase in which the pair was found (t_found); found/lost lines by their own time.
+    # t_found null (the simulator saw CONTACT_PERSIST without a CONTACT_FOUND for the pair, e.g. touching when placed
+    # at the start): the found time is unknown, so the line falls back to its own time (round 17 night 3, 事後分析);
+    # the alternative reading (unknown = at the start) is reported beside it.
+    unknown = lambda e: e.get("type") == "pair" and e.get("t_found") is None
+    t_of = lambda e: e["t_found"] if e.get("type") == "pair" and not unknown(e) else e["sim_t"]
     before = [e for e in cev if t_of(e) <= t_leave]
     after = [e for e in cev if t_of(e) > t_leave]
+    alt_before = [e for e in cev if unknown(e) or t_of(e) <= t_leave]
+    alt_after = [e for e in cev if not unknown(e) and t_of(e) > t_leave]
     return {"t_leave_s": None if t_leave == math.inf else round(t_leave - smp[0]["sim_t"], 2),
-            "start_class": contacts.episode_class(before), "after_class": contacts.episode_class(after)}
+            "start_class": contacts.episode_class(before), "after_class": contacts.episode_class(after),
+            "unknown_found_pairs": sum(map(unknown, cev)),
+            "start_class_alt": contacts.episode_class(alt_before), "after_class_alt": contacts.episode_class(alt_after)}
 
 
 def rows(objects: Path, runs: Path) -> list[dict]:
@@ -77,7 +85,9 @@ def group_table(R: list[dict], groups, tasks) -> dict:
                   "episode_sim_s_median": med(r["episode_sim_s"] for r in rs),
                   "turns_median": med(r["turns"] for r in rs),
                   "retries": sum(r.get("retries") or 0 for r in rs),
-                  "unstick_backups": sum(r["unstick_backups"] for r in rs), "stuck": sum(r["stuck"] for r in rs),
+                  "unstick_backups": sum(r["unstick_backups"] for r in rs),
+                  "unstick_backups_ok": sum(r.get("unstick_backups_ok") or 0 for r in rs),
+                  "unstick_triggered": sum(r.get("unstick_triggered") or 0 for r in rs), "stuck": sum(r["stuck"] for r in rs),
                   "contact_episodes": sum(r.get("contact_class") == "contact" for r in rs),
                   "near_contact_episodes": sum(r.get("contact_class") == "near" for r in rs),
                   "contact_episodes_without_R1": sum(r.get("contact_class") == "contact" for r in nr),
@@ -192,7 +202,7 @@ def main(argv=None) -> int:
         T = group_table(R, N3_GROUPS + ("Ainstr",), SUPP)
         C = checks_n3(T, R)
     r1 = [{k: r.get(k) for k in ("group", "rep", "success", "status", "contact_class", "t_leave_s", "start_class",
-                                 "after_class")} for r in R if r["task"] == "R1"]
+                                 "after_class", "unknown_found_pairs", "start_class_alt", "after_class_alt")} for r in R if r["task"] == "R1"]
     a.out.write_text(json.dumps({"note": "事後分析; simulator truth for evaluation only", "night": a.night, "groups": T,
                                  "prediction_checks": C, "r1": r1, "episodes": R}, ensure_ascii=False, indent=1) + "\n")
     for g, v in T.items():
