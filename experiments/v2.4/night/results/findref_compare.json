@@ -1,0 +1,674 @@
+{
+ "note": "post-hoc analysis (事後分析); logs only",
+ "shadow": {
+  "n1:7": {
+   "episodes": 36,
+   "find_calls": 36,
+   "shown_differs": 11,
+   "top_differs": 4,
+   "committed_ne_instruction": 0,
+   "differs_by_task": [
+    "reception-from-c2",
+    "sofa-behind",
+    "sofa-from-c2"
+   ]
+  },
+  "n1:8": {
+   "episodes": 36,
+   "find_calls": 36,
+   "shown_differs": 11,
+   "top_differs": 4,
+   "committed_ne_instruction": 0,
+   "differs_by_task": [
+    "reception-from-c2",
+    "sofa-behind",
+    "sofa-from-c2"
+   ]
+  },
+  "n1:8g": {
+   "episodes": 36,
+   "find_calls": 36,
+   "shown_differs": 6,
+   "top_differs": 0,
+   "committed_ne_instruction": 0,
+   "differs_by_task": [
+    "reception-from-c2",
+    "sofa-from-c2"
+   ]
+  },
+  "n2:xref": {
+   "episodes": 36,
+   "find_calls": 36,
+   "shown_differs": 7,
+   "top_differs": 0,
+   "committed_ne_instruction": 0,
+   "differs_by_task": [
+    "reception-from-c2",
+    "sofa-from-c2"
+   ]
+  },
+  "n2:A": {
+   "episodes": 36,
+   "find_calls": 36,
+   "shown_differs": 8,
+   "top_differs": 0,
+   "committed_ne_instruction": 0,
+   "differs_by_task": [
+    "reception-from-c2",
+    "sofa-from-c2"
+   ]
+  }
+ },
+ "pairs": {
+  "n1:7 vs n1:8": {
+   "pairs": 36,
+   "same_calls": 31,
+   "different": 5,
+   "different_with_shadow_difference": 4,
+   "different_targets": 4,
+   "episodes": [
+    {
+     "task": "K1",
+     "rep": 3,
+     "calls_a": [
+      [
+       "find",
+       "plant"
+      ],
+      [
+       "go_to",
+       "SM_Plant8"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Plant8"
+      ]
+     ],
+     "calls_b": [
+      [
+       "find",
+       "plant"
+      ],
+      [
+       "go_to",
+       "SM_Plant8"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Plant8"
+      ]
+     ],
+     "status_a": "DONE",
+     "status_b": "DONE",
+     "gate_a": null,
+     "gate_b": null,
+     "any_shadow_differs": false,
+     "targets_differ": false
+    },
+    {
+     "task": "sofa-behind",
+     "rep": 1,
+     "calls_a": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa6_328"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa6_328"
+      ]
+     ],
+     "calls_b": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa9_331"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa9_331"
+      ]
+     ],
+     "status_a": "DONE",
+     "status_b": "DONE",
+     "gate_a": null,
+     "gate_b": null,
+     "any_shadow_differs": true,
+     "targets_differ": true
+    },
+    {
+     "task": "sofa-behind",
+     "rep": 2,
+     "calls_a": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa6_328"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa6_328"
+      ]
+     ],
+     "calls_b": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa9_331"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa9_331"
+      ]
+     ],
+     "status_a": "DONE",
+     "status_b": "DONE",
+     "gate_a": null,
+     "gate_b": null,
+     "any_shadow_differs": true,
+     "targets_differ": true
+    },
+    {
+     "task": "sofa-behind",
+     "rep": 3,
+     "calls_a": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa6_328"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa6_328"
+      ]
+     ],
+     "calls_b": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa9_331"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa9_331"
+      ]
+     ],
+     "status_a": "DONE",
+     "status_b": "DONE",
+     "gate_a": null,
+     "gate_b": null,
+     "any_shadow_differs": true,
+     "targets_differ": true
+    },
+    {
+     "task": "sofa-behind",
+     "rep": 4,
+     "calls_a": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa6_328"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa6_328"
+      ]
+     ],
+     "calls_b": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa9_331"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa9_331"
+      ]
+     ],
+     "status_a": "DONE",
+     "status_b": "DONE",
+     "gate_a": null,
+     "gate_b": null,
+     "any_shadow_differs": true,
+     "targets_differ": true
+    }
+   ]
+  },
+  "n1:8 vs n1:8g": {
+   "pairs": 36,
+   "same_calls": 29,
+   "different": 7,
+   "different_with_shadow_difference": 0,
+   "different_targets": 0,
+   "episodes": [
+    {
+     "task": "K1",
+     "rep": 1,
+     "calls_a": [
+      [
+       "find",
+       "plant"
+      ],
+      [
+       "go_to",
+       "SM_Plant8"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Plant8"
+      ]
+     ],
+     "calls_b": [
+      [
+       "find",
+       "plant"
+      ],
+      [
+       "go_to",
+       "SM_Plant8"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Plant8"
+      ]
+     ],
+     "status_a": "DONE",
+     "status_b": "DONE",
+     "gate_a": null,
+     "gate_b": false,
+     "any_shadow_differs": false,
+     "targets_differ": false
+    },
+    {
+     "task": "K1",
+     "rep": 2,
+     "calls_a": [
+      [
+       "find",
+       "plant"
+      ],
+      [
+       "go_to",
+       "SM_Plant8"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Plant8"
+      ]
+     ],
+     "calls_b": [
+      [
+       "find",
+       "plant"
+      ],
+      [
+       "go_to",
+       "SM_Plant8"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Plant8"
+      ]
+     ],
+     "status_a": "DONE",
+     "status_b": "DONE",
+     "gate_a": null,
+     "gate_b": false,
+     "any_shadow_differs": false,
+     "targets_differ": false
+    },
+    {
+     "task": "K1",
+     "rep": 4,
+     "calls_a": [
+      [
+       "find",
+       "plant"
+      ],
+      [
+       "go_to",
+       "SM_Plant8"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Plant8"
+      ]
+     ],
+     "calls_b": [
+      [
+       "find",
+       "plant"
+      ],
+      [
+       "go_to",
+       "SM_Plant8"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Plant8"
+      ]
+     ],
+     "status_a": "DONE",
+     "status_b": "DONE",
+     "gate_a": null,
+     "gate_b": false,
+     "any_shadow_differs": false,
+     "targets_differ": false
+    },
+    {
+     "task": "N1",
+     "rep": 1,
+     "calls_a": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa6_328"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa6_328"
+      ]
+     ],
+     "calls_b": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa6_328"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa6_328"
+      ]
+     ],
+     "status_a": "DONE",
+     "status_b": "DONE",
+     "gate_a": null,
+     "gate_b": false,
+     "any_shadow_differs": false,
+     "targets_differ": false
+    },
+    {
+     "task": "N1",
+     "rep": 2,
+     "calls_a": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa6_328"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa6_328"
+      ]
+     ],
+     "calls_b": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa6_328"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa6_328"
+      ]
+     ],
+     "status_a": "DONE",
+     "status_b": "DONE",
+     "gate_a": null,
+     "gate_b": false,
+     "any_shadow_differs": false,
+     "targets_differ": false
+    },
+    {
+     "task": "N1",
+     "rep": 3,
+     "calls_a": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa6_328"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa6_328"
+      ]
+     ],
+     "calls_b": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa6_328"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa6_328"
+      ]
+     ],
+     "status_a": "DONE",
+     "status_b": "DONE",
+     "gate_a": null,
+     "gate_b": false,
+     "any_shadow_differs": false,
+     "targets_differ": false
+    },
+    {
+     "task": "N1",
+     "rep": 4,
+     "calls_a": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa6_328"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa6_328"
+      ]
+     ],
+     "calls_b": [
+      [
+       "find",
+       "sofa"
+      ],
+      [
+       "go_to",
+       "SM_Sofa6_328"
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "wait",
+       null
+      ],
+      [
+       "done",
+       "SM_Sofa6_328"
+      ]
+     ],
+     "status_a": "DONE",
+     "status_b": "DONE",
+     "gate_a": null,
+     "gate_b": false,
+     "any_shadow_differs": false,
+     "targets_differ": false
+    }
+   ]
+  },
+  "n2:xref vs n2:A": {
+   "pairs": 36,
+   "same_calls": 36,
+   "different": 0,
+   "different_with_shadow_difference": 0,
+   "different_targets": 0,
+   "episodes": []
+  }
+ }
+}

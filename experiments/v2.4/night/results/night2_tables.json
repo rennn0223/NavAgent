@@ -1,0 +1,1345 @@
+{
+ "note": "事後分析; simulator truth for evaluation only",
+ "n": 288,
+ "task_group": {
+  "sofa-behind|A": {
+   "n": 4,
+   "success": 4,
+   "time_med": 20.83,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-behind|xfloor": {
+   "n": 4,
+   "success": 4,
+   "time_med": 20.92,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-behind|xnear": {
+   "n": 4,
+   "success": 4,
+   "time_med": 20.65,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-behind|xP2": {
+   "n": 4,
+   "success": 4,
+   "time_med": 25.43,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-behind|xretry": {
+   "n": 4,
+   "success": 4,
+   "time_med": 20.8,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-behind|xunstick": {
+   "n": 4,
+   "success": 4,
+   "time_med": 20.65,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-behind|xpoll": {
+   "n": 4,
+   "success": 4,
+   "time_med": 20.82,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-behind|xref": {
+   "n": 4,
+   "success": 4,
+   "time_med": 20.68,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c2|A": {
+   "n": 4,
+   "success": 4,
+   "time_med": 17.5,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c2|xfloor": {
+   "n": 4,
+   "success": 4,
+   "time_med": 17.17,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c2|xnear": {
+   "n": 4,
+   "success": 4,
+   "time_med": 17.32,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c2|xP2": {
+   "n": 4,
+   "success": 4,
+   "time_med": 27.9,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c2|xretry": {
+   "n": 4,
+   "success": 4,
+   "time_med": 17.45,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c2|xunstick": {
+   "n": 4,
+   "success": 4,
+   "time_med": 17.3,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c2|xpoll": {
+   "n": 4,
+   "success": 4,
+   "time_med": 17.25,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c2|xref": {
+   "n": 4,
+   "success": 4,
+   "time_med": 17.92,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c3|A": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.85,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c3|xfloor": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.8,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c3|xnear": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.77,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c3|xP2": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.8,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c3|xretry": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.85,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c3|xunstick": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.83,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c3|xpoll": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.8,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "sofa-from-c3|xref": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.88,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "reception-from-c2|A": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.88,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "reception-from-c2|xfloor": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.9,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "reception-from-c2|xnear": {
+   "n": 4,
+   "success": 4,
+   "time_med": 17.02,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "reception-from-c2|xP2": {
+   "n": 4,
+   "success": 0,
+   "time_med": 71.38,
+   "turns_med": 7.0,
+   "retargets": 0
+  },
+  "reception-from-c2|xretry": {
+   "n": 4,
+   "success": 4,
+   "time_med": 17.1,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "reception-from-c2|xunstick": {
+   "n": 4,
+   "success": 4,
+   "time_med": 17.05,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "reception-from-c2|xpoll": {
+   "n": 4,
+   "success": 4,
+   "time_med": 17.4,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "reception-from-c2|xref": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.85,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "info-desk|A": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.73,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "info-desk|xfloor": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.75,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "info-desk|xnear": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.8,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "info-desk|xP2": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.75,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "info-desk|xretry": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.75,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "info-desk|xunstick": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.77,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "info-desk|xpoll": {
+   "n": 4,
+   "success": 4,
+   "time_med": 16.7,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "info-desk|xref": {
+   "n": 4,
+   "success": 4,
+   "time_med": 18.58,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "N1|A": {
+   "n": 4,
+   "success": 4,
+   "time_med": 35.67,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N1|xfloor": {
+   "n": 4,
+   "success": 4,
+   "time_med": 35.53,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N1|xnear": {
+   "n": 4,
+   "success": 1,
+   "time_med": 27.48,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N1|xP2": {
+   "n": 4,
+   "success": 4,
+   "time_med": 35.75,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N1|xretry": {
+   "n": 4,
+   "success": 4,
+   "time_med": 35.55,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N1|xunstick": {
+   "n": 4,
+   "success": 4,
+   "time_med": 35.7,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N1|xpoll": {
+   "n": 4,
+   "success": 4,
+   "time_med": 35.65,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N1|xref": {
+   "n": 4,
+   "success": 4,
+   "time_med": 35.6,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N3|A": {
+   "n": 4,
+   "success": 4,
+   "time_med": 37.5,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N3|xfloor": {
+   "n": 4,
+   "success": 4,
+   "time_med": 37.55,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N3|xnear": {
+   "n": 4,
+   "success": 0,
+   "time_med": 28.05,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N3|xP2": {
+   "n": 4,
+   "success": 4,
+   "time_med": 36.7,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N3|xretry": {
+   "n": 4,
+   "success": 4,
+   "time_med": 37.62,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N3|xunstick": {
+   "n": 4,
+   "success": 4,
+   "time_med": 37.6,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N3|xpoll": {
+   "n": 4,
+   "success": 4,
+   "time_med": 37.6,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N3|xref": {
+   "n": 4,
+   "success": 4,
+   "time_med": 37.8,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "N4|A": {
+   "n": 4,
+   "success": 4,
+   "time_med": 27.95,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "N4|xfloor": {
+   "n": 4,
+   "success": 4,
+   "time_med": 26.82,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "N4|xnear": {
+   "n": 4,
+   "success": 0,
+   "time_med": 52.53,
+   "turns_med": 5.5,
+   "retargets": 0
+  },
+  "N4|xP2": {
+   "n": 4,
+   "success": 4,
+   "time_med": 25.95,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "N4|xretry": {
+   "n": 4,
+   "success": 4,
+   "time_med": 28.08,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "N4|xunstick": {
+   "n": 4,
+   "success": 4,
+   "time_med": 27.75,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "N4|xpoll": {
+   "n": 4,
+   "success": 4,
+   "time_med": 27.98,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "N4|xref": {
+   "n": 4,
+   "success": 4,
+   "time_med": 27.9,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "K1|A": {
+   "n": 4,
+   "success": 4,
+   "time_med": 24.65,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "K1|xfloor": {
+   "n": 4,
+   "success": 4,
+   "time_med": 24.2,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "K1|xnear": {
+   "n": 4,
+   "success": 4,
+   "time_med": 27.5,
+   "turns_med": 5.0,
+   "retargets": 0
+  },
+  "K1|xP2": {
+   "n": 4,
+   "success": 4,
+   "time_med": 22.05,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "K1|xretry": {
+   "n": 4,
+   "success": 4,
+   "time_med": 24.45,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "K1|xunstick": {
+   "n": 4,
+   "success": 4,
+   "time_med": 24.05,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "K1|xpoll": {
+   "n": 4,
+   "success": 4,
+   "time_med": 24.38,
+   "turns_med": 4.0,
+   "retargets": 0
+  },
+  "K1|xref": {
+   "n": 4,
+   "success": 4,
+   "time_med": 24.1,
+   "turns_med": 4.0,
+   "retargets": 0
+  }
+ },
+ "paired_vs_A": {
+  "A->xfloor": {
+   "per_task": {
+    "sofa-behind": {
+     "diffs": [
+      0.05,
+      0.15,
+      0.05,
+      0.2
+     ],
+     "median": 0.1,
+     "min": 0.05,
+     "max": 0.2,
+     "retargets_A": 0
+    },
+    "sofa-from-c2": {
+     "diffs": [
+      -0.35,
+      -0.5,
+      0.15,
+      -0.4
+     ],
+     "median": -0.38,
+     "min": -0.5,
+     "max": 0.15,
+     "retargets_A": 0
+    },
+    "sofa-from-c3": {
+     "diffs": [
+      0.05,
+      -0.1,
+      -0.1,
+      2.05
+     ],
+     "median": -0.03,
+     "min": -0.1,
+     "max": 2.05,
+     "retargets_A": 0
+    },
+    "reception-from-c2": {
+     "diffs": [
+      -0.05,
+      -1.05,
+      0.05,
+      0.65
+     ],
+     "median": 0.0,
+     "min": -1.05,
+     "max": 0.65,
+     "retargets_A": 0
+    },
+    "info-desk": {
+     "diffs": [
+      0.1,
+      0.05,
+      0.0,
+      -0.05
+     ],
+     "median": 0.03,
+     "min": -0.05,
+     "max": 0.1,
+     "retargets_A": 0
+    },
+    "N1": {
+     "diffs": [
+      0.2,
+      -0.2,
+      -0.5,
+      -0.1
+     ],
+     "median": -0.15,
+     "min": -0.5,
+     "max": 0.2,
+     "retargets_A": 0
+    },
+    "N3": {
+     "diffs": [
+      0.15,
+      0.5,
+      -0.15,
+      -0.15
+     ],
+     "median": 0.0,
+     "min": -0.15,
+     "max": 0.5,
+     "retargets_A": 0
+    },
+    "N4": {
+     "diffs": [
+      -2.95,
+      -0.2,
+      0.25,
+      -2.05
+     ],
+     "median": -1.12,
+     "min": -2.95,
+     "max": 0.25,
+     "retargets_A": 0
+    },
+    "K1": {
+     "diffs": [
+      -0.3,
+      -1.85,
+      -0.65,
+      0.2
+     ],
+     "median": -0.47,
+     "min": -1.85,
+     "max": 0.2,
+     "retargets_A": 0
+    }
+   },
+   "paired_median": -0.05,
+   "paired_min": -2.95,
+   "paired_max": 2.05,
+   "pooled_median_a": 20.83,
+   "pooled_median_b": 20.92,
+   "pooled_median_diff": 0.09,
+   "mean_of_task_medians": -0.22
+  },
+  "A->xnear": {
+   "per_task": {
+    "sofa-behind": {
+     "diffs": [
+      -0.2,
+      0.2,
+      -0.5,
+      0.1
+     ],
+     "median": -0.05,
+     "min": -0.5,
+     "max": 0.2,
+     "retargets_A": 0
+    },
+    "sofa-from-c2": {
+     "diffs": [
+      0.05,
+      -0.45,
+      -0.05,
+      -0.15
+     ],
+     "median": -0.1,
+     "min": -0.45,
+     "max": 0.05,
+     "retargets_A": 0
+    },
+    "sofa-from-c3": {
+     "diffs": [
+      1.65,
+      -0.2,
+      -0.05,
+      -0.1
+     ],
+     "median": -0.08,
+     "min": -0.2,
+     "max": 1.65,
+     "retargets_A": 0
+    },
+    "reception-from-c2": {
+     "diffs": [
+      -0.1,
+      -0.85,
+      0.15,
+      0.25
+     ],
+     "median": 0.02,
+     "min": -0.85,
+     "max": 0.25,
+     "retargets_A": 0
+    },
+    "info-desk": {
+     "diffs": [
+      0.15,
+      0.05,
+      -0.05,
+      0.2
+     ],
+     "median": 0.1,
+     "min": -0.05,
+     "max": 0.2,
+     "retargets_A": 0
+    },
+    "N1": {
+     "diffs": [
+      -8.35,
+      -8.05,
+      -8.55,
+      24.5
+     ],
+     "median": -8.2,
+     "min": -8.55,
+     "max": 24.5,
+     "retargets_A": 0
+    },
+    "N3": {
+     "diffs": [
+      -9.1,
+      -9.3,
+      -12.15,
+      -9.6
+     ],
+     "median": -9.45,
+     "min": -12.15,
+     "max": -9.1,
+     "retargets_A": 0
+    },
+    "N4": {
+     "diffs": [
+      20.8,
+      27.5,
+      21.55,
+      54.4
+     ],
+     "median": 24.52,
+     "min": 20.8,
+     "max": 54.4,
+     "retargets_A": 0
+    },
+    "K1": {
+     "diffs": [
+      2.9,
+      1.55,
+      2.6,
+      4.1
+     ],
+     "median": 2.75,
+     "min": 1.55,
+     "max": 4.1,
+     "retargets_A": 0
+    }
+   },
+   "paired_median": 0.0,
+   "paired_min": -12.15,
+   "paired_max": 54.4,
+   "pooled_median_a": 20.83,
+   "pooled_median_b": 20.65,
+   "pooled_median_diff": -0.18,
+   "mean_of_task_medians": 1.06
+  },
+  "A->xP2": {
+   "per_task": {
+    "sofa-behind": {
+     "diffs": [
+      5.4,
+      4.3,
+      4.15,
+      5.0
+     ],
+     "median": 4.65,
+     "min": 4.15,
+     "max": 5.4,
+     "retargets_A": 0
+    },
+    "sofa-from-c2": {
+     "diffs": [
+      10.5,
+      11.05,
+      10.7,
+      10.15
+     ],
+     "median": 10.6,
+     "min": 10.15,
+     "max": 11.05,
+     "retargets_A": 0
+    },
+    "sofa-from-c3": {
+     "diffs": [
+      0.1,
+      -0.05,
+      -0.05,
+      -0.05
+     ],
+     "median": -0.05,
+     "min": -0.05,
+     "max": 0.1,
+     "retargets_A": 0
+    },
+    "reception-from-c2": {
+     "diffs": [
+      54.3,
+      53.0,
+      54.7,
+      72.3
+     ],
+     "median": 54.5,
+     "min": 53.0,
+     "max": 72.3,
+     "retargets_A": 0
+    },
+    "info-desk": {
+     "diffs": [
+      0.05,
+      0.0,
+      2.85,
+      0.0
+     ],
+     "median": 0.03,
+     "min": 0.0,
+     "max": 2.85,
+     "retargets_A": 0
+    },
+    "N1": {
+     "diffs": [
+      0.45,
+      0.1,
+      -0.15,
+      -0.2
+     ],
+     "median": -0.02,
+     "min": -0.2,
+     "max": 0.45,
+     "retargets_A": 0
+    },
+    "N3": {
+     "diffs": [
+      -0.6,
+      -0.65,
+      -1.05,
+      -1.2
+     ],
+     "median": -0.85,
+     "min": -1.2,
+     "max": -0.6,
+     "retargets_A": 0
+    },
+    "N4": {
+     "diffs": [
+      -2.95,
+      -2.05,
+      0.65,
+      -2.1
+     ],
+     "median": -2.08,
+     "min": -2.95,
+     "max": 0.65,
+     "retargets_A": 0
+    },
+    "K1": {
+     "diffs": [
+      -0.5,
+      -4.1,
+      -2.65,
+      -2.25
+     ],
+     "median": -2.45,
+     "min": -4.1,
+     "max": -0.5,
+     "retargets_A": 0
+    }
+   },
+   "paired_median": 0.03,
+   "paired_min": -4.1,
+   "paired_max": 72.3,
+   "pooled_median_a": 20.83,
+   "pooled_median_b": 26.1,
+   "pooled_median_diff": 5.27,
+   "mean_of_task_medians": 7.15
+  },
+  "A->xretry": {
+   "per_task": {
+    "sofa-behind": {
+     "diffs": [
+      -0.05,
+      -0.1,
+      -0.35,
+      0.35
+     ],
+     "median": -0.08,
+     "min": -0.35,
+     "max": 0.35,
+     "retargets_A": 0
+    },
+    "sofa-from-c2": {
+     "diffs": [
+      0.15,
+      -0.3,
+      0.0,
+      -0.05
+     ],
+     "median": -0.03,
+     "min": -0.3,
+     "max": 0.15,
+     "retargets_A": 0
+    },
+    "sofa-from-c3": {
+     "diffs": [
+      0.05,
+      0.0,
+      0.05,
+      0.0
+     ],
+     "median": 0.03,
+     "min": 0.0,
+     "max": 0.05,
+     "retargets_A": 0
+    },
+    "reception-from-c2": {
+     "diffs": [
+      0.5,
+      -0.95,
+      0.35,
+      0.0
+     ],
+     "median": 0.17,
+     "min": -0.95,
+     "max": 0.5,
+     "retargets_A": 0
+    },
+    "info-desk": {
+     "diffs": [
+      0.05,
+      0.05,
+      -0.1,
+      0.05
+     ],
+     "median": 0.05,
+     "min": -0.1,
+     "max": 0.05,
+     "retargets_A": 0
+    },
+    "N1": {
+     "diffs": [
+      0.2,
+      0.25,
+      -1.3,
+      -0.2
+     ],
+     "median": 0.0,
+     "min": -1.3,
+     "max": 0.25,
+     "retargets_A": 0
+    },
+    "N3": {
+     "diffs": [
+      0.25,
+      0.3,
+      -0.25,
+      0.55
+     ],
+     "median": 0.28,
+     "min": -0.25,
+     "max": 0.55,
+     "retargets_A": 0
+    },
+    "N4": {
+     "diffs": [
+      -1.05,
+      -0.1,
+      0.95,
+      0.25
+     ],
+     "median": 0.07,
+     "min": -1.05,
+     "max": 0.95,
+     "retargets_A": 0
+    },
+    "K1": {
+     "diffs": [
+      -0.55,
+      -1.2,
+      -0.3,
+      0.2
+     ],
+     "median": -0.43,
+     "min": -1.2,
+     "max": 0.2,
+     "retargets_A": 0
+    }
+   },
+   "paired_median": 0.0,
+   "paired_min": -1.3,
+   "paired_max": 0.95,
+   "pooled_median_a": 20.83,
+   "pooled_median_b": 20.8,
+   "pooled_median_diff": -0.03,
+   "mean_of_task_medians": 0.01
+  },
+  "A->xunstick": {
+   "per_task": {
+    "sofa-behind": {
+     "diffs": [
+      0.25,
+      -0.25,
+      -0.7,
+      0.2
+     ],
+     "median": -0.02,
+     "min": -0.7,
+     "max": 0.25,
+     "retargets_A": 0
+    },
+    "sofa-from-c2": {
+     "diffs": [
+      -0.1,
+      -0.35,
+      -0.1,
+      -0.2
+     ],
+     "median": -0.15,
+     "min": -0.35,
+     "max": -0.1,
+     "retargets_A": 0
+    },
+    "sofa-from-c3": {
+     "diffs": [
+      0.0,
+      0.0,
+      2.0,
+      -0.1
+     ],
+     "median": 0.0,
+     "min": -0.1,
+     "max": 2.0,
+     "retargets_A": 0
+    },
+    "reception-from-c2": {
+     "diffs": [
+      0.7,
+      -0.95,
+      0.2,
+      0.25
+     ],
+     "median": 0.23,
+     "min": -0.95,
+     "max": 0.7,
+     "retargets_A": 0
+    },
+    "info-desk": {
+     "diffs": [
+      0.15,
+      0.25,
+      -0.05,
+      -0.05
+     ],
+     "median": 0.05,
+     "min": -0.05,
+     "max": 0.25,
+     "retargets_A": 0
+    },
+    "N1": {
+     "diffs": [
+      0.3,
+      -0.15,
+      -0.15,
+      0.0
+     ],
+     "median": -0.07,
+     "min": -0.15,
+     "max": 0.3,
+     "retargets_A": 0
+    },
+    "N3": {
+     "diffs": [
+      0.0,
+      0.3,
+      -0.2,
+      0.0
+     ],
+     "median": 0.0,
+     "min": -0.2,
+     "max": 0.3,
+     "retargets_A": 0
+    },
+    "N4": {
+     "diffs": [
+      -2.8,
+      0.35,
+      0.2,
+      -0.45
+     ],
+     "median": -0.12,
+     "min": -2.8,
+     "max": 0.35,
+     "retargets_A": 0
+    },
+    "K1": {
+     "diffs": [
+      -0.2,
+      -2.05,
+      -0.95,
+      -0.1
+     ],
+     "median": -0.57,
+     "min": -2.05,
+     "max": -0.1,
+     "retargets_A": 0
+    }
+   },
+   "paired_median": -0.05,
+   "paired_min": -2.8,
+   "paired_max": 2.0,
+   "pooled_median_a": 20.83,
+   "pooled_median_b": 20.65,
+   "pooled_median_diff": -0.18,
+   "mean_of_task_medians": -0.07
+  },
+  "A->xpoll": {
+   "per_task": {
+    "sofa-behind": {
+     "diffs": [
+      0.05,
+      -0.05,
+      -0.2,
+      0.2
+     ],
+     "median": 0.0,
+     "min": -0.2,
+     "max": 0.2,
+     "retargets_A": 0
+    },
+    "sofa-from-c2": {
+     "diffs": [
+      -0.15,
+      -0.5,
+      0.05,
+      -0.3
+     ],
+     "median": -0.22,
+     "min": -0.5,
+     "max": 0.05,
+     "retargets_A": 0
+    },
+    "sofa-from-c3": {
+     "diffs": [
+      0.1,
+      -0.15,
+      0.1,
+      -0.15
+     ],
+     "median": -0.02,
+     "min": -0.15,
+     "max": 0.1,
+     "retargets_A": 0
+    },
+    "reception-from-c2": {
+     "diffs": [
+      0.4,
+      -0.75,
+      0.8,
+      0.7
+     ],
+     "median": 0.55,
+     "min": -0.75,
+     "max": 0.8,
+     "retargets_A": 0
+    },
+    "info-desk": {
+     "diffs": [
+      0.0,
+      0.0,
+      -0.15,
+      0.0
+     ],
+     "median": 0.0,
+     "min": -0.15,
+     "max": 0.0,
+     "retargets_A": 0
+    },
+    "N1": {
+     "diffs": [
+      0.1,
+      0.1,
+      -0.2,
+      -0.1
+     ],
+     "median": 0.0,
+     "min": -0.2,
+     "max": 0.1,
+     "retargets_A": 0
+    },
+    "N3": {
+     "diffs": [
+      0.0,
+      0.25,
+      -0.15,
+      0.0
+     ],
+     "median": 0.0,
+     "min": -0.15,
+     "max": 0.25,
+     "retargets_A": 0
+    },
+    "N4": {
+     "diffs": [
+      -0.8,
+      0.0,
+      0.55,
+      -0.45
+     ],
+     "median": -0.23,
+     "min": -0.8,
+     "max": 0.55,
+     "retargets_A": 0
+    },
+    "K1": {
+     "diffs": [
+      -0.2,
+      -1.6,
+      -0.25,
+      -0.25
+     ],
+     "median": -0.25,
+     "min": -1.6,
+     "max": -0.2,
+     "retargets_A": 0
+    }
+   },
+   "paired_median": -0.03,
+   "paired_min": -1.6,
+   "paired_max": 0.8,
+   "pooled_median_a": 20.83,
+   "pooled_median_b": 20.82,
+   "pooled_median_diff": -0.01,
+   "mean_of_task_medians": -0.02
+  },
+  "A->xref": {
+   "per_task": {
+    "sofa-behind": {
+     "diffs": [
+      -0.25,
+      0.05,
+      -0.65,
+      0.2
+     ],
+     "median": -0.1,
+     "min": -0.65,
+     "max": 0.2,
+     "retargets_A": 0
+    },
+    "sofa-from-c2": {
+     "diffs": [
+      -0.15,
+      0.6,
+      0.75,
+      0.3
+     ],
+     "median": 0.45,
+     "min": -0.15,
+     "max": 0.75,
+     "retargets_A": 0
+    },
+    "sofa-from-c3": {
+     "diffs": [
+      0.1,
+      0.05,
+      0.0,
+      -0.1
+     ],
+     "median": 0.03,
+     "min": -0.1,
+     "max": 0.1,
+     "retargets_A": 0
+    },
+    "reception-from-c2": {
+     "diffs": [
+      0.0,
+      -1.1,
+      0.0,
+      -0.05
+     ],
+     "median": -0.03,
+     "min": -1.1,
+     "max": 0.0,
+     "retargets_A": 0
+    },
+    "info-desk": {
+     "diffs": [
+      0.1,
+      5.1,
+      3.6,
+      0.05
+     ],
+     "median": 1.85,
+     "min": 0.05,
+     "max": 5.1,
+     "retargets_A": 0
+    },
+    "N1": {
+     "diffs": [
+      0.45,
+      -0.1,
+      -0.5,
+      -0.05
+     ],
+     "median": -0.08,
+     "min": -0.5,
+     "max": 0.45,
+     "retargets_A": 0
+    },
+    "N3": {
+     "diffs": [
+      -0.05,
+      0.45,
+      0.05,
+      0.8
+     ],
+     "median": 0.25,
+     "min": -0.05,
+     "max": 0.8,
+     "retargets_A": 0
+    },
+    "N4": {
+     "diffs": [
+      -0.9,
+      0.1,
+      -1.65,
+      -0.2
+     ],
+     "median": -0.55,
+     "min": -1.65,
+     "max": 0.1,
+     "retargets_A": 0
+    },
+    "K1": {
+     "diffs": [
+      -0.35,
+      -1.5,
+      -0.75,
+      -0.2
+     ],
+     "median": -0.55,
+     "min": -1.5,
+     "max": -0.2,
+     "retargets_A": 0
+    }
+   },
+   "paired_median": 0.0,
+   "paired_min": -1.65,
+   "paired_max": 5.1,
+   "pooled_median_a": 20.83,
+   "pooled_median_b": 20.8,
+   "pooled_median_diff": -0.03,
+   "mean_of_task_medians": 0.14
+  }
+ }
+}
