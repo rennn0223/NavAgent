@@ -1,10 +1,11 @@
 #!/bin/bash
-# Round 20 run order after the 35B final test (user approval 2026-12-17):
-#   4B start -> check (b) 48 -> 4B single intent 54 -> final test 4B -> stop 4B, L1 check -> bank-12 144.
-# Each step runs only if the previous one ended normally (chain condition as before: exit 0 and fewer than two
-# automatic recoveries per segment, enforced by chain_r19.sh). Any stop: stop the 4B if it is up, log, exit.
-# Starts and stops only the 4B container navagent-4b (approved once for this round); never touches the 35B service,
-# the simulator or Nav2 (night_supervisor.sh does its own recoveries).
+# Round 20 run order (user, round 20 cont., 2026-12-17):
+#   preflight -> a. bank-12 144 (35B) -> b. 4B start, check (b) 48, 4B single intent 54, final test 4B
+#   -> c. stop 4B, 35B health, L1 check.
+# a must end normally before b (chain condition as before: exit 0 and fewer than two automatic recoveries per
+# segment, chain_r19.sh). Any stop in b (including a program error at a dev check): stop the 4B, log, exit; no fix
+# and rerun. Starts and stops only the 4B container navagent-4b (approved once); never touches the 35B service, the
+# simulator or Nav2 (night_supervisor.sh does its own recoveries).
 #   experiments/v2.5/night/round20.sh IO_DIR STATE_DIR END_EST OFFLINE_OUT_DIR
 set -u
 IO=$1; ST=$2; END=$3; OFF=$4
@@ -17,6 +18,16 @@ up4b() { docker ps --format '{{.Names}}' | grep -qx navagent-4b; }
 stop4b() { if docker ps -a --format '{{.Names}}' | grep -qx navagent-4b; then docker stop navagent-4b >/dev/null && docker rm navagent-4b >/dev/null; log "4B stopped and deleted"; fi; }
 lock() { printf '{"what": "round 20: %s", "started": "%s", "expected_end": "%s"}\n' "$1" "$(date -u +%FT%TZ)" "$END" > "$LOCK"; }
 fail() { log "ROUND20 STOP: $*"; stop4b; rm -f "$LOCK"; exit 2; }
+
+# 0. full preflight (no ROS, no model request, no motion)
+experiments/v2.5/night/preflight_r20.sh "$IO" "$ST/preflight.log" > /dev/null || fail "preflight failed ($ST/preflight.log)"
+log "preflight OK"
+
+# a. bank-12 144 (35B)
+ROUND=20 CHECK=experiments/v2.5/night/check_r20.py SEGS="bank12" \
+  experiments/v2.5/night/chain_r19.sh "$IO" "$ST" "$END"
+rc=$?
+[ $rc -ne 0 ] && fail "chain bank12 exit $rc"
 
 # 1. 4B start
 a=$(avail_gb); log "MemAvailable before 4B: ${a} GB"
@@ -61,7 +72,7 @@ stop4b
 log "35B /health 200; MemAvailable $(avail_gb) GB"
 lock "L1 check after 4B"
 set +u; source /opt/ros/jazzy/setup.bash; set -u
-L1=experiments/nav2_agent/runs/r20_L1
+L1=experiments/nav2_agent/runs/r20_L1_end
 mkdir -p $L1
 /usr/bin/python3 experiments/nav2_agent/run_m1.py --io-dir "$IO" \
   $(/usr/bin/python3 experiments/v2.5/night/check_r20.py --args A 4) \
@@ -71,9 +82,4 @@ grep -q '"success": true' $L1/*/summary.json || fail "L1 check not successful"
 log "L1 check (35B, A L4, sofa-behind) success"
 rm -f "$LOCK"
 
-# 5. bank-12 144 (35B)
-ROUND=20 CHECK=experiments/v2.5/night/check_r20.py SEGS="bank12" \
-  experiments/v2.5/night/chain_r19.sh "$IO" "$ST" "$END"
-rc=$?
-[ $rc -ne 0 ] && fail "chain bank12 exit $rc"
 log "ROUND20 DONE"
