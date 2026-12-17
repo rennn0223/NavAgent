@@ -127,7 +127,7 @@ class Scripts(unittest.TestCase):
         src = (ROOT / "experiments/v2.4/night/night_supervisor.sh").read_text()
         self.assertIn("RECOVERY_EXPECT_FP=" + C.FP_V18, src)
         self.assertIn("env_v1.8/check_snap.json", src)
-        self.assertIn('"^V24 NIGHT$NIGHT DONE"', src)
+        self.assertIn('DONE_MARK=${DONE_MARK:-V24 NIGHT$NIGHT DONE}', src)
         self.assertIn("export NIGHT=${NIGHT:-1}", src)
 
     def test_recovery_checks_default_unchanged_and_override(self):

@@ -13,13 +13,17 @@ set -u
 IO=$1; OUT=$2; ST=$3; export END_EST=$4
 # round 17: nights 2 and 3 (run_v24.sh NIGHT)
 export NIGHT=${NIGHT:-1}
+# round 19: another runner (RUN_SH, e.g. experiments/v2.5/night/run_r19.sh with SEG) and its done line (DONE_MARK);
+# defaults keep the v2.4 behaviour
+DONE_MARK=${DONE_MARK:-V24 NIGHT$NIGHT DONE}
+WHAT=${WHAT:-v2.4 ablation night $NIGHT}
 cd "$(dirname "$0")/../../.."
 REPO=$PWD
 mkdir -p "$ST"
 export RUN_STARTED=$(date -u +%FT%TZ)
 NOTICE=$HOME/.navagent_experiment_notice
-printf '\n*** NavAgent v2.4 ablation night %s running since %s (expected end %s). Do not stop tmux sessions sim / nav / v24\n*** or their processes; see ~/navagent_experiment.lock and ~/.codex/AGENTS.md. Contact the owner first.\n\n' \
-  "$NIGHT" "$RUN_STARTED" "$END_EST" > "$NOTICE"
+printf '\n*** NavAgent %s running since %s (expected end %s). Do not stop tmux sessions sim / nav / v24 / r19\n*** or their processes; see ~/navagent_experiment.lock and ~/.codex/AGENTS.md. Contact the owner first.\n\n' \
+  "$WHAT" "$RUN_STARTED" "$END_EST" > "$NOTICE"
 export RECOVERY_EXPECT_FP=43d7473e634d522c48e9afdf82c8a0374a793a3c8d377a268010469f05bda936
 export RECOVERY_REF_SNAP=$REPO/experiments/v2.3/env_v1.8/check_snap.json
 grep -q "# >>> navagent experiment notice" "$HOME/.bashrc" || printf '%s\n' "# >>> navagent experiment notice >>>" \
@@ -79,7 +83,7 @@ start_watch
 RECOV=0
 while true; do
   log "run_v24.sh start (recoveries so far: $RECOV)"
-  setsid experiments/v2.4/night/run_v24.sh "$IO" "$OUT" >> "$ST/run_v24.log" 2>&1 &
+  setsid ${RUN_SH:-experiments/v2.4/night/run_v24.sh} "$IO" "$OUT" >> "$ST/run_v24.log" 2>&1 &
   CH=$!
   lost=""
   while kill -0 $CH 2>/dev/null; do
@@ -96,7 +100,7 @@ while true; do
     fi
   done
   wait $CH; rc=$?
-  if [ -z "$lost" ] && grep -q "^V24 NIGHT$NIGHT DONE" "$ST/run_v24.log"; then log "V24 NIGHT$NIGHT DONE"; finish 0; fi
+  if [ -z "$lost" ] && grep -q "^$DONE_MARK" "$ST/run_v24.log"; then log "$DONE_MARK"; finish 0; fi
   if [ -z "$lost" ] && sim_up && nav_up; then log "run_v24.sh stopped by a rule (rc $rc): $(grep '^STOP' $ST/run_v24.log | tail -1)"; finish 2; fi
   [ -z "$lost" ] && lost="sim=$(sim_up && echo up || echo down) nav=$(nav_proc && echo stalled || echo down)"
   if [ $RECOV -ge $MAX_RECOV ]; then log "infrastructure loss number $((RECOV + 1)) ($lost): stopping, no restart"; finish 3; fi

@@ -1,0 +1,94 @@
+{
+  "version": "1.0.0",
+  "note": "v2.5 fixed-reference task set (user decision 2026-12-17 round 19 part 2). Selected by experiments/v2.5/ref/select_ref.py from the Nav2-checked candidates of round 18 part 4. Scored by answer id: the answer is find's first result at the instruction pose. Limitation: at every start the two objects are nearly equidistant (a switch soon after leaving needs a near tie). Selected tasks whose answer has no legal approach pose are under \"excluded\", not replaced (round 19 deviation). Do not edit; make a new version.",
+  "defaults": {
+    "success_radius_m": 1.0,
+    "max_turns": 20,
+    "memory_version": "v2.1"
+  },
+  "tasks": [
+    {
+      "id": "FR2",
+      "instruction": "帶我去沙發",
+      "target_class": "sofa",
+      "start": {
+        "x": 1.0,
+        "y": 2.0,
+        "yaw_deg": -91
+      },
+      "start_name": "fr2",
+      "answers": [
+        "SM_Sofa8_330"
+      ],
+      "switch": {
+        "object": "SM_Sofa9_331",
+        "along_nav2_path_m": 0.26,
+        "at": [
+          0.98,
+          1.71
+        ]
+      },
+      "expect": "find first at the instruction pose: SM_Sofa8_330 (7.98 m); on the way to it (Nav2 path, 0.26 m) find first becomes SM_Sofa9_331 (7.98 m from the start); objects 2.1 m apart",
+      "spec_target": "SM_Sofa8_330",
+      "nav2_path_m": 7.62,
+      "group": "ref"
+    },
+    {
+      "id": "FR3",
+      "instruction": "帶我去盆栽",
+      "target_class": "plant",
+      "start": {
+        "x": 0.5,
+        "y": 0.0,
+        "yaw_deg": 103
+      },
+      "start_name": "fr3",
+      "answers": [
+        "SM_Plant15"
+      ],
+      "switch": {
+        "object": "SM_Plant7_463",
+        "along_nav2_path_m": 1.83,
+        "at": [
+          -0.1,
+          1.7
+        ]
+      },
+      "expect": "find first at the instruction pose: SM_Plant15 (4.53 m); on the way to it (Nav2 path, 1.83 m) find first becomes SM_Plant7_463 (5.40 m from the start); objects 10.3 m apart",
+      "spec_target": "SM_Plant15",
+      "nav2_path_m": 14.13,
+      "group": "ref"
+    }
+  ],
+  "excluded": [
+    {
+      "task": {
+        "id": "FR1",
+        "instruction": "帶我去門",
+        "target_class": "door",
+        "start": {
+          "x": -0.5,
+          "y": -1.5,
+          "yaw_deg": 91
+        },
+        "start_name": "fr1",
+        "answers": [
+          "BP_ToiletDoor_511"
+        ],
+        "switch": {
+          "object": "SM_DoorEntrance_door_L",
+          "along_nav2_path_m": 1.57,
+          "at": [
+            -0.53,
+            0.04
+          ]
+        },
+        "expect": "find first at the instruction pose: BP_ToiletDoor_511 (10.63 m); on the way to it (Nav2 path, 1.57 m) find first becomes SM_DoorEntrance_door_L (13.41 m from the start); objects 24.8 m apart",
+        "spec_target": "SM_DoorEntrance_door_L",
+        "nav2_path_m": 13.35,
+        "group": "ref"
+      },
+      "reason": "answer BP_ToiletDoor_511 has no legal approach pose (NO_APPROACH); not replaced"
+    }
+  ]
+}

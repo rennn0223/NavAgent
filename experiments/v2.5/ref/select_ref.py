@@ -9,6 +9,10 @@ experiments/v2.4/findref_search/results/candidates_nav2.json). Rule written and 
 Task fields: instruction 「帶我去<class name>」 (one class, no relation word: the S1g gate passes; checked), start
 yaw = heading of the first 0.5 m of the Nav2 path (the robot faces its route), answers = [find's first result at the
 instruction pose] (answer-id scoring), success radius 1.0 m, memory v2.1.
+Validity step added after the first run (round 19 deviation, recorded): the first run selected FR1 「帶我去門」 whose
+answer BP_ToiletDoor_511 has no legal approach pose (GoalValidator path-binned on the static map + keepout:
+NO_APPROACH), so the task cannot succeed. A selected task whose answer has no legal approach pose is listed under
+"excluded" with the reason and is NOT replaced (replacing it would be a choice made after seeing the result).
 
     /usr/bin/python3 experiments/v2.5/ref/select_ref.py OBJECTS_JSON
 """
@@ -62,13 +66,18 @@ def main(argv=None) -> int:
     keep, _ = floor_filter("v2.1")
     mem = SemanticMemory.from_sim_dump(Path(args[0]), exclude_labels=STRUCTURE, include=keep)
     rows = json.loads(CAND.read_text())["rows"]
-    tasks = []
+    sys.path.insert(0, str(ROOT / "experiments/v2.4/supp"))
+    import supp_offline as SO
+    from navagent.goals import GoalError, GoalValidator
+    grid, cm = SO.costmap()
+    val = GoalValidator(grid, costmap_fn=lambda: cm, sort="path-binned")
+    tasks, excluded = [], []
     for i, (r, d) in enumerate(select(rows, mem), 1):
         instr = f"帶我去{NAME_ZH[r['class']]}"
         g = rules.gate(instr, set(mem.labels()))
         assert g["pass"], (instr, g)
         a, b = mem.get(r["first_at_instruction"]), mem.get(r["nav2_switch"]["first_there"])
-        tasks.append({
+        task = {
             "id": f"FR{i}", "instruction": instr, "target_class": r["class"],
             "start": {"x": r["start"][0], "y": r["start"][1], "yaw_deg": heading(r["nav2_path"])},
             "start_name": f"fr{i}", "answers": [a.id],
@@ -77,20 +86,27 @@ def main(argv=None) -> int:
             "expect": (f"find first at the instruction pose: {a.id} ({a.dist(*r['start']):.2f} m); on the way to it "
                        f"(Nav2 path, {r['nav2_switch']['along_m']} m) find first becomes {b.id} ({d:.2f} m from the "
                        f"start); objects {math.dist(a.center[:2], b.center[:2]):.1f} m apart"),
-            "spec_target": r["spec_target"], "nav2_path_m": r["nav2_path_m"], "group": "ref"})
+            "spec_target": r["spec_target"], "nav2_path_m": r["nav2_path_m"], "group": "ref"}
+        try:
+            val.approach(a, tuple(r["start"]))
+        except GoalError as e:
+            excluded.append({"task": task, "reason": f"answer {a.id} has no legal approach pose ({e.code}); not replaced"})
+            continue
+        tasks.append(task)
     spec = {"version": "1.0.0",
             "note": ("v2.5 fixed-reference task set (user decision 2026-12-17 round 19 part 2). Selected by "
                      "experiments/v2.5/ref/select_ref.py from the Nav2-checked candidates of round 18 part 4. "
                      "Scored by answer id: the answer is find's first result at the instruction pose. Limitation: "
                      "at every start the two objects are nearly equidistant (a switch soon after leaving needs a "
-                     "near tie). Do not edit; make a new version."),
+                     "near tie). Selected tasks whose answer has no legal approach pose are under \"excluded\", not replaced "
+                     "(round 19 deviation). Do not edit; make a new version."),
             "defaults": {"success_radius_m": 1.0, "max_turns": 20, "memory_version": "v2.1"},
-            "tasks": tasks}
+            "tasks": tasks, "excluded": excluded}
     text = json.dumps(spec, ensure_ascii=False, indent=2) + "\n"
     OUT.write_text(text)
     h = hashlib.sha256(text.encode()).hexdigest()
     OUT.with_suffix(".sha256").write_text(f"{h}  experiments/tasks/{OUT.name}\n")
-    print(len(tasks), "tasks", h)
+    print(len(tasks), "tasks", h, "excluded", [x["task"]["id"] for x in excluded])
     for t in tasks:
         print(t["id"], t["instruction"], t["start"], t["answers"], "->", t["switch"]["object"], t["expect"])
     return 0
