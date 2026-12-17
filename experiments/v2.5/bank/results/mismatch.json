@@ -1,0 +1,799 @@
+{
+ "note": "find first result (near, 2.5 m ranking, from the start) not in the 1.0 m answer set; kept in the bank",
+ "combos": [
+  {
+   "target": "barrier",
+   "reference": "door",
+   "answers": [
+    "SM_Personenleitsystem2_35",
+    "SM_Personenleitsystem_Red1m_32"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "barrier",
+   "reference": "plant",
+   "answers": [
+    "SM_Personenleitsystem_A10",
+    "SM_Personenleitsystem_A2_244",
+    "SM_Personenleitsystem_A3",
+    "SM_Personenleitsystem_A5",
+    "SM_Personenleitsystem_A9"
+   ],
+   "near_not_answer": [
+    "SM_Personenleitsystem_A11",
+    "SM_Personenleitsystem_A4",
+    "SM_Personenleitsystem_A8"
+   ]
+  },
+  {
+   "target": "barrier",
+   "reference": "reception desk",
+   "answers": [
+    "SM_Personenleitsystem_A1_241",
+    "SM_Personenleitsystem_A7",
+    "SM_Personenleitsystem_A_238"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "barrier",
+   "reference": "sofa",
+   "answers": [
+    "SM_Personenleitsystem_A2_244",
+    "SM_Personenleitsystem_A3",
+    "SM_Personenleitsystem_A4",
+    "SM_Personenleitsystem_A5"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "cabinet",
+   "reference": "chair",
+   "answers": [
+    "SM_ReceptionClosets4",
+    "SM_ReceptionClosets5"
+   ],
+   "near_not_answer": [
+    "SM_FileCabinet_17",
+    "SM_FileCabinet_198",
+    "SM_FileCabinet_201",
+    "SM_ReceptionClosets2",
+    "SM_ReceptionClosets3"
+   ]
+  },
+  {
+   "target": "cabinet",
+   "reference": "desk",
+   "answers": [
+    "SM_FileCabinet_198"
+   ],
+   "near_not_answer": [
+    "SM_FileCabinet_14",
+    "SM_FileCabinet_201",
+    "SM_FileCabinet_204",
+    "SM_ReceptionClosets4",
+    "SM_ReceptionClosets5",
+    "SM_ReceptionClosets6"
+   ]
+  },
+  {
+   "target": "cabinet",
+   "reference": "door",
+   "answers": [
+    "SM_FileCabinet_14",
+    "SM_FileCabinet_17",
+    "SM_FileCabinet_198",
+    "SM_FileCabinet_201",
+    "SM_ReceptionClosets_240"
+   ],
+   "near_not_answer": [
+    "SM_FileCabinet_01_37",
+    "SM_FileCabinet_02_27",
+    "SM_FileCabinet_03_42",
+    "SM_FileCabinet_2",
+    "SM_FileCabinet_204",
+    "SM_FileCabinet_3",
+    "SM_FileCabinet_4",
+    "SM_FileCabinet_5",
+    "SM_ReceptionClosets3"
+   ]
+  },
+  {
+   "target": "cabinet",
+   "reference": "plant",
+   "answers": [
+    "SM_FileCabinet_204",
+    "SM_ReceptionClosets2",
+    "SM_ReceptionClosets4",
+    "SM_ReceptionClosets5",
+    "SM_ReceptionClosets6",
+    "SM_ReceptionClosets7",
+    "SM_ReceptionClosets8",
+    "SM_ReceptionClosets_240"
+   ],
+   "near_not_answer": [
+    "SM_FileCabinet_10",
+    "SM_FileCabinet_14",
+    "SM_FileCabinet_198",
+    "SM_FileCabinet_201"
+   ]
+  },
+  {
+   "target": "cabinet",
+   "reference": "reception desk",
+   "answers": [
+    "SM_FileCabinet_01_37",
+    "SM_FileCabinet_03_42",
+    "SM_FileCabinet_10",
+    "SM_FileCabinet_2",
+    "SM_ReceptionClosets7",
+    "SM_ReceptionClosets8"
+   ],
+   "near_not_answer": [
+    "SM_ReceptionClosets_240"
+   ]
+  },
+  {
+   "target": "cabinet",
+   "reference": "shelf",
+   "answers": [
+    "SM_FileCabinet_01_37",
+    "SM_FileCabinet_03_42",
+    "SM_FileCabinet_10",
+    "SM_FileCabinet_2",
+    "SM_FileCabinet_8",
+    "SM_FileCabinet_9",
+    "SM_ReceptionClosets_240"
+   ],
+   "near_not_answer": [
+    "SM_FileCabinet_5",
+    "SM_FileCabinet_6",
+    "SM_FileCabinet_7"
+   ]
+  },
+  {
+   "target": "cabinet",
+   "reference": "table",
+   "answers": [
+    "SM_FileCabinet_17"
+   ],
+   "near_not_answer": [
+    "SM_FileCabinet_198",
+    "SM_FileCabinet_201",
+    "SM_ReceptionClosets3"
+   ]
+  },
+  {
+   "target": "chair",
+   "reference": "cabinet",
+   "answers": [
+    "SM_ChairOffice3"
+   ],
+   "near_not_answer": [
+    "SM_Chair17",
+    "SM_Chair21",
+    "SM_ChairOffice7",
+    "SM_ChairOffice8",
+    "SM_ChairOffice9"
+   ]
+  },
+  {
+   "target": "chair",
+   "reference": "desk",
+   "answers": [
+    "SM_Chair2",
+    "SM_ChairOffice3",
+    "SM_Chair_407"
+   ],
+   "near_not_answer": [
+    "SM_Chair17",
+    "SM_Chair18"
+   ]
+  },
+  {
+   "target": "chair",
+   "reference": "door",
+   "answers": [
+    "SM_Chair22"
+   ],
+   "near_not_answer": [
+    "SM_Chair21",
+    "SM_ChairOffice4",
+    "SM_ChairOffice7",
+    "SM_ChairOffice9"
+   ]
+  },
+  {
+   "target": "chair",
+   "reference": "plant",
+   "answers": [
+    "SM_ChairOffice3"
+   ],
+   "near_not_answer": [
+    "SM_Chair20",
+    "SM_ChairOffice4"
+   ]
+  },
+  {
+   "target": "chair",
+   "reference": "table",
+   "answers": [
+    "SM_Chair10_515",
+    "SM_Chair11_518",
+    "SM_Chair12_521",
+    "SM_Chair13_524",
+    "SM_Chair14_527",
+    "SM_Chair15_351",
+    "SM_Chair16",
+    "SM_Chair17",
+    "SM_Chair18",
+    "SM_Chair19",
+    "SM_Chair20",
+    "SM_Chair21",
+    "SM_Chair22",
+    "SM_Chair23",
+    "SM_Chair24",
+    "SM_Chair25",
+    "SM_Chair3_494",
+    "SM_Chair4_497",
+    "SM_Chair5_500",
+    "SM_Chair6_503",
+    "SM_Chair7_506",
+    "SM_Chair8_509",
+    "SM_Chair9_512",
+    "SM_ChairOffice4",
+    "SM_ChairOffice5",
+    "SM_ChairOffice6",
+    "SM_ChairOffice7",
+    "SM_ChairOffice8",
+    "SM_ChairOffice9"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "desk",
+   "reference": "cabinet",
+   "answers": [
+    "SM_SecretaryDeskA2_164"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "desk",
+   "reference": "chair",
+   "answers": [
+    "SM_SecretaryDeskA2_164",
+    "SM_SecretaryDeskA_401",
+    "SM_SecretaryDeskB_404"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "desk",
+   "reference": "door",
+   "answers": [
+    "SM_SecretaryDeskA_401"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "desk",
+   "reference": "table",
+   "answers": [
+    "SM_TableWorkingDouble2",
+    "SM_TableWorkingDouble3",
+    "SM_TableWorkingDouble4",
+    "SM_TableWorkingDouble5",
+    "SM_TableWorkingDouble_52"
+   ],
+   "near_not_answer": [
+    "SM_SecretaryDeskA2_164"
+   ]
+  },
+  {
+   "target": "door",
+   "reference": "barrier",
+   "answers": [
+    "BP_DoorB_404",
+    "SM_Wall_3m_door24"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "door",
+   "reference": "cabinet",
+   "answers": [
+    "BP_DoorB_662",
+    "BP_Door_250cm4",
+    "BP_ToiletDoor11",
+    "SM_Wall_3m_door2",
+    "SM_Wall_3m_doorElevator3",
+    "SM_Wall_3m_doorElevator4",
+    "SM_Wall_3m_door_197"
+   ],
+   "near_not_answer": [
+    "BP_Door_250cm2",
+    "BP_Door_250cm_488",
+    "BP_ToiletDoor12",
+    "SM_Wall_3m_doorElevator2",
+    "SM_Wall_3m_doorElevator23_107",
+    "SM_Wall_3m_doorElevator28",
+    "SM_Wall_3m_doorElevator29",
+    "SM_Wall_3m_doorElevator30",
+    "SM_Wall_3m_doorElevator_285"
+   ]
+  },
+  {
+   "target": "door",
+   "reference": "chair",
+   "answers": [
+    "BP_DoorMrSmith_3041"
+   ],
+   "near_not_answer": [
+    "BP_DoorGlass3",
+    "BP_Door_250cm3",
+    "BP_ToiletDoor11",
+    "SM_Wall_3m_door18",
+    "SM_Wall_3m_door19",
+    "SM_Wall_3m_doorElevator2",
+    "SM_Wall_3m_doorElevator_285"
+   ]
+  },
+  {
+   "target": "door",
+   "reference": "desk",
+   "answers": [
+    "BP_DoorGlass4_305"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "door",
+   "reference": "information desk",
+   "answers": [
+    "BP_DoorGlassDecor_377"
+   ],
+   "near_not_answer": [
+    "BP_DoorGlassDecor_250cm_368"
+   ]
+  },
+  {
+   "target": "door",
+   "reference": "plant",
+   "answers": [
+    "BP_DoorB_662",
+    "BP_DoorB_WC_man_982",
+    "BP_DoorGlassDecor_1397",
+    "BP_ToiletDoor_511",
+    "SM_DoorEntrance_door_L",
+    "SM_Wall_3m_door15",
+    "SM_Wall_3m_door17",
+    "SM_Wall_3m_door2",
+    "SM_Wall_3m_doorElevator23_107",
+    "SM_Wall_3m_doorElevator30",
+    "SM_Wall_3m_door_197"
+   ],
+   "near_not_answer": [
+    "BP_DoorGlass2",
+    "BP_Door_250cm2",
+    "BP_ToiletDoor10",
+    "BP_ToiletDoor2",
+    "BP_ToiletDoor9_222",
+    "SM_DoorEntrance_door_R_6"
+   ]
+  },
+  {
+   "target": "door",
+   "reference": "shelf",
+   "answers": [
+    "BP_Door_250cm2",
+    "SM_Wall_3m_door2",
+    "SM_Wall_3m_doorElevator23_107",
+    "SM_Wall_3m_doorElevator30",
+    "SM_Wall_3m_door_197"
+   ],
+   "near_not_answer": [
+    "BP_DoorB_662"
+   ]
+  },
+  {
+   "target": "door",
+   "reference": "table",
+   "answers": [
+    "BP_ToiletDoor11",
+    "SM_Wall_3m_door18",
+    "SM_Wall_3m_door19",
+    "SM_Wall_3m_door3",
+    "SM_Wall_3m_door5"
+   ],
+   "near_not_answer": [
+    "BP_DoorD_1190",
+    "BP_DoorGlass3",
+    "BP_DoorMrSmith_3041",
+    "BP_ToiletDoor12",
+    "SM_DoorEntrance_door_R_6",
+    "SM_PaperCase_door_L",
+    "SM_PaperCase_door_R"
+   ]
+  },
+  {
+   "target": "information desk",
+   "reference": "door",
+   "answers": [
+    "SM_InformationDesk_A_232"
+   ],
+   "near_not_answer": [
+    "SM_InformationDesk_B_235"
+   ]
+  },
+  {
+   "target": "plant",
+   "reference": "barrier",
+   "answers": [
+    "SM_Plant7_463",
+    "SM_Plant8"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "plant",
+   "reference": "cabinet",
+   "answers": [
+    "SM_Plant03_19",
+    "SM_Plant14",
+    "SM_Plant15",
+    "SM_Plant3_26",
+    "SM_Plant4",
+    "SM_Plant5_29"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "plant",
+   "reference": "chair",
+   "answers": [
+    "SM_Plant03_19"
+   ],
+   "near_not_answer": [
+    "SM_Plant01_23"
+   ]
+  },
+  {
+   "target": "plant",
+   "reference": "door",
+   "answers": [
+    "SM_Plant02_16",
+    "SM_Plant10",
+    "SM_Plant12",
+    "SM_Plant13",
+    "SM_Plant2_32",
+    "SM_Plant5_29"
+   ],
+   "near_not_answer": [
+    "SM_Plant01_23",
+    "SM_Plant6"
+   ]
+  },
+  {
+   "target": "plant",
+   "reference": "reception desk",
+   "answers": [
+    "SM_Plant14",
+    "SM_Plant15",
+    "SM_Plant5_29"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "plant",
+   "reference": "shelf",
+   "answers": [
+    "SM_Plant5_29"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "plant",
+   "reference": "sofa",
+   "answers": [
+    "SM_Plant02_16",
+    "SM_Plant10",
+    "SM_Plant11",
+    "SM_Plant13",
+    "SM_Plant2_32",
+    "SM_Plant6",
+    "SM_Plant8",
+    "SM_Plant9"
+   ],
+   "near_not_answer": [
+    "SM_Plant12"
+   ]
+  },
+  {
+   "target": "plant",
+   "reference": "table",
+   "answers": [
+    "SM_Plant10",
+    "SM_Plant2_32",
+    "SM_Plant6"
+   ],
+   "near_not_answer": [
+    "SM_Plant02_16",
+    "SM_Plant11"
+   ]
+  },
+  {
+   "target": "plant",
+   "reference": "water cooler",
+   "answers": [
+    "SM_Plant01_23"
+   ],
+   "near_not_answer": []
+  },
+  {
+   "target": "reception desk",
+   "reference": "barrier",
+   "answers": [
+    "SM_ReceptionTableCornerOutside3_453",
+    "SM_ReceptionTableCornerOutside4_454",
+    "SM_ReceptionTableCornerOutside5"
+   ],
+   "near_not_answer": [
+    "SM_ReceptionTableCornerOutside6"
+   ]
+  },
+  {
+   "target": "reception desk",
+   "reference": "cabinet",
+   "answers": [
+    "SM_Reception2",
+    "SM_ReceptionStandA_327",
+    "SM_ReceptionTableStraight_215",
+    "SM_Reception_148"
+   ],
+   "near_not_answer": [
+    "SM_ReceptionInscription2",
+    "SM_ReceptionInscription_178",
+    "SM_ReceptionStandA2_457",
+    "SM_ReceptionStandA3_458",
+    "SM_ReceptionStandA4_462",
+    "SM_ReceptionStandA5",
+    "SM_ReceptionStandB2_455",
+    "SM_ReceptionStandB3_456",
+    "SM_ReceptionStandB4_461",
+    "SM_ReceptionStandB5",
+    "SM_ReceptionStandB_224",
+    "SM_ReceptionTableCornerOutside2_221",
+    "SM_ReceptionTableCornerOutside3_453",
+    "SM_ReceptionTableCornerOutside4_454",
+    "SM_ReceptionTableCornerOutside5",
+    "SM_ReceptionTableCornerOutside6",
+    "SM_ReceptionTableCornerOutside_218",
+    "SM_ReceptionTableStraight2_451",
+    "SM_ReceptionTableStraight3_452",
+    "SM_ReceptionTableStraight4_460",
+    "SM_ReceptionTableStraight5"
+   ]
+  },
+  {
+   "target": "reception desk",
+   "reference": "plant",
+   "answers": [
+    "SM_Reception2",
+    "SM_ReceptionStandB_224",
+    "SM_Reception_148"
+   ],
+   "near_not_answer": [
+    "SM_ReceptionInscription2",
+    "SM_ReceptionInscription_178",
+    "SM_ReceptionStandA2_457",
+    "SM_ReceptionStandA4_462",
+    "SM_ReceptionStandA5",
+    "SM_ReceptionStandB2_455",
+    "SM_ReceptionStandB4_461",
+    "SM_ReceptionTableCornerOutside2_221",
+    "SM_ReceptionTableCornerOutside3_453",
+    "SM_ReceptionTableCornerOutside4_454",
+    "SM_ReceptionTableCornerOutside5",
+    "SM_ReceptionTableCornerOutside6",
+    "SM_ReceptionTableStraight2_451",
+    "SM_ReceptionTableStraight3_452",
+    "SM_ReceptionTableStraight4_460",
+    "SM_ReceptionTableStraight5"
+   ]
+  },
+  {
+   "target": "shelf",
+   "reference": "cabinet",
+   "answers": [
+    "SM_Rack11",
+    "SM_Rack12",
+    "SM_Rack15",
+    "SM_Rack4",
+    "SM_Rack8",
+    "SM_Rack9"
+   ],
+   "near_not_answer": [
+    "SM_Rack10",
+    "SM_Rack14",
+    "SM_Rack3",
+    "SM_Rack7"
+   ]
+  },
+  {
+   "target": "shelf",
+   "reference": "door",
+   "answers": [
+    "SM_Rack15",
+    "SM_Rack4"
+   ],
+   "near_not_answer": [
+    "SM_Rack14",
+    "SM_Rack3"
+   ]
+  },
+  {
+   "target": "shelf",
+   "reference": "plant",
+   "answers": [
+    "SM_Rack15"
+   ],
+   "near_not_answer": [
+    "SM_Rack12",
+    "SM_Rack14"
+   ]
+  },
+  {
+   "target": "sofa",
+   "reference": "barrier",
+   "answers": [
+    "SM_Sofa8_330",
+    "SM_Sofa9_331"
+   ],
+   "near_not_answer": [
+    "SM_Sofa4_326"
+   ]
+  },
+  {
+   "target": "sofa",
+   "reference": "plant",
+   "answers": [
+    "SM_Sofa11_333",
+    "SM_Sofa15",
+    "SM_Sofa2_287",
+    "SM_Sofa4_326",
+    "SM_Sofa5_327",
+    "SM_Sofa6_328",
+    "SM_Sofa8_330"
+   ],
+   "near_not_answer": [
+    "SM_Sofa12_334"
+   ]
+  },
+  {
+   "target": "sofa",
+   "reference": "table",
+   "answers": [
+    "SM_Sofa2_287",
+    "SM_Sofa6_328",
+    "SM_Sofa7_329",
+    "SM_Sofa_598"
+   ],
+   "near_not_answer": [
+    "SM_Sofa5_327"
+   ]
+  },
+  {
+   "target": "table",
+   "reference": "cabinet",
+   "answers": [
+    "SM_TableCoffee_29",
+    "SM_TableD_2"
+   ],
+   "near_not_answer": [
+    "SM_TableB3_325",
+    "SM_TableC2_248",
+    "SM_TableD2_5"
+   ]
+  },
+  {
+   "target": "table",
+   "reference": "chair",
+   "answers": [
+    "SM_TableB2",
+    "SM_TableB3_325",
+    "SM_TableB4",
+    "SM_TableB_490",
+    "SM_TableCoffee_29",
+    "SM_TableD2_5",
+    "SM_TableD_2",
+    "SM_TableRound_corner5_527",
+    "SM_TableRound_corner6",
+    "SM_TableRound_corner7",
+    "SM_TableRound_corner8",
+    "SM_TableRound_module10",
+    "SM_TableRound_module9_533",
+    "SM_TabletPC2",
+    "SM_TabletPC_536"
+   ],
+   "near_not_answer": [
+    "SM_TableA_558",
+    "SM_TableC5"
+   ]
+  },
+  {
+   "target": "table",
+   "reference": "desk",
+   "answers": [
+    "SM_StandTableWork10",
+    "SM_StandTableWork11_450",
+    "SM_StandTableWork12",
+    "SM_StandTableWork13",
+    "SM_StandTableWork14",
+    "SM_StandTableWork15",
+    "SM_StandTableWork16",
+    "SM_StandTableWork2",
+    "SM_StandTableWork4",
+    "SM_StandTableWork6",
+    "SM_StandTableWork7_442",
+    "SM_StandTableWork8_445",
+    "SM_StandTableWork9",
+    "SM_TableWorkSecurity2",
+    "SM_TableWorkSecurity3",
+    "SM_TableWorkSecurity4",
+    "SM_TableWorkSecurity5",
+    "SM_TableWorkSecurity6",
+    "SM_TableWorkSecurity_46"
+   ],
+   "near_not_answer": [
+    "SM_StandTableWork3",
+    "SM_TableB3_325"
+   ]
+  },
+  {
+   "target": "table",
+   "reference": "door",
+   "answers": [
+    "SM_TableC2_248",
+    "SM_TableC5",
+    "SM_TableCoffee_29"
+   ],
+   "near_not_answer": [
+    "SM_TableD2_5",
+    "SM_TableD_2",
+    "SM_TableRound_corner2",
+    "SM_TableRound_corner4",
+    "SM_TableRound_corner5_527",
+    "SM_TableRound_corner6",
+    "SM_TableRound_module2",
+    "SM_TableRound_module3",
+    "SM_TableRound_module4",
+    "SM_TableRound_module_33"
+   ]
+  },
+  {
+   "target": "table",
+   "reference": "plant",
+   "answers": [
+    "SM_TableC3_290",
+    "SM_TableC6"
+   ],
+   "near_not_answer": [
+    "SM_TableC5",
+    "SM_TableRound_corner4"
+   ]
+  },
+  {
+   "target": "table",
+   "reference": "sofa",
+   "answers": [
+    "SM_TableC3_290",
+    "SM_TableC6",
+    "SM_TableC_605"
+   ],
+   "near_not_answer": []
+  }
+ ],
+ "combo_starts": []
+}

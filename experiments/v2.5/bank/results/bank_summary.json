@@ -1,0 +1,47 @@
+{
+ "version": "1.0.0",
+ "templates_sha256": "9627e1ea0e86489d1498618a76bc01098194376abe54207d9ab0bb47f75b0d44",
+ "parts": {
+  "tune": {
+   "n": 466,
+   "sha256": "714c8ab57c8252104a15f75c929dad855b6d13496282931eb0ebc7f9ef7a604e"
+  },
+  "test": {
+   "n": 967,
+   "sha256": "2d487956cc2e909e4c8cb8b2ec1d1b3dd84759b1f2cb7b1c00f98b3880954982"
+  }
+ },
+ "counts": {
+  "tune": {
+   "class/zh": 66,
+   "class/en": 66,
+   "rel/zh": 111,
+   "rel/en": 107,
+   "seq/zh": 14,
+   "seq/en": 14,
+   "rel_nokw/zh": 16,
+   "rel_nokw/en": 16,
+   "kw_norel/zh": 19,
+   "kw_norel/en": 19,
+   "unanswerable/zh": 6,
+   "unanswerable/en": 12
+  },
+  "test": {
+   "class/zh": 122,
+   "class/en": 120,
+   "rel/zh": 248,
+   "rel/en": 247,
+   "seq/zh": 35,
+   "seq/en": 35,
+   "rel_nokw/zh": 31,
+   "rel_nokw/en": 31,
+   "kw_norel/zh": 28,
+   "kw_norel/en": 28,
+   "unanswerable/zh": 24,
+   "unanswerable/en": 18
+  }
+ },
+ "combos": 53,
+ "removed_overlap": 115,
+ "mismatch_combo_starts": 0
+}

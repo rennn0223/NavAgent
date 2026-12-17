@@ -1,0 +1,1037 @@
+[
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to the door.",
+  "start_name": "c1",
+  "target_class": "door",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to the door.",
+  "start_name": "c2",
+  "target_class": "door",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "帶我到門",
+  "start_name": "c3",
+  "target_class": "door",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "去門",
+  "start_name": "c3",
+  "target_class": "door",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "幫我找一個門",
+  "start_name": "c3",
+  "target_class": "door",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Find a door.",
+  "start_name": "c3",
+  "target_class": "door",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Go to a door.",
+  "start_name": "c3",
+  "target_class": "door",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to the door.",
+  "start_name": "c3",
+  "target_class": "door",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to the door.",
+  "start_name": "b1",
+  "target_class": "door",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to the door.",
+  "start_name": "b2",
+  "target_class": "door",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "去資訊服務台",
+  "start_name": "c1",
+  "target_class": "information desk",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "帶我去資訊服務台",
+  "start_name": "c1",
+  "target_class": "information desk",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "我要去資訊服務台",
+  "start_name": "c1",
+  "target_class": "information desk",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Go to an information desk.",
+  "start_name": "c1",
+  "target_class": "information desk",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to the information desk.",
+  "start_name": "c1",
+  "target_class": "information desk",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Find an information desk.",
+  "start_name": "c1",
+  "target_class": "information desk",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "去盆栽",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "幫我找一個盆栽",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "帶我到盆栽",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to a plant.",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to the plant.",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Go to a plant.",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "帶我去接待櫃台",
+  "start_name": "c1",
+  "target_class": "reception desk",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "帶我去接待櫃台",
+  "start_name": "c2",
+  "target_class": "reception desk",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "我要去接待櫃台",
+  "start_name": "c2",
+  "target_class": "reception desk",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "帶我到接待櫃台",
+  "start_name": "c2",
+  "target_class": "reception desk",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Find a reception desk.",
+  "start_name": "c2",
+  "target_class": "reception desk",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Go to the reception desk.",
+  "start_name": "c2",
+  "target_class": "reception desk",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to a reception desk.",
+  "start_name": "c2",
+  "target_class": "reception desk",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "帶我去接待櫃台",
+  "start_name": "b1",
+  "target_class": "reception desk",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "帶我去接待櫃台",
+  "start_name": "b2",
+  "target_class": "reception desk",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "我要去沙發",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "去沙發",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "帶我去沙發",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Go to a sofa.",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Go to the sofa.",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to the sofa.",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "去沙發",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "幫我找一個沙發",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "帶我到沙發",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to the sofa.",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Go to a sofa.",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to a sofa.",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "幫我找一個沙發",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "我要去沙發",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "去沙發",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Go to a sofa.",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Find a sofa.",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Go to the sofa.",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "去沙發",
+  "start_name": "b1",
+  "target_class": "sofa",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Go to the sofa.",
+  "start_name": "b1",
+  "target_class": "sofa",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Go to the sofa.",
+  "start_name": "b2",
+  "target_class": "sofa",
+  "overlap": "sentence",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "帶我到桌子",
+  "start_name": "c2",
+  "target_class": "table",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "我要去桌子",
+  "start_name": "c2",
+  "target_class": "table",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "zh",
+  "instruction": "去桌子",
+  "start_name": "c2",
+  "target_class": "table",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Go to the table.",
+  "start_name": "c2",
+  "target_class": "table",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to the table.",
+  "start_name": "c2",
+  "target_class": "table",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "class",
+  "lang": "en",
+  "instruction": "Take me to a table.",
+  "start_name": "c2",
+  "target_class": "table",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "rel",
+  "lang": "zh",
+  "instruction": "帶我到盆栽旁的欄杆",
+  "start_name": "c3",
+  "target_class": "barrier",
+  "overlap": "triple",
+  "reference": "plant"
+ },
+ {
+  "kind": "rel",
+  "lang": "en",
+  "instruction": "Go to the barrier next to the plant.",
+  "start_name": "c3",
+  "target_class": "barrier",
+  "overlap": "triple",
+  "reference": "plant"
+ },
+ {
+  "kind": "rel",
+  "lang": "zh",
+  "instruction": "帶我到接待櫃台旁的欄杆",
+  "start_name": "c2",
+  "target_class": "barrier",
+  "overlap": "triple",
+  "reference": "reception desk"
+ },
+ {
+  "kind": "rel",
+  "lang": "en",
+  "instruction": "Take me to the barrier next to the reception desk.",
+  "start_name": "c2",
+  "target_class": "barrier",
+  "overlap": "triple",
+  "reference": "reception desk"
+ },
+ {
+  "kind": "rel",
+  "lang": "zh",
+  "instruction": "帶我到資訊服務台旁的門",
+  "start_name": "c1",
+  "target_class": "door",
+  "overlap": "triple",
+  "reference": "information desk"
+ },
+ {
+  "kind": "rel",
+  "lang": "en",
+  "instruction": "Take me to the door by the information desk.",
+  "start_name": "c1",
+  "target_class": "door",
+  "overlap": "triple",
+  "reference": "information desk"
+ },
+ {
+  "kind": "rel",
+  "lang": "zh",
+  "instruction": "帶我去門附近的資訊服務台",
+  "start_name": "c3",
+  "target_class": "information desk",
+  "overlap": "triple",
+  "reference": "door"
+ },
+ {
+  "kind": "rel",
+  "lang": "en",
+  "instruction": "Take me to the information desk next to the door.",
+  "start_name": "c3",
+  "target_class": "information desk",
+  "overlap": "triple",
+  "reference": "door"
+ },
+ {
+  "kind": "rel",
+  "lang": "zh",
+  "instruction": "帶我到欄杆旁的盆栽",
+  "start_name": "c1",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": "barrier"
+ },
+ {
+  "kind": "rel",
+  "lang": "en",
+  "instruction": "Take me to the plant by the barrier.",
+  "start_name": "c1",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": "barrier"
+ },
+ {
+  "kind": "rel",
+  "lang": "zh",
+  "instruction": "帶我去欄杆旁邊的盆栽",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": "barrier"
+ },
+ {
+  "kind": "rel",
+  "lang": "en",
+  "instruction": "Take me to the plant next to the barrier.",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": "barrier"
+ },
+ {
+  "kind": "rel",
+  "lang": "zh",
+  "instruction": "帶我去盆栽附近的沙發",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": "plant"
+ },
+ {
+  "kind": "rel",
+  "lang": "en",
+  "instruction": "Go to the sofa near the plant.",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": "plant"
+ },
+ {
+  "kind": "rel",
+  "lang": "zh",
+  "instruction": "去桌子附近的沙發",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": "table"
+ },
+ {
+  "kind": "rel",
+  "lang": "en",
+  "instruction": "Go to the sofa near the table.",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": "table"
+ },
+ {
+  "kind": "rel",
+  "lang": "zh",
+  "instruction": "帶我去桌子旁邊的沙發",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": "table"
+ },
+ {
+  "kind": "rel",
+  "lang": "en",
+  "instruction": "Go to the sofa next to the table.",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": "table"
+ },
+ {
+  "kind": "rel",
+  "lang": "zh",
+  "instruction": "去沙發附近的桌子",
+  "start_name": "c3",
+  "target_class": "table",
+  "overlap": "triple",
+  "reference": "sofa"
+ },
+ {
+  "kind": "rel",
+  "lang": "en",
+  "instruction": "Take me to the table next to the sofa.",
+  "start_name": "c3",
+  "target_class": "table",
+  "overlap": "triple",
+  "reference": "sofa"
+ },
+ {
+  "kind": "rel",
+  "lang": "zh",
+  "instruction": "去盆栽附近的欄杆",
+  "start_name": "c3",
+  "target_class": "barrier",
+  "overlap": "triple",
+  "reference": "plant"
+ },
+ {
+  "kind": "rel",
+  "lang": "zh",
+  "instruction": "去門旁邊的資訊服務台",
+  "start_name": "c3",
+  "target_class": "information desk",
+  "overlap": "triple",
+  "reference": "door"
+ },
+ {
+  "kind": "rel",
+  "lang": "en",
+  "instruction": "Go to the sofa near the table.",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": "table"
+ },
+ {
+  "kind": "seq",
+  "lang": "zh",
+  "instruction": "先到椅子，再到門",
+  "start_name": "c3",
+  "target_class": "door",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "en",
+  "instruction": "Go to a chair first, then to the door.",
+  "start_name": "c3",
+  "target_class": "door",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "zh",
+  "instruction": "先到欄杆，再到沙發",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "en",
+  "instruction": "Take me to a barrier and then to a sofa.",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "zh",
+  "instruction": "先到欄杆，再到沙發",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "en",
+  "instruction": "First go to the barrier, then the sofa.",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "zh",
+  "instruction": "去資訊服務台之後再去沙發",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "en",
+  "instruction": "First go to the information desk, then the sofa.",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "zh",
+  "instruction": "先帶我去資訊服務台，然後去沙發",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "en",
+  "instruction": "Take me to an information desk and then to a sofa.",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "zh",
+  "instruction": "去資訊服務台之後再去沙發",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "en",
+  "instruction": "Go to the information desk, then to a sofa.",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "zh",
+  "instruction": "去桌子之後再去沙發",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "en",
+  "instruction": "Take me to a table and then to a sofa.",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "zh",
+  "instruction": "先到桌子，再到沙發",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "en",
+  "instruction": "Go to the table, then to a sofa.",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "zh",
+  "instruction": "先到桌子，再到沙發",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "en",
+  "instruction": "Go to the table, then to a sofa.",
+  "start_name": "c2",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "zh",
+  "instruction": "先到資訊服務台，再到盆栽",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "en",
+  "instruction": "Take me to an information desk and then to a plant.",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "zh",
+  "instruction": "先去接待櫃台，再去桌子",
+  "start_name": "c2",
+  "target_class": "table",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "seq",
+  "lang": "en",
+  "instruction": "Go to a reception desk first, then to the table.",
+  "start_name": "c2",
+  "target_class": "table",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "rel_nokw",
+  "lang": "zh",
+  "instruction": "去挨著桌子的沙發",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": "table"
+ },
+ {
+  "kind": "rel_nokw",
+  "lang": "en",
+  "instruction": "Take me to the sofa right at the table.",
+  "start_name": "c3",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": "table"
+ },
+ {
+  "kind": "rel_nokw",
+  "lang": "zh",
+  "instruction": "去欄杆那邊的盆栽",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": "barrier"
+ },
+ {
+  "kind": "rel_nokw",
+  "lang": "en",
+  "instruction": "Take me to the plant close to the barrier.",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": "barrier"
+ },
+ {
+  "kind": "rel_nokw",
+  "lang": "zh",
+  "instruction": "帶我去緊鄰資訊服務台的門",
+  "start_name": "c1",
+  "target_class": "door",
+  "overlap": "triple",
+  "reference": "information desk"
+ },
+ {
+  "kind": "rel_nokw",
+  "lang": "en",
+  "instruction": "Go to the door alongside the information desk.",
+  "start_name": "c1",
+  "target_class": "door",
+  "overlap": "triple",
+  "reference": "information desk"
+ },
+ {
+  "kind": "kw_norel",
+  "lang": "zh",
+  "instruction": "到盆栽附近等我",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "kw_norel",
+  "lang": "en",
+  "instruction": "Take me next to a plant.",
+  "start_name": "c2",
+  "target_class": "plant",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "kw_norel",
+  "lang": "zh",
+  "instruction": "去沙發旁邊就好",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "kw_norel",
+  "lang": "en",
+  "instruction": "Take me somewhere near a sofa.",
+  "start_name": "c1",
+  "target_class": "sofa",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "kw_norel",
+  "lang": "zh",
+  "instruction": "去接待櫃台旁邊就好",
+  "start_name": "c2",
+  "target_class": "reception desk",
+  "overlap": "triple",
+  "reference": null
+ },
+ {
+  "kind": "kw_norel",
+  "lang": "en",
+  "instruction": "Take me somewhere near a reception desk.",
+  "start_name": "c2",
+  "target_class": "reception desk",
+  "overlap": "triple",
+  "reference": null
+ }
+]
