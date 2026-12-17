@@ -1,0 +1,967 @@
+{"id": "B0000", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0001", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0002", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0003", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0004", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0005", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0006", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0007", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0008", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0009", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0010", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0011", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0012", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0013", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0014", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0015", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0016", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0017", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0018", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0019", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0020", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0021", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0022", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0023", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0024", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0025", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0026", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0027", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0028", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0029", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0030", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0031", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0032", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0033", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0034", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0035", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B0108", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0109", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0110", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0111", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0112", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0113", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0114", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0115", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0116", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0117", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0118", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0119", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0120", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0121", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0122", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0123", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0124", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0125", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0126", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0127", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0128", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0129", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0130", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0131", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0132", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0133", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0134", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0135", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0136", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0137", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0138", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0139", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0140", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0141", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0142", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0143", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B0144", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0145", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0146", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0147", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0148", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0149", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0150", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0151", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0152", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0153", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0154", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0155", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0156", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0157", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0158", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0159", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0160", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0161", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0162", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0163", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0164", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0165", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0166", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0167", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0168", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0169", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B0230", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0231", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0232", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0233", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0234", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0235", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0236", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0237", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0238", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0239", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0240", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0241", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0242", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0243", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0244", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0245", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0246", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0247", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0248", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0249", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0250", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0251", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0252", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0253", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0254", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0255", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0256", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B0257", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0258", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0259", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0260", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0261", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0262", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0263", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0264", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0265", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0266", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0267", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0268", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0269", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0270", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0271", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0272", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0273", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0274", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0275", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0276", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0277", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0278", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0279", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0280", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0281", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0282", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0283", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0284", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0285", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0286", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0287", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0288", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0289", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0290", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0291", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0292", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B0293", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0294", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0295", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0296", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0297", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0298", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0299", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0300", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0301", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0302", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0303", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0304", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0305", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0306", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0307", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B0308", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0309", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0310", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0311", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0312", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0313", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0314", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0315", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0316", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0317", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0318", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0319", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0320", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0321", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0322", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0323", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0324", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0325", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0326", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0327", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0328", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0329", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0330", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0331", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0332", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0333", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0334", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0335", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0336", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0337", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B0338", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0339", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0340", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0341", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0342", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0343", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0344", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0345", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0346", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0347", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0348", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0349", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0350", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0351", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0352", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0353", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0354", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0355", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0356", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0357", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0358", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0359", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0360", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0361", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0362", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0363", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0364", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0365", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0366", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0367", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0368", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0369", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0370", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0371", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0372", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0373", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B0374", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0375", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0376", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0377", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0378", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0379", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0380", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0381", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0382", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0383", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0384", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0385", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0396", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0397", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0398", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0399", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0400", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0401", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0402", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0403", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0404", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0405", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0418", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0419", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0420", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0421", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0422", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0423", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0424", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0425", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0426", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0427", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0428", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0429", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0430", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0431", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0432", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0433", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0434", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0435", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0436", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0437", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0438", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0439", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0440", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0441", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0454", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0455", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0456", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0457", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0458", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0459", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0460", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0461", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0462", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0463", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0464", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0465", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0466", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0467", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0468", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0469", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0470", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0471", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0472", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0473", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0474", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0475", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0476", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0477", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0490", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0491", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0492", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0493", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0494", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0495", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0496", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0497", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0498", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0499", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0500", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0501", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0502", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0503", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0504", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0505", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0506", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0507", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0508", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0509", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0510", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0511", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0512", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0513", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0514", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0515", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0516", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0517", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0518", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0519", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0520", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0521", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0522", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0523", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0524", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0525", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0538", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0539", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0540", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0541", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0542", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0543", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0544", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0545", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0546", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0547", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0548", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0549", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0550", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0551", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0552", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0553", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0554", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0555", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0556", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0557", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0558", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0559", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0560", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0561", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0574", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0575", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0576", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0577", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0578", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0579", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0580", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0581", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0582", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0583", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0584", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0585", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0586", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0587", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0588", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0589", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0590", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0591", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0592", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0593", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0594", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0595", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0596", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0597", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0598", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0599", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0600", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0601", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0602", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0603", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0604", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0605", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0606", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0607", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0608", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0609", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0610", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0611", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0612", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0613", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0614", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0615", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0616", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0617", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0618", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0619", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0620", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0621", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0634", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0635", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0636", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0637", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0638", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0639", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0640", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0641", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0642", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0643", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0644", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0645", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0658", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "information desk"}}], "unanswerable": null}}
+{"id": "B0659", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "information desk"}}], "unanswerable": null}}
+{"id": "B0660", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "information desk"}}], "unanswerable": null}}
+{"id": "B0661", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "information desk"}}], "unanswerable": null}}
+{"id": "B0662", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "information desk"}}], "unanswerable": null}}
+{"id": "B0663", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "information desk"}}], "unanswerable": null}}
+{"id": "B0664", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "information desk"}}], "unanswerable": null}}
+{"id": "B0665", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "information desk"}}], "unanswerable": null}}
+{"id": "B0666", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "information desk"}}], "unanswerable": null}}
+{"id": "B0667", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "information desk"}}], "unanswerable": null}}
+{"id": "B0680", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0681", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0682", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0683", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0684", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0685", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0686", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0687", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0688", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0689", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0690", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0691", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0692", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0693", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0694", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0695", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0696", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0697", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0698", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0699", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0700", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0701", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0702", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0703", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0704", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0705", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0706", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0707", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0708", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0709", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0710", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0711", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0712", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0713", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0714", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0715", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0716", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0717", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0718", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0719", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0720", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0721", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0734", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0735", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0736", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0737", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0738", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0739", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0740", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0741", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0742", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0743", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0744", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0745", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0758", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0759", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0760", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0761", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0762", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0763", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0764", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0765", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0766", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0767", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0768", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0769", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0770", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0771", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0772", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0773", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0774", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0775", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0776", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0777", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0778", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0779", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0780", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0781", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B0794", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0795", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0796", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0797", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0798", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0799", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0800", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0801", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0802", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0803", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0804", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0805", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0806", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B0807", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B0808", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B0809", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B0810", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B0811", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B0812", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B0813", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B0814", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B0815", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B0816", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B0817", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B0818", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0819", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0820", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0821", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0822", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0823", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0824", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0825", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0826", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0827", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0828", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0829", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0830", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0831", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0832", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0833", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0834", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0835", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0836", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0837", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0838", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0839", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0840", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0841", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B0842", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0843", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0844", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0845", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0846", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0847", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0848", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0849", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0850", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0851", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0852", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0853", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0866", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0867", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0868", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0869", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0870", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0871", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0872", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0873", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0874", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0875", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0876", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0877", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0878", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0879", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0880", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0881", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0882", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0883", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0884", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0885", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0886", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0887", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0888", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0889", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0890", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0891", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0892", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0893", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0894", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0895", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0896", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0897", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0898", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0899", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0900", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0901", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B0902", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0903", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0904", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0905", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0906", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0907", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0908", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0909", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0910", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0911", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0912", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0913", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0914", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0915", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0916", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0917", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0918", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0919", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B0944", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0945", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0946", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0947", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0948", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0949", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0950", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0951", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0952", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0953", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0954", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0955", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0968", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0969", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0970", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0971", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0972", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0973", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0974", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0975", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0976", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0977", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0978", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0979", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0980", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "sofa"}}], "unanswerable": null}}
+{"id": "B0981", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "sofa"}}], "unanswerable": null}}
+{"id": "B0982", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "sofa"}}], "unanswerable": null}}
+{"id": "B0983", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "sofa"}}], "unanswerable": null}}
+{"id": "B0984", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "sofa"}}], "unanswerable": null}}
+{"id": "B0985", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "sofa"}}], "unanswerable": null}}
+{"id": "B0986", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "sofa"}}], "unanswerable": null}}
+{"id": "B0987", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "sofa"}}], "unanswerable": null}}
+{"id": "B0988", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "sofa"}}], "unanswerable": null}}
+{"id": "B0989", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "sofa"}}], "unanswerable": null}}
+{"id": "B0990", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0992", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0993", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B0994", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B0995", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B0996", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B0997", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B0999", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B1000", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1002", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B1003", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B1004", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1005", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1006", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B1007", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1008", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B1009", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1011", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B1012", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1013", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B1014", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B1015", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B1016", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B1017", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1020", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B1024", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1026", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B1027", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1028", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1029", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B1030", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1031", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1034", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1035", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B1036", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1039", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1040", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B1041", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B1042", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1043", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1044", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B1045", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1046", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1049", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1052", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1053", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B1054", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B1055", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1056", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B1057", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "sofa"}}], "unanswerable": null}}
+{"id": "B1058", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1059", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B1061", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B1062", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B1063", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B1067", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1068", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1069", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1070", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1071", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1073", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1074", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B1075", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B1077", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1080", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1081", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B1084", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B1085", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1086", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B1087", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1088", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1089", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1090", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1091", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B1092", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B1093", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1094", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1095", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1096", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1097", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1098", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1117", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1118", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1119", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1120", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1121", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1122", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1123", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": null}, {"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1124", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": null}, {"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1125", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": null}, {"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1126", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": null}, {"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1127", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": null}, {"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1128", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": null}, {"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1129", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1130", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1131", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1132", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1133", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1134", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1135", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}, {"class": "cabinet", "relation": null}], "unanswerable": null}}
+{"id": "B1136", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}, {"class": "cabinet", "relation": null}], "unanswerable": null}}
+{"id": "B1137", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}, {"class": "cabinet", "relation": null}], "unanswerable": null}}
+{"id": "B1138", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}, {"class": "cabinet", "relation": null}], "unanswerable": null}}
+{"id": "B1139", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}, {"class": "cabinet", "relation": null}], "unanswerable": null}}
+{"id": "B1140", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}, {"class": "cabinet", "relation": null}], "unanswerable": null}}
+{"id": "B1141", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": null}, {"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1142", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": null}, {"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1143", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": null}, {"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1144", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": null}, {"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1145", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": null}, {"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1146", "valid": true, "intent": {"steps": [{"class": "information desk", "relation": null}, {"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1147", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}, {"class": "information desk", "relation": null}], "unanswerable": null}}
+{"id": "B1148", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}, {"class": "information desk", "relation": null}], "unanswerable": null}}
+{"id": "B1149", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}, {"class": "information desk", "relation": null}], "unanswerable": null}}
+{"id": "B1150", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}, {"class": "information desk", "relation": null}], "unanswerable": null}}
+{"id": "B1151", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}, {"class": "information desk", "relation": null}], "unanswerable": null}}
+{"id": "B1152", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}, {"class": "information desk", "relation": null}], "unanswerable": null}}
+{"id": "B1159", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1160", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1161", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1162", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1163", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1164", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}, {"class": "chair", "relation": null}], "unanswerable": null}}
+{"id": "B1165", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}, {"class": "cabinet", "relation": null}], "unanswerable": null}}
+{"id": "B1166", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}, {"class": "cabinet", "relation": null}], "unanswerable": null}}
+{"id": "B1167", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}, {"class": "cabinet", "relation": null}], "unanswerable": null}}
+{"id": "B1168", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}, {"class": "cabinet", "relation": null}], "unanswerable": null}}
+{"id": "B1169", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}, {"class": "cabinet", "relation": null}], "unanswerable": null}}
+{"id": "B1170", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}, {"class": "cabinet", "relation": null}], "unanswerable": null}}
+{"id": "B1171", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1172", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1173", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1174", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1175", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1176", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}, {"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1181", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}, {"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1182", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}, {"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1183", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}, {"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1184", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}, {"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1185", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1186", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1189", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1190", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1191", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1192", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1195", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1196", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1199", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B1200", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "cabinet"}}], "unanswerable": null}}
+{"id": "B1201", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1202", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1203", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1204", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1205", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1206", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1207", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1208", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1209", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1210", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1211", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1212", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1215", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1216", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1221", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1222", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1223", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1224", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1225", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B1226", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B1227", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B1228", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B1229", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1230", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1231", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1232", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1237", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1238", "valid": true, "intent": {"steps": [{"class": "table", "relation": {"type": "near", "ref": "desk"}}], "unanswerable": null}}
+{"id": "B1239", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B1240", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B1241", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1242", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1245", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "information desk"}}], "unanswerable": null}}
+{"id": "B1246", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "information desk"}}], "unanswerable": null}}
+{"id": "B1247", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B1248", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}}
+{"id": "B1255", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1256", "valid": true, "intent": {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1257", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B1258", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": {"type": "near", "ref": "barrier"}}], "unanswerable": null}}
+{"id": "B1259", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1260", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "table"}}], "unanswerable": null}}
+{"id": "B1267", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1268", "valid": true, "intent": {"steps": [{"class": "chair", "relation": {"type": "near", "ref": "plant"}}], "unanswerable": null}}
+{"id": "B1269", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B1270", "valid": true, "intent": {"steps": [{"class": "plant", "relation": {"type": "near", "ref": "shelf"}}], "unanswerable": null}}
+{"id": "B1271", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1272", "valid": true, "intent": {"steps": [{"class": "door", "relation": {"type": "near", "ref": "chair"}}], "unanswerable": null}}
+{"id": "B1275", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B1276", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": {"type": "near", "ref": "reception desk"}}], "unanswerable": null}}
+{"id": "B1277", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B1278", "valid": true, "intent": {"steps": [{"class": "desk", "relation": {"type": "near", "ref": "door"}}], "unanswerable": null}}
+{"id": "B1281", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B1282", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B1285", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1286", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1293", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B1294", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B1295", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B1296", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B1297", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1298", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1305", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1306", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1307", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B1308", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B1315", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1316", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1317", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1318", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1323", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B1324", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B1325", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B1326", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B1327", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1328", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1329", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1330", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1331", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B1332", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B1333", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B1334", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B1335", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1336", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1337", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B1338", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B1341", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B1342", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B1345", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B1346", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B1349", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1350", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1351", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1352", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"id": "B1353", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B1354", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B1355", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1356", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1357", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1358", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"id": "B1359", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B1360", "valid": true, "intent": {"steps": [{"class": "shelf", "relation": null}], "unanswerable": null}}
+{"id": "B1363", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1364", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"id": "B1365", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B1366", "valid": true, "intent": {"steps": [{"class": "reception desk", "relation": null}], "unanswerable": null}}
+{"id": "B1367", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B1368", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"id": "B1376", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1377", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1378", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1379", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1380", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1381", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1382", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1383", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1384", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1385", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1386", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1387", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1388", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1389", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1390", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1391", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1392", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1393", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1394", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1395", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1396", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1400", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1401", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1402", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1412", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1413", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1414", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1418", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1419", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1420", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1421", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1422", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1423", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1424", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1425", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1426", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"id": "B1427", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B1428", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B1429", "valid": true, "intent": {"steps": [{"class": "sofa", "relation": null}], "unanswerable": null}}
+{"id": "B1430", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1431", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
+{"id": "B1432", "valid": true, "intent": {"steps": [{"class": "desk", "relation": null}], "unanswerable": null}}
