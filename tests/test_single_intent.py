@@ -92,7 +92,7 @@ class SingleIntent(unittest.TestCase):
         self.assertEqual(len(nav.goals), 1)
         m = ag.manifest()
         self.assertEqual(m["mode"], "single-intent")
-        self.assertEqual(m["single_intent"]["version"], "1.0.0")
+        self.assertEqual(m["single_intent"]["version"], "1.0.1")
         self.assertEqual(m["single_intent"]["prompt_sha256"], hashlib.sha256(AG.SYSTEM_SI.encode()).hexdigest())
 
     def test_two_steps_second_find_from_arrival(self):

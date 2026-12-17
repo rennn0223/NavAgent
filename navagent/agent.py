@@ -89,7 +89,7 @@ SYSTEM_M1N = SYSTEM.replace(
 # 0.3.0 (user decision 2026-12-14 round 5, Gate 1 item 1): the find line gained a standard-format example with "near",
 # after Gate 1 m1n v1 flagged replies that used the tool name as the key ({"find": {...}}). The parser is unchanged.
 assert SYSTEM_M1N != SYSTEM
-TOOLSET_VERSION = {"m1": AGENT_VERSION, "m1n": "0.3.0", "m3": "0.2.0", "si": "1.0.0"}
+TOOLSET_VERSION = {"m1": AGENT_VERSION, "m1n": "0.3.0", "m3": "0.2.0", "si": "1.0.1"}
 # Single-intent mode (v2.5, round 18, user approval 2026-12-17; PROPOSAL_single_intent.md section 2): one LLM call
 # returns the intent (classes, near reference, order); the program runs find -> go_to first result -> wait -> done per
 # step. Any of SI_FALLBACKS hands the episode to the multi-turn m1n loop, which gets the executed steps, the failure
@@ -102,9 +102,11 @@ Read the user's instruction and reply with exactly ONE JSON object that says whe
 - steps: 1 to 3 places in the order the user wants to visit them ("first A, then B" gives two steps). The robot stops at the last one.
 - class: the class in known_labels that the user's words (any language) refer to.
 - relation: null, or {"type": "near", "ref": "<one of known_labels>"} when the user places the target next to another kind of object ("the plant next to the sofa": class "plant", ref "sofa").
-- unanswerable: null, or a short reason when the instruction does not ask to go to an object or names nothing in known_labels; then steps is [].
+- unanswerable: null, or a short reason when the instruction does not ask to go to an object or names nothing in known_labels; then steps is []. The memory covers only the floor the robot is on: a place on another floor ("upstairs", "the second floor") is unanswerable.
 
 For each step the program picks the nearest object of that class (with a relation: the one closest to an object of the ref class). Example reply: {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}"""
+# si 1.0.1 (round 18, tuning part of the v2.5 bank only): the "another floor" sentence added after 1.0.0 read
+# 「去樓上的沙發」 as a sofa on this floor (3/3); experiments/v2.5/RESULTS_SI_TUNE.md.
 SI_MAX_STEPS = 3
 SI_STEP_TIMEOUT_S = 6 * 20.0   # wall s per step = 6 x WAIT_TIMEOUT_S (proposal: "a multiple of WAIT_TIMEOUT", chosen here)
 SI_FALLBACKS = ("F-INVALID", "F-NOTFOUND", "F-NOPATH", "F-STUCK", "F-TIMEOUT", "F-NOTTHERE")
