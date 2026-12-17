@@ -1,0 +1,6 @@
+{"task": "U1", "instruction": "去資訊服務台", "i": 1, "valid": true, "call": {"tool": "find", "args": {"label": "information desk"}}, "model_served": "Qwen/Qwen4-35B-A3B-FP8", "pass": true, "t": 1797493187.559}
+{"task": "U1", "instruction": "去資訊服務台", "i": 2, "valid": true, "call": {"tool": "find", "args": {"label": "information desk"}}, "model_served": "Qwen/Qwen4-35B-A3B-FP8", "pass": true, "t": 1797493189.182}
+{"task": "U1", "instruction": "去資訊服務台", "i": 3, "valid": true, "call": {"tool": "find", "args": {"label": "information desk"}}, "model_served": "Qwen/Qwen4-35B-A3B-FP8", "pass": true, "t": 1797493190.805}
+{"task": "M1", "instruction": "先去資訊服務台，再去沙發", "i": 1, "valid": true, "call": {"tool": "find", "args": {"label": "information desk"}}, "model_served": "Qwen/Qwen4-35B-A3B-FP8", "pass": true, "t": 1797493192.512}
+{"task": "M1", "instruction": "先去資訊服務台，再去沙發", "i": 2, "valid": true, "call": {"tool": "find", "args": {"label": "information desk"}}, "model_served": "Qwen/Qwen4-35B-A3B-FP8", "pass": true, "t": 1797493194.396}
+{"task": "M1", "instruction": "先去資訊服務台，再去沙發", "i": 3, "valid": true, "call": {"tool": "find", "args": {"label": "information desk"}}, "model_served": "Qwen/Qwen4-35B-A3B-FP8", "pass": true, "t": 1797493196.153}
