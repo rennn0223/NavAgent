@@ -1,0 +1,218 @@
+{
+ "n": 216,
+ "groups": {
+  "A/L4": {
+   "n": 27,
+   "success": 27,
+   "median_sim_s": 20.8,
+   "median_turns": 4,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 4.7,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3,
+    "SM_Plant8": 6,
+    "SM_ReceptionInscription2": 3,
+    "SM_Sofa11_333": 3,
+    "SM_Sofa6_328": 6,
+    "SM_Sofa8_330": 3,
+    "SM_Sofa9_331": 3
+   }
+  },
+  "A/L8": {
+   "n": 27,
+   "success": 27,
+   "median_sim_s": 32.85,
+   "median_turns": 4,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 14.8,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3,
+    "SM_Plant8": 6,
+    "SM_ReceptionInscription2": 3,
+    "SM_Sofa11_333": 3,
+    "SM_Sofa6_328": 6,
+    "SM_Sofa8_330": 3,
+    "SM_Sofa9_331": 3
+   }
+  },
+  "AS0/L4": {
+   "n": 27,
+   "success": 27,
+   "median_sim_s": 25.15,
+   "median_turns": 4,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 4.66,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3,
+    "SM_Plant8": 6,
+    "SM_ReceptionInscription2": 3,
+    "SM_Sofa11_333": 3,
+    "SM_Sofa6_328": 6,
+    "SM_Sofa8_330": 3,
+    "SM_Sofa9_331": 3
+   }
+  },
+  "AS0/L8": {
+   "n": 27,
+   "success": 27,
+   "median_sim_s": 37.15,
+   "median_turns": 4,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 8.68,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3,
+    "SM_Plant8": 6,
+    "SM_ReceptionInscription2": 3,
+    "SM_Sofa11_333": 3,
+    "SM_Sofa6_328": 6,
+    "SM_Sofa8_330": 3,
+    "SM_Sofa9_331": 3
+   }
+  },
+  "SIS0/L4": {
+   "n": 27,
+   "success": 27,
+   "median_sim_s": 17.1,
+   "median_turns": 1,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 0.66,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3,
+    "SM_Plant8": 6,
+    "SM_ReceptionInscription2": 3,
+    "SM_Sofa11_333": 3,
+    "SM_Sofa6_328": 6,
+    "SM_Sofa8_330": 3,
+    "SM_Sofa9_331": 3
+   }
+  },
+  "SIS0/L8": {
+   "n": 27,
+   "success": 27,
+   "median_sim_s": 21.1,
+   "median_turns": 1,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 0.65,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3,
+    "SM_Plant8": 6,
+    "SM_ReceptionInscription2": 3,
+    "SM_Sofa11_333": 3,
+    "SM_Sofa6_328": 6,
+    "SM_Sofa8_330": 3,
+    "SM_Sofa9_331": 3
+   }
+  },
+  "SIS1g/L4": {
+   "n": 27,
+   "success": 27,
+   "median_sim_s": 13.2,
+   "median_turns": 1,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 0.65,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3,
+    "SM_Plant8": 6,
+    "SM_ReceptionInscription2": 3,
+    "SM_Sofa11_333": 3,
+    "SM_Sofa6_328": 6,
+    "SM_Sofa8_330": 3,
+    "SM_Sofa9_331": 3
+   }
+  },
+  "SIS1g/L8": {
+   "n": 27,
+   "success": 27,
+   "median_sim_s": 17.05,
+   "median_turns": 1,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 0.65,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3,
+    "SM_Plant8": 6,
+    "SM_ReceptionInscription2": 3,
+    "SM_Sofa11_333": 3,
+    "SM_Sofa6_328": 6,
+    "SM_Sofa8_330": 3,
+    "SM_Sofa9_331": 3
+   }
+  }
+ },
+ "same_decision_vs_AS0": {
+  "A/L4": [
+   27,
+   27
+  ],
+  "A/L8": [
+   27,
+   27
+  ],
+  "SIS0/L4": [
+   27,
+   27
+  ],
+  "SIS0/L8": [
+   27,
+   27
+  ],
+  "SIS1g/L4": [
+   27,
+   27
+  ],
+  "SIS1g/L8": [
+   27,
+   27
+  ]
+ },
+ "median_gaps_s": {
+  "L4": {
+   "A-SIS1g (all)": 6.25,
+   "SIS0-SIS1g (gate 4)": 4.1,
+   "SIS0-SIS1g (other 5)": 0.2,
+   "AS0-A (gate 4)": 7.8,
+   "AS0-A (other 5)": -0.1
+  },
+  "L8": {
+   "A-SIS1g (all)": 19.45,
+   "SIS0-SIS1g (gate 4)": 8.05,
+   "SIS0-SIS1g (other 5)": -0.2,
+   "AS0-A (gate 4)": 4.18,
+   "AS0-A (other 5)": 0.25
+  }
+ },
+ "order_by_median_sim_s": {
+  "L4": [
+   "SIS1g",
+   "SIS0",
+   "A",
+   "AS0"
+  ],
+  "L8": [
+   "SIS1g",
+   "SIS0",
+   "A",
+   "AS0"
+  ]
+ },
+ "time_ge_turns_x_L": {
+  "holds": 216,
+  "of": 216,
+  "violations": []
+ }
+}

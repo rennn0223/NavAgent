@@ -1,0 +1,334 @@
+{
+ "n": 18,
+ "groups": {
+  "0/L4": {
+   "n": 3,
+   "success": 2,
+   "median_sim_s": 35.1,
+   "median_turns": 5,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 4.63,
+   "contact_episodes": 2,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3
+   }
+  },
+  "A/L4": {
+   "n": 6,
+   "success": 6,
+   "median_sim_s": 39.88,
+   "median_turns": 6.0,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 4.64,
+   "contact_episodes": 0,
+   "unstick_triggered": 3,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 6
+   }
+  },
+  "Ainstr/L4": {
+   "n": 3,
+   "success": 3,
+   "median_sim_s": 49.15,
+   "median_turns": 7,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 4.66,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3
+   }
+  },
+  "xref/L4": {
+   "n": 3,
+   "success": 3,
+   "median_sim_s": 45.05,
+   "median_turns": 7,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 4.66,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3
+   }
+  },
+  "xunstick/L4": {
+   "n": 3,
+   "success": 3,
+   "median_sim_s": 27.75,
+   "median_turns": 4,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 4.65,
+   "contact_episodes": 2,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3
+   }
+  }
+ },
+ "per_episode": [
+  {
+   "group": "A",
+   "task": "M1",
+   "rep": 1,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232",
+    "SM_Sofa7_329"
+   ],
+   "chosen_id": "SM_Sofa7_329",
+   "episode_sim_s": 44.95,
+   "unstick_triggered": false,
+   "contact_class": "none"
+  },
+  {
+   "group": "A",
+   "task": "M1",
+   "rep": 2,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232",
+    "SM_Sofa7_329"
+   ],
+   "chosen_id": "SM_Sofa7_329",
+   "episode_sim_s": 44.85,
+   "unstick_triggered": false,
+   "contact_class": "none"
+  },
+  {
+   "group": "A",
+   "task": "M1",
+   "rep": 3,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232",
+    "SM_Sofa7_329"
+   ],
+   "chosen_id": "SM_Sofa7_329",
+   "episode_sim_s": 45.35,
+   "unstick_triggered": false,
+   "contact_class": "none"
+  },
+  {
+   "group": "Ainstr",
+   "task": "M1",
+   "rep": 1,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232",
+    "SM_Sofa9_331"
+   ],
+   "chosen_id": "SM_Sofa9_331",
+   "episode_sim_s": 49.15,
+   "unstick_triggered": false,
+   "contact_class": "none"
+  },
+  {
+   "group": "Ainstr",
+   "task": "M1",
+   "rep": 2,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232",
+    "SM_Sofa9_331"
+   ],
+   "chosen_id": "SM_Sofa9_331",
+   "episode_sim_s": 49.55,
+   "unstick_triggered": false,
+   "contact_class": "none"
+  },
+  {
+   "group": "Ainstr",
+   "task": "M1",
+   "rep": 3,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232",
+    "SM_Sofa9_331"
+   ],
+   "chosen_id": "SM_Sofa9_331",
+   "episode_sim_s": 48.85,
+   "unstick_triggered": false,
+   "contact_class": "none"
+  },
+  {
+   "group": "xref",
+   "task": "M1",
+   "rep": 1,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232",
+    "SM_Sofa7_329"
+   ],
+   "chosen_id": "SM_Sofa7_329",
+   "episode_sim_s": 45.6,
+   "unstick_triggered": false,
+   "contact_class": "none"
+  },
+  {
+   "group": "xref",
+   "task": "M1",
+   "rep": 2,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232",
+    "SM_Sofa7_329"
+   ],
+   "chosen_id": "SM_Sofa7_329",
+   "episode_sim_s": 45.05,
+   "unstick_triggered": false,
+   "contact_class": "none"
+  },
+  {
+   "group": "xref",
+   "task": "M1",
+   "rep": 3,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232",
+    "SM_Sofa7_329"
+   ],
+   "chosen_id": "SM_Sofa7_329",
+   "episode_sim_s": 44.9,
+   "unstick_triggered": false,
+   "contact_class": "none"
+  },
+  {
+   "group": "0",
+   "task": "U1",
+   "rep": 1,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232"
+   ],
+   "chosen_id": "SM_InformationDesk_A_232",
+   "episode_sim_s": 35.1,
+   "unstick_triggered": false,
+   "contact_class": "contact"
+  },
+  {
+   "group": "0",
+   "task": "U1",
+   "rep": 2,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232"
+   ],
+   "chosen_id": "SM_InformationDesk_A_232",
+   "episode_sim_s": 34.95,
+   "unstick_triggered": false,
+   "contact_class": "near"
+  },
+  {
+   "group": "0",
+   "task": "U1",
+   "rep": 3,
+   "status": "STUCK",
+   "success": false,
+   "goals": [
+    "SM_InformationDesk_A_232",
+    "SM_InformationDesk_B_235"
+   ],
+   "chosen_id": "SM_InformationDesk_B_235",
+   "episode_sim_s": 88.85,
+   "unstick_triggered": false,
+   "contact_class": "contact"
+  },
+  {
+   "group": "A",
+   "task": "U1",
+   "rep": 1,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232"
+   ],
+   "chosen_id": "SM_InformationDesk_A_232",
+   "episode_sim_s": 29.75,
+   "unstick_triggered": true,
+   "contact_class": "none"
+  },
+  {
+   "group": "A",
+   "task": "U1",
+   "rep": 2,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232"
+   ],
+   "chosen_id": "SM_InformationDesk_A_232",
+   "episode_sim_s": 30.3,
+   "unstick_triggered": true,
+   "contact_class": "none"
+  },
+  {
+   "group": "A",
+   "task": "U1",
+   "rep": 3,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232"
+   ],
+   "chosen_id": "SM_InformationDesk_A_232",
+   "episode_sim_s": 34.9,
+   "unstick_triggered": true,
+   "contact_class": "none"
+  },
+  {
+   "group": "xunstick",
+   "task": "U1",
+   "rep": 1,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232"
+   ],
+   "chosen_id": "SM_InformationDesk_A_232",
+   "episode_sim_s": 27.75,
+   "unstick_triggered": false,
+   "contact_class": "contact"
+  },
+  {
+   "group": "xunstick",
+   "task": "U1",
+   "rep": 2,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232"
+   ],
+   "chosen_id": "SM_InformationDesk_A_232",
+   "episode_sim_s": 27.6,
+   "unstick_triggered": false,
+   "contact_class": "contact"
+  },
+  {
+   "group": "xunstick",
+   "task": "U1",
+   "rep": 3,
+   "status": "DONE",
+   "success": true,
+   "goals": [
+    "SM_InformationDesk_A_232"
+   ],
+   "chosen_id": "SM_InformationDesk_A_232",
+   "episode_sim_s": 27.85,
+   "unstick_triggered": false,
+   "contact_class": "near"
+  }
+ ]
+}

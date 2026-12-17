@@ -1,0 +1,118 @@
+{
+ "n": 108,
+ "groups": {
+  "A/Lreal": {
+   "n": 27,
+   "success": 27,
+   "median_sim_s": 13.45,
+   "median_turns": 4,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 0.98,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3,
+    "SM_Plant8": 6,
+    "SM_ReceptionInscription2": 3,
+    "SM_Sofa11_333": 3,
+    "SM_Sofa6_328": 6,
+    "SM_Sofa8_330": 3,
+    "SM_Sofa9_331": 3
+   }
+  },
+  "AS0/Lreal": {
+   "n": 27,
+   "success": 27,
+   "median_sim_s": 14.15,
+   "median_turns": 4,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 0.98,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3,
+    "SM_Plant8": 6,
+    "SM_ReceptionInscription2": 3,
+    "SM_Sofa11_333": 3,
+    "SM_Sofa6_328": 6,
+    "SM_Sofa8_330": 3,
+    "SM_Sofa9_331": 3
+   }
+  },
+  "SIS0/Lreal": {
+   "n": 27,
+   "success": 27,
+   "median_sim_s": 13.4,
+   "median_turns": 1,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 0.66,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3,
+    "SM_Plant8": 6,
+    "SM_ReceptionInscription2": 3,
+    "SM_Sofa11_333": 3,
+    "SM_Sofa6_328": 6,
+    "SM_Sofa8_330": 3,
+    "SM_Sofa9_331": 3
+   }
+  },
+  "SIS1g/Lreal": {
+   "n": 27,
+   "success": 27,
+   "median_sim_s": 13.15,
+   "median_turns": 1,
+   "fallbacks": [],
+   "median_post_arrival_wait_s": 0.65,
+   "contact_episodes": 0,
+   "unstick_triggered": 0,
+   "first_go_to": {
+    "SM_InformationDesk_A_232": 3,
+    "SM_Plant8": 6,
+    "SM_ReceptionInscription2": 3,
+    "SM_Sofa11_333": 3,
+    "SM_Sofa6_328": 6,
+    "SM_Sofa8_330": 3,
+    "SM_Sofa9_331": 3
+   }
+  }
+ },
+ "same_decision_vs_AS0": {
+  "A/Lreal": [
+   27,
+   27
+  ],
+  "SIS0/Lreal": [
+   27,
+   27
+  ],
+  "SIS1g/Lreal": [
+   27,
+   27
+  ]
+ },
+ "median_gaps_s": {
+  "Lreal": {
+   "A-SIS1g (all)": 0.6,
+   "SIS0-SIS1g (gate 4)": 0.17,
+   "SIS0-SIS1g (other 5)": 0.05,
+   "AS0-A (gate 4)": 0.5,
+   "AS0-A (other 5)": 0.05
+  }
+ },
+ "order_by_median_sim_s": {
+  "Lreal": [
+   "SIS1g",
+   "SIS0",
+   "A",
+   "AS0"
+  ]
+ },
+ "wall_ge_latency_sum": {
+  "holds": 108,
+  "of": 108,
+  "violations": []
+ },
+ "per_call_latency_median_s": 1.84
+}

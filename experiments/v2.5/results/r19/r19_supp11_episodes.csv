@@ -1,0 +1,19 @@
+group,L,task,rep,status,success,turns,fallback,goals,first_go_to,chosen_id,episode_sim_s,wall_s,post_arrival_wait_s,latency_sum_s,unstick_triggered,contact_class,spec
+0,4,U1,1,DONE,True,5,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,35.1,60.1,4.6,39.03,False,contact,
+A,4,M1,1,DONE,True,7,,"[""SM_InformationDesk_A_232"", ""SM_Sofa7_329""]",SM_InformationDesk_A_232,SM_Sofa7_329,44.95,72.3,4.58,48.75,False,none,
+A,4,U1,1,DONE,True,4,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,29.75,46.4,4.65,26.89,True,none,SM_InformationDesk_A_232
+Ainstr,4,M1,1,DONE,True,7,,"[""SM_InformationDesk_A_232"", ""SM_Sofa9_331""]",SM_InformationDesk_A_232,SM_Sofa9_331,49.15,77.6,4.58,48.25,False,none,
+xref,4,M1,1,DONE,True,7,,"[""SM_InformationDesk_A_232"", ""SM_Sofa7_329""]",SM_InformationDesk_A_232,SM_Sofa7_329,45.6,73.4,4.66,48.93,False,none,
+xunstick,4,U1,1,DONE,True,4,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,27.75,44.5,4.68,27.5,False,contact,SM_InformationDesk_A_232
+0,4,U1,2,DONE,True,5,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,34.95,60.3,4.66,39.2,False,near,
+A,4,M1,2,DONE,True,7,,"[""SM_InformationDesk_A_232"", ""SM_Sofa7_329""]",SM_InformationDesk_A_232,SM_Sofa7_329,44.85,71.8,4.63,48.18,False,none,
+A,4,U1,2,DONE,True,4,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,30.3,47.6,4.66,27.35,True,none,SM_InformationDesk_A_232
+Ainstr,4,M1,2,DONE,True,7,,"[""SM_InformationDesk_A_232"", ""SM_Sofa9_331""]",SM_InformationDesk_A_232,SM_Sofa9_331,49.55,78.5,4.66,48.65,False,none,
+xref,4,M1,2,DONE,True,7,,"[""SM_InformationDesk_A_232"", ""SM_Sofa7_329""]",SM_InformationDesk_A_232,SM_Sofa7_329,45.05,72.3,4.66,48.57,False,none,
+xunstick,4,U1,2,DONE,True,4,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,27.6,44.6,4.56,27.69,False,contact,SM_InformationDesk_A_232
+0,4,U1,3,STUCK,False,10,,"[""SM_InformationDesk_A_232"", ""SM_InformationDesk_B_235""]",SM_InformationDesk_A_232,SM_InformationDesk_B_235,88.85,129.8,,65.98,False,contact,
+A,4,M1,3,DONE,True,7,,"[""SM_InformationDesk_A_232"", ""SM_Sofa7_329""]",SM_InformationDesk_A_232,SM_Sofa7_329,45.35,72.8,4.63,48.68,False,none,
+A,4,U1,3,DONE,True,5,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,34.9,54.6,7.71,33.54,True,none,SM_InformationDesk_A_232
+Ainstr,4,M1,3,DONE,True,7,,"[""SM_InformationDesk_A_232"", ""SM_Sofa9_331""]",SM_InformationDesk_A_232,SM_Sofa9_331,48.85,77.6,4.66,48.69,False,none,
+xref,4,M1,3,DONE,True,7,,"[""SM_InformationDesk_A_232"", ""SM_Sofa7_329""]",SM_InformationDesk_A_232,SM_Sofa7_329,44.9,72.7,4.7,49.23,False,none,
+xunstick,4,U1,3,DONE,True,4,,"[""SM_InformationDesk_A_232""]",SM_InformationDesk_A_232,SM_InformationDesk_A_232,27.85,44.1,4.65,27.24,False,near,SM_InformationDesk_A_232
