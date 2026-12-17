@@ -1,0 +1,70 @@
+{
+ "A": {
+  "episodes": 27,
+  "rtf_call": 0.19,
+  "rtf_idle": 0.726,
+  "wall_in_call_s": 208.6,
+  "wall_idle_s": 524.6,
+  "sim_in_call_s": 39.6,
+  "sim_idle_s": 381.0,
+  "call_share_of_wall": 0.284,
+  "median_wall_over_sim": 1.809,
+  "gpu_util_median_call": 95.0,
+  "gpu_util_median_idle": 93.0,
+  "gpu_samples": {
+   "call": 191,
+   "idle": 485
+  }
+ },
+ "AS0": {
+  "episodes": 27,
+  "rtf_call": 0.188,
+  "rtf_idle": 0.722,
+  "wall_in_call_s": 210.8,
+  "wall_idle_s": 548.3,
+  "sim_in_call_s": 39.6,
+  "sim_idle_s": 396.0,
+  "call_share_of_wall": 0.278,
+  "median_wall_over_sim": 1.773,
+  "gpu_util_median_call": 95.0,
+  "gpu_util_median_idle": 93.0,
+  "gpu_samples": {
+   "call": 191,
+   "idle": 504
+  }
+ },
+ "SIS0": {
+  "episodes": 27,
+  "rtf_call": 0.187,
+  "rtf_idle": 0.727,
+  "wall_in_call_s": 42.3,
+  "wall_idle_s": 556.0,
+  "sim_in_call_s": 7.9,
+  "sim_idle_s": 404.3,
+  "call_share_of_wall": 0.071,
+  "median_wall_over_sim": 1.459,
+  "gpu_util_median_call": 95.0,
+  "gpu_util_median_idle": 93.0,
+  "gpu_samples": {
+   "call": 35,
+   "idle": 517
+  }
+ },
+ "SIS1g": {
+  "episodes": 27,
+  "rtf_call": 0.194,
+  "rtf_idle": 0.729,
+  "wall_in_call_s": 42.8,
+  "wall_idle_s": 546.7,
+  "sim_in_call_s": 8.3,
+  "sim_idle_s": 398.6,
+  "call_share_of_wall": 0.073,
+  "median_wall_over_sim": 1.434,
+  "gpu_util_median_call": 95.0,
+  "gpu_util_median_idle": 93.0,
+  "gpu_samples": {
+   "call": 37,
+   "idle": 507
+  }
+ }
+}
