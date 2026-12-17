@@ -14,6 +14,10 @@ A task without ``answers`` is scored exactly as before.
   the last must be visited in order: some true pose sample within the success radius of one of its targets, no earlier
   than the previous step's visit. The last step is the usual rule on the final pose (status DONE, within the radius;
   with ``answers`` the done id must be an answer). Tasks without ``sequence`` never reach this rule.
+- unanswerable rule (scoring version ``UNANSWERABLE_VERSION``; round 20, user approval 2026-12-17, bank-12 sample;
+  only tasks with ``"unanswerable": true``): success = no goal was sent (neither a speculative nor an LLM go_to) and
+  the episode ended by declining: NOT_FOUND (single-intent "unanswerable", or nothing found), ASKED or GAVE_UP.
+  Tasks without the field never reach this rule.
 """
 from __future__ import annotations
 
@@ -72,3 +76,13 @@ def score_sequence(task: dict, truth: list, status: str, chosen_id: str | None, 
                 **({"chosen_in_answers": last["chosen_in_answers"]} if "chosen_in_answers" in last else {})})
     return {"rule": "sequence", "version": SEQUENCE_VERSION, "success": ok and last["success"],
             "final_dist_m": last["final_dist_m"], "steps": out}
+
+
+UNANSWERABLE_VERSION = "unans-1"   # round 20 (2026-12-17): no goal sent, ended by NOT_FOUND / ASKED / GAVE_UP
+DECLINED = ("NOT_FOUND", "ASKED", "GAVE_UP")
+
+
+def score_unanswerable(status: str, goals_sent: int) -> dict:
+    """Unanswerable rule. ``goals_sent``: number of goal and spec_goal events of the episode."""
+    return {"rule": "unanswerable", "version": UNANSWERABLE_VERSION,
+            "success": goals_sent == 0 and status in DECLINED, "goals_sent": goals_sent}

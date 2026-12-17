@@ -250,7 +250,11 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                         k += 1
                     log_path.rename(log_path.with_name(f"{log_path.name}.aborted{k}"))
             with log_path.open("w") as fh:
+                sent = []   # goal / spec_goal events (unanswerable rule, round 20)
+
                 def emit(event, **data):
+                    if event in ("goal", "spec_goal"):
+                        sent.append(event)
                     fh.write(json.dumps({"at": round(time.time(), 3), "event": event, **data}, ensure_ascii=False) + "\n")
                     fh.flush()
 
@@ -275,9 +279,10 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                 targets = scoring.targets(task, truth)   # class rule: the same list as before; answers: those ids
                 health_gate(nav, emit, out, f"{task['id']}_t{trial}")
                 extra = {} if reset_wait is None else {"reset_wait": reset_wait}
+                start_d = round(min(o.dist(st["x"], st["y"]) for o in targets), 2) if targets else None
                 emit("start", task=task, trial=trial, reset=done, isaac_sim=sim_version.isaac_sim(),   # isaac_sim: user 2026-12-13
                      est_pose_err_m=round(math.hypot(ex - st["x"], ey - st["y"]), 3),
-                     costmaps_cleared=cleared, start_dist_m=round(min(o.dist(st["x"], st["y"]) for o in targets), 2), **extra)
+                     costmaps_cleared=cleared, start_dist_m=start_d, **extra)
 
                 lc0 = len(getattr(llm, "records", []))
                 agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"],
@@ -294,12 +299,13 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
 
                 g = sim.gt()
                 fx, fy, fyaw = nav.pose()
-                final_d = min(o.dist(g["x"], g["y"]) for o in targets)
+                final_d = min(o.dist(g["x"], g["y"]) for o in targets) if targets else None
                 xs = [(s["x"], s["y"]) for s in sampler.samples if s["x"] is not None]
-                min_d = min(min(o.dist(x, y) for o in targets) for x, y in xs) if xs else None
+                min_d = min(min(o.dist(x, y) for o in targets) for x, y in xs) if xs and targets else None
                 summary = {"task": task["id"], "trial": trial, "status": outcome["status"], "turns": outcome["turns"],
-                           "success": outcome["status"] == "DONE" and final_d <= radius,
-                           "final_dist_m": round(final_d, 3), "min_dist_m": round(min_d, 3) if min_d is not None else None,
+                           "success": final_d is not None and outcome["status"] == "DONE" and final_d <= radius,
+                           "final_dist_m": round(final_d, 3) if final_d is not None else None,
+                           "min_dist_m": round(min_d, 3) if min_d is not None else None,
                            "final_gt": {k: round(g[k], 3) for k in ("x", "y", "yaw")},
                            "final_est": {"x": round(fx, 3), "y": round(fy, 3), "yaw": round(fyaw, 3)},
                            "est_err_m": round(math.hypot(fx - g["x"], fy - g["y"]), 3),
@@ -316,6 +322,9 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                                                 g["x"], g["y"], radius)
                     summary.update(success=sc["success"], final_dist_m=round(sc["final_dist_m"], 3),
                                    scoring=sc["version"], sequence=sc["steps"])
+                if task.get("unanswerable"):   # unanswerable rule (round 20); other tasks: unchanged
+                    sc = scoring.score_unanswerable(outcome["status"], len(sent))
+                    summary.update(success=sc["success"], scoring=sc["version"], goals_sent=sc["goals_sent"])
                 if args.mode != "multi":   # v2.5 single-intent (round 18); multi-turn summaries unchanged
                     summary["single_intent"] = {k: outcome.get(k) for k in ("fallback", "unanswerable")}
                 if hasattr(llm, "records"):

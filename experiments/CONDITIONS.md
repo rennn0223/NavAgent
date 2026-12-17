@@ -368,6 +368,11 @@ such.
 - SI4B = SIS1g settings on the 4B. Segment si4b: the 9 formal tasks x L {4, none} x 3 reps -> 54.
 - Final test set (`tasks_bank_v25_test.json` 1.0.0, 967 items) sent once per model (35B, 4B) with si 1.0.1 by
   `experiments/v2.5/si_offline.py send --final-test`, plus the keyword baseline.
+- Bank-12 sample (v2.5 simulation part 2): drawn by `experiments/v2.5/bank12/sample_bank12.py` (rule and seed
+  20261217 committed before drawing) from the final test set; segment bank12 = 12 items x SIS1g/SIS0/A/AS0 x L 4 x
+  3 reps -> 144, 35B. New scoring rule for tasks with `"unanswerable": true` (scoring version `unans-1`,
+  `experiments/nav2_agent/scoring.py`): success = no goal or spec_goal sent and status NOT_FOUND / ASKED / GAVE_UP.
+  Other tasks are scored exactly as before.
 - Predictions: `experiments/v2.4/checkb/PREDICTIONS_checkb_4b.md`, `experiments/v2.5/PREDICTIONS_v25_si4b.md`,
   `experiments/v2.5/PREDICTIONS_v25_final_test.md` (SHA-256 files beside them).
 
