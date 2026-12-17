@@ -89,7 +89,26 @@ SYSTEM_M1N = SYSTEM.replace(
 # 0.3.0 (user decision 2026-12-14 round 5, Gate 1 item 1): the find line gained a standard-format example with "near",
 # after Gate 1 m1n v1 flagged replies that used the tool name as the key ({"find": {...}}). The parser is unchanged.
 assert SYSTEM_M1N != SYSTEM
-TOOLSET_VERSION = {"m1": AGENT_VERSION, "m1n": "0.3.0", "m3": "0.2.0"}
+TOOLSET_VERSION = {"m1": AGENT_VERSION, "m1n": "0.3.0", "m3": "0.2.0", "si": "1.0.0"}
+# Single-intent mode (v2.5, round 18, user approval 2026-12-17; PROPOSAL_single_intent.md section 2): one LLM call
+# returns the intent (classes, near reference, order); the program runs find -> go_to first result -> wait -> done per
+# step. Any of SI_FALLBACKS hands the episode to the multi-turn m1n loop, which gets the executed steps, the failure
+# code and the excluded ids in its first prompt. "unanswerable" ends the episode as NOT_FOUND without driving.
+SYSTEM_SI = """You control a mobile robot at a high level. You never drive it yourself: a program looks up the object you name in the robot's memory and a navigation stack drives there.
+
+Read the user's instruction and reply with exactly ONE JSON object that says where the robot should go:
+{"steps": [{"class": "<one of known_labels>", "relation": null}], "unanswerable": null}
+
+- steps: 1 to 3 places in the order the user wants to visit them ("first A, then B" gives two steps). The robot stops at the last one.
+- class: the class in known_labels that the user's words (any language) refer to.
+- relation: null, or {"type": "near", "ref": "<one of known_labels>"} when the user places the target next to another kind of object ("the plant next to the sofa": class "plant", ref "sofa").
+- unanswerable: null, or a short reason when the instruction does not ask to go to an object or names nothing in known_labels; then steps is [].
+
+For each step the program picks the nearest object of that class (with a relation: the one closest to an object of the ref class). Example reply: {"steps": [{"class": "cabinet", "relation": {"type": "near", "ref": "water cooler"}}], "unanswerable": null}"""
+SI_MAX_STEPS = 3
+SI_STEP_TIMEOUT_S = 6 * 20.0   # wall s per step = 6 x WAIT_TIMEOUT_S (proposal: "a multiple of WAIT_TIMEOUT", chosen here)
+SI_FALLBACKS = ("F-INVALID", "F-NOTFOUND", "F-NOPATH", "F-STUCK", "F-TIMEOUT", "F-NOTTHERE")
+MODES = ("multi", "single-intent")
 TOOLS_M3 = TOOLS | {"verify", "explore"}
 VERIFY_RANGE = 3.0  # m
 NEAR_M = 2.5        # m (m3): find with "near" returns only objects this close to the reference
@@ -176,12 +195,50 @@ def parse_reply(text: str, tools=TOOLS) -> dict:
     return {"tool": tool, "args": args, "note": note}
 
 
+def parse_intent(text: str, labels) -> dict:
+    """Single-intent reply -> {"steps": [{"class", "relation": None | {"type": "near", "ref"}}], "unanswerable"}.
+    ContractError (fallback F-INVALID) for anything else: not JSON, unknown keys, a class or ref that is not a memory
+    label, 0 or more than SI_MAX_STEPS steps on an answerable instruction, or steps together with unanswerable."""
+    try:
+        obj = json.loads(text, parse_constant=lambda c: (_ for _ in ()).throw(ContractError(f"constant {c}")))
+    except ValueError:
+        raise ContractError("not JSON") from None
+    if not isinstance(obj, dict) or "steps" not in obj or set(obj) - {"steps", "unanswerable"}:
+        raise ContractError("expected an object with keys steps, unanswerable")
+    steps, why = obj["steps"], obj.get("unanswerable")
+    if not isinstance(steps, list) or not (why is None or (isinstance(why, str) and why.strip())):
+        raise ContractError("steps must be a list, unanswerable null or a non-empty string")
+    labels = set(labels)
+    if why is not None:
+        if steps:
+            raise ContractError("unanswerable with steps")
+        return {"steps": [], "unanswerable": why.strip()[:MAX_NOTE]}
+    if not 1 <= len(steps) <= SI_MAX_STEPS:
+        raise ContractError(f"1 to {SI_MAX_STEPS} steps")
+    out = []
+    for st in steps:
+        if not isinstance(st, dict) or "class" not in st or set(st) - {"class", "relation"}:
+            raise ContractError("a step is an object with keys class, relation")
+        cls, rel = st["class"], st.get("relation")
+        if not isinstance(cls, str) or cls.strip().lower() not in labels:
+            raise ContractError(f"class not in known_labels: {str(cls)[:40]!r}")
+        if rel is not None:
+            if not isinstance(rel, dict) or set(rel) != {"type", "ref"} or rel["type"] != "near":
+                raise ContractError('relation must be null or {"type": "near", "ref"}')
+            if not isinstance(rel["ref"], str) or rel["ref"].strip().lower() not in labels:
+                raise ContractError(f"ref not in known_labels: {str(rel['ref'])[:40]!r}")
+            rel = {"type": "near", "ref": rel["ref"].strip().lower()}
+        out.append({"class": cls.strip().lower(), "relation": rel})
+    return {"steps": out, "unanswerable": None}
+
+
 class Agent:
     def __init__(self, llm: ChatClient, memory: SemanticMemory, validator: GoalValidator, nav: NavBackend,
                  log: Callable[..., None] = lambda event, **data: None, max_turns: int = 20,
                  toolset: str = "m1", looker: Callable | None = None, explorer: Callable | None = None,
                  clock: Callable[[], float] | None = None, strategy: str = "S0", find_ref: str = "current",
-                 arrival_poll: bool = False, approach_retry: int = 0, relation_check: bool = False):
+                 arrival_poll: bool = False, approach_retry: int = 0, relation_check: bool = False,
+                 mode: str = "multi"):
         """toolset "m1": the M1/M2 tools (version 0.1.0). "m1n" (v2.3): m1 plus find.near, same output as m3's near
         but without sightings/verified (version 0.2.0). "m3": adds find.near, verify and explore
         (version 0.2.0); ``looker(obj) -> bool`` confirms an object with the camera, ``explorer() -> dict``
@@ -215,6 +272,11 @@ class Agent:
         episode (later finds run normally). Each block logs ``relation_check``."""
         if toolset not in ("m1", "m1n", "m3"):
             raise ValueError(toolset)
+        if mode not in MODES:
+            raise ValueError(mode)
+        if mode == "single-intent" and (toolset != "m1n" or find_ref != "committed"):
+            raise ValueError("single-intent needs toolset m1n (fallback) and find_ref committed")
+        self.mode = mode   # "multi" (default): behaviour unchanged; "single-intent": see SYSTEM_SI
         if strategy not in ("S0", "S1", "S1g"):
             raise ValueError(strategy)
         if find_ref not in ("current", "instruction", "committed"):
@@ -462,7 +524,13 @@ class Agent:
                 "system_sha256": hashlib.sha256(self.system.encode()).hexdigest(), "done_radius_m": DONE_RADIUS, "wait_timeout_s": WAIT_TIMEOUT_S,
                 "max_turns": self.max_turns, "memory": self.memory.source, "llm": self.llm.manifest(),
                 "stuck": self.stuck.params(), "arrival": self.arrival.params(),
-                "result_format_sha256": result_format_sha256(self.toolset)}
+                "result_format_sha256": result_format_sha256(self.toolset),
+                **({} if self.mode == "multi" else
+                   {"mode": self.mode,
+                    "single_intent": {"toolset": "si", "version": TOOLSET_VERSION["si"],
+                                      "prompt_sha256": hashlib.sha256(SYSTEM_SI.encode()).hexdigest(),
+                                      "max_steps": SI_MAX_STEPS, "step_timeout_s": SI_STEP_TIMEOUT_S,
+                                      "fallbacks": list(SI_FALLBACKS), "fallback_toolset": self.toolset}})}
 
     def observation(self, instruction: str) -> dict:
         x, y, _ = self.nav.pose()
@@ -509,8 +577,14 @@ class Agent:
         self._commit_pose = None
         self._instruction, self._rel_blocked = instruction, False
         self._speculate(instruction)        # after the observation: the first prompt holds the start pose, as in S0
+        if self.mode == "single-intent":
+            return self._single_intent(instruction, t_instruction)
+        return self._loop(messages, t_instruction, 1)
+
+    def _loop(self, messages: list[dict], t_instruction: float, first_turn: int) -> dict:
+        """The multi-turn loop (unchanged; single-intent mode enters it on a fallback with first_turn 2)."""
         errors = 0
-        for turn in range(1, self.max_turns + 1):
+        for turn in range(first_turn, self.max_turns + 1):
             t_prompt = time.time()
             pose_req = self.nav.pose()
             self._stamps = {}
@@ -550,6 +624,99 @@ class Agent:
                          {"role": "user", "content": json.dumps(result, ensure_ascii=False)}]
         self.nav.cancel()
         return {"status": "MAX_TURNS", "turns": self.max_turns}
+
+    # ---- single-intent mode (v2.5) ---------------------------------------------------------------------------
+    def _single_intent(self, instruction: str, t_instruction: float) -> dict:
+        """One LLM call for the intent, then the program; a fallback continues in the multi-turn loop."""
+        messages = [{"role": "system", "content": SYSTEM_SI},
+                    {"role": "user", "content": json.dumps(self.observation(instruction), ensure_ascii=False)}]
+        t_prompt = time.time()
+        pose_req = self.nav.pose()
+        self._stamps = {}
+        self.thinking = True
+        try:
+            content, meta = self._chat(messages)
+        except LLMError as exc:
+            self.log("llm_error", turn=1, code=exc.code)
+            return {"status": "LLM_ERROR", "turns": 1}
+        finally:
+            self.thinking = False
+        if self._tick():
+            self._decision(1, t_instruction, t_prompt, pose_req, meta, None, None)
+            return self._stuck_outcome(1)
+        try:
+            intent = parse_intent(content, self.memory.labels())
+        except ContractError as exc:
+            self._decision(1, t_instruction, t_prompt, pose_req, meta, round(time.time(), 3), None)
+            self.log("si_intent", valid=False, detail=str(exc), raw=content[:2000],
+                     **{k: meta[k] for k in ("latency_s", "finish_reason", "usage") if k in meta})
+            return self._si_fallback("F-INVALID", instruction, t_instruction, None, [], [])
+        self._decision(1, t_instruction, t_prompt, pose_req, meta, round(time.time(), 3), "intent")
+        self.log("si_intent", valid=True, intent=intent,
+                 **{k: meta[k] for k in ("latency_s", "finish_reason", "usage") if k in meta})
+        if intent["unanswerable"] is not None:
+            self._end_spec("spec_unused")
+            self.nav.cancel()
+            return {"status": "NOT_FOUND", "turns": 1, "unanswerable": intent["unanswerable"]}
+        done_steps, excluded, oid = [], [], None
+        for k, st in enumerate(intent["steps"], 1):
+            args = {"label": st["class"]}
+            if st["relation"]:
+                args["near"] = st["relation"]["ref"]
+            rec = {"step": k, "class": st["class"], "near": args.get("near")}
+            res = self._si_exec(k, "find", args)
+            if res.get("error") or not res.get("objects"):
+                return self._si_fallback("F-NOTFOUND", instruction, t_instruction, intent, done_steps + [rec], excluded)
+            oid = rec["id"] = res["objects"][0]["id"]
+            res = self._si_exec(k, "go_to", {"id": oid})
+            if res.get("error"):
+                excluded.append(oid)
+                return self._si_fallback("F-NOPATH", instruction, t_instruction, intent, done_steps + [rec], excluded)
+            t0 = time.monotonic()
+            while True:
+                res = self._si_exec(k, "wait", {})
+                if self.stuck.reason:
+                    excluded.append(oid)
+                    return self._si_fallback("F-STUCK", instruction, t_instruction, intent, done_steps + [rec], excluded)
+                if res.get("drive") == "succeeded":
+                    break
+                if res.get("drive") != "active":
+                    err = self.nav.last_error() if hasattr(self.nav, "last_error") else None
+                    code = "F-NOPATH" if err and err.get("code") == NO_VALID_PATH else "F-STUCK"
+                    excluded.append(oid)
+                    return self._si_fallback(code, instruction, t_instruction, intent, done_steps + [rec], excluded)
+                if time.monotonic() - t0 > SI_STEP_TIMEOUT_S:
+                    excluded.append(oid)
+                    return self._si_fallback("F-TIMEOUT", instruction, t_instruction, intent, done_steps + [rec], excluded)
+            done_steps.append(dict(rec, reached=True))
+        res = self._si_exec(len(intent["steps"]), "done", {"id": oid})
+        if res.get("terminal"):
+            return {"status": "DONE", "turns": 1, "call": {"tool": "done", "args": {"id": oid}}}
+        return self._si_fallback("F-NOTTHERE", instruction, t_instruction, intent, done_steps, excluded)
+
+    def _si_exec(self, step: int, tool: str, args: dict) -> dict:
+        """One program action through the same tool code the LLM uses (speculation adoption, retries, arrival)."""
+        call = {"tool": tool, "args": args}
+        result = self.execute(call)
+        self.log("si_step", step=step, call=call, result=result)
+        if tool != "wait":
+            self._tick()
+        return result
+
+    def _si_fallback(self, code: str, instruction: str, t_instruction: float, intent, steps: list, excluded: list) -> dict:
+        """Hand over to the multi-turn m1n loop from the current pose (proposal section 2)."""
+        self._end_spec("spec_dropped", fallback=code)
+        self.nav.cancel()
+        self.stuck, self.arrival = StuckDetector(), ProximityArrival()
+        self._target = self._goal = self._last_result = None
+        self.log("si_fallback", code=code, steps=steps, excluded=excluded)
+        obs = self.observation(instruction)
+        obs["single_intent"] = {"intent": intent, "executed": steps, "failure": code, "excluded_ids": excluded}
+        messages = [{"role": "system", "content": self.system},
+                    {"role": "user", "content": json.dumps(obs, ensure_ascii=False)}]
+        out = self._loop(messages, t_instruction, 2)
+        out["fallback"] = code
+        return out
 
     # ---- tools (deterministic) ----------------------------------------------------------------------------
     def execute(self, call: dict) -> dict:

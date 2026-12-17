@@ -283,7 +283,7 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                 agent = Agent(llm, memory, validator, nav, log=emit, max_turns=spec["defaults"]["max_turns"],
                               strategy=args.strategy, find_ref=args.find_ref, arrival_poll=args.arrival_poll, toolset=args.toolset,
                               approach_retry=args.approach_retry,
-                              relation_check=args.relation_check)
+                              relation_check=args.relation_check, mode=args.mode)
                 sampler = Sampler(sim, nav, agent)
                 sampler.start()
                 outcome = agent.run(task["instruction"])
@@ -316,6 +316,8 @@ def run_episodes(tasks, args, spec, sim, nav, llm, memory, validator, truth, rad
                                                 g["x"], g["y"], radius)
                     summary.update(success=sc["success"], final_dist_m=round(sc["final_dist_m"], 3),
                                    scoring=sc["version"], sequence=sc["steps"])
+                if args.mode != "multi":   # v2.5 single-intent (round 18); multi-turn summaries unchanged
+                    summary["single_intent"] = {k: outcome.get(k) for k in ("fallback", "unanswerable")}
                 if hasattr(llm, "records"):
                     summary["latency_control"] = latency_control_summary(llm.records[lc0:])
                 emit("samples", samples=sampler.samples)
@@ -362,6 +364,9 @@ def main(argv=None) -> int:
                          "then the pose at each confirmed arrival (multi-step instructions; user decision 2026-12-16 round 15)")
     ap.add_argument("--arrival-poll", action="store_true",
                     help="v2.2 C3: check arrival every 0.1 s during LLM calls and inside wait (default off, as before)")
+    ap.add_argument("--mode", choices=("multi", "single-intent"), default="multi",
+                    help="v2.5 (round 18): single-intent = one LLM call for the intent, program executes, multi-turn "
+                         "m1n on a fallback; needs --toolset m1n --find-ref committed. Default multi (unchanged)")
     ap.add_argument("--toolset", choices=("m1", "m1n"), default="m1",
                     help="v2.3: m1n = m1 plus find.near (agent toolset version 0.2.0, PROPOSAL_v2.3 §a); default m1")
     ap.add_argument("--unstick", action="store_true",
@@ -478,7 +483,7 @@ def main(argv=None) -> int:
     atexit.register(stop_resmon, resmon)            # also on an uncaught exit (e.g. SIGTERM during setup), 2026-12-13
     probe = Agent(llm, memory, validator, nav, strategy=args.strategy, find_ref=args.find_ref,
                   arrival_poll=args.arrival_poll, toolset=args.toolset, approach_retry=args.approach_retry,
-                  relation_check=args.relation_check)
+                  relation_check=args.relation_check, mode=args.mode)
     spec_rules = speculation_rules()
     manifest = {"run_id": run_id, "git_head": git_head(), "git_state": git_state(ROOT), "git_untracked": untracked(ROOT), "vllm_image": vllm_image(args.vllm_container), "started_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "tasks_file": str(args.tasks.relative_to(ROOT)), "tasks_sha256": sha(args.tasks),
