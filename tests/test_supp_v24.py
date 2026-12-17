@@ -21,8 +21,8 @@ class FrozenSupp(unittest.TestCase):
 
     def test_frozen_selection_and_rebuild_identical(self):
         spec = json.loads(TASKS.read_text())
-        self.assertEqual(spec["version"], "1.0.0")
-        self.assertEqual([t["id"] for t in spec["tasks"]], build_supp.FROZEN)
+        self.assertEqual(spec["version"], "1.1.0")
+        self.assertEqual([t["id"] for t in spec["tasks"]], [x for x in build_supp.FROZEN if x != "R1"])
         for dropped in ("F1", "F2", "F4", "R2", "M2"):
             self.assertNotIn(dropped, [t["id"] for t in spec["tasks"]])
 

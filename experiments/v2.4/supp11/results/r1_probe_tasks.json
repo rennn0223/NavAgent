@@ -1,0 +1,50 @@
+{
+ "version": "probe-r19",
+ "tasks": [
+  {
+   "id": "R1W",
+   "instruction": "帶我去接待櫃台",
+   "target_class": "reception desk",
+   "start": {
+    "x": -6.2,
+    "y": 5.6,
+    "yaw_deg": -90
+   },
+   "start_name": "r1w",
+   "module": "approach retry (+ P2)",
+   "expect": "nearest approach pose may be in the gap behind the counter: Nav2 NO_VALID_PATH (208), retry picks another pose",
+   "source": "E1 reception 208 failure and STUCK (diag/RESULTS_R9.md A)",
+   "group": "supp"
+  },
+  {
+   "id": "R1N",
+   "instruction": "帶我去接待櫃台",
+   "target_class": "reception desk",
+   "start": {
+    "x": -4.4,
+    "y": 5.4,
+    "yaw_deg": -90
+   },
+   "start_name": "r1n",
+   "module": "approach retry (+ P2)",
+   "expect": "nearest approach pose may be in the gap behind the counter: Nav2 NO_VALID_PATH (208), retry picks another pose",
+   "source": "E1 reception 208 failure and STUCK (diag/RESULTS_R9.md A)",
+   "group": "supp"
+  },
+  {
+   "id": "R1E",
+   "instruction": "帶我去接待櫃台",
+   "target_class": "reception desk",
+   "start": {
+    "x": -1.8,
+    "y": 5.5,
+    "yaw_deg": -90
+   },
+   "start_name": "r1e",
+   "module": "approach retry (+ P2)",
+   "expect": "nearest approach pose may be in the gap behind the counter: Nav2 NO_VALID_PATH (208), retry picks another pose",
+   "source": "E1 reception 208 failure and STUCK (diag/RESULTS_R9.md A)",
+   "group": "supp"
+  }
+ ]
+}

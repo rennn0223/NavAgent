@@ -1,155 +1,163 @@
 {
- "version": "1.0.0",
- "note": "v2.4 supplementary task set (PROPOSAL_ablation.md §7; user decisions 2026-12-16 round 15). Class rule unless answers (answer-id rule) or sequence (scoring seq-1: visit each step in order within the success radius, end at the last). Reported separately from the 9 tasks. Frozen after the round 15 navigation probes (experiments/v2.4/supp/RESULTS_PROBE.md); do not edit, make a new version.",
- "defaults": {
-  "success_radius_m": 1.0,
-  "max_turns": 20,
-  "memory_version": "v2.1"
- },
- "tasks": [
-  {
-   "id": "F3b",
-   "instruction": "我想找張桌子",
-   "target_class": "table",
-   "start": {
-    "x": 2.5,
-    "y": 0.0,
-    "yaw_deg": 0
-   },
-   "start_name": "c2",
-   "module": "floor filter",
-   "expect": "memory v1: SM_TableWorkSecurity7 (lower floor, 9.8 m); v2.1: SM_TableC6 (the coffee table, 10.9 m)",
-   "source": "N2/N3 v1 speculation target SM_TableWorkSecurity7",
-   "group": "supp"
+  "version": "1.1.0",
+  "note": "v2.4 supplementary task set (PROPOSAL_ablation.md §7; user decisions 2026-12-16 round 15). Class rule unless answers (answer-id rule) or sequence (scoring seq-1: visit each step in order within the success radius, end at the last). Reported separately from the 9 tasks. Frozen after the round 15 navigation probes (experiments/v2.4/supp/RESULTS_PROBE.md); do not edit, make a new version. 1.1.0 (user decisions 2026-12-17 round 19): U1 and M1 say 資訊服務台 instead of 服務台 (answers unchanged); R1 retired (no start outside the success radius triggers the retry), kept under \"retired\", not run.",
+  "defaults": {
+    "success_radius_m": 1.0,
+    "max_turns": 20,
+    "memory_version": "v2.1"
   },
-  {
-   "id": "F5",
-   "instruction": "Take me to the door.",
-   "target_class": "door",
-   "start": {
-    "x": -2.0,
-    "y": 5.0,
-    "yaw_deg": 180
-   },
-   "start_name": "c3",
-   "module": "floor filter",
-   "expect": "memory v1: SM_Wall_3m_door13_277 (other floor, 5.7 m); v2.1: SM_DoorEntrance_door_L (6.9 m)",
-   "source": "as F4",
-   "group": "supp"
-  },
-  {
-   "id": "R1",
-   "instruction": "帶我去接待櫃台",
-   "target_class": "reception desk",
-   "start": {
-    "x": -4.0,
-    "y": 3.4,
-    "yaw_deg": 150
-   },
-   "start_name": "r1",
-   "module": "approach retry (+ P2)",
-   "expect": "nearest approach pose may be in the gap behind the counter: Nav2 NO_VALID_PATH (208), retry picks another pose",
-   "source": "E1 reception 208 failure and STUCK (diag/RESULTS_R9.md A)",
-   "group": "supp"
-  },
-  {
-   "id": "U1",
-   "instruction": "去服務台",
-   "target_class": "information desk",
-   "start": {
-    "x": 1.7,
-    "y": -5.46,
-    "yaw_deg": -93
-   },
-   "start_name": "u1",
-   "module": "unstick",
-   "expect": "start inside the inscribed zone next to SM_Sofa8: back-up before the first goal",
-   "source": "v2.3 N1 S1 unstick triggers (rep1/2/3 L8)",
-   "group": "supp"
-  },
-  {
-   "id": "U2",
-   "instruction": "Take me to the sofa next to the coffee table.",
-   "target_class": "sofa",
-   "start": {
-    "x": -3.64,
-    "y": -5.23,
-    "yaw_deg": 69
-   },
-   "start_name": "u2",
-   "relation": {
-    "target": "sofa",
-    "reference": "coffee table"
-   },
-   "answers": [
-    "SM_Sofa6_328",
-    "SM_Sofa7_329"
-   ],
-   "module": "unstick",
-   "expect": "start next to the barrier inside the inscribed zone: back-up before the first goal",
-   "source": "v2.3 N4 S1 unstick triggers (rep1 L8, rep3 L2)",
-   "group": "supp"
-  },
-  {
-   "id": "M1",
-   "instruction": "先去服務台，再去沙發",
-   "target_class": "sofa",
-   "start": {
-    "x": -3.0,
-    "y": -6.0,
-    "yaw_deg": 180
-   },
-   "start_name": "c1",
-   "sequence": [
+  "tasks": [
     {
-     "target_class": "information desk"
+      "id": "F3b",
+      "instruction": "我想找張桌子",
+      "target_class": "table",
+      "start": {
+        "x": 2.5,
+        "y": 0.0,
+        "yaw_deg": 0
+      },
+      "start_name": "c2",
+      "module": "floor filter",
+      "expect": "memory v1: SM_TableWorkSecurity7 (lower floor, 9.8 m); v2.1: SM_TableC6 (the coffee table, 10.9 m)",
+      "source": "N2/N3 v1 speculation target SM_TableWorkSecurity7",
+      "group": "supp"
     },
     {
-     "target_class": "sofa"
-    }
-   ],
-   "module": "find reference on multi-step instructions",
-   "expect": "second find from the instruction pose: SM_Sofa9_331 first (9.2 m from the desk's approach pose); from the arrival at the desk (find_ref committed): SM_Sofa7_329 (3.4 m)",
-   "source": "M3 development set l4-reception-then-sofa / l4-plant-then-reception (not scored)",
-   "group": "supp"
-  },
-  {
-   "id": "M3",
-   "instruction": "先去沙發，再去盆栽",
-   "target_class": "plant",
-   "start": {
-    "x": 2.5,
-    "y": 0.0,
-    "yaw_deg": 0
-   },
-   "start_name": "c2",
-   "sequence": [
-    {
-     "target_class": "sofa"
+      "id": "F5",
+      "instruction": "Take me to the door.",
+      "target_class": "door",
+      "start": {
+        "x": -2.0,
+        "y": 5.0,
+        "yaw_deg": 180
+      },
+      "start_name": "c3",
+      "module": "floor filter",
+      "expect": "memory v1: SM_Wall_3m_door13_277 (other floor, 5.7 m); v2.1: SM_DoorEntrance_door_L (6.9 m)",
+      "source": "as F4",
+      "group": "supp"
     },
     {
-     "target_class": "plant"
+      "id": "U1",
+      "instruction": "去資訊服務台",
+      "target_class": "information desk",
+      "start": {
+        "x": 1.7,
+        "y": -5.46,
+        "yaw_deg": -93
+      },
+      "start_name": "u1",
+      "module": "unstick",
+      "expect": "start inside the inscribed zone next to SM_Sofa8: back-up before the first goal",
+      "source": "v2.3 N1 S1 unstick triggers (rep1/2/3 L8)",
+      "group": "supp"
+    },
+    {
+      "id": "U2",
+      "instruction": "Take me to the sofa next to the coffee table.",
+      "target_class": "sofa",
+      "start": {
+        "x": -3.64,
+        "y": -5.23,
+        "yaw_deg": 69
+      },
+      "start_name": "u2",
+      "relation": {
+        "target": "sofa",
+        "reference": "coffee table"
+      },
+      "answers": [
+        "SM_Sofa6_328",
+        "SM_Sofa7_329"
+      ],
+      "module": "unstick",
+      "expect": "start next to the barrier inside the inscribed zone: back-up before the first goal",
+      "source": "v2.3 N4 S1 unstick triggers (rep1 L8, rep3 L2)",
+      "group": "supp"
+    },
+    {
+      "id": "M1",
+      "instruction": "先去資訊服務台，再去沙發",
+      "target_class": "sofa",
+      "start": {
+        "x": -3.0,
+        "y": -6.0,
+        "yaw_deg": 180
+      },
+      "start_name": "c1",
+      "sequence": [
+        {
+          "target_class": "information desk"
+        },
+        {
+          "target_class": "sofa"
+        }
+      ],
+      "module": "find reference on multi-step instructions",
+      "expect": "second find from the instruction pose: SM_Sofa9_331 first (9.2 m from the desk's approach pose); from the arrival at the desk (find_ref committed): SM_Sofa7_329 (3.4 m)",
+      "source": "M3 development set l4-reception-then-sofa / l4-plant-then-reception (not scored)",
+      "group": "supp"
+    },
+    {
+      "id": "M3",
+      "instruction": "先去沙發，再去盆栽",
+      "target_class": "plant",
+      "start": {
+        "x": 2.5,
+        "y": 0.0,
+        "yaw_deg": 0
+      },
+      "start_name": "c2",
+      "sequence": [
+        {
+          "target_class": "sofa"
+        },
+        {
+          "target_class": "plant"
+        }
+      ],
+      "module": "find reference on multi-step instructions",
+      "expect": "second find from the instruction pose: SM_Plant7_463 (11.1 m from SM_Sofa8_330); from the arrival: SM_Plant8 (0.8 m)",
+      "source": "as M1",
+      "group": "supp"
+    },
+    {
+      "id": "P1",
+      "instruction": "帶我去接待櫃台",
+      "target_class": "reception desk",
+      "start": {
+        "x": 2.0,
+        "y": 1.0,
+        "yaw_deg": -167.0
+      },
+      "start_name": "p1",
+      "group": "supp",
+      "module": "approach sort P2",
+      "expect": "ring picks a pose needing a detour; P2 switches side",
+      "source": "reception ring 1/5 vs P2 5/5 (round 10)"
     }
-   ],
-   "module": "find reference on multi-step instructions",
-   "expect": "second find from the instruction pose: SM_Plant7_463 (11.1 m from SM_Sofa8_330); from the arrival: SM_Plant8 (0.8 m)",
-   "source": "as M1",
-   "group": "supp"
-  },
-  {
-   "id": "P1",
-   "instruction": "帶我去接待櫃台",
-   "target_class": "reception desk",
-   "start": {
-    "x": 2.0,
-    "y": 1.0,
-    "yaw_deg": -167.0
-   },
-   "start_name": "p1",
-   "group": "supp",
-   "module": "approach sort P2",
-   "expect": "ring picks a pose needing a detour; P2 switches side",
-   "source": "reception ring 1/5 vs P2 5/5 (round 10)"
-  }
- ]
+  ],
+  "retired": [
+    {
+      "task": {
+        "id": "R1",
+        "instruction": "帶我去接待櫃台",
+        "target_class": "reception desk",
+        "start": {
+          "x": -4.0,
+          "y": 3.4,
+          "yaw_deg": 150
+        },
+        "start_name": "r1",
+        "module": "approach retry (+ P2)",
+        "expect": "nearest approach pose may be in the gap behind the counter: Nav2 NO_VALID_PATH (208), retry picks another pose",
+        "source": "E1 reception 208 failure and STUCK (diag/RESULTS_R9.md A)",
+        "group": "supp"
+      },
+      "version_retired": "1.1.0",
+      "reason": "成功半徑外的起點都不觸發接近點重試,第 19 輪純導航複查",
+      "evidence": "starts W (-6.2, 5.6), N (-4.4, 5.4), E (-1.8, 5.5), yaw -90 deg; pure navigation P2, retry 2 and retry 0, 2 runs each: 12/12 reached, 0 retries (experiments/v2.4/supp11/results/r1_probe.jsonl)",
+      "decision": "user, 2026-12-17 round 19"
+    }
+  ]
 }

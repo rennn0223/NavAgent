@@ -1,156 +1,156 @@
 {
- "version": "1.0.0",
- "note": "Round 16 check (b) held-out relation set (user decision 2026-12-16). Frozen before check (b) was implemented; never changed. Answers: N/K rule (visible target within 1.5 m box-to-box of a visible reference, oracle memory v2.1). Scored by answer id. Not run yet: navigation probe and any simulation need user approval.",
- "tasks": [
-  {
-   "id": "Q1",
-   "instruction": "帶我去接待櫃台附近的欄杆",
-   "target_class": "barrier",
-   "start": {
-    "x": 2.5,
-    "y": 0.0,
-    "yaw_deg": 0
-   },
-   "start_name": "c2",
-   "relation": {
-    "target": "barrier",
-    "reference": "reception desk",
-    "word": "附近"
-   },
-   "answers": [
-    "SM_Personenleitsystem_A1_241",
-    "SM_Personenleitsystem_A7",
-    "SM_Personenleitsystem_A_238"
-   ],
-   "offline_first": {
-    "no_near": "SM_Personenleitsystem_A2_244",
-    "near": "SM_Personenleitsystem_A7"
-   }
-  },
-  {
-   "id": "Q2",
-   "instruction": "Take me to the door near the information desk.",
-   "target_class": "door",
-   "start": {
-    "x": -3.0,
-    "y": -6.0,
-    "yaw_deg": 180
-   },
-   "start_name": "c1",
-   "relation": {
-    "target": "door",
-    "reference": "information desk",
-    "word": "near"
-   },
-   "answers": [
-    "BP_DoorGlassDecor_377"
-   ],
-   "offline_first": {
-    "no_near": "BP_ToiletDoor_511",
-    "near": "BP_DoorGlassDecor_377"
-   }
-  },
-  {
-   "id": "Q3",
-   "instruction": "去靠近門口的服務台",
-   "target_class": "information desk",
-   "start": {
-    "x": -2.0,
-    "y": 5.0,
-    "yaw_deg": 180
-   },
-   "start_name": "c3",
-   "relation": {
-    "target": "information desk",
-    "reference": "door",
-    "word": "靠近"
-   },
-   "answers": [
-    "SM_InformationDesk_A_232"
-   ],
-   "offline_first": {
-    "no_near": "SM_InformationDesk_B_235",
-    "near": "SM_InformationDesk_A_232"
-   }
-  },
-  {
-   "id": "Q4",
-   "instruction": "Go to the barrier beside the potted plants.",
-   "target_class": "barrier",
-   "start": {
-    "x": -2.0,
-    "y": 5.0,
-    "yaw_deg": 180
-   },
-   "start_name": "c3",
-   "relation": {
-    "target": "barrier",
-    "reference": "plant",
-    "word": "beside"
-   },
-   "answers": [
-    "SM_Personenleitsystem_A2_244",
-    "SM_Personenleitsystem_A3",
-    "SM_Personenleitsystem_A4",
-    "SM_Personenleitsystem_A5",
-    "SM_Personenleitsystem_A8",
-    "SM_Personenleitsystem_A9"
-   ],
-   "offline_first": {
-    "no_near": "SM_Personenleitsystem_A7",
-    "near": "SM_Personenleitsystem_A2_244"
-   }
-  },
-  {
-   "id": "Q5",
-   "instruction": "我想坐在盆栽旁的沙發上",
-   "target_class": "sofa",
-   "start": {
-    "x": -3.0,
-    "y": -6.0,
-    "yaw_deg": 180
-   },
-   "start_name": "c1",
-   "relation": {
-    "target": "sofa",
-    "reference": "plant",
-    "word": "旁的"
-   },
-   "answers": [
-    "SM_Sofa11_333",
-    "SM_Sofa12_334",
-    "SM_Sofa4_326",
-    "SM_Sofa5_327",
-    "SM_Sofa6_328",
-    "SM_Sofa8_330"
-   ],
-   "offline_first": {
-    "no_near": "SM_Sofa9_331",
-    "near": "SM_Sofa6_328"
-   }
-  },
-  {
-   "id": "Q6",
-   "instruction": "Find the table close to the sofas.",
-   "target_class": "table",
-   "start": {
-    "x": -2.0,
-    "y": 5.0,
-    "yaw_deg": 180
-   },
-   "start_name": "c3",
-   "relation": {
-    "target": "table",
-    "reference": "sofa",
-    "word": "close to"
-   },
-   "answers": [
-    "SM_TableC6"
-   ],
-   "offline_first": {
-    "no_near": "SM_TableRound_corner4",
-    "near": "SM_TableC6"
-   }
-  }
- ]
+  "version": "1.0.1",
+  "note": "Round 16 check (b) held-out relation set (user decision 2026-12-16). Frozen before check (b) was implemented; never changed. Answers: N/K rule (visible target within 1.5 m box-to-box of a visible reference, oracle memory v2.1). Scored by answer id. Not run yet: navigation probe and any simulation need user approval. 1.0.1 (user decision 2026-12-17 round 19): Q3 says 資訊服務台 instead of 服務台 (服務台 also reads as the reception desk, as U1 / M1 on night 3); the set had not been sent to a model before.",
+  "tasks": [
+    {
+      "id": "Q1",
+      "instruction": "帶我去接待櫃台附近的欄杆",
+      "target_class": "barrier",
+      "start": {
+        "x": 2.5,
+        "y": 0.0,
+        "yaw_deg": 0
+      },
+      "start_name": "c2",
+      "relation": {
+        "target": "barrier",
+        "reference": "reception desk",
+        "word": "附近"
+      },
+      "answers": [
+        "SM_Personenleitsystem_A1_241",
+        "SM_Personenleitsystem_A7",
+        "SM_Personenleitsystem_A_238"
+      ],
+      "offline_first": {
+        "no_near": "SM_Personenleitsystem_A2_244",
+        "near": "SM_Personenleitsystem_A7"
+      }
+    },
+    {
+      "id": "Q2",
+      "instruction": "Take me to the door near the information desk.",
+      "target_class": "door",
+      "start": {
+        "x": -3.0,
+        "y": -6.0,
+        "yaw_deg": 180
+      },
+      "start_name": "c1",
+      "relation": {
+        "target": "door",
+        "reference": "information desk",
+        "word": "near"
+      },
+      "answers": [
+        "BP_DoorGlassDecor_377"
+      ],
+      "offline_first": {
+        "no_near": "BP_ToiletDoor_511",
+        "near": "BP_DoorGlassDecor_377"
+      }
+    },
+    {
+      "id": "Q3",
+      "instruction": "去靠近門口的資訊服務台",
+      "target_class": "information desk",
+      "start": {
+        "x": -2.0,
+        "y": 5.0,
+        "yaw_deg": 180
+      },
+      "start_name": "c3",
+      "relation": {
+        "target": "information desk",
+        "reference": "door",
+        "word": "靠近"
+      },
+      "answers": [
+        "SM_InformationDesk_A_232"
+      ],
+      "offline_first": {
+        "no_near": "SM_InformationDesk_B_235",
+        "near": "SM_InformationDesk_A_232"
+      }
+    },
+    {
+      "id": "Q4",
+      "instruction": "Go to the barrier beside the potted plants.",
+      "target_class": "barrier",
+      "start": {
+        "x": -2.0,
+        "y": 5.0,
+        "yaw_deg": 180
+      },
+      "start_name": "c3",
+      "relation": {
+        "target": "barrier",
+        "reference": "plant",
+        "word": "beside"
+      },
+      "answers": [
+        "SM_Personenleitsystem_A2_244",
+        "SM_Personenleitsystem_A3",
+        "SM_Personenleitsystem_A4",
+        "SM_Personenleitsystem_A5",
+        "SM_Personenleitsystem_A8",
+        "SM_Personenleitsystem_A9"
+      ],
+      "offline_first": {
+        "no_near": "SM_Personenleitsystem_A7",
+        "near": "SM_Personenleitsystem_A2_244"
+      }
+    },
+    {
+      "id": "Q5",
+      "instruction": "我想坐在盆栽旁的沙發上",
+      "target_class": "sofa",
+      "start": {
+        "x": -3.0,
+        "y": -6.0,
+        "yaw_deg": 180
+      },
+      "start_name": "c1",
+      "relation": {
+        "target": "sofa",
+        "reference": "plant",
+        "word": "旁的"
+      },
+      "answers": [
+        "SM_Sofa11_333",
+        "SM_Sofa12_334",
+        "SM_Sofa4_326",
+        "SM_Sofa5_327",
+        "SM_Sofa6_328",
+        "SM_Sofa8_330"
+      ],
+      "offline_first": {
+        "no_near": "SM_Sofa9_331",
+        "near": "SM_Sofa6_328"
+      }
+    },
+    {
+      "id": "Q6",
+      "instruction": "Find the table close to the sofas.",
+      "target_class": "table",
+      "start": {
+        "x": -2.0,
+        "y": 5.0,
+        "yaw_deg": 180
+      },
+      "start_name": "c3",
+      "relation": {
+        "target": "table",
+        "reference": "sofa",
+        "word": "close to"
+      },
+      "answers": [
+        "SM_TableC6"
+      ],
+      "offline_first": {
+        "no_near": "SM_TableRound_corner4",
+        "near": "SM_TableC6"
+      }
+    }
+  ]
 }

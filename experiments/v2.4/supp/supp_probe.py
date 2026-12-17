@@ -51,8 +51,8 @@ def reset(nav, sim, s):
     return g
 
 
-def drive(nav, sim, v, mo, out_leg):
-    """P2 + retry 2 to one object; returns the final state."""
+def drive(nav, sim, v, mo, out_leg, retries=RETRIES):
+    """P2 + retry (default 2) to one object; returns the final state."""
     from navagent.goals import NO_VALID_PATH, GoalError
     failed, state = [], None
     while True:
@@ -81,7 +81,7 @@ def drive(nav, sim, v, mo, out_leg):
         err = nav.last_error()
         code = err.get("code") if err and err is not err0 else None
         out_leg["errors"].append({"code": code})
-        if code == NO_VALID_PATH and out_leg["retries_used"] < RETRIES:
+        if code == NO_VALID_PATH and out_leg["retries_used"] < retries:
             failed.append(p)
             out_leg["retries_used"] += 1
             continue
@@ -98,6 +98,7 @@ def main(argv=None) -> int:
     ap.add_argument("--p1-search", action="store_true")
     ap.add_argument("--object", default=None, help="drive the last step to this object instead of find's first")
     ap.add_argument("--tag", default="", help="suffix for the task name in the output (e.g. -Plant10)")
+    ap.add_argument("--retries", type=int, default=RETRIES, help="approach retries after NO_VALID_PATH (round 19)")
     a = ap.parse_args(argv)
     from navagent import goals as G
     from navagent import unstick as U
@@ -157,7 +158,7 @@ def main(argv=None) -> int:
             g0 = reset(nav, sim, t["start"])
             ex, ey, eyaw = nav.pose()
             cm = nav.costmap()
-            out = {"task": t["id"] + a.tag, "rep": rep, "start": t["start"],
+            out = {"task": t["id"] + a.tag, "rep": rep, "start": t["start"], "retries_max": a.retries,
                    "start_check": {"est_err_m": round(math.hypot(ex - g0["x"], ey - g0["y"]), 3),
                                    "base_cost": U.cost_at(cm, ex, ey), "footprint_lethal": U.footprint_lethal(cm, (ex, ey, eyaw))},
                    "legs": []}
@@ -189,7 +190,7 @@ def main(argv=None) -> int:
                     out["legs"].append(leg)
                     break
                 mo = mem.get(oid)
-                leg["result"] = drive(nav, sim, p2, mo, leg)
+                leg["result"] = drive(nav, sim, p2, mo, leg, a.retries)
                 time.sleep(1.0)
                 g = sim.gt()
                 fx, fy, _ = nav.pose()
