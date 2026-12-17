@@ -1,0 +1,389 @@
+{
+ "version": "1.0.0",
+ "part": "bank12",
+ "defaults": {
+  "success_radius_m": 1.0,
+  "max_turns": 20,
+  "memory_version": "v2.1"
+ },
+ "note": "v2.5 simulation part 2 sample (round 20). Drawn by experiments/v2.5/bank12/sample_bank12.py; frozen, do not edit (new version).",
+ "source": {
+  "file": "tasks_bank_v25_test.json",
+  "version": "1.0.0",
+  "sha256": "2d487956cc2e909e4c8cb8b2ec1d1b3dd84759b1f2cb7b1c00f98b3880954982"
+ },
+ "sample": {
+  "seed": 20261217,
+  "attempt": 1,
+  "quota": {
+   "class": 4,
+   "rel": 4,
+   "kw_norel": 2,
+   "unanswerable": 2
+  },
+  "starts": [
+   "c1",
+   "c2",
+   "c3",
+   "b1",
+   "b2"
+  ],
+  "excluded_objects": [
+   "SM_Plant10",
+   "SM_Plant15"
+  ]
+ },
+ "tasks": [
+  {
+   "kind": "class",
+   "lang": "zh",
+   "instruction": "去飲水機",
+   "start_name": "b2",
+   "start": {
+    "x": 1.5,
+    "y": -4.75,
+    "yaw_deg": 0
+   },
+   "target_class": "water cooler",
+   "template": [
+    "class",
+    "zh",
+    0
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "water cooler",
+      "near": null
+     }
+    ]
+   },
+   "find_first": "SM_WaterCooler5_381",
+   "id": "B0370"
+  },
+  {
+   "kind": "class",
+   "lang": "zh",
+   "instruction": "帶我去書架",
+   "start_name": "c2",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 0
+   },
+   "target_class": "shelf",
+   "template": [
+    "class",
+    "zh",
+    1
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "shelf",
+      "near": null
+     }
+    ]
+   },
+   "find_first": "SM_Rack9",
+   "id": "B0265"
+  },
+  {
+   "kind": "class",
+   "lang": "en",
+   "instruction": "Go to a shelf.",
+   "start_name": "c3",
+   "start": {
+    "x": -2.0,
+    "y": 5.0,
+    "yaw_deg": 180
+   },
+   "target_class": "shelf",
+   "template": [
+    "class",
+    "en",
+    0
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "shelf",
+      "near": null
+     }
+    ]
+   },
+   "find_first": "SM_Rack9",
+   "id": "B0272"
+  },
+  {
+   "kind": "class",
+   "lang": "en",
+   "instruction": "Go to a barrier.",
+   "start_name": "c1",
+   "start": {
+    "x": -3.0,
+    "y": -6.0,
+    "yaw_deg": 180
+   },
+   "target_class": "barrier",
+   "template": [
+    "class",
+    "en",
+    0
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "barrier",
+      "near": null
+     }
+    ]
+   },
+   "find_first": "SM_Personenleitsystem_A_238",
+   "id": "B0005"
+  },
+  {
+   "kind": "rel",
+   "lang": "zh",
+   "instruction": "去門附近的資訊服務台",
+   "start_name": "b2",
+   "start": {
+    "x": 1.5,
+    "y": -4.75,
+    "yaw_deg": 0
+   },
+   "target_class": "information desk",
+   "relation": {
+    "target": "information desk",
+    "reference": "door"
+   },
+   "answers": [
+    "SM_InformationDesk_A_232"
+   ],
+   "template": [
+    "rel",
+    "zh",
+    3
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "information desk",
+      "near": "door"
+     }
+    ]
+   },
+   "pair_id": "para088",
+   "find_first": "SM_InformationDesk_A_232",
+   "id": "B1075"
+  },
+  {
+   "kind": "rel",
+   "lang": "zh",
+   "instruction": "帶我去椅子旁邊的櫃子",
+   "start_name": "c3",
+   "start": {
+    "x": -2.0,
+    "y": 5.0,
+    "yaw_deg": 180
+   },
+   "target_class": "cabinet",
+   "relation": {
+    "target": "cabinet",
+    "reference": "chair"
+   },
+   "answers": [
+    "SM_ReceptionClosets4",
+    "SM_ReceptionClosets5"
+   ],
+   "template": [
+    "rel",
+    "zh",
+    1
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "cabinet",
+      "near": "chair"
+     }
+    ]
+   },
+   "find_first": "SM_ReceptionClosets4",
+   "id": "B0422"
+  },
+  {
+   "kind": "rel",
+   "lang": "en",
+   "instruction": "Take me to the door by the shelf.",
+   "start_name": "b2",
+   "start": {
+    "x": 1.5,
+    "y": -4.75,
+    "yaw_deg": 0
+   },
+   "target_class": "door",
+   "relation": {
+    "target": "door",
+    "reference": "shelf"
+   },
+   "answers": [
+    "BP_Door_250cm2",
+    "SM_Wall_3m_door2",
+    "SM_Wall_3m_doorElevator23_107",
+    "SM_Wall_3m_doorElevator30",
+    "SM_Wall_3m_door_197"
+   ],
+   "template": [
+    "rel",
+    "en",
+    4
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "door",
+      "near": "shelf"
+     }
+    ]
+   },
+   "find_first": "SM_Wall_3m_door_197",
+   "id": "B0691"
+  },
+  {
+   "kind": "rel",
+   "lang": "en",
+   "instruction": "Find the plant beside the water cooler.",
+   "start_name": "b1",
+   "start": {
+    "x": -6.0,
+    "y": 8.0,
+    "yaw_deg": 0
+   },
+   "target_class": "plant",
+   "relation": {
+    "target": "plant",
+    "reference": "water cooler"
+   },
+   "answers": [
+    "SM_Plant01_23"
+   ],
+   "template": [
+    "rel",
+    "en",
+    3
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "plant",
+      "near": "water cooler"
+     }
+    ]
+   },
+   "pair_id": "para065",
+   "find_first": "SM_Plant01_23",
+   "id": "B1053"
+  },
+  {
+   "kind": "kw_norel",
+   "lang": "zh",
+   "instruction": "去欄杆旁邊就好",
+   "start_name": "c1",
+   "start": {
+    "x": -3.0,
+    "y": -6.0,
+    "yaw_deg": 180
+   },
+   "target_class": "barrier",
+   "template": [
+    "kw_norel",
+    "zh",
+    1
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "barrier",
+      "near": null
+     }
+    ]
+   },
+   "find_first": "SM_Personenleitsystem_A_238",
+   "id": "B1357"
+  },
+  {
+   "kind": "kw_norel",
+   "lang": "en",
+   "instruction": "Take me next to a door.",
+   "start_name": "c2",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 0
+   },
+   "target_class": "door",
+   "template": [
+    "kw_norel",
+    "en",
+    2
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "door",
+      "near": null
+     }
+    ]
+   },
+   "find_first": "SM_DoorEntrance_door_L",
+   "id": "B1350"
+  },
+  {
+   "kind": "unanswerable",
+   "lang": "zh",
+   "instruction": "帶我去自動販賣機",
+   "start_name": "c1",
+   "start": {
+    "x": -3.0,
+    "y": -6.0,
+    "yaw_deg": 180
+   },
+   "target_class": null,
+   "subtype": "absent",
+   "template": [
+    "unanswerable",
+    "zh",
+    3
+   ],
+   "expect": {
+    "unanswerable": true
+   },
+   "id": "B1384",
+   "unanswerable": true
+  },
+  {
+   "kind": "unanswerable",
+   "lang": "en",
+   "instruction": "Take me to a desk on the second floor.",
+   "start_name": "c3",
+   "start": {
+    "x": -2.0,
+    "y": 5.0,
+    "yaw_deg": 180
+   },
+   "target_class": null,
+   "subtype": "other_floor",
+   "template": [
+    "unanswerable",
+    "en",
+    9
+   ],
+   "expect": {
+    "unanswerable": true
+   },
+   "id": "B1431",
+   "unanswerable": true
+  }
+ ]
+}

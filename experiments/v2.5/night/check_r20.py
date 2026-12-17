@@ -8,6 +8,8 @@ Segments:
           3 reps -> (4 + 6 + 6) x 3 = 48
   si4b    4B single intent (PREDICTIONS_v25_si4b.md): SI4B = SIS1g on the 4B, the 9 formal tasks, L = 4 and no
           latency control ('real'), 3 reps -> 9 x 2 x 3 = 54
+  bank12  v2.5 simulation part 2 (PREDICTIONS_v25_bank12.md): tasks_bank12_v25.json 1.0.0 (12 items) x
+          {SIS1g, SIS0, A, AS0} x L = 4 x 3 reps -> 144, 35B
 Dev checks (not counted): one episode per group.
 
     python3 check_r20.py --cells SEG [--dev]
@@ -36,6 +38,11 @@ R.GROUPS["B4"] = R.GROUPS["AS0"]
 R.GROUPS["SI4B"] = R.GROUPS["SIS1g"]
 R.SI_GROUPS.add("SI4B")
 R.PARTS["rel"] = (TASKS_REL, "", REL_TASKS)
+TASKS_BANK12 = "experiments/tasks/tasks_bank12_v25.json"
+BANK12_VERSION = "1.0.0"
+_b12 = R.ROOT / TASKS_BANK12
+BANK12 = {t["id"]: t for t in json.loads(_b12.read_text())["tasks"]} if _b12.exists() else {}
+R.PARTS["bank"] = (TASKS_BANK12, "", set(BANK12))
 GROUPS_4B = {"B4chk", "B4", "SI4B"}
 CHECK_GROUPS = {"B4chk"}
 
@@ -45,17 +52,20 @@ def segment_cells(seg: str) -> list[tuple[str, str, str]]:
         return [("B4chk", "real", "nk"), ("B4chk", "real", "rel"), ("B4", "real", "rel")]
     if seg == "si4b":
         return [("SI4B", L, p) for L in ("4", "real") for p in ("m1", "nk")]
+    if seg == "bank12":
+        return [(g, "4", "bank") for g in R.SI4]
     return R.segment_cells(seg)
 
 
 DEV_CELLS = {
     "checkb": [("B4chk", "real", "rel", "Q1"), ("B4", "real", "rel", "Q1")],
     "si4b": [("SI4B", "4", "m1", "sofa-from-c2")],
+    "bank12": [(g, "4", "bank", "B1075") for g in R.SI4],
 }
 
 
 def cells(seg: str, dev: bool = False) -> list[dict]:
-    if seg not in ("checkb", "si4b"):
+    if seg not in ("checkb", "si4b", "bank12"):
         return R.cells(seg, dev)
     out = []
     if dev:
@@ -101,6 +111,15 @@ def problems(run: Path, group: str, L: str, part: str, n: int, dev: bool = False
             last = json.loads(f.read_text().splitlines()[-1])
             if last.get("scoring") != "answer_id":
                 out.append(f"{f.name}: not scored by answer id")
+    if part == "bank":
+        if m.get("tasks_version") != BANK12_VERSION:
+            out.append(f"task file version {m.get('tasks_version')} != {BANK12_VERSION}")
+        for f in sorted(run.glob("*_t0.jsonl")):
+            last = json.loads(f.read_text().splitlines()[-1])
+            t = BANK12.get(last.get("task"), {})
+            want = "unans-1" if t.get("unanswerable") else "answer_id" if t.get("answers") else None
+            if last.get("scoring") != want:
+                out.append(f"{f.name}: scoring {last.get('scoring')} != {want}")
     return out
 
 

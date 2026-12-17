@@ -1,4 +1,4 @@
-"""Round-20 cells and run flags (user approval 2026-12-17): check (b) with the 4B 48 episodes (B4chk: N/K + Q1-Q6 with
+"""Round-20 cells (bank-12 segment: 12 items x 4 groups x L 4 x 3 = 144, 35B) and run flags (user approval 2026-12-17): check (b) with the 4B 48 episodes (B4chk: N/K + Q1-Q6 with
 --relation-check; B4: Q1-Q6 without), 4B single intent 54 episodes (SIS1g settings on the 4B, L = 4 and no latency
 control), model flags pointing at the 4B service only for the 4B groups, and the round-19 segments unchanged."""
 import subprocess
@@ -21,6 +21,8 @@ class Cells(unittest.TestCase):
         self.assertEqual(episodes("si4b"), 54)
         self.assertEqual([episodes("checkb", True), episodes("si4b", True)], [2, 1])
         self.assertEqual(episodes("si9"), 216)
+        self.assertEqual(episodes("bank12"), 144)
+        self.assertEqual(episodes("bank12", True), 4)
 
     def test_check_b_groups(self):
         got = {(c["group"], c["part"]) for c in C.cells("checkb")}
