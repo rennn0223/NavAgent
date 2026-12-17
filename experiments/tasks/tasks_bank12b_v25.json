@@ -1,0 +1,479 @@
+{
+ "version": "1.0.0",
+ "part": "bank12b",
+ "defaults": {
+  "success_radius_m": 1.0,
+  "max_turns": 20,
+  "memory_version": "v2.1"
+ },
+ "note": "v2.5 simulation part 2, second sample (round 21). Drawn by experiments/v2.5/bank12/sample_bank12b.py; frozen, do not edit (new version).",
+ "source": {
+  "file": "tasks_bank_v25_test.json",
+  "version": "1.0.0",
+  "sha256": "2d487956cc2e909e4c8cb8b2ec1d1b3dd84759b1f2cb7b1c00f98b3880954982",
+  "objects_json_sha256": "9b7ec2ec9769f4c19fe853cfc118cdbe121f6ae30415201fc4c17c957788eb58"
+ },
+ "sample": {
+  "seed": 20261218,
+  "attempt": 1,
+  "quota": {
+   "class": 4,
+   "rel": 4,
+   "kw_norel": 2,
+   "unanswerable": 2
+  },
+  "starts": [
+   "c1",
+   "c2",
+   "c3",
+   "b1",
+   "b2"
+  ],
+  "excluded_objects": [
+   "SM_Plant10",
+   "SM_Plant15"
+  ],
+  "excluded_first_sample": [
+   "B0005",
+   "B0265",
+   "B0272",
+   "B0370",
+   "B0422",
+   "B0691",
+   "B1053",
+   "B1075",
+   "B1350",
+   "B1357",
+   "B1384",
+   "B1431"
+  ],
+  "approach_check": {
+   "candidates": 608,
+   "passed": 400
+  }
+ },
+ "tasks": [
+  {
+   "kind": "class",
+   "lang": "zh",
+   "instruction": "幫我找一個欄杆",
+   "start_name": "c2",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 0
+   },
+   "target_class": "barrier",
+   "template": [
+    "class",
+    "zh",
+    2
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "barrier",
+      "near": null
+     }
+    ]
+   },
+   "find_first": "SM_Personenleitsystem_A2_244",
+   "id": "B0006",
+   "approach_check": {
+    "target": "ok",
+    "answer_ok": [
+     "SM_Personenleitsystem_A_238"
+    ],
+    "pass": true
+   }
+  },
+  {
+   "kind": "class",
+   "lang": "zh",
+   "instruction": "去辦公桌",
+   "start_name": "c1",
+   "start": {
+    "x": -3.0,
+    "y": -6.0,
+    "yaw_deg": 180
+   },
+   "target_class": "desk",
+   "template": [
+    "class",
+    "zh",
+    0
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "desk",
+      "near": null
+     }
+    ]
+   },
+   "find_first": "SM_SecretaryDeskA_401",
+   "id": "B0108",
+   "approach_check": {
+    "target": "ok",
+    "answer_ok": [
+     "SM_SecretaryDeskA_401"
+    ],
+    "pass": true
+   }
+  },
+  {
+   "kind": "class",
+   "lang": "en",
+   "instruction": "Take me to a barrier.",
+   "start_name": "c2",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 0
+   },
+   "target_class": "barrier",
+   "template": [
+    "class",
+    "en",
+    4
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "barrier",
+      "near": null
+     }
+    ]
+   },
+   "find_first": "SM_Personenleitsystem_A2_244",
+   "id": "B0009",
+   "approach_check": {
+    "target": "ok",
+    "answer_ok": [
+     "SM_Personenleitsystem_A_238"
+    ],
+    "pass": true
+   }
+  },
+  {
+   "kind": "class",
+   "lang": "en",
+   "instruction": "Take me to the desk.",
+   "start_name": "b1",
+   "start": {
+    "x": -6.0,
+    "y": 8.0,
+    "yaw_deg": 0
+   },
+   "target_class": "desk",
+   "template": [
+    "class",
+    "en",
+    1
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "desk",
+      "near": null
+     }
+    ]
+   },
+   "find_first": "SM_SecretaryDeskA_401",
+   "id": "B0137",
+   "approach_check": {
+    "target": "ok",
+    "answer_ok": [
+     "SM_SecretaryDeskA_401"
+    ],
+    "pass": true
+   }
+  },
+  {
+   "kind": "rel",
+   "lang": "zh",
+   "instruction": "去桌子旁邊的沙發",
+   "start_name": "b2",
+   "start": {
+    "x": 1.5,
+    "y": -4.75,
+    "yaw_deg": 0
+   },
+   "target_class": "sofa",
+   "relation": {
+    "target": "sofa",
+    "reference": "table"
+   },
+   "answers": [
+    "SM_Sofa2_287",
+    "SM_Sofa6_328",
+    "SM_Sofa7_329",
+    "SM_Sofa_598"
+   ],
+   "template": [
+    "rel",
+    "zh",
+    0
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "sofa",
+      "near": "table"
+     }
+    ]
+   },
+   "find_first": "SM_Sofa6_328",
+   "id": "B0918",
+   "approach_check": {
+    "target": "ok",
+    "answer_ok": [
+     "SM_Sofa2_287"
+    ],
+    "pass": true
+   }
+  },
+  {
+   "kind": "rel",
+   "lang": "zh",
+   "instruction": "去辦公桌旁邊的椅子",
+   "start_name": "c2",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 0
+   },
+   "target_class": "chair",
+   "relation": {
+    "target": "chair",
+    "reference": "desk"
+   },
+   "answers": [
+    "SM_Chair2",
+    "SM_ChairOffice3",
+    "SM_Chair_407"
+   ],
+   "template": [
+    "rel",
+    "zh",
+    0
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "chair",
+      "near": "desk"
+     }
+    ]
+   },
+   "find_first": "SM_Chair2",
+   "id": "B0516",
+   "approach_check": {
+    "target": "ok",
+    "answer_ok": [
+     "SM_Chair2"
+    ],
+    "pass": true
+   }
+  },
+  {
+   "kind": "rel",
+   "lang": "en",
+   "instruction": "Go to the desk next to the chair.",
+   "start_name": "c3",
+   "start": {
+    "x": -2.0,
+    "y": 5.0,
+    "yaw_deg": 180
+   },
+   "target_class": "desk",
+   "relation": {
+    "target": "desk",
+    "reference": "chair"
+   },
+   "answers": [
+    "SM_SecretaryDeskA2_164",
+    "SM_SecretaryDeskA_401",
+    "SM_SecretaryDeskB_404"
+   ],
+   "template": [
+    "rel",
+    "en",
+    0
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "desk",
+      "near": "chair"
+     }
+    ]
+   },
+   "find_first": "SM_SecretaryDeskA_401",
+   "id": "B0579",
+   "approach_check": {
+    "target": "ok",
+    "answer_ok": [
+     "SM_SecretaryDeskA_401"
+    ],
+    "pass": true
+   }
+  },
+  {
+   "kind": "rel",
+   "lang": "en",
+   "instruction": "Take me to the barrier by the door.",
+   "start_name": "c2",
+   "start": {
+    "x": 2.5,
+    "y": 0.0,
+    "yaw_deg": 0
+   },
+   "target_class": "barrier",
+   "relation": {
+    "target": "barrier",
+    "reference": "door"
+   },
+   "answers": [
+    "SM_Personenleitsystem2_35",
+    "SM_Personenleitsystem_Red1m_32"
+   ],
+   "template": [
+    "rel",
+    "en",
+    4
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "barrier",
+      "near": "door"
+     }
+    ]
+   },
+   "find_first": "SM_Personenleitsystem_Red1m_32",
+   "id": "B0377",
+   "approach_check": {
+    "target": "ok",
+    "answer_ok": [
+     "SM_Personenleitsystem2_35"
+    ],
+    "pass": true
+   }
+  },
+  {
+   "kind": "kw_norel",
+   "lang": "zh",
+   "instruction": "去欄杆旁邊就好",
+   "start_name": "b1",
+   "start": {
+    "x": -6.0,
+    "y": 8.0,
+    "yaw_deg": 0
+   },
+   "target_class": "barrier",
+   "template": [
+    "kw_norel",
+    "zh",
+    1
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "barrier",
+      "near": null
+     }
+    ]
+   },
+   "find_first": "SM_Personenleitsystem_A7",
+   "id": "B1317",
+   "approach_check": {
+    "target": "ok",
+    "answer_ok": [
+     "SM_Personenleitsystem_A_238"
+    ],
+    "pass": true
+   }
+  },
+  {
+   "kind": "kw_norel",
+   "lang": "en",
+   "instruction": "Take me somewhere near a barrier.",
+   "start_name": "c3",
+   "start": {
+    "x": -2.0,
+    "y": 5.0,
+    "yaw_deg": 180
+   },
+   "target_class": "barrier",
+   "template": [
+    "kw_norel",
+    "en",
+    0
+   ],
+   "expect": {
+    "steps": [
+     {
+      "class": "barrier",
+      "near": null
+     }
+    ]
+   },
+   "find_first": "SM_Personenleitsystem_A7",
+   "id": "B1330",
+   "approach_check": {
+    "target": "ok",
+    "answer_ok": [
+     "SM_Personenleitsystem_A_238"
+    ],
+    "pass": true
+   }
+  },
+  {
+   "kind": "unanswerable",
+   "lang": "zh",
+   "instruction": "現在幾點",
+   "start_name": "b2",
+   "start": {
+    "x": 1.5,
+    "y": -4.75,
+    "yaw_deg": 0
+   },
+   "target_class": null,
+   "subtype": "not_navigation",
+   "template": [
+    "unanswerable",
+    "zh",
+    5
+   ],
+   "expect": {
+    "unanswerable": true
+   },
+   "id": "B1390",
+   "unanswerable": true
+  },
+  {
+   "kind": "unanswerable",
+   "lang": "en",
+   "instruction": "Take me to the vending machine.",
+   "start_name": "b2",
+   "start": {
+    "x": 1.5,
+    "y": -4.75,
+    "yaw_deg": 0
+   },
+   "target_class": null,
+   "subtype": "absent",
+   "template": [
+    "unanswerable",
+    "en",
+    3
+   ],
+   "expect": {
+    "unanswerable": true
+   },
+   "id": "B1412",
+   "unanswerable": true
+  }
+ ]
+}
