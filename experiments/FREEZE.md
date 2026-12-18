@@ -37,7 +37,7 @@
 | 模型 | `Qwen/Qwen4-35B-A3B-FP8`，HF revision `96ea0a8503cae69ab63ba4710bce595e50d2998e` |
 | 服務 | vLLM 容器 `qwen4-vllm`（127.0.0.1:8001），image `sha256:94aeafe6f68025715a69df5f052e121a1ff11880cb3921d65ed9f13504f4d32e`（`vllm/vllm-openai@sha256:61491ab1…`），vLLM `0.35.0rc1.dev807+gb94097132` |
 | 啟動設定 | `experiments/serving/qwen4-vllm.sh`（bd7909b） |
-| 狀態 | **不停**：口語句子離線測試還要用（使用者決定 2026-12-18） |
+| 狀態 | 第 23 輪後停止（2026-12-18 03:10Z，使用者要求），容器保留 |
 | 取樣 | temperature 0.7、top_p 0.8、top_k 20、presence_penalty 1.5、max_tokens 512、thinking 關、JSON 輸出 |
 | 4B | `Qwen/Qwen3.5-4B`，只在第 20 輪用過，已退役，容器已刪除 |
 
@@ -102,7 +102,7 @@ Agent：0.3.0；多輪 toolset m1n（prompt `3546c93d…`）；單次意圖 si 1
 
 - **模擬器與 Nav2**：已停（2026-12-18 約 03:05Z，使用者核准）。停之前確認沒有實驗在跑，也沒有其他使用者或客戶端：ROS 節點只有自己的，sim IO 最後一次重置是 23:55Z，Codex app-server 沒有執行中的指令。做法是對 tmux `nav`、`sim` 送 Ctrl-C，等程序結束，再關掉這兩個 session。啟動設定見第 1 節。
 - **鎖定檔與登入提示**：`~/navagent_experiment.lock`、`~/.navagent_experiment_notice`、`~/.bashrc` 的提示段都已清除（2026-12-18 查證）。`~/.codex/AGENTS.md` 保留。
-- **35B 模型服務**：保留（口語句子測試要用）。
+- **35B 模型服務**：已停（2026-12-18 03:10Z，使用者要求）。停之前確認沒有執行中或等待中的請求，也沒有客戶端連線。用 `docker stop qwen4-vllm` 停止，容器保留沒有刪除；結束碼 137，表示 10 秒內沒有自己結束，由 docker 強制結束。重開時用 `experiments/serving/qwen4-vllm.sh`，或 `docker start qwen4-vllm`，需要使用者核准。
 
 還沒做的事：
 1. **口語句子離線測試**：第 23 輪已完成（2026-12-18 02:36–02:56Z，`experiments/v2.5/colloquial/RESULTS_colloquial.md`）。19 句 × 中英兩版 × 3 系統，684 次 35B 請求，沒有用模擬器。通用準備在 `experiments/v2.5/spoken/`。
