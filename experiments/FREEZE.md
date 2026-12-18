@@ -93,6 +93,7 @@ Agent：0.3.0；多輪 toolset m1n（prompt `3546c93d…`）；單次意圖 si 1
 | 第 20 輪（離線） | 最終測試集 967 題 × 35B、4B、關鍵字規則 | 0（2 × 967 次模型呼叫） | — | `v2.5/RESULTS_final_test.md` |
 | 第 21 輪 | bank12b | 144 | 4 | `v2.5/RESULTS_r21.md` |
 | 第 22 輪 | 只有事後分析 | 0 | — | `v2.5/RESULTS_r22_posthoc.md` |
+| 第 23 輪（離線） | 口語句子 19 句 × 中英 × 單次意圖／多輪第一輪／規則 | 0（684 次模型呼叫） | — | `v2.5/colloquial/RESULTS_colloquial.md` |
 | **合計（v2.2 起）** | | **2381** | | |
 
 證據總表：`experiments/v2.5/SUMMARY_P4.md`。已知限制：`experiments/CONDITIONS.md`「導航層已知限制」。
@@ -104,5 +105,6 @@ Agent：0.3.0；多輪 toolset m1n（prompt `3546c93d…`）；單次意圖 si 1
 - **35B 模型服務**：保留（口語句子測試要用）。
 
 還沒做的事：
-1. **口語句子離線測試**：通用的準備在 `experiments/v2.5/spoken/`（第 22 輪【三】）。第 23 輪改用使用者提供的 19 句，放在 `experiments/v2.5/colloquial/`。不用模擬器。
+1. **口語句子離線測試**：第 23 輪已完成（2026-12-18 02:36–02:56Z，`experiments/v2.5/colloquial/RESULTS_colloquial.md`）。19 句 × 中英兩版 × 3 系統，684 次 35B 請求，沒有用模擬器。通用準備在 `experiments/v2.5/spoken/`。
+   - 待使用者確認：門的答案 id（入口 2 個、廁所 15 個，依名稱規則取出）。
 2. **實車**：還沒開始。每一次移動或實驗前都要使用者明確同意（NTB-5）。

@@ -1,0 +1,171 @@
+{"n": 1, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 1, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 1, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 1, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 1, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 1, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 1, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 1, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 1, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 2, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 2, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 2, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 2, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 2, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 2, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 2, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 2, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 2, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 3, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 3, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 3, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 3, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 3, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 3, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 3, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 3, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 3, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 4, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 4, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 4, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 4, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 4, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 4, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 4, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 4, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 4, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 5, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 5, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 5, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 5, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 5, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 5, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 5, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 5, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 5, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 6, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 6, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 6, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 6, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 6, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 6, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 6, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 6, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 6, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 7, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 7, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 7, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 7, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 7, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 7, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 7, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 7, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 7, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 8, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 8, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 8, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 8, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 8, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 8, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 8, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 8, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 8, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 9, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 9, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 9, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 9, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 9, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 9, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 9, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 9, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 9, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 10, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 10, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 10, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 10, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 10, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 10, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 10, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 10, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 10, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 11, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 11, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 11, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 11, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 11, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 11, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 11, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 11, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 11, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 12, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 12, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 12, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 12, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 12, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 12, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 12, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 12, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 12, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [], "unanswerable": "no class"}}
+{"n": 13, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 13, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 13, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 13, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 13, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 13, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 13, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 13, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 13, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "door", "relation": null}], "unanswerable": null}}
+{"n": 14, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 14, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 14, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 14, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 14, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 14, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 14, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 14, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 14, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 15, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 15, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 15, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 15, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 15, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 15, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 15, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 15, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 15, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "chair", "relation": null}], "unanswerable": null}}
+{"n": 16, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 16, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 16, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 16, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 16, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 16, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 16, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 16, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 16, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "plant", "relation": null}], "unanswerable": null}}
+{"n": 17, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"n": 17, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"n": 17, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"n": 17, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"n": 17, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"n": 17, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"n": 17, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"n": 17, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"n": 17, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "water cooler", "relation": null}], "unanswerable": null}}
+{"n": 18, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 18, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 18, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 18, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 18, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 18, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 18, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 18, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 18, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "table", "relation": null}], "unanswerable": null}}
+{"n": 19, "start": "c1", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"n": 19, "start": "c1", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"n": 19, "start": "c1", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"n": 19, "start": "c2", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"n": 19, "start": "c2", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"n": 19, "start": "c2", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"n": 19, "start": "c3", "rep": 1, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"n": 19, "start": "c3", "rep": 2, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
+{"n": 19, "start": "c3", "rep": 3, "system": "kw", "lang": "zh", "valid": true, "intent": {"steps": [{"class": "barrier", "relation": null}], "unanswerable": null}}
