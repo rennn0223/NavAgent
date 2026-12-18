@@ -1,0 +1,83 @@
+{
+ "version": "1.0.0",
+ "lang": "en",
+ "source": "中文版的英文直譯，由助理翻譯、使用者同意使用（第 23 輪）。翻譯版，非真人原生撰寫；譯者看過系統標籤，翻譯時刻意不對齊標籤。編號與答案和中文版逐句相同。",
+ "sentences": [
+  {
+   "n": 1,
+   "text": "Go to the main entrance"
+  },
+  {
+   "n": 2,
+   "text": "Let's take a look at the doorway"
+  },
+  {
+   "n": 3,
+   "text": "I want to rest"
+  },
+  {
+   "n": 4,
+   "text": "I want to look at the potted plants"
+  },
+  {
+   "n": 5,
+   "text": "Go to the table"
+  },
+  {
+   "n": 6,
+   "text": "Go to the chair"
+  },
+  {
+   "n": 7,
+   "text": "I want to drink some water"
+  },
+  {
+   "n": 8,
+   "text": "Where can I fill up water"
+  },
+  {
+   "n": 9,
+   "text": "I want to see the view"
+  },
+  {
+   "n": 10,
+   "text": "I want to ask the staff"
+  },
+  {
+   "n": 11,
+   "text": "I need to pee"
+  },
+  {
+   "n": 12,
+   "text": "Restroom"
+  },
+  {
+   "n": 13,
+   "text": "Where is the entrance"
+  },
+  {
+   "n": 14,
+   "text": "Where is the table"
+  },
+  {
+   "n": 15,
+   "text": "Where is the chair"
+  },
+  {
+   "n": 16,
+   "text": "Do you have potted plants"
+  },
+  {
+   "n": 17,
+   "text": "Do you have a water dispenser"
+  },
+  {
+   "n": 18,
+   "text": "Do you have tables"
+  },
+  {
+   "n": 19,
+   "text": "Do you have railings"
+  }
+ ]
+}

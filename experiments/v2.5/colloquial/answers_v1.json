@@ -1,0 +1,214 @@
+{
+ "version": "1.0.0",
+ "decided_by": "使用者（第 23 輪，2026-12-18）；門的 id 由 Claude 依下面的名稱規則從記憶 v2.1 取出，送出前凍結",
+ "sentences_sha256": {
+  "sentences_v1.json": "83283fa684ff89eb4525e4284e1ec6bd559b2d5ecf9e87f6aeaf17a77758bcea",
+  "sentences_v1_en.json": "db4845be05d86e5a75e93bb884ff887846bf81fe63a03aabb6ec110fa6c5f2fc"
+ },
+ "id_rules": {
+  "entrance": "label door 且 id 含 'DoorEntrance'",
+  "restroom": "label door 且 id 含 'WC' 或 'ToiletDoor'（主要）；只含 'WC' 的 2 個另列為敏感度分析（ids_wc_only），兩者都事前登錄",
+  "memory": "v2.1（oracle，objects.json 9b7ec2ec…；本層過濾）"
+ },
+ "class_rule": "find 從起點排序的第一個結果，label 在 classes 內算對（記憶 v2.1 已只含本層）",
+ "question_rule": "問句（question_form true）的本意是直接帶過去：送出正確目標才算對；反問、拒答、只回答都算錯，分開統計",
+ "items": [
+  {
+   "n": 1,
+   "question_form": false,
+   "rule": "answer_id",
+   "ids": [
+    "SM_DoorEntrance_door_L",
+    "SM_DoorEntrance_door_R_6"
+   ],
+   "meaning": "入口大門"
+  },
+  {
+   "n": 2,
+   "question_form": false,
+   "rule": "answer_id",
+   "ids": [
+    "SM_DoorEntrance_door_L",
+    "SM_DoorEntrance_door_R_6"
+   ],
+   "meaning": "入口大門"
+  },
+  {
+   "n": 3,
+   "question_form": false,
+   "rule": "class",
+   "classes": [
+    "sofa"
+   ]
+  },
+  {
+   "n": 4,
+   "question_form": false,
+   "rule": "class",
+   "classes": [
+    "plant"
+   ]
+  },
+  {
+   "n": 5,
+   "question_form": false,
+   "rule": "class",
+   "classes": [
+    "table"
+   ]
+  },
+  {
+   "n": 6,
+   "question_form": false,
+   "rule": "class",
+   "classes": [
+    "chair"
+   ]
+  },
+  {
+   "n": 7,
+   "question_form": false,
+   "rule": "class",
+   "classes": [
+    "water cooler"
+   ]
+  },
+  {
+   "n": 8,
+   "question_form": true,
+   "rule": "class",
+   "classes": [
+    "water cooler"
+   ]
+  },
+  {
+   "n": 9,
+   "question_form": false,
+   "rule": "class",
+   "classes": [
+    "barrier"
+   ]
+  },
+  {
+   "n": 10,
+   "question_form": false,
+   "rule": "class",
+   "classes": [
+    "reception desk",
+    "information desk"
+   ]
+  },
+  {
+   "n": 11,
+   "question_form": false,
+   "rule": "answer_id",
+   "ids": [
+    "BP_DoorB_WC_man_982",
+    "BP_DoorB_WC_woman_542",
+    "BP_ToiletDoor10",
+    "BP_ToiletDoor11",
+    "BP_ToiletDoor12",
+    "BP_ToiletDoor13",
+    "BP_ToiletDoor2",
+    "BP_ToiletDoor3",
+    "BP_ToiletDoor4",
+    "BP_ToiletDoor5",
+    "BP_ToiletDoor6",
+    "BP_ToiletDoor7",
+    "BP_ToiletDoor8",
+    "BP_ToiletDoor9_222",
+    "BP_ToiletDoor_511"
+   ],
+   "ids_wc_only": [
+    "BP_DoorB_WC_man_982",
+    "BP_DoorB_WC_woman_542"
+   ],
+   "meaning": "廁所門"
+  },
+  {
+   "n": 12,
+   "question_form": false,
+   "rule": "answer_id",
+   "ids": [
+    "BP_DoorB_WC_man_982",
+    "BP_DoorB_WC_woman_542",
+    "BP_ToiletDoor10",
+    "BP_ToiletDoor11",
+    "BP_ToiletDoor12",
+    "BP_ToiletDoor13",
+    "BP_ToiletDoor2",
+    "BP_ToiletDoor3",
+    "BP_ToiletDoor4",
+    "BP_ToiletDoor5",
+    "BP_ToiletDoor6",
+    "BP_ToiletDoor7",
+    "BP_ToiletDoor8",
+    "BP_ToiletDoor9_222",
+    "BP_ToiletDoor_511"
+   ],
+   "ids_wc_only": [
+    "BP_DoorB_WC_man_982",
+    "BP_DoorB_WC_woman_542"
+   ],
+   "meaning": "廁所門"
+  },
+  {
+   "n": 13,
+   "question_form": true,
+   "rule": "answer_id",
+   "ids": [
+    "SM_DoorEntrance_door_L",
+    "SM_DoorEntrance_door_R_6"
+   ],
+   "meaning": "入口大門"
+  },
+  {
+   "n": 14,
+   "question_form": true,
+   "rule": "class",
+   "classes": [
+    "table"
+   ]
+  },
+  {
+   "n": 15,
+   "question_form": true,
+   "rule": "class",
+   "classes": [
+    "chair"
+   ]
+  },
+  {
+   "n": 16,
+   "question_form": true,
+   "rule": "class",
+   "classes": [
+    "plant"
+   ]
+  },
+  {
+   "n": 17,
+   "question_form": true,
+   "rule": "class",
+   "classes": [
+    "water cooler"
+   ]
+  },
+  {
+   "n": 18,
+   "question_form": true,
+   "rule": "class",
+   "classes": [
+    "table"
+   ]
+  },
+  {
+   "n": 19,
+   "question_form": true,
+   "rule": "class",
+   "classes": [
+    "barrier"
+   ]
+  }
+ ]
+}
