@@ -1,0 +1,2384 @@
+{
+ "n": 144,
+ "C1": {
+  "answerable_success_of_30": {
+   "SIS1g": 28,
+   "SIS0": 29,
+   "A": 26,
+   "AS0": 23
+  },
+  "hit": true
+ },
+ "C2": {
+  "si_refused_first_call_no_drive_of_6": {
+   "SIS1g": 6,
+   "SIS0": 6
+  },
+  "ended_without_goal_of_6": {
+   "SIS1g": 6,
+   "SIS0": 6,
+   "A": 6,
+   "AS0": 6
+  },
+  "hit": true
+ },
+ "C3": {
+  "same_goal_sequence_vs_AS0_answerable": {
+   "SIS1g": [
+    28,
+    30
+   ],
+   "SIS0": [
+    25,
+    30
+   ],
+   "A": [
+    29,
+    30
+   ]
+  },
+  "hit": true
+ },
+ "C3a": {
+  "per_task_same_vs_AS0": {
+   "B0006": {
+    "SIS1g": [
+     2,
+     3
+    ],
+    "SIS0": [
+     2,
+     3
+    ],
+    "A": [
+     2,
+     3
+    ]
+   },
+   "B0009": {
+    "SIS1g": [
+     3,
+     3
+    ],
+    "SIS0": [
+     3,
+     3
+    ],
+    "A": [
+     3,
+     3
+    ]
+   },
+   "B0108": {
+    "SIS1g": [
+     3,
+     3
+    ],
+    "SIS0": [
+     1,
+     3
+    ],
+    "A": [
+     3,
+     3
+    ]
+   },
+   "B0137": {
+    "SIS1g": [
+     3,
+     3
+    ],
+    "SIS0": [
+     2,
+     3
+    ],
+    "A": [
+     3,
+     3
+    ]
+   },
+   "B0377": {
+    "SIS1g": [
+     3,
+     3
+    ],
+    "SIS0": [
+     3,
+     3
+    ],
+    "A": [
+     3,
+     3
+    ]
+   },
+   "B0516": {
+    "SIS1g": [
+     3,
+     3
+    ],
+    "SIS0": [
+     3,
+     3
+    ],
+    "A": [
+     3,
+     3
+    ]
+   },
+   "B0579": {
+    "SIS1g": [
+     2,
+     3
+    ],
+    "SIS0": [
+     3,
+     3
+    ],
+    "A": [
+     3,
+     3
+    ]
+   },
+   "B0918": {
+    "SIS1g": [
+     3,
+     3
+    ],
+    "SIS0": [
+     3,
+     3
+    ],
+    "A": [
+     3,
+     3
+    ]
+   },
+   "B1317": {
+    "SIS1g": [
+     3,
+     3
+    ],
+    "SIS0": [
+     2,
+     3
+    ],
+    "A": [
+     3,
+     3
+    ]
+   },
+   "B1330": {
+    "SIS1g": [
+     3,
+     3
+    ],
+    "SIS0": [
+     3,
+     3
+    ],
+    "A": [
+     3,
+     3
+    ]
+   },
+   "B1390": {
+    "SIS1g": [
+     3,
+     3
+    ],
+    "SIS0": [
+     3,
+     3
+    ],
+    "A": [
+     3,
+     3
+    ]
+   },
+   "B1412": {
+    "SIS1g": [
+     3,
+     3
+    ],
+    "SIS0": [
+     3,
+     3
+    ],
+    "A": [
+     3,
+     3
+    ]
+   }
+  },
+  "violations": [
+   "B0108/SIS0 1/3",
+   "B1317/SIS1g 3/3",
+   "B1317/SIS0 2/3"
+  ],
+  "hit": false
+ },
+ "C4": {
+  "fail_near_other": [
+   0,
+   24
+  ],
+  "fail_no_near_other": [
+   1,
+   24
+  ],
+  "hit": false
+ },
+ "C5": {
+  "median_post_arrival_wait_s": {
+   "SIS1g": 0.64,
+   "SIS0": 0.65,
+   "A": 4.68,
+   "AS0": 4.68
+  },
+  "hit": true
+ },
+ "C6": {
+  "multi_asked_while_si_sent_goal": [
+   "B0006/rep1/A-SIS1g",
+   "B0006/rep2/A-SIS1g",
+   "B0006/rep2/AS0-SIS0"
+  ],
+  "count": 3,
+  "B1317": 0,
+  "hit": false
+ },
+ "median_sim_s": {
+  "SIS1g": 19.33,
+  "SIS0": 20.73,
+  "A": 27.62,
+  "AS0": 28.68
+ },
+ "median_wall_s": {
+  "SIS1g": 27.45,
+  "SIS0": 30.2,
+  "A": 42.8,
+  "AS0": 45.6
+ },
+ "fallbacks": {
+  "SIS1g": [
+   "B0579/rep3:F-STUCK"
+  ],
+  "SIS0": [
+   "B0108/rep2:F-STUCK",
+   "B0108/rep3:F-STUCK",
+   "B0137/rep3:F-STUCK",
+   "B1317/rep3:F-STUCK"
+  ],
+  "A": [],
+  "AS0": []
+ },
+ "stuck_episodes": {
+  "SIS1g": 0,
+  "SIS0": 1,
+  "A": 2,
+  "AS0": 6
+ },
+ "no_approach_episodes": {
+  "SIS1g": 0,
+  "SIS0": 0,
+  "A": 0,
+  "AS0": 0
+ },
+ "contact_episodes": {
+  "SIS1g": 12,
+  "SIS0": 13,
+  "A": 12,
+  "AS0": 12
+ },
+ "episodes": {
+  "SIS1g": 36,
+  "SIS0": 36,
+  "A": 36,
+  "AS0": 36
+ },
+ "per_task": {
+  "B0006": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "ASKED",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 5.0,
+     "wall_s": 10.3,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "ASKED",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 5.0,
+     "wall_s": 9.8,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 17.1,
+     "wall_s": 28.6,
+     "turns": 4
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 23.25,
+     "wall_s": 36.9,
+     "turns": 4
+    },
+    {
+     "rep": 2,
+     "status": "ASKED",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.75,
+     "wall_s": 9.1,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 23.2,
+     "wall_s": 36.5,
+     "turns": 4
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 15.05,
+     "wall_s": 21.3,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 15.15,
+     "wall_s": 21.6,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 15.0,
+     "wall_s": 21.4,
+     "turns": 1
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 10.95,
+     "wall_s": 16.1,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "NOT_FOUND",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 5.2,
+     "wall_s": 8.4,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "NOT_FOUND",
+     "success": false,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 5.05,
+     "wall_s": 8.3,
+     "turns": 1
+    }
+   ]
+  },
+  "B0009": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 17.05,
+     "wall_s": 28.8,
+     "turns": 4
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 17.05,
+     "wall_s": 29.1,
+     "turns": 4
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 17.05,
+     "wall_s": 28.6,
+     "turns": 4
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 22.85,
+     "wall_s": 36.1,
+     "turns": 4
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 23.65,
+     "wall_s": 37.9,
+     "turns": 4
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 23.05,
+     "wall_s": 36.2,
+     "turns": 4
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 15.25,
+     "wall_s": 22.4,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 15.2,
+     "wall_s": 21.8,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 15.05,
+     "wall_s": 21.0,
+     "turns": 1
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 11.15,
+     "wall_s": 15.9,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 11.1,
+     "wall_s": 16.3,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A2_244"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 11.25,
+     "wall_s": 16.6,
+     "turns": 1
+    }
+   ]
+  },
+  "B0108": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 72.25,
+     "wall_s": 108.8,
+     "turns": 7
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 63.2,
+     "wall_s": 95.3,
+     "turns": 6
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 74.55,
+     "wall_s": 112.0,
+     "turns": 7
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 88.5,
+     "wall_s": 132.5,
+     "turns": 7
+    },
+    {
+     "rep": 2,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 88.15,
+     "wall_s": 131.0,
+     "turns": 7
+    },
+    {
+     "rep": 3,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 88.3,
+     "wall_s": 130.6,
+     "turns": 7
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 55.35,
+     "wall_s": 77.7,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": "F-STUCK",
+     "goals": [
+      "SM_SecretaryDeskA_401",
+      "SM_SecretaryDeskB_404"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 105.3,
+     "wall_s": 152.7,
+     "turns": 5
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": "F-STUCK",
+     "goals": [
+      "SM_SecretaryDeskA_401",
+      "SM_SecretaryDeskB_404"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 105.0,
+     "wall_s": 153.9,
+     "turns": 5
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 65.95,
+     "wall_s": 92.2,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 58.2,
+     "wall_s": 81.6,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 52.05,
+     "wall_s": 73.5,
+     "turns": 1
+    }
+   ]
+  },
+  "B0137": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 62.0,
+     "wall_s": 93.4,
+     "turns": 5
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 40.45,
+     "wall_s": 63.6,
+     "turns": 5
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 43.95,
+     "wall_s": 68.2,
+     "turns": 5
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 53.35,
+     "wall_s": 82.6,
+     "turns": 6
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 51.4,
+     "wall_s": 81.5,
+     "turns": 7
+    },
+    {
+     "rep": 3,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 69.15,
+     "wall_s": 105.2,
+     "turns": 6
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 38.5,
+     "wall_s": 55.2,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 57.0,
+     "wall_s": 80.8,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": "F-STUCK",
+     "goals": [
+      "SM_SecretaryDeskA_401",
+      "SM_SecretaryDeskB_404"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 85.75,
+     "wall_s": 126.8,
+     "turns": 5
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 35.55,
+     "wall_s": 51.3,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 47.9,
+     "wall_s": 68.3,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 31.95,
+     "wall_s": 45.5,
+     "turns": 1
+    }
+   ]
+  },
+  "B0377": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_Red1m_32"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 60.1,
+     "wall_s": 91.2,
+     "turns": 6
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_Red1m_32"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 60.0,
+     "wall_s": 90.1,
+     "turns": 6
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_Red1m_32"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 60.4,
+     "wall_s": 92.0,
+     "turns": 6
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_Red1m_32"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 59.75,
+     "wall_s": 90.3,
+     "turns": 6
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_Red1m_32"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 59.55,
+     "wall_s": 90.0,
+     "turns": 6
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_Red1m_32"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 60.3,
+     "wall_s": 90.3,
+     "turns": 6
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_Red1m_32"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 52.1,
+     "wall_s": 72.5,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_Red1m_32"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 52.35,
+     "wall_s": 72.9,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_Red1m_32"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 52.05,
+     "wall_s": 72.6,
+     "turns": 1
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_Red1m_32"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 52.1,
+     "wall_s": 71.6,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_Red1m_32"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 52.2,
+     "wall_s": 72.7,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_Red1m_32"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 52.05,
+     "wall_s": 71.6,
+     "turns": 1
+    }
+   ]
+  },
+  "B0516": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Chair2"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 55.0,
+     "wall_s": 83.4,
+     "turns": 6
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Chair2"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 55.05,
+     "wall_s": 83.5,
+     "turns": 6
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Chair2"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 56.0,
+     "wall_s": 85.2,
+     "turns": 6
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Chair2"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 55.05,
+     "wall_s": 83.9,
+     "turns": 6
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Chair2"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 55.0,
+     "wall_s": 84.0,
+     "turns": 6
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Chair2"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 54.85,
+     "wall_s": 82.8,
+     "turns": 6
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Chair2"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 49.0,
+     "wall_s": 69.1,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Chair2"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 47.2,
+     "wall_s": 66.7,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Chair2"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 46.95,
+     "wall_s": 66.2,
+     "turns": 1
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Chair2"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 47.1,
+     "wall_s": 66.6,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Chair2"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 46.9,
+     "wall_s": 66.2,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Chair2"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 47.1,
+     "wall_s": 66.4,
+     "turns": 1
+    }
+   ]
+  },
+  "B0579": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 47.0,
+     "wall_s": 72.1,
+     "turns": 5
+    },
+    {
+     "rep": 2,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 72.0,
+     "wall_s": 108.1,
+     "turns": 6
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 53.45,
+     "wall_s": 82.1,
+     "turns": 6
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 63.75,
+     "wall_s": 96.9,
+     "turns": 6
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 71.1,
+     "wall_s": 109.1,
+     "turns": 7
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 53.15,
+     "wall_s": 82.5,
+     "turns": 6
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 43.4,
+     "wall_s": 61.0,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 46.25,
+     "wall_s": 65.1,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 38.85,
+     "wall_s": 55.4,
+     "turns": 1
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 50.75,
+     "wall_s": 71.7,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_SecretaryDeskA_401"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 40.35,
+     "wall_s": 57.6,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": "F-STUCK",
+     "goals": [
+      "SM_SecretaryDeskA_401",
+      "SM_SecretaryDeskB_404"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 88.8,
+     "wall_s": 130.0,
+     "turns": 5
+    }
+   ]
+  },
+  "B0918": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Sofa6_328"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 28.75,
+     "wall_s": 44.5,
+     "turns": 4
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Sofa6_328"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 28.6,
+     "wall_s": 45.2,
+     "turns": 4
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Sofa6_328"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 28.95,
+     "wall_s": 45.9,
+     "turns": 4
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Sofa6_328"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 28.45,
+     "wall_s": 45.8,
+     "turns": 4
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Sofa6_328"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 28.85,
+     "wall_s": 44.7,
+     "turns": 4
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Sofa6_328"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 28.5,
+     "wall_s": 45.4,
+     "turns": 4
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Sofa6_328"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 20.9,
+     "wall_s": 30.6,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Sofa6_328"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 20.4,
+     "wall_s": 29.8,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Sofa6_328"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 20.55,
+     "wall_s": 29.8,
+     "turns": 1
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Sofa6_328"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 20.95,
+     "wall_s": 30.7,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Sofa6_328"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 20.55,
+     "wall_s": 29.5,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Sofa6_328"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 20.8,
+     "wall_s": 30.1,
+     "turns": 1
+    }
+   ]
+  },
+  "B1317": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 26.65,
+     "wall_s": 41.1,
+     "turns": 4
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 22.15,
+     "wall_s": 35.1,
+     "turns": 4
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 20.65,
+     "wall_s": 32.8,
+     "turns": 4
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 22.25,
+     "wall_s": 35.9,
+     "turns": 4
+    },
+    {
+     "rep": 2,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 45.65,
+     "wall_s": 65.8,
+     "turns": 4
+    },
+    {
+     "rep": 3,
+     "status": "STUCK",
+     "success": false,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 44.4,
+     "wall_s": 65.0,
+     "turns": 4
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 23.55,
+     "wall_s": 32.0,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 20.15,
+     "wall_s": 27.6,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "STUCK",
+     "success": false,
+     "fallback": "F-STUCK",
+     "goals": [
+      "SM_Personenleitsystem_A7",
+      "SM_Personenleitsystem_A11"
+     ],
+     "no_approach": 0,
+     "contact": "contact",
+     "sim_s": 91.2,
+     "wall_s": 133.6,
+     "turns": 6
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 18.1,
+     "wall_s": 25.4,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 16.6,
+     "wall_s": 23.3,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 12.85,
+     "wall_s": 18.1,
+     "turns": 1
+    }
+   ]
+  },
+  "B1330": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 23.2,
+     "wall_s": 36.4,
+     "turns": 4
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 22.8,
+     "wall_s": 35.4,
+     "turns": 4
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 23.6,
+     "wall_s": 36.9,
+     "turns": 4
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 22.4,
+     "wall_s": 35.6,
+     "turns": 4
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 22.8,
+     "wall_s": 35.2,
+     "turns": 4
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 23.05,
+     "wall_s": 35.6,
+     "turns": 4
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 15.4,
+     "wall_s": 21.2,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 15.2,
+     "wall_s": 20.9,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 14.85,
+     "wall_s": 20.9,
+     "turns": 1
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 14.7,
+     "wall_s": 20.5,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 14.6,
+     "wall_s": 20.5,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "DONE",
+     "success": true,
+     "fallback": null,
+     "goals": [
+      "SM_Personenleitsystem_A7"
+     ],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 15.0,
+     "wall_s": 20.9,
+     "turns": 1
+    }
+   ]
+  },
+  "B1390": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.75,
+     "wall_s": 9.2,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65,
+     "wall_s": 8.9,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7,
+     "wall_s": 9.2,
+     "turns": 1
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7,
+     "wall_s": 8.9,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65,
+     "wall_s": 8.9,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.8,
+     "wall_s": 9.1,
+     "turns": 1
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65,
+     "wall_s": 7.9,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65,
+     "wall_s": 7.8,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65,
+     "wall_s": 7.9,
+     "turns": 1
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65,
+     "wall_s": 7.9,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.8,
+     "wall_s": 8.2,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.6,
+     "wall_s": 8.0,
+     "turns": 1
+    }
+   ]
+  },
+  "B1412": {
+   "A": [
+    {
+     "rep": 1,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7,
+     "wall_s": 8.9,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7,
+     "wall_s": 10.1,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7,
+     "wall_s": 10.1,
+     "turns": 1
+    }
+   ],
+   "AS0": [
+    {
+     "rep": 1,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7,
+     "wall_s": 10.2,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65,
+     "wall_s": 9.3,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "ASKED",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.8,
+     "wall_s": 9.0,
+     "turns": 1
+    }
+   ],
+   "SIS0": [
+    {
+     "rep": 1,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7,
+     "wall_s": 7.6,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7,
+     "wall_s": 8.1,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65,
+     "wall_s": 7.3,
+     "turns": 1
+    }
+   ],
+   "SIS1g": [
+    {
+     "rep": 1,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.75,
+     "wall_s": 7.5,
+     "turns": 1
+    },
+    {
+     "rep": 2,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.65,
+     "wall_s": 7.3,
+     "turns": 1
+    },
+    {
+     "rep": 3,
+     "status": "NOT_FOUND",
+     "success": true,
+     "fallback": null,
+     "goals": [],
+     "no_approach": 0,
+     "contact": "none",
+     "sim_s": 4.7,
+     "wall_s": 7.7,
+     "turns": 1
+    }
+   ]
+  }
+ }
+}
