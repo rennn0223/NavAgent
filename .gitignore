@@ -9,3 +9,6 @@ dist/
 runs/
 experiments/vision_nav/runs/
 docs/papers/
+
+# round 23: empty stderr captures of the colloquial sends (kept on disk, user decision 2026-12-18)
+experiments/v2.5/colloquial/results/*.err
