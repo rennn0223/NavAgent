@@ -1,0 +1,189 @@
+{
+ "si9_L4": {
+  "pairs": 27,
+  "of": 27,
+  "dropped": [],
+  "median_sim_s": {
+   "SIS1g": 13.2,
+   "SIS0": 17.1,
+   "A": 20.8,
+   "AS0": 25.15
+  },
+  "median_wall_s": {
+   "SIS1g": 19.0,
+   "SIS0": 24.4,
+   "A": 33.4,
+   "AS0": 40.0
+  },
+  "median_diff_vs_SIS1g_sim_s": {
+   "SIS0": 2.25,
+   "A": 7.25,
+   "AS0": 10.5
+  },
+  "median_diff_vs_SIS1g_wall_s": {
+   "SIS0": 3.1,
+   "A": 14.2,
+   "AS0": 19.1
+  },
+  "same_goals_vs_AS0": {
+   "SIS1g": [
+    27,
+    27
+   ],
+   "SIS0": [
+    27,
+    27
+   ],
+   "A": [
+    27,
+    27
+   ]
+  },
+  "success": {
+   "SIS1g": [
+    27,
+    27
+   ],
+   "SIS0": [
+    27,
+    27
+   ],
+   "A": [
+    27,
+    27
+   ],
+   "AS0": [
+    27,
+    27
+   ]
+  }
+ },
+ "si9_L8": {
+  "pairs": 27,
+  "of": 27,
+  "dropped": [],
+  "median_sim_s": {
+   "SIS1g": 17.05,
+   "SIS0": 21.1,
+   "A": 32.85,
+   "AS0": 37.15
+  },
+  "median_wall_s": {
+   "SIS1g": 24.1,
+   "SIS0": 29.7,
+   "A": 52.0,
+   "AS0": 55.6
+  },
+  "median_diff_vs_SIS1g_sim_s": {
+   "SIS0": 0.4,
+   "A": 19.45,
+   "AS0": 22.15
+  },
+  "median_diff_vs_SIS1g_wall_s": {
+   "SIS0": 0.8,
+   "A": 29.3,
+   "AS0": 33.5
+  },
+  "same_goals_vs_AS0": {
+   "SIS1g": [
+    27,
+    27
+   ],
+   "SIS0": [
+    27,
+    27
+   ],
+   "A": [
+    27,
+    27
+   ]
+  },
+  "success": {
+   "SIS1g": [
+    27,
+    27
+   ],
+   "SIS0": [
+    27,
+    27
+   ],
+   "A": [
+    27,
+    27
+   ],
+   "AS0": [
+    27,
+    27
+   ]
+  }
+ },
+ "bank12b": {
+  "pairs": 27,
+  "of": 36,
+  "dropped": [
+   "B0108/rep1",
+   "B0108/rep2",
+   "B0108/rep3",
+   "B0137/rep1",
+   "B0137/rep3",
+   "B0579/rep2",
+   "B0579/rep3",
+   "B1317/rep2",
+   "B1317/rep3"
+  ],
+  "median_sim_s": {
+   "SIS1g": 14.7,
+   "SIS0": 15.25,
+   "A": 23.2,
+   "AS0": 23.2
+  },
+  "median_wall_s": {
+   "SIS1g": 20.5,
+   "SIS0": 21.8,
+   "A": 36.4,
+   "AS0": 36.5
+  },
+  "median_diff_vs_SIS1g_sim_s": {
+   "SIS0": 0.05,
+   "A": 7.8,
+   "AS0": 7.7
+  },
+  "median_diff_vs_SIS1g_wall_s": {
+   "SIS0": 0.5,
+   "A": 13.8,
+   "AS0": 15.2
+  },
+  "same_goals_vs_AS0": {
+   "SIS1g": [
+    20,
+    21
+   ],
+   "SIS0": [
+    20,
+    21
+   ],
+   "A": [
+    20,
+    21
+   ]
+  },
+  "success": {
+   "SIS1g": [
+    25,
+    27
+   ],
+   "SIS0": [
+    27,
+    27
+   ],
+   "A": [
+    25,
+    27
+   ],
+   "AS0": [
+    26,
+    27
+   ]
+  }
+ }
+}

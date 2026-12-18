@@ -328,6 +328,27 @@ from the goal; the rotation commands barely move the robot and SimpleProgressChe
 Results from before a fix are kept as recorded and are not re-scored; comparisons across a fix boundary are reported as
 such.
 
+## 導航層已知限制（Navigation-layer known limitations; not fixed, environment frozen at v1.8）
+
+- **AMCL drift on the info-desk route**: see "Known localization limitation" under Failure classes.
+- **Long routes through doors (round 22, 2026-12-18; post-hoc, `experiments/v2.5/RESULTS_r22_posthoc.md` §2)**:
+  routes from the start area to y > 24 m pass two doorways, `SM_DoorEntrance_door_L` (box x −5.0…−1.0, y 11.9…12.1)
+  and `BP_Door_250cm_488` (box x −4.2…−2.0, y 23.1…24.1); routes to the west side pass `BP_Door_250cm2`.
+  - bank12b (round 21): all 48 episodes of the four tasks whose target is past y 24 m (B0108, B0137, B0579 to
+    `SM_SecretaryDeskA_401`; B0516 to `SM_Chair2`) touched both doorways in every group. bank12 (round 20): B0422,
+    B0691, B1431, 36 episodes, the same doorways or `BP_Door_250cm2`.
+  - The contacts are the robot's four wheels (drive and caster) against the door frame, pair impulse 2.6–12.0 N·s;
+    contact starts at about 36 % (first doorway) and 80 % (second doorway) of the driven path, and the robot keeps
+    driving (Nav2 reports no error there).
+  - The fixed 9-task set (si9, real) never goes past y 11.8 m (sim truth, 324 episodes): its 0 contacts say nothing
+    about doorways.
+  - Not fixed (simulation frozen). Inference, not checked: the costmap footprint (0.5 m wide, padding 0.25 m) and the
+    1.0 m inflation do not keep the wheels off the frame in a ~2 m doorway.
+- **Near-goal stop at `SM_SecretaryDeskA_401` and barriers (round 22, post-hoc)**: the 9 STUCK episodes of bank12b
+  ended NO_PROGRESS 0.17–0.27 m from the approach pose (0.53–0.66 m from the object), i.e. beyond the v1.8
+  `xy_goal_tolerance` 0.15 m; they are not at the doorways. The single-intent groups retarget after F-STUCK; the
+  multi-turn groups stop.
+
 ## Task sets
 | File | Version | Status |
 |---|---|---|

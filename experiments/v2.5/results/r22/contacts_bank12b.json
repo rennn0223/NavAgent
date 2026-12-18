@@ -1,0 +1,1721 @@
+{
+ "episodes": 144,
+ "per_task_group": {
+  "B0006": {
+   "AS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "A": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS1g": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   }
+  },
+  "B0009": {
+   "AS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "A": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS1g": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   }
+  },
+  "B0108": {
+   "AS0": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   },
+   "A": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   },
+   "SIS0": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   },
+   "SIS1g": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   }
+  },
+  "B0137": {
+   "AS0": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   },
+   "A": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   },
+   "SIS0": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   },
+   "SIS1g": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   }
+  },
+  "B0377": {
+   "AS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "A": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS1g": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   }
+  },
+  "B0516": {
+   "AS0": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   },
+   "A": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   },
+   "SIS0": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   },
+   "SIS1g": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   }
+  },
+  "B0579": {
+   "AS0": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   },
+   "A": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   },
+   "SIS0": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   },
+   "SIS1g": {
+    "contact": 3,
+    "near": 0,
+    "n": 3
+   }
+  },
+  "B0918": {
+   "AS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "A": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS1g": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   }
+  },
+  "B1317": {
+   "AS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "A": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS0": {
+    "contact": 1,
+    "near": 0,
+    "n": 3
+   },
+   "SIS1g": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   }
+  },
+  "B1330": {
+   "AS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "A": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS1g": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   }
+  },
+  "B1390": {
+   "AS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "A": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS1g": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   }
+  },
+  "B1412": {
+   "AS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "A": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS0": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   },
+   "SIS1g": {
+    "contact": 0,
+    "near": 0,
+    "n": 3
+   }
+  }
+ },
+ "objects": {
+  "/World/GroundPlane/CollisionPlane": {
+   "episodes": 1,
+   "tasks": [
+    "B1317"
+   ],
+   "x_med": -6.0,
+   "y_med": 8.0,
+   "progress_med": 0.0,
+   "progress_min": 0.0,
+   "progress_max": 0.0,
+   "to_goal_m_med": 7.4
+  },
+  "BP_Door_250cm_488": {
+   "episodes": 48,
+   "tasks": [
+    "B0108",
+    "B0137",
+    "B0516",
+    "B0579"
+   ],
+   "x_med": -2.98,
+   "y_med": 23.79,
+   "progress_med": 0.8,
+   "progress_min": 0.73,
+   "progress_max": 0.86,
+   "to_goal_m_med": 5.0
+  },
+  "GroundPlane": {
+   "episodes": 1,
+   "tasks": [
+    "B1317"
+   ],
+   "x_med": -6.0,
+   "y_med": 8.0,
+   "progress_med": 0.0,
+   "progress_min": 0.0,
+   "progress_max": 0.0,
+   "to_goal_m_med": 7.4
+  },
+  "SM_DoorEntrance_door_L": {
+   "episodes": 48,
+   "tasks": [
+    "B0108",
+    "B0137",
+    "B0516",
+    "B0579"
+   ],
+   "x_med": -2.94,
+   "y_med": 11.84,
+   "progress_med": 0.36,
+   "progress_min": 0.22,
+   "progress_max": 0.53,
+   "to_goal_m_med": 15.3
+  },
+  "SM_Personenleitsystem_A7": {
+   "episodes": 1,
+   "tasks": [
+    "B1317"
+   ],
+   "x_med": -5.55,
+   "y_med": 4.86,
+   "progress_med": 0.36,
+   "progress_min": 0.36,
+   "progress_max": 0.36,
+   "to_goal_m_med": 6.5
+  }
+ },
+ "episode_list": [
+  {
+   "task": "B0108",
+   "group": "AS0",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 33.97,
+     "x": -2.95,
+     "y": 11.83,
+     "progress": 0.53,
+     "driven_m": 19.1,
+     "path_m": 36.2,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 48.92,
+     "x": -2.96,
+     "y": 23.78,
+     "progress": 0.86,
+     "driven_m": 31.1,
+     "path_m": 36.2,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0137",
+   "group": "AS0",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 14.7,
+     "x": -3.15,
+     "y": 11.84,
+     "progress": 0.22,
+     "driven_m": 5.0,
+     "path_m": 22.2,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 29.65,
+     "x": -3.03,
+     "y": 23.8,
+     "progress": 0.76,
+     "driven_m": 16.9,
+     "path_m": 22.2,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0516",
+   "group": "AS0",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 26.17,
+     "x": -2.89,
+     "y": 11.82,
+     "progress": 0.43,
+     "driven_m": 13.4,
+     "path_m": 30.8,
+     "to_goal_m": 15.8
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 41.12,
+     "x": -2.97,
+     "y": 23.82,
+     "progress": 0.82,
+     "driven_m": 25.4,
+     "path_m": 30.8,
+     "to_goal_m": 5.3
+    }
+   ]
+  },
+  {
+   "task": "B0579",
+   "group": "AS0",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 17.95,
+     "x": -2.97,
+     "y": 11.81,
+     "progress": 0.29,
+     "driven_m": 7.2,
+     "path_m": 24.4,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 32.88,
+     "x": -3.01,
+     "y": 23.77,
+     "progress": 0.78,
+     "driven_m": 19.1,
+     "path_m": 24.4,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0108",
+   "group": "A",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 25.88,
+     "x": -2.91,
+     "y": 11.86,
+     "progress": 0.53,
+     "driven_m": 19.1,
+     "path_m": 36.3,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 40.83,
+     "x": -2.96,
+     "y": 23.81,
+     "progress": 0.86,
+     "driven_m": 31.1,
+     "path_m": 36.3,
+     "to_goal_m": 4.9
+    }
+   ]
+  },
+  {
+   "task": "B0137",
+   "group": "A",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 6.77,
+     "x": -3.12,
+     "y": 11.83,
+     "progress": 0.23,
+     "driven_m": 5.0,
+     "path_m": 22.2,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 21.7,
+     "x": -3.0,
+     "y": 23.79,
+     "progress": 0.77,
+     "driven_m": 17.0,
+     "path_m": 22.2,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0516",
+   "group": "A",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 26.18,
+     "x": -2.9,
+     "y": 11.86,
+     "progress": 0.44,
+     "driven_m": 13.4,
+     "path_m": 30.8,
+     "to_goal_m": 15.7
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 41.12,
+     "x": -2.94,
+     "y": 23.78,
+     "progress": 0.82,
+     "driven_m": 25.4,
+     "path_m": 30.8,
+     "to_goal_m": 5.3
+    }
+   ]
+  },
+  {
+   "task": "B0579",
+   "group": "A",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 17.77,
+     "x": -3.0,
+     "y": 11.88,
+     "progress": 0.3,
+     "driven_m": 7.2,
+     "path_m": 24.4,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 32.7,
+     "x": -2.98,
+     "y": 23.79,
+     "progress": 0.79,
+     "driven_m": 19.1,
+     "path_m": 24.4,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0108",
+   "group": "SIS0",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 30.08,
+     "x": -2.91,
+     "y": 11.81,
+     "progress": 0.53,
+     "driven_m": 19.1,
+     "path_m": 36.3,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 45.03,
+     "x": -2.97,
+     "y": 23.81,
+     "progress": 0.86,
+     "driven_m": 31.1,
+     "path_m": 36.3,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0137",
+   "group": "SIS0",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 10.77,
+     "x": -3.16,
+     "y": 11.83,
+     "progress": 0.23,
+     "driven_m": 5.0,
+     "path_m": 22.2,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 25.7,
+     "x": -2.93,
+     "y": 23.79,
+     "progress": 0.77,
+     "driven_m": 17.0,
+     "path_m": 22.2,
+     "to_goal_m": 4.9
+    }
+   ]
+  },
+  {
+   "task": "B0516",
+   "group": "SIS0",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 22.1,
+     "x": -2.89,
+     "y": 11.84,
+     "progress": 0.43,
+     "driven_m": 13.4,
+     "path_m": 30.8,
+     "to_goal_m": 15.8
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 37.03,
+     "x": -3.0,
+     "y": 23.75,
+     "progress": 0.82,
+     "driven_m": 25.3,
+     "path_m": 30.8,
+     "to_goal_m": 5.3
+    }
+   ]
+  },
+  {
+   "task": "B0579",
+   "group": "SIS0",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 13.9,
+     "x": -2.99,
+     "y": 11.84,
+     "progress": 0.29,
+     "driven_m": 7.2,
+     "path_m": 24.5,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 28.85,
+     "x": -3.03,
+     "y": 23.8,
+     "progress": 0.78,
+     "driven_m": 19.2,
+     "path_m": 24.5,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0108",
+   "group": "SIS1g",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 25.87,
+     "x": -2.96,
+     "y": 11.87,
+     "progress": 0.53,
+     "driven_m": 19.1,
+     "path_m": 36.3,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 40.8,
+     "x": -2.93,
+     "y": 23.79,
+     "progress": 0.86,
+     "driven_m": 31.1,
+     "path_m": 36.3,
+     "to_goal_m": 4.9
+    }
+   ]
+  },
+  {
+   "task": "B0137",
+   "group": "SIS1g",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 6.68,
+     "x": -3.19,
+     "y": 11.86,
+     "progress": 0.23,
+     "driven_m": 5.0,
+     "path_m": 22.2,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 21.62,
+     "x": -2.99,
+     "y": 23.77,
+     "progress": 0.76,
+     "driven_m": 16.9,
+     "path_m": 22.2,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0516",
+   "group": "SIS1g",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 22.13,
+     "x": -2.85,
+     "y": 11.86,
+     "progress": 0.44,
+     "driven_m": 13.4,
+     "path_m": 30.8,
+     "to_goal_m": 15.7
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 37.08,
+     "x": -3.02,
+     "y": 23.77,
+     "progress": 0.82,
+     "driven_m": 25.4,
+     "path_m": 30.8,
+     "to_goal_m": 5.3
+    }
+   ]
+  },
+  {
+   "task": "B0579",
+   "group": "SIS1g",
+   "rep": 1,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 13.8,
+     "x": -2.98,
+     "y": 11.85,
+     "progress": 0.3,
+     "driven_m": 7.2,
+     "path_m": 24.3,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 28.73,
+     "x": -3.0,
+     "y": 23.76,
+     "progress": 0.79,
+     "driven_m": 19.1,
+     "path_m": 24.3,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0108",
+   "group": "AS0",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 33.88,
+     "x": -2.94,
+     "y": 11.82,
+     "progress": 0.53,
+     "driven_m": 19.1,
+     "path_m": 36.2,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 48.83,
+     "x": -2.96,
+     "y": 23.8,
+     "progress": 0.86,
+     "driven_m": 31.1,
+     "path_m": 36.2,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0137",
+   "group": "AS0",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 14.68,
+     "x": -3.17,
+     "y": 11.86,
+     "progress": 0.22,
+     "driven_m": 5.0,
+     "path_m": 22.3,
+     "to_goal_m": 15.7
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 33.92,
+     "x": -2.93,
+     "y": 23.78,
+     "progress": 0.76,
+     "driven_m": 16.9,
+     "path_m": 22.3,
+     "to_goal_m": 5.2
+    }
+   ]
+  },
+  {
+   "task": "B0516",
+   "group": "AS0",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 26.07,
+     "x": -2.88,
+     "y": 11.82,
+     "progress": 0.43,
+     "driven_m": 13.4,
+     "path_m": 30.8,
+     "to_goal_m": 15.8
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 41.03,
+     "x": -3.03,
+     "y": 23.76,
+     "progress": 0.82,
+     "driven_m": 25.3,
+     "path_m": 30.8,
+     "to_goal_m": 5.4
+    }
+   ]
+  },
+  {
+   "task": "B0579",
+   "group": "AS0",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 17.8,
+     "x": -2.94,
+     "y": 11.85,
+     "progress": 0.29,
+     "driven_m": 7.2,
+     "path_m": 24.4,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 32.73,
+     "x": -2.97,
+     "y": 23.76,
+     "progress": 0.78,
+     "driven_m": 19.1,
+     "path_m": 24.4,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0108",
+   "group": "A",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 25.98,
+     "x": -2.89,
+     "y": 11.82,
+     "progress": 0.53,
+     "driven_m": 19.1,
+     "path_m": 36.4,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 40.92,
+     "x": -2.99,
+     "y": 23.81,
+     "progress": 0.86,
+     "driven_m": 31.1,
+     "path_m": 36.4,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0137",
+   "group": "A",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 6.8,
+     "x": -3.11,
+     "y": 11.8,
+     "progress": 0.22,
+     "driven_m": 5.0,
+     "path_m": 22.3,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 21.73,
+     "x": -3.02,
+     "y": 23.76,
+     "progress": 0.76,
+     "driven_m": 17.0,
+     "path_m": 22.3,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0516",
+   "group": "A",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 26.13,
+     "x": -2.83,
+     "y": 11.79,
+     "progress": 0.43,
+     "driven_m": 13.3,
+     "path_m": 30.8,
+     "to_goal_m": 15.8
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 41.12,
+     "x": -2.99,
+     "y": 23.82,
+     "progress": 0.82,
+     "driven_m": 25.4,
+     "path_m": 30.8,
+     "to_goal_m": 5.3
+    }
+   ]
+  },
+  {
+   "task": "B0579",
+   "group": "A",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 17.93,
+     "x": -2.96,
+     "y": 11.86,
+     "progress": 0.3,
+     "driven_m": 7.2,
+     "path_m": 24.3,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 32.87,
+     "x": -3.02,
+     "y": 23.81,
+     "progress": 0.79,
+     "driven_m": 19.2,
+     "path_m": 24.3,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0108",
+   "group": "SIS0",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 30.02,
+     "x": -2.94,
+     "y": 11.83,
+     "progress": 0.51,
+     "driven_m": 19.1,
+     "path_m": 37.2,
+     "to_goal_m": 15.9
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 44.95,
+     "x": -2.96,
+     "y": 23.75,
+     "progress": 0.83,
+     "driven_m": 31.1,
+     "path_m": 37.2,
+     "to_goal_m": 5.4
+    }
+   ]
+  },
+  {
+   "task": "B0137",
+   "group": "SIS0",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 10.78,
+     "x": -3.15,
+     "y": 11.82,
+     "progress": 0.23,
+     "driven_m": 5.0,
+     "path_m": 22.2,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 25.73,
+     "x": -2.98,
+     "y": 23.78,
+     "progress": 0.76,
+     "driven_m": 17.0,
+     "path_m": 22.2,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0516",
+   "group": "SIS0",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 22.18,
+     "x": -2.87,
+     "y": 11.81,
+     "progress": 0.43,
+     "driven_m": 13.4,
+     "path_m": 30.9,
+     "to_goal_m": 15.8
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 37.13,
+     "x": -3.0,
+     "y": 23.76,
+     "progress": 0.82,
+     "driven_m": 25.4,
+     "path_m": 30.9,
+     "to_goal_m": 5.3
+    }
+   ]
+  },
+  {
+   "task": "B0579",
+   "group": "SIS0",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 13.95,
+     "x": -2.93,
+     "y": 11.85,
+     "progress": 0.29,
+     "driven_m": 7.2,
+     "path_m": 24.4,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 28.9,
+     "x": -2.97,
+     "y": 23.77,
+     "progress": 0.78,
+     "driven_m": 19.1,
+     "path_m": 24.4,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0108",
+   "group": "SIS1g",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 25.95,
+     "x": -2.9,
+     "y": 11.85,
+     "progress": 0.53,
+     "driven_m": 19.1,
+     "path_m": 36.2,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 40.88,
+     "x": -2.98,
+     "y": 23.8,
+     "progress": 0.86,
+     "driven_m": 31.1,
+     "path_m": 36.2,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0137",
+   "group": "SIS1g",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 6.73,
+     "x": -3.16,
+     "y": 11.85,
+     "progress": 0.23,
+     "driven_m": 5.0,
+     "path_m": 22.2,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 21.68,
+     "x": -2.92,
+     "y": 23.81,
+     "progress": 0.76,
+     "driven_m": 17.0,
+     "path_m": 22.2,
+     "to_goal_m": 4.9
+    }
+   ]
+  },
+  {
+   "task": "B0516",
+   "group": "SIS1g",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 22.17,
+     "x": -2.87,
+     "y": 11.83,
+     "progress": 0.43,
+     "driven_m": 13.4,
+     "path_m": 30.8,
+     "to_goal_m": 15.8
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 37.1,
+     "x": -2.98,
+     "y": 23.78,
+     "progress": 0.82,
+     "driven_m": 25.4,
+     "path_m": 30.8,
+     "to_goal_m": 5.3
+    }
+   ]
+  },
+  {
+   "task": "B0579",
+   "group": "SIS1g",
+   "rep": 2,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 13.85,
+     "x": -2.98,
+     "y": 11.81,
+     "progress": 0.29,
+     "driven_m": 7.2,
+     "path_m": 24.4,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 28.78,
+     "x": -2.94,
+     "y": 23.81,
+     "progress": 0.79,
+     "driven_m": 19.2,
+     "path_m": 24.4,
+     "to_goal_m": 4.9
+    }
+   ]
+  },
+  {
+   "task": "B0108",
+   "group": "AS0",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 33.87,
+     "x": -2.94,
+     "y": 11.87,
+     "progress": 0.53,
+     "driven_m": 19.1,
+     "path_m": 36.3,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 48.8,
+     "x": -2.99,
+     "y": 23.75,
+     "progress": 0.86,
+     "driven_m": 31.0,
+     "path_m": 36.3,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0137",
+   "group": "AS0",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 14.73,
+     "x": -3.14,
+     "y": 11.86,
+     "progress": 0.23,
+     "driven_m": 5.0,
+     "path_m": 22.2,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 29.67,
+     "x": -2.96,
+     "y": 23.77,
+     "progress": 0.76,
+     "driven_m": 17.0,
+     "path_m": 22.2,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0516",
+   "group": "AS0",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 26.1,
+     "x": -2.92,
+     "y": 11.84,
+     "progress": 0.44,
+     "driven_m": 13.4,
+     "path_m": 30.8,
+     "to_goal_m": 15.8
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 41.05,
+     "x": -2.97,
+     "y": 23.8,
+     "progress": 0.82,
+     "driven_m": 25.4,
+     "path_m": 30.8,
+     "to_goal_m": 5.3
+    }
+   ]
+  },
+  {
+   "task": "B0579",
+   "group": "AS0",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 17.88,
+     "x": -2.93,
+     "y": 11.86,
+     "progress": 0.29,
+     "driven_m": 7.2,
+     "path_m": 24.4,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 32.83,
+     "x": -2.98,
+     "y": 23.81,
+     "progress": 0.79,
+     "driven_m": 19.2,
+     "path_m": 24.4,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0108",
+   "group": "A",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 25.9,
+     "x": -2.91,
+     "y": 11.8,
+     "progress": 0.52,
+     "driven_m": 19.1,
+     "path_m": 36.3,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 40.85,
+     "x": -2.97,
+     "y": 23.76,
+     "progress": 0.85,
+     "driven_m": 31.0,
+     "path_m": 36.3,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0137",
+   "group": "A",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 6.72,
+     "x": -3.16,
+     "y": 11.86,
+     "progress": 0.23,
+     "driven_m": 5.0,
+     "path_m": 22.2,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 21.67,
+     "x": -3.0,
+     "y": 23.82,
+     "progress": 0.76,
+     "driven_m": 17.0,
+     "path_m": 22.2,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0516",
+   "group": "A",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 26.07,
+     "x": -2.83,
+     "y": 11.81,
+     "progress": 0.43,
+     "driven_m": 13.3,
+     "path_m": 30.8,
+     "to_goal_m": 15.8
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 41.03,
+     "x": -2.98,
+     "y": 23.76,
+     "progress": 0.82,
+     "driven_m": 25.3,
+     "path_m": 30.8,
+     "to_goal_m": 5.3
+    }
+   ]
+  },
+  {
+   "task": "B0579",
+   "group": "A",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 17.92,
+     "x": -3.01,
+     "y": 11.84,
+     "progress": 0.29,
+     "driven_m": 7.2,
+     "path_m": 24.4,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 32.85,
+     "x": -2.97,
+     "y": 23.76,
+     "progress": 0.78,
+     "driven_m": 19.1,
+     "path_m": 24.4,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0108",
+   "group": "SIS0",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 29.95,
+     "x": -2.94,
+     "y": 11.8,
+     "progress": 0.51,
+     "driven_m": 19.1,
+     "path_m": 37.3,
+     "to_goal_m": 15.9
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 44.9,
+     "x": -3.03,
+     "y": 23.79,
+     "progress": 0.83,
+     "driven_m": 31.1,
+     "path_m": 37.3,
+     "to_goal_m": 5.4
+    }
+   ]
+  },
+  {
+   "task": "B0137",
+   "group": "SIS0",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 10.7,
+     "x": -3.15,
+     "y": 11.84,
+     "progress": 0.22,
+     "driven_m": 5.0,
+     "path_m": 23.0,
+     "to_goal_m": 15.9
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 25.63,
+     "x": -3.0,
+     "y": 23.76,
+     "progress": 0.73,
+     "driven_m": 16.9,
+     "path_m": 23.0,
+     "to_goal_m": 5.4
+    }
+   ]
+  },
+  {
+   "task": "B0516",
+   "group": "SIS0",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 22.07,
+     "x": -2.88,
+     "y": 11.82,
+     "progress": 0.44,
+     "driven_m": 13.4,
+     "path_m": 30.8,
+     "to_goal_m": 15.8
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 37.03,
+     "x": -3.02,
+     "y": 23.77,
+     "progress": 0.82,
+     "driven_m": 25.4,
+     "path_m": 30.8,
+     "to_goal_m": 5.3
+    }
+   ]
+  },
+  {
+   "task": "B0579",
+   "group": "SIS0",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 13.87,
+     "x": -2.97,
+     "y": 11.84,
+     "progress": 0.3,
+     "driven_m": 7.2,
+     "path_m": 24.4,
+     "to_goal_m": 15.2
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 28.78,
+     "x": -2.98,
+     "y": 23.81,
+     "progress": 0.79,
+     "driven_m": 19.2,
+     "path_m": 24.4,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B1317",
+   "group": "SIS0",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "GroundPlane",
+     "t_rel_s": -15008.32,
+     "x": -6.0,
+     "y": 8.0,
+     "progress": 0.0,
+     "driven_m": 0.0,
+     "path_m": 10.2,
+     "to_goal_m": 7.4
+    },
+    {
+     "object": "/World/GroundPlane/CollisionPlane",
+     "t_rel_s": -15008.32,
+     "x": -6.0,
+     "y": 8.0,
+     "progress": 0.0,
+     "driven_m": 0.0,
+     "path_m": 10.2,
+     "to_goal_m": 7.4
+    },
+    {
+     "object": "SM_Personenleitsystem_A7",
+     "t_rel_s": 50.93,
+     "x": -5.55,
+     "y": 4.86,
+     "progress": 0.36,
+     "driven_m": 3.6,
+     "path_m": 10.2,
+     "to_goal_m": 6.5
+    }
+   ]
+  },
+  {
+   "task": "B0108",
+   "group": "SIS1g",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 25.95,
+     "x": -2.92,
+     "y": 11.81,
+     "progress": 0.52,
+     "driven_m": 19.1,
+     "path_m": 36.4,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 40.88,
+     "x": -2.97,
+     "y": 23.8,
+     "progress": 0.86,
+     "driven_m": 31.1,
+     "path_m": 36.4,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0137",
+   "group": "SIS1g",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 6.72,
+     "x": -3.14,
+     "y": 11.87,
+     "progress": 0.23,
+     "driven_m": 5.0,
+     "path_m": 22.2,
+     "to_goal_m": 15.3
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 21.67,
+     "x": -3.0,
+     "y": 23.83,
+     "progress": 0.76,
+     "driven_m": 17.0,
+     "path_m": 22.2,
+     "to_goal_m": 5.0
+    }
+   ]
+  },
+  {
+   "task": "B0516",
+   "group": "SIS1g",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 22.18,
+     "x": -2.88,
+     "y": 11.85,
+     "progress": 0.44,
+     "driven_m": 13.4,
+     "path_m": 30.7,
+     "to_goal_m": 15.7
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 37.13,
+     "x": -2.97,
+     "y": 23.76,
+     "progress": 0.82,
+     "driven_m": 25.3,
+     "path_m": 30.7,
+     "to_goal_m": 5.3
+    }
+   ]
+  },
+  {
+   "task": "B0579",
+   "group": "SIS1g",
+   "rep": 3,
+   "class": "contact",
+   "contacts": [
+    {
+     "object": "SM_DoorEntrance_door_L",
+     "t_rel_s": 13.92,
+     "x": -2.92,
+     "y": 11.88,
+     "progress": 0.28,
+     "driven_m": 7.2,
+     "path_m": 25.3,
+     "to_goal_m": 15.9
+    },
+    {
+     "object": "BP_Door_250cm_488",
+     "t_rel_s": 28.87,
+     "x": -2.95,
+     "y": 23.82,
+     "progress": 0.76,
+     "driven_m": 19.2,
+     "path_m": 25.3,
+     "to_goal_m": 5.3
+    }
+   ]
+  }
+ ]
+}
