@@ -115,7 +115,7 @@ if [ "$UNINSTALL" -eq 1 ]; then
     for c in "${COMMANDS[@]}"; do
         say "  remove link          $BIN_DIR/$c (only if it points into $VENV)"
     done
-    say "  keep                 conversation logs (${XDG_STATE_HOME:-$HOME/.local/state}/navagent)"
+    say "  keep                 conversation logs (${XDG_STATE_HOME:-$HOME/.local/state}/navagent; delete by hand if unwanted)"
     if [ "$DRY_RUN" -eq 1 ]; then
         say "(dry run: nothing removed)"
         exit 0
@@ -212,7 +212,7 @@ mkdir "$VENV"
 touch "$VENV/.navagent-installing"
 "$PYTHON" -m venv "$VENV"
 say "installing the package..."
-"$VENV/bin/python" -m pip install --quiet --disable-pip-version-check --no-input "$PKG"
+"$VENV/bin/python" -m pip install --quiet --disable-pip-version-check --no-input --no-cache-dir "$PKG"
 for c in "${COMMANDS[@]}"; do
     [ -x "$VENV/bin/$c" ] || die "the package did not provide $c"
 done
