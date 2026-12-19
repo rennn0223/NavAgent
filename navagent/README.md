@@ -53,6 +53,8 @@ navagent-chat --backend ros --io-dir <sim io dir> --endpoint ... --model ...    
 - **Logs**: one JSONL file per conversation in `~/.local/state/navagent/chat/` (outside the repository; `--log-dir` to change): your lines, every status line, every agent event and the outcome. No API key, no reasoning content.
 - **Piped input**: with input that is not a terminal, each line waits until the previous instruction has finished or asks a question (except `/stop`), and is echoed.
 
+With a real model (35B, mock backend, 2026-12-20; seven scenarios plus five colloquial sentences, what the model asked back and how it continued): [docs/examples/CHAT_REAL_MODEL_2026-12-20.md](../docs/examples/CHAT_REAL_MODEL_2026-12-20.md). Not experimental data.
+
 Rule mode (mock backend, `--model rules --speed 1.5`, recorded 2026-12-20 on this branch; real output, no model):
 
 ```text
