@@ -212,7 +212,7 @@ mkdir "$VENV"
 touch "$VENV/.navagent-installing"
 "$PYTHON" -m venv "$VENV"
 say "installing the package..."
-"$VENV/bin/python" -m pip install --quiet --disable-pip-version-check --no-input --no-cache-dir "$PKG"
+PIP_NO_CACHE_DIR=1 "$VENV/bin/python" -m pip install --quiet --disable-pip-version-check --no-input --no-cache-dir "$PKG"
 for c in "${COMMANDS[@]}"; do
     [ -x "$VENV/bin/$c" ] || die "the package did not provide $c"
 done
