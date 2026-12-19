@@ -16,6 +16,7 @@ import urllib.request
 from pathlib import Path
 
 ROS_DISTRO = "jazzy"
+NAV2_VERSION = "1.3.14"
 NAV2_PACKAGES = ("nav2_bringup", "nav2_msgs", "nav2_bt_navigator", "nav2_controller", "nav2_planner", "nav2_amcl")
 ROS_PY = ("rclpy", "nav2_msgs", "tf2_ros", "nav_msgs", "geometry_msgs", "sensor_msgs", "lifecycle_msgs")
 T = {
@@ -24,14 +25,14 @@ T = {
            "ep_ok": "可連上（HTTP {code}），{n} 個模型{has}", "ep_has": "，含 {m}", "ep_not": "，不含 {m}",
            "ep_fail": "連不上：{why}", "key": "API 金鑰環境變數 {env}", "key_set": "已設定（內容不顯示）",
            "key_unset": "未設定（本機服務通常不需要）", "skip": "略過", "ros": "ROS 2", "nav2": "Nav2 套件",
-           "rospy": "ROS Python 模組", "sum_ok": "展示版所需項目全部通過。", "sum_bad": "有 {n} 項缺少，見上方。",
+           "rospy": "ROS Python 模組", "nav2_ver": "Nav2 版本", "nav2_ver_d": "{v}（實驗用 {want}）", "sum_ok": "展示版所需項目全部通過。", "sum_bad": "有 {n} 項缺少，見上方。",
            "not_on_path": "不在 PATH 上", "see": "ROS、Isaac Sim 與場景素材不由安裝腳本處理，請看 REPRODUCE.md 第 3 節。"},
     "en": {"ok": "ok", "miss": "missing", "warn": "note", "title": "NavAgent environment check", "py": "Python version",
            "pkg": "navagent package", "cmd": "command", "logdir": "log directory writable", "ep": "model endpoint",
            "ep_ok": "reachable (HTTP {code}), {n} model(s){has}", "ep_has": ", includes {m}", "ep_not": ", not {m}",
            "ep_fail": "not reachable: {why}", "key": "API key variable {env}", "key_set": "set (value not shown)",
            "key_unset": "not set (local servers usually need none)", "skip": "skipped", "ros": "ROS 2",
-           "nav2": "Nav2 packages", "rospy": "ROS Python modules", "sum_ok": "Everything the demo needs is there.",
+           "nav2": "Nav2 packages", "nav2_ver": "Nav2 version", "nav2_ver_d": "{v} (experiments used {want})", "rospy": "ROS Python modules", "sum_ok": "Everything the demo needs is there.",
            "sum_bad": "{n} item(s) missing, see above.", "not_on_path": "not on PATH",
            "see": "ROS, Isaac Sim and the scene assets are not handled by the installer; see REPRODUCE.md section 3."},
 }
@@ -65,6 +66,18 @@ def ament_share(pkg: str) -> str | None:
         if prefix and (Path(prefix) / "share" / pkg).is_dir():
             return prefix
     return None
+
+
+def package_version(pkg: str) -> str | None:
+    prefix = ament_share(pkg)
+    if prefix is None:
+        return None
+    try:
+        text = (Path(prefix) / "share" / pkg / "package.xml").read_text(encoding="utf-8")
+    except OSError:
+        return None
+    a, b = text.find("<version>"), text.find("</version>")
+    return text[a + 9:b].strip() if 0 <= a < b else None
 
 
 def run(args, out=print) -> int:
@@ -124,6 +137,9 @@ def run(args, out=print) -> int:
              else f"ROS_DISTRO={distro or '-'} (needs {ROS_DISTRO})")
         missing = [p for p in NAV2_PACKAGES if ament_share(p) is None]
         line(not missing, t["nav2"], ", ".join(missing) if missing else ", ".join(NAV2_PACKAGES))
+        if not missing:
+            ver = package_version("nav2_bringup")
+            line(ver == NAV2_VERSION, t["nav2_ver"], t["nav2_ver_d"].format(v=ver or "?", want=NAV2_VERSION))
         import importlib.util
         miss_py = [m for m in ROS_PY if importlib.util.find_spec(m) is None]
         line(not miss_py, t["rospy"], (", ".join(miss_py) if miss_py else "ok") + f" ({sys.executable})")

@@ -56,7 +56,25 @@ python3 -m unittest discover -s tests -v      # 全部測試，含 tests/test_re
 
 ### 1.4 全新 clone 的實測輸出
 
-（見下方，由 2026-12-20 的實測填入。）
+2026-12-20，在暫存目錄 `git clone https://github.com/rennn0223/NavAgent`、`git checkout ui-chat`（30f4ec0）後執行。Python 3.14.6 與系統的 Python 3.12.3 各跑一次，兩次輸出逐字相同，結束碼都是 0。同一個 clone 的全部單元測試也通過（614 項）。
+
+```text
+$ python3 experiments/reproduce/recompute_from_csv.py
+r19_si9            match 6
+r19_real           match 6, needs raw logs 1
+    per_call_latency_median_s: needs raw logs
+r19_ref            match 4
+r19_supp11         match 3
+r20_bank12         match 9
+r20_si4b           match 13, needs raw logs 2
+    L4.G5: needs raw logs
+    Lreal.G5: needs raw logs
+r20_checkb         match 9
+r21_bank12b        match 16
+r22_clean_pairs    match 3
+final_si110_rescore match 1
+all recomputable keys match
+```
 
 ### 1.5 已知會造成差異的因素
 
@@ -132,7 +150,7 @@ python3 colloquial.py score --objects $OBJ --runs zh:si=zh_si.jsonl zh:mt=zh_mt.
 
 - 硬體：能跑 Isaac Sim 的 NVIDIA GPU；模型服務另外需要 GPU 記憶體（原始實驗兩者共用一台 DGX Spark）。
 - Isaac Sim **6.2.0-rc.14**（kit 110.4.0；本機安裝目錄名稱是 `isaacsim-5.1.0`，但版本是 6.2.0-rc.14）。
-- ROS 2 **Jazzy**（apt 安裝），含 Nav2（`nav2_bringup` 等）。
+- ROS 2 **Jazzy**（apt 安裝），含 Nav2 **1.3.14**（`ros-jazzy-nav2-*` 1.3.14-1noble.20261109；2026-12-12 實驗開始前安裝，之後沒有升級，dpkg 紀錄可查）。`install.sh --with-ros` 與 `navagent-doctor --ros` 會比對這個版本。
 - `IsaacSim-ros_workspaces`（NVIDIA，commit `f215318`）的 `jazzy_ws`，提供 `carter_navigation` 套件；Nav2 啟動檔會 source 它。
 - 場景：`USD/NavAgent.usd`（SHA-256 `97b6b73a…`，在 repo 裡）。它以 payload 載入 NVIDIA 素材 `Isaac/6.2/Isaac/Environments/Office/office.usd`（Isaac Sim 範例「ROS2 > Navigation > Multiple Robots > Office Scene」），機器人是 Nova Carter（`carter1`）。這些素材從 NVIDIA 的素材伺服器下載，**不在 repo 裡**。
 - 模型服務：同第 2 層。

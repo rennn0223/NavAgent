@@ -10,6 +10,7 @@ set -euo pipefail
 REPO_URL="https://github.com/rennn0223/NavAgent"
 NAVAGENT_REF="navagent-2.5.0"
 MIN_PY_MINOR=10
+NAV2_VERSION="1.3.14"
 
 PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/navagent"
 BIN_DIR="$HOME/.local/bin"
@@ -74,7 +75,7 @@ VENV="$PREFIX/venv"
 ros_check() {
     say ""
     say "ROS 2 / Nav2 check (nothing is installed):"
-    local missing=0 pkg found prefix
+    local missing=0 pkg found prefix ver
     if [ "${ROS_DISTRO:-}" = "jazzy" ]; then
         say "  [ok]      ROS_DISTRO=jazzy"
     else
@@ -97,7 +98,13 @@ ros_check() {
             fi
         done
         if [ "$found" -eq 1 ]; then
-            say "  [ok]      $pkg"
+            ver="$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' "$prefix/share/$pkg/package.xml" 2>/dev/null | head -n 1)"
+            if [ "$ver" = "$NAV2_VERSION" ]; then
+                say "  [ok]      $pkg $ver"
+            else
+                say "  [differs] $pkg ${ver:-unknown} (the experiments used $NAV2_VERSION)"
+                missing=1
+            fi
         else
             say "  [missing] $pkg"
             missing=1
@@ -105,7 +112,7 @@ ros_check() {
     done
     say "  Isaac Sim, the Office scene and the robot assets are never checked or installed here."
     if [ "$missing" -ne 0 ]; then
-        say "  Missing items above: see REPRODUCE.md section 3 ($REPO_URL/blob/$REF/REPRODUCE.md)."
+        say "  Missing or different items above: see REPRODUCE.md section 3 ($REPO_URL/blob/$REF/REPRODUCE.md)."
     fi
 }
 

@@ -119,6 +119,19 @@ class TestDoctor(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("[缺少] 模型端點", text)
 
+    def test_nav2_version_must_match(self):
+        """--ros: Nav2 present but not the experiments' version (1.3.14) counts as missing."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        for pkg in doctor.NAV2_PACKAGES:
+            d = Path(tmp.name) / "share" / pkg
+            d.mkdir(parents=True)
+            (d / "package.xml").write_text("<package><version>1.3.10</version></package>")
+        code, text = self.run_doctor("--skip-endpoint", "--ros", "--log-dir", tmp.name,
+                                     env={"ROS_DISTRO": "jazzy", "AMENT_PREFIX_PATH": tmp.name})
+        self.assertIn("[通過] Nav2 套件", text)
+        self.assertIn("[缺少] Nav2 版本：1.3.10（實驗用 1.3.14）", text)
+
     def test_ros_checks_report_missing(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
