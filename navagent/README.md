@@ -25,10 +25,85 @@ instruction ─▶ Agent (slow, LLM, one tool per turn) ─▶ GoalValidator ─
 | `owl_detector.py` | OWLv2 detector, software auto-exposure, depth lifting to `base_link`. Needs torch: runs in Isaac Sim's python only. |
 | `vlm_detector.py` | Qwen4 (local VLM) as a detector: grounding prompt, 0–1000 boxes → 0–1. Stdlib. |
 | `seq_baseline.py` | Baseline **B2** (velocity sequences, after Unitree RobotSkills): plan guards, plan timeline, lidar reflex, executor. Breaks NTB-1 on purpose; simulation only. |
+| `chat.py` | Chat front end (not an experiment runner): `ChatSession` runs each instruction in a worker thread with the unchanged `Agent`, narrates its log events in plain language, makes `ask_user` a round trip (`ChatAgent`, chat only), `/stop`, confirm-each-move, JSONL conversation log. `EndpointClient`: any OpenAI-compatible server, key from an environment variable only. |
+| `mock.py` | Demo backend for the chat: `MockNav` (straight line at a fixed speed in wall time, always arrives, ignores obstacles) and a made-up 16 m x 10 m room (15 objects). Not the Office scene; not used by any experiment. |
+| `cli.py`, `doctor.py` | Entry points `navagent-chat` and `navagent-doctor` (pyproject). `--backend ros` loads `experiments/nav2_agent/chat_ros.py` from a repository checkout: the SIS1g settings of the experiments (oracle memory v2.1, path-binned + 2 retries, unstick) through `run_m1.make_validator`. It reads the object dump, so it stays on the runner side. Not yet run against the simulator. |
 | `config/carter1_nav.launch.xml` | Nav2 for carter1 only, no RViz. |
 | `config/nav2_carter1.yaml` | Stock carter1 office params with three fixes, each commented `navagent:`: AMCL `map_topic` was `/carter2/map`; the local costmap 3D-lidar layer read `/scan`, which has no publisher; `xy_goal_tolerance` 0.25 → 0.10. |
 
 Core modules are stdlib-only and tested without ROS (`tests/test_navagent.py`, fake LLM and fake navigation).
+
+## Chat front end (navagent-chat)
+
+Type a sentence, the robot goes there, and the screen says what it is doing. Install: see the main README ("Installing the chat demo"); from a checkout, `python3 -m navagent.cli` does the same as `navagent-chat`.
+
+```bash
+navagent-chat --endpoint http://127.0.0.1:8001/v1 --model Qwen/Qwen4-35B-A3B-FP8          # mock backend (default)
+navagent-chat --backend ros --io-dir <sim io dir> --endpoint ... --model ...           # Nav2 backend, see below
+```
+
+- **Backends** (`--backend`): `mock` (default) needs no ROS: a built-in demo room, timed driving (`--speed`, m/s), always arrives. `ros` uses the experiments' Nav2 backend with the SIS1g settings; it needs a repository checkout, ROS 2 Jazzy sourced, the system python, the simulator running with `--io-dir`, and Nav2 (REPRODUCE.md section 3).
+- **Model**: `--endpoint`/`--model` (or `NAVAGENT_LLM_ENDPOINT`/`NAVAGENT_LLM_MODEL`). Any OpenAI-compatible server. `--api-style vllm` (default) sends the experiments' body (thinking off, Qwen sampling); `--api-style openai` sends only standard fields. The key comes only from the environment variable named by `--api-key-env` (default `NAVAGENT_API_KEY`); there is no option that takes the key, and it is never written to the log.
+- **Mode**: default single intent with gated move-first (`--mode single --strategy S1g`); on a fallback condition it hands over to multi-turn exactly as in the experiments and the screen says why. `--mode multi` or `/mode multi` switches to multi-turn.
+- **Screen**: 理解中 / 先往〈物件〉移動，確認中 / 已確認目標 / 改去〈物件〉：原因 / 行駛中與剩餘距離 / 已到達 / 需要你確認：〈問題〉 / 做不到：〈原因〉. Object ids, agent events and the pose only with `--verbose`. `--lang en` for English.
+- **Asking back**: when the model calls `ask_user`, the question is shown, the robot stops, your answer goes back to the model as the tool result and the conversation continues. This exists only in the chat front end; `run_m1.py` still ends the episode at `ask_user`.
+- **Commands**: `/status`, `/stop` (cancel the goal and stop; works any time, also while the model is answering), `/mode single|multi`, `/help`, `/exit`. Ctrl-C = `/stop` while working, `/exit` otherwise.
+- **Safety**: `--confirm-each-move` is on by default for `ros` and off for `mock`: before every navigation goal (move-first, go_to and approach retries) the destination is shown and the robot waits for `y`; anything else cancels the instruction. A real robot still needs the user's explicit consent before every move (NTB-5); the chat is not an emergency stop.
+- **Logs**: one JSONL file per conversation in `~/.local/state/navagent/chat/` (outside the repository; `--log-dir` to change): your lines, every status line, every agent event and the outcome. No API key, no reasoning content.
+- **Piped input**: with input that is not a terminal, each line waits until the previous instruction has finished or asks a question (except `/stop`), and is echoed.
+
+Sample session (mock backend, `--speed 1.5`, recorded 2026-12-20 on this branch). **The model here is the stand-in server `tests/fake_openai_server.py`, which answers with the keyword rule, not a language model** (the 35B service was stopped); it shows the screen flow, not model quality. The refusal text comes from that stand-in.
+
+```text
+NavAgent 對話介面 0.1.0（後端：mock）。打 /help 看用法。
+> 去沙發
+理解中…
+先往〈沙發〉移動，確認中
+已確認目標：〈沙發〉
+繼續往〈沙發〉行駛
+行駛中，剩餘約 1.7 m
+已到達〈沙發〉
+完成。
+> 先去飲水機再去沙發
+理解中…
+已確認目標：依序 〈飲水機〉 → 〈沙發〉
+行駛中：前往〈飲水機〉，約 14.2 m
+行駛中，剩餘約 9.7 m
+行駛中，剩餘約 5.2 m
+行駛中，剩餘約 0.7 m
+已到達〈飲水機〉
+行駛中：前往〈沙發〉，約 12.2 m
+行駛中，剩餘約 8.4 m
+行駛中，剩餘約 3.9 m
+已到達〈沙發〉
+完成。
+> /status
+狀態：閒置
+模式：單次意圖（失敗時退回多輪）；先動：S1g；每次移動前確認：關
+> 帶我去二樓
+理解中…
+做不到：No known object matches the instruction.
+> 去飲水機
+理解中…
+先往〈飲水機〉移動，確認中
+已確認目標：〈飲水機〉
+繼續往〈飲水機〉行駛
+行駛中，剩餘約 7.7 m
+> /stop
+已停止：目標已取消，車子停下。
+> /mode multi
+模式改為：多輪（下一個指令起生效）
+> 帶我去看看
+理解中…
+需要你確認：要去哪一種地方？例如沙發、桌子、飲水機。
+> 椅子
+在記憶裡找〈椅子〉
+行駛中：前往〈椅子〉，約 0.1 m
+已到達〈椅子〉
+完成。
+> /exit
+再見。
+```
 
 ## Running M1 (simulation, headless)
 

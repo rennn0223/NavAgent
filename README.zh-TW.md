@@ -8,6 +8,42 @@
 
 自然語言 → 單次模型決策 → 確定性驗證 → ROS 2 指令預覽。**所有指令尚未執行**；不啟動 ROS 2、不控制機器人、不啟動模型。Python 3.10+，執行時無第三方相依套件。
 
+## 安裝對話展示版（v2 `navagent-chat`，不需要模擬器與 ROS）
+
+一行指令能裝到的：`navagent-chat`（打字對話，內建 mock 後端：一間假想的 16 m × 10 m 房間、計時模擬行駛）與 `navagent-doctor`（環境檢查）。只用 Python 3.10+ 標準函式庫。
+
+一行指令裝不了的：Isaac Sim、場景與機器人素材、ROS 2／Nav2、大模型與其權重。要接真的模擬器，請照 [REPRODUCE.md](REPRODUCE.md) 另外準備。對話需要一個相容 OpenAI 格式的模型端點（本機 vLLM、Ollama 或雲端服務都可以）；金鑰只從環境變數讀（預設變數名 `NAVAGENT_API_KEY`）。
+
+三種寫法（`navagent-2.5.0` 是要綁定的版本標籤，尚未建立；建立前請把它換成分支名 `ui-chat`）：
+
+```bash
+# a. pipx 一行：pipx 自己管理虛擬環境；需要先有 pipx 與 git
+pipx install "git+https://github.com/rennn0223/NavAgent@navagent-2.5.0"
+
+# b. curl 下載後直接執行：install.sh 建立 ~/.local/share/navagent/venv，連結 ~/.local/bin 下的兩個命令
+curl -fsSL https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.0/install.sh | bash
+
+# c. 先下載、檢視內容、再執行（建議初次使用者用這個）
+curl -fsSLO https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.0/install.sh
+less install.sh
+bash install.sh --dry-run      # 只列出要做的事與安裝位置
+bash install.sh
+```
+
+差別：a 需要 pipx 與 git，移除用 `pipx uninstall navagent`。b、c 只需要 `python3`（含 venv 模組）與 `curl`，移除用 `bash install.sh --uninstall`。b 是把網路上的腳本直接交給 shell 執行，執行前看不到內容，只會在開始前印出計畫。c 先讓你讀過腳本。
+
+`install.sh` 不用 sudo、不改系統套件、不下載模型權重、不啟動任何服務、不收集使用資料。其他選項：`--prefix`、`--bin-dir`、`--yes`、`--with-ros`（只檢查 ROS 2 Jazzy 與 Nav2，不安裝）、`--uninstall`。支援 Linux；macOS 的分支已寫，但**未驗證**。
+
+裝好之後：
+
+```bash
+navagent-doctor --endpoint <相容 OpenAI 的網址> --model <模型名稱>
+navagent-chat   --endpoint <相容 OpenAI 的網址> --model <模型名稱>            # 本機 vLLM（與實驗相同的請求格式）
+navagent-chat   --endpoint <網址> --model <名稱> --api-style openai          # 其他相容 OpenAI 的服務
+```
+
+使用說明與操作畫面見 [navagent/README.md](navagent/README.md#chat-front-end-navagent-chat)。
+
 ## 執行
 
 在專案根目錄：

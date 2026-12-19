@@ -1,0 +1,150 @@
+"""``navagent-doctor``: check what the chat front end needs, item by item. Stdlib only; never starts anything.
+
+Required for the demo: Python >= 3.10, the navagent package with its chat modules, the two commands on PATH, a
+writable log directory and a reachable model endpoint. ``--ros`` adds the optional ROS 2 / Nav2 checks.
+Only status codes are shown for the endpoint: no response body of an error and never the API key.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROS_DISTRO = "jazzy"
+NAV2_PACKAGES = ("nav2_bringup", "nav2_msgs", "nav2_bt_navigator", "nav2_controller", "nav2_planner", "nav2_amcl")
+ROS_PY = ("rclpy", "nav2_msgs", "tf2_ros", "nav_msgs", "geometry_msgs", "sensor_msgs", "lifecycle_msgs")
+T = {
+    "zh": {"ok": "通過", "miss": "缺少", "warn": "注意", "title": "NavAgent 環境檢查", "py": "Python 版本",
+           "pkg": "navagent 套件", "cmd": "命令", "logdir": "紀錄目錄可寫入", "ep": "模型端點",
+           "ep_ok": "可連上（HTTP {code}），{n} 個模型{has}", "ep_has": "，含 {m}", "ep_not": "，不含 {m}",
+           "ep_fail": "連不上：{why}", "key": "API 金鑰環境變數 {env}", "key_set": "已設定（內容不顯示）",
+           "key_unset": "未設定（本機服務通常不需要）", "skip": "略過", "ros": "ROS 2", "nav2": "Nav2 套件",
+           "rospy": "ROS Python 模組", "sum_ok": "展示版所需項目全部通過。", "sum_bad": "有 {n} 項缺少，見上方。",
+           "not_on_path": "不在 PATH 上", "see": "ROS、Isaac Sim 與場景素材不由安裝腳本處理，請看 REPRODUCE.md 第 3 節。"},
+    "en": {"ok": "ok", "miss": "missing", "warn": "note", "title": "NavAgent environment check", "py": "Python version",
+           "pkg": "navagent package", "cmd": "command", "logdir": "log directory writable", "ep": "model endpoint",
+           "ep_ok": "reachable (HTTP {code}), {n} model(s){has}", "ep_has": ", includes {m}", "ep_not": ", not {m}",
+           "ep_fail": "not reachable: {why}", "key": "API key variable {env}", "key_set": "set (value not shown)",
+           "key_unset": "not set (local servers usually need none)", "skip": "skipped", "ros": "ROS 2",
+           "nav2": "Nav2 packages", "rospy": "ROS Python modules", "sum_ok": "Everything the demo needs is there.",
+           "sum_bad": "{n} item(s) missing, see above.", "not_on_path": "not on PATH",
+           "see": "ROS, Isaac Sim and the scene assets are not handled by the installer; see REPRODUCE.md section 3."},
+}
+
+
+def check_endpoint(endpoint: str, model: str, key_env: str, timeout_s: float = 5.0) -> tuple[bool, dict]:
+    """GET <endpoint>/models. Returns (ok, info); info has code, n_models, has_model or an error class name."""
+    req = urllib.request.Request(endpoint.rstrip("/") + "/models")
+    key = os.environ.get(key_env, "") if key_env else ""
+    if key:
+        req.add_unredirected_header("Authorization", "Bearer " + key)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(req, timeout=timeout_s) as resp:
+            code = resp.status
+            try:
+                data = json.load(resp)
+                ids = [m.get("id") for m in data.get("data", []) if isinstance(m, dict)]
+            except (ValueError, AttributeError):
+                ids = []
+    except urllib.error.HTTPError as exc:
+        return False, {"error": f"HTTP {exc.code}"}
+    except (urllib.error.URLError, OSError) as exc:
+        reason = getattr(exc, "reason", exc)
+        return False, {"error": type(reason).__name__ if not isinstance(reason, str) else "URLError"}
+    return True, {"code": code, "n_models": len(ids), "has_model": model in ids}
+
+
+def ament_share(pkg: str) -> str | None:
+    for prefix in os.environ.get("AMENT_PREFIX_PATH", "").split(os.pathsep):
+        if prefix and (Path(prefix) / "share" / pkg).is_dir():
+            return prefix
+    return None
+
+
+def run(args, out=print) -> int:
+    t = T[args.lang]
+    bad = 0
+
+    def line(ok, name, detail=""):
+        nonlocal bad
+        mark = t["ok"] if ok is True else t["miss"] if ok is False else t["warn"] if ok == "warn" else t["skip"]
+        if ok is False:
+            bad += 1
+        out(f"[{mark}] {name}" + (f"：{detail}" if args.lang == "zh" and detail else f": {detail}" if detail else ""))
+
+    out(t["title"])
+    v = sys.version_info
+    line(v >= (3, 10), t["py"], f"{v.major}.{v.minor}.{v.micro}（需要 3.10 以上）" if args.lang == "zh"
+         else f"{v.major}.{v.minor}.{v.micro} (needs 3.10+)")
+    try:
+        from importlib.metadata import PackageNotFoundError, version
+        try:
+            ver = version("navagent")
+        except PackageNotFoundError:
+            ver = "source tree"
+        from . import chat, mock  # noqa: F401
+        line(True, t["pkg"], f"{ver}, chat {chat.CHAT_VERSION}")
+    except Exception as exc:
+        line(False, t["pkg"], type(exc).__name__)
+    for cmd in ("navagent-chat", "navagent-doctor"):
+        p = shutil.which(cmd)
+        line(bool(p), f"{t['cmd']} {cmd}", p or t["not_on_path"])
+    from .chat import default_log_dir
+    d = Path(args.log_dir) if args.log_dir else default_log_dir()
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+        probe = d / ".doctor_probe"
+        probe.write_text("")
+        probe.unlink()
+        line(True, t["logdir"], str(d))
+    except OSError as exc:
+        line(False, t["logdir"], f"{d} ({type(exc).__name__})")
+    key_set = bool(os.environ.get(args.api_key_env))
+    line("warn" if not key_set else True, t["key"].format(env=args.api_key_env),
+         t["key_set"] if key_set else t["key_unset"])
+    if args.skip_endpoint:
+        line(None, t["ep"], args.endpoint)
+    else:
+        ok, info = check_endpoint(args.endpoint, args.model, args.api_key_env)
+        if ok:
+            has = (t["ep_has"] if info["has_model"] else t["ep_not"]).format(m=args.model)
+            line(True if info["has_model"] else "warn", f"{t['ep']} {args.endpoint}",
+                 t["ep_ok"].format(code=info["code"], n=info["n_models"], has=has))
+        else:
+            line(False, f"{t['ep']} {args.endpoint}", t["ep_fail"].format(why=info["error"]))
+    if args.ros:
+        distro = os.environ.get("ROS_DISTRO")
+        line(distro == ROS_DISTRO, t["ros"], f"ROS_DISTRO={distro or '-'}（需要 {ROS_DISTRO}）" if args.lang == "zh"
+             else f"ROS_DISTRO={distro or '-'} (needs {ROS_DISTRO})")
+        missing = [p for p in NAV2_PACKAGES if ament_share(p) is None]
+        line(not missing, t["nav2"], ", ".join(missing) if missing else ", ".join(NAV2_PACKAGES))
+        import importlib.util
+        miss_py = [m for m in ROS_PY if importlib.util.find_spec(m) is None]
+        line(not miss_py, t["rospy"], (", ".join(miss_py) if miss_py else "ok") + f" ({sys.executable})")
+        out(t["see"])
+    out(t["sum_ok"] if bad == 0 else t["sum_bad"].format(n=bad))
+    return 0 if bad == 0 else 1
+
+
+def main(argv=None) -> int:
+    from .chat import DEFAULT_KEY_ENV, DEFAULT_MODEL
+    from .llm import DEFAULT_ENDPOINT
+    ap = argparse.ArgumentParser(prog="navagent-doctor", description="Check what navagent-chat needs.")
+    ap.add_argument("--endpoint", default=os.environ.get("NAVAGENT_LLM_ENDPOINT", DEFAULT_ENDPOINT))
+    ap.add_argument("--model", default=os.environ.get("NAVAGENT_LLM_MODEL", DEFAULT_MODEL))
+    ap.add_argument("--api-key-env", default=DEFAULT_KEY_ENV)
+    ap.add_argument("--skip-endpoint", action="store_true", help="do not contact the model endpoint")
+    ap.add_argument("--ros", action="store_true", help="also check ROS 2 Jazzy and Nav2 (optional)")
+    ap.add_argument("--log-dir", default=None)
+    ap.add_argument("--lang", choices=tuple(T), default="zh")
+    return run(ap.parse_args(argv))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

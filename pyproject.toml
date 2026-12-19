@@ -3,17 +3,28 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ros2-agent-poc"
-version = "0.2.0"
-description = "Natural-language ROS 2 command proposals, validation, and preview only"
+name = "navagent"
+version = "2.5.0"
+description = "LLM picks the goal, Nav2 drives: thesis code plus a chat front end with a no-ROS demo backend"
+readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.10"
+# The demo (navagent-chat --backend mock, navagent-doctor) needs only the standard library.
 dependencies = []
 
+[project.optional-dependencies]
+# --backend ros needs ROS 2 Jazzy with Nav2 (rclpy, nav2_msgs, tf2_ros, ...). Those come from the ROS apt
+# repository, not from PyPI, so this group installs nothing; install.sh --with-ros only checks for them.
+# See REPRODUCE.md section 3.
+ros = []
+
 [project.scripts]
+navagent-chat = "navagent.cli:chat_main"
+navagent-doctor = "navagent.doctor:main"
 ros2-agent = "ros2_agent.cli:main"
 
 [tool.setuptools]
-packages = ["ros2_agent"]
+packages = ["navagent", "ros2_agent"]
 
 [tool.setuptools.package-data]
 ros2_agent = ["resources/*.json"]

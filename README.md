@@ -8,6 +8,42 @@ The specification is in [SPEC.md](SPEC.md); review records are in [docs/reviews/
 
 Natural language → a single model decision → deterministic validation → ROS 2 command preview. **No command is ever executed**: it does not start ROS 2, control a robot, or start a model. Python 3.10+, with no third-party runtime dependencies.
 
+## Installing the chat demo (v2 `navagent-chat`; no simulator, no ROS)
+
+What one command installs: `navagent-chat` (type to talk to the robot; built-in mock backend: a made-up 16 m x 10 m room with timed driving) and `navagent-doctor` (environment check). Python 3.10+ standard library only.
+
+What it cannot install: Isaac Sim, the scene and robot assets, ROS 2/Nav2, a large model or its weights. For the real simulator follow [REPRODUCE.md](REPRODUCE.md). Chatting needs an OpenAI-compatible model endpoint (local vLLM, Ollama, or a hosted service); the API key is read only from an environment variable (default name `NAVAGENT_API_KEY`).
+
+Three ways (`navagent-2.5.0` is the release tag the installer pins; it does not exist yet, use the branch name `ui-chat` until it does):
+
+```bash
+# a. pipx, one line: pipx manages the virtual environment; needs pipx and git
+pipx install "git+https://github.com/rennn0223/NavAgent@navagent-2.5.0"
+
+# b. download and run in one line: install.sh creates ~/.local/share/navagent/venv and links two commands in ~/.local/bin
+curl -fsSL https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.0/install.sh | bash
+
+# c. download, read, then run (recommended the first time)
+curl -fsSLO https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.0/install.sh
+less install.sh
+bash install.sh --dry-run      # only lists what it would do and where
+bash install.sh
+```
+
+Differences: a needs pipx and git; remove with `pipx uninstall navagent`. b and c need only `python3` (with the venv module) and `curl`; remove with `bash install.sh --uninstall`. b hands a script from the network straight to the shell; you see only the plan it prints. c lets you read the script first.
+
+`install.sh` uses no sudo, changes no system packages, downloads no model weights, starts no services and collects no usage data. Options: `--prefix`, `--bin-dir`, `--yes`, `--with-ros` (only checks for ROS 2 Jazzy and Nav2; installs nothing), `--uninstall`. Linux is supported; the macOS branch exists but is **not verified**.
+
+After installing:
+
+```bash
+navagent-doctor --endpoint <OpenAI-compatible URL> --model <name>
+navagent-chat   --endpoint <OpenAI-compatible URL> --model <name>             # local vLLM (same request body as the experiments)
+navagent-chat   --endpoint <URL> --model <name> --api-style openai           # other OpenAI-compatible services
+```
+
+Usage and a sample session: [navagent/README.md](navagent/README.md#chat-front-end-navagent-chat).
+
 ## Running
 
 From the project root:
