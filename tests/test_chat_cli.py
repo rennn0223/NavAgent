@@ -116,8 +116,31 @@ class TestDoctor(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         code, text = self.run_doctor("--endpoint", f"http://127.0.0.1:{port}/v1", "--log-dir", tmp.name)
+        self.assertNotIn("[通過] 模型端點", text)
+        self.assertIn("[注意] 模型端點", text)
+        self.assertIn("規則模式（navagent-chat --model rules）不需要模型端點", text)
+
+    def test_rules_model_skips_endpoint(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        code, text = self.run_doctor("--model", "rules", "--log-dir", tmp.name)
+        self.assertIn("[略過] 模型端點：規則模式不需要模型端點", text)
+
+    def test_commands_off_path_get_the_line_to_add(self):
+        """pipx / install.sh put the commands in a bin directory that may not be on PATH: doctor names it and prints
+        the export line (user request round 2, 1.3), instead of only 'missing'."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        b = Path(tmp.name) / "pipxbin"
+        b.mkdir()
+        for c in ("navagent-chat", "navagent-doctor"):
+            (b / c).write_text("#!/bin/sh\n")
+            (b / c).chmod(0o755)
+        with umock.patch.object(sys, "argv", [str(b / "navagent-doctor")]):
+            code, text = self.run_doctor("--skip-endpoint", "--log-dir", tmp.name, env={"PATH": "/usr/bin:/bin"})
+        self.assertIn(f"[缺少] 命令 navagent-chat：已安裝在 {b}，但這個目錄不在 PATH 上", text)
+        self.assertEqual(text.count(f'export PATH="{b}:$PATH"'), 1)
         self.assertEqual(code, 1)
-        self.assertIn("[缺少] 模型端點", text)
 
     def test_nav2_version_must_match(self):
         """--ros: Nav2 present but not the experiments' version (1.3.14) counts as missing."""

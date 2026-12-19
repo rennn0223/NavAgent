@@ -21,7 +21,9 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--endpoint", default=os.environ.get("NAVAGENT_LLM_ENDPOINT", DEFAULT_ENDPOINT),
                     help="OpenAI-compatible base URL (env NAVAGENT_LLM_ENDPOINT; default %(default)s)")
     ap.add_argument("--model", default=os.environ.get("NAVAGENT_LLM_MODEL", chat.DEFAULT_MODEL),
-                    help="model name (env NAVAGENT_LLM_MODEL; default %(default)s)")
+                    help="model name (env NAVAGENT_LLM_MODEL; default %(default)s). 'rules': no model service at "
+                         "all, the keyword rule of the experiments picks the target (single intent only; try this "
+                         "first: navagent-chat --backend mock --model rules)")
     ap.add_argument("--api-key-env", default=chat.DEFAULT_KEY_ENV,
                     help="NAME of the environment variable holding the API key (default %(default)s). "
                          "The key itself is never accepted on the command line, written to a file or logged")
@@ -57,7 +59,14 @@ def load_chat_ros():
 
 
 def build_session(args, out=print):
-    llm = chat.EndpointClient(args.endpoint, args.model, key_env=args.api_key_env, api_style=args.api_style)
+    rules_mode = args.model == "rules"
+    if rules_mode:
+        from .rules_mode import RulesClient
+        if args.mode != "single":
+            raise SystemExit(chat.MSG[args.lang]["rules_mode_only"])
+        llm = RulesClient()
+    else:
+        llm = chat.EndpointClient(args.endpoint, args.model, key_env=args.api_key_env, api_style=args.api_style)
     close = None
     if args.backend == "mock":
         from . import mock
@@ -70,7 +79,8 @@ def build_session(args, out=print):
     confirm = args.confirm if args.confirm is not None else args.backend == "ros"
     session = chat.ChatSession(llm, memory, validator, nav, backend=args.backend, mode=args.mode,
                                strategy=args.strategy, confirm_each_move=confirm, lang=args.lang,
-                               verbose=args.verbose, out=out, log_dir=args.log_dir, approach_retry=retry)
+                               verbose=args.verbose, out=out, log_dir=args.log_dir, approach_retry=retry,
+                               rules_mode=rules_mode)
     return session, close
 
 
@@ -92,6 +102,8 @@ def chat_main(argv=None) -> int:
     args = parser().parse_args(argv)
     session, close = build_session(args)
     print(chat.welcome(args.lang, args.backend))
+    if session.rules_mode:
+        print(chat.MSG[args.lang]["rules_banner"])
     if args.verbose:
         print(f"  · endpoint={args.endpoint} model={args.model} log={session.log_path}")
     interactive = sys.stdin.isatty()

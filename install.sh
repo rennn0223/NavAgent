@@ -11,6 +11,7 @@ REPO_URL="https://github.com/rennn0223/NavAgent"
 NAVAGENT_REF="navagent-2.5.0"
 MIN_PY_MINOR=10
 NAV2_VERSION="1.3.14"
+MARKER=".navagent-install-sh"
 
 PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/navagent"
 BIN_DIR="$HOME/.local/bin"
@@ -118,7 +119,7 @@ ros_check() {
 
 if [ "$UNINSTALL" -eq 1 ]; then
     say "NavAgent uninstall plan:"
-    say "  remove environment   $VENV"
+    say "  remove environment   $VENV (only if it holds the marker $MARKER this script leaves)"
     for c in "${COMMANDS[@]}"; do
         say "  remove link          $BIN_DIR/$c (only if it points into $VENV)"
     done
@@ -126,6 +127,11 @@ if [ "$UNINSTALL" -eq 1 ]; then
     if [ "$DRY_RUN" -eq 1 ]; then
         say "(dry run: nothing removed)"
         exit 0
+    fi
+    if [ -d "$VENV" ] && [ ! -f "$VENV/$MARKER" ]; then
+        say "left $VENV: it has no $MARKER file, so this script did not install it. Nothing was removed."
+        say "If it really is a NavAgent environment you no longer need, delete it by hand."
+        exit 1
     fi
     for c in "${COMMANDS[@]}"; do
         link="$BIN_DIR/$c"
@@ -139,6 +145,8 @@ if [ "$UNINSTALL" -eq 1 ]; then
     if [ -d "$VENV" ]; then
         rm -rf "$VENV"
         say "removed $VENV"
+    else
+        say "nothing at $VENV"
     fi
     rmdir "$PREFIX" 2>/dev/null || true
     say "uninstalled."
@@ -174,7 +182,7 @@ if [ "$WITH_ROS" -eq 1 ]; then
     say "  4. check (not install) ROS 2 Jazzy and Nav2"
 fi
 say "Not done: sudo, system packages, model weights, starting services, usage data."
-say "Needed separately: an OpenAI-compatible model endpoint (see README); for simulation, REPRODUCE.md."
+say "Optional, set up separately: an OpenAI-compatible model endpoint (rule mode needs none); simulation: REPRODUCE.md."
 
 if [ "$DRY_RUN" -eq 1 ]; then
     say "(dry run: nothing changed)"
@@ -228,13 +236,18 @@ for c in "${COMMANDS[@]}"; do
     ln -s "$VENV/bin/$c" "$BIN_DIR/$c"
     LINKED+=("$BIN_DIR/$c")
 done
+printf 'installed by NavAgent install.sh (%s); --uninstall removes this environment only while this file exists\n' \
+    "${SOURCE:-$REF}" > "$VENV/$MARKER"
 rm -f "$VENV/.navagent-installing"
 say "installed: $(printf '%s ' "${COMMANDS[@]}")in $BIN_DIR"
 case ":$PATH:" in
     *":$BIN_DIR:"*) ;;
     *) say "note: $BIN_DIR is not on your PATH; add it, or run $VENV/bin/navagent-chat directly" ;;
 esac
-say "next: navagent-doctor   then   navagent-chat --endpoint <your OpenAI-compatible URL> --model <name>"
+say "try it first (no model needed, rule mode):"
+say "    navagent-chat --backend mock --model rules"
+say "then connect a language model (any OpenAI-compatible endpoint; navagent-doctor checks it):"
+say "    navagent-chat --backend mock --endpoint <URL> --model <name>"
 if [ "$WITH_ROS" -eq 1 ]; then
     ros_check
 fi

@@ -12,7 +12,7 @@ Natural language → a single model decision → deterministic validation → RO
 
 What one command installs: `navagent-chat` (type to talk to the robot; built-in mock backend: a made-up 16 m x 10 m room with timed driving) and `navagent-doctor` (environment check). Python 3.10+ standard library only.
 
-What it cannot install: Isaac Sim, the scene and robot assets, ROS 2/Nav2, a large model or its weights. For the real simulator follow [REPRODUCE.md](REPRODUCE.md). Chatting needs an OpenAI-compatible model endpoint (local vLLM, Ollama, or a hosted service); the API key is read only from an environment variable (default name `NAVAGENT_API_KEY`).
+What it cannot install: Isaac Sim, the scene and robot assets, ROS 2/Nav2, a large model or its weights. For the real simulator follow [REPRODUCE.md](REPRODUCE.md). You can try it without any model: `--model rules` picks targets with the experiments' keyword rule (rule mode, not a language model). A language model needs an OpenAI-compatible endpoint (local vLLM, Ollama, or a hosted service); the API key is read only from an environment variable (default name `NAVAGENT_API_KEY`).
 
 Three ways (`navagent-2.5.0` is the release tag the installer pins; it does not exist yet, use the branch name `ui-chat` until it does):
 
@@ -34,12 +34,19 @@ Differences: a needs pipx and git; remove with `pipx uninstall navagent`. b and 
 
 `install.sh` uses no sudo, changes no system packages, downloads no model weights, starts no services and collects no usage data. Options: `--prefix`, `--bin-dir`, `--yes`, `--with-ros` (only checks for ROS 2 Jazzy and Nav2; installs nothing), `--uninstall`. Linux is supported; the macOS branch exists but is **not verified**.
 
-After installing:
+After installing, try rule mode first (no model service needed):
+
+```bash
+navagent-doctor --model rules
+navagent-chat --backend mock --model rules        # every answer says "rule mode, not a language model"
+```
+
+Rule mode knows only class keywords (sofa, table, water cooler, ...). A sentence like "I want some water" gets "rule mode does not understand this sentence; a language model can handle it"; nothing is guessed. To connect a language model:
 
 ```bash
 navagent-doctor --endpoint <OpenAI-compatible URL> --model <name>
-navagent-chat   --endpoint <OpenAI-compatible URL> --model <name>             # local vLLM (same request body as the experiments)
-navagent-chat   --endpoint <URL> --model <name> --api-style openai           # other OpenAI-compatible services
+navagent-chat --backend mock --endpoint <URL> --model <name>                      # local vLLM (same request body as the experiments)
+navagent-chat --backend mock --endpoint <URL> --model <name> --api-style openai   # other OpenAI-compatible services
 ```
 
 Usage and a sample session: [navagent/README.md](navagent/README.md#chat-front-end-navagent-chat).

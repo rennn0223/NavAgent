@@ -88,7 +88,7 @@ all recomputable keys match
 - 硬體：能跑 35B（FP8）模型的 GPU。實驗用的是 DGX Spark（GB10，128 GB 統一記憶體），vLLM 設 `--gpu-memory-utilization 0.45`。
 - 軟體：Docker 與 NVIDIA Container Toolkit；vLLM 容器 image `vllm/vllm-openai`，以 image id `sha256:94aeafe6…` 固定（nightly，vLLM `0.35.0rc1.dev807+gb94097132`）。
 - 模型：`Qwen/Qwen4-35B-A3B-FP8`，Hugging Face revision `96ea0a8503cae69ab63ba4710bce595e50d2998e`。4B（`Qwen/Qwen3.5-4B`，revision `851bf6e8…`，啟動設定 `experiments/v2.5/fourb/LAUNCH_r20.md`）只用在第 20 輪。
-- 場景物件清單 `objects.json`（SHA-256 `9b7ec2ec…`）：評分時 find 要用。它是模擬器啟動時輸出的檔，**不在 repo 裡**；要取得它，必須照第 3 層開一次模擬器，或向作者索取。
+- 場景物件清單 `objects.json`：評分時 find 要用。它是模擬器啟動時輸出的檔，**不在 repo 裡，也不公開**；用 repo 內的腳本從場景素材產生，步驟與核對用的 SHA-256 見第 4.1 節。
 
 ### 2.2 啟動設定
 
@@ -142,7 +142,7 @@ python3 colloquial.py score --objects $OBJ --runs zh:si=zh_si.jsonl zh:mt=zh_mt.
 - vLLM 版本與 image：用的是 nightly image，以 id 固定；換版本可能改變 JSON 模式、chat template 與 reasoning parser 的行為。
 - GPU 與 KV cache 格式：`nvfp4` KV cache 與 FP8 權重依賴硬體支援；換 GPU 可能無法使用相同設定，或數值略有不同。
 - 延遲：牆鐘延遲取決於硬體與同時負載。原始結果是在模擬器同時運轉時量的（第 20 輪起）。
-- `objects.json` 要和 SHA-256 `9b7ec2ec…` 相同；場景素材版本不同，物件 id 或位置會變，評分就會不同。
+- `objects.json` 的物件摘要要和第 4.1 節的 `0cbab509…` 相同；場景素材版本不同，物件 id 或位置會變，評分就會不同。
 
 ## 3. 完整模擬
 
@@ -212,12 +212,45 @@ source /opt/ros/jazzy/setup.bash
 | 東西 | 為什麼不在 repo | 怎麼取得 |
 |---|---|---|
 | 原始回合 log（`runs/`、`experiments/*/runs/`） | 原始實驗 log 不推送到公開 repo（專案規則） | 向作者索取 |
-| 場景物件清單 `objects.json`（`9b7ec2ec…`） | 模擬器每次啟動時輸出，沒有 commit | 依第 3 層開一次模擬器；或向作者索取 |
+| 場景物件清單 `objects.json` | 不公開（使用者決定，2026-12-20） | 用 repo 內的腳本從場景素材產生，見第 4.1 節 |
 | NVIDIA 場景與機器人素材（Office、Nova Carter） | NVIDIA 素材，從其素材伺服器載入 | 安裝 Isaac Sim 6.2 後由素材伺服器下載 |
 | Isaac Sim 6.2.0-rc.14 | NVIDIA 軟體 | NVIDIA 官方發布管道 |
 | `IsaacSim-ros_workspaces`（`f215318`） | 外部 repo | NVIDIA 的 GitHub |
 | 模型權重（35B、4B） | 檔案大，另有授權 | Hugging Face，指定 revision |
 | vLLM 容器 image（`sha256:94aeafe6…`） | 外部 image | Docker Hub `vllm/vllm-openai`（nightly） |
+
+### 4.1 產生場景物件清單 `objects.json` 並核對
+
+這份清單不公開，改由使用者自己產生。產生的程式在 repo 裡：`scripts/navagent_sim.py` 的 `dump_objects`（blob `75b3dd52…`，最後修改 baecb06），標籤規則是 `navagent/labels.py` 的 `label_of`（557f867 之後沒有改過）。它走訪場景 `/World/office/` 底下的每個 prim，有標籤就記下 id、標籤、prim 路徑與世界座標的 XY 外框和 Z 範圍。
+
+**這一步要開模擬器**（不需要 Nav2，也不需要模型）。本次只寫步驟，沒有執行；作者機器上的檔是 2026-12-17 模擬器啟動時輸出的。
+
+需要的東西：第 3.1 節的 Isaac Sim 6.2.0-rc.14，以及能連到 NVIDIA 素材伺服器（場景 `USD/NavAgent.usd` 從那裡載入 `Assets/Isaac/6.2/Isaac/Environments/Office/office.usd` 與 Nova Carter）。
+
+```bash
+cd NavAgent
+mkdir -p /tmp/navagent_io
+~/isaacsim-5.1.0/python.sh scripts/navagent_sim.py --io-dir /tmp/navagent_io
+#   等終端出現這一行（約 1–3 分鐘）：
+#   [navagent_sim] objects: 1100
+#   然後按 Ctrl-C 關掉模擬器；清單已寫在 /tmp/navagent_io/objects.json
+python3 experiments/reproduce/objects_digest.py /tmp/navagent_io/objects.json
+```
+
+核對值（`experiments/reproduce/objects_digest.py` 內也寫了這三個值）：
+
+| 項目 | 值 | 說明 |
+|---|---|---|
+| 物件數 | 1100 | |
+| 物件摘要（`objects` 陣列） | `0cbab509646ad5460b80a608ec19f3ba3b88507370e3b9d7cf9b3470aaf5852a` | **在別台機器上要比對的是這一個** |
+| 整個檔 | `9b7ec2ec9769f4c19fe853cfc118cdbe121f6ae30415201fc4c17c957788eb58` | 實驗紀錄裡寫的是這個；檔裡的 `scene` 欄位是場景檔的絕對路徑，放在別的目錄就一定不同 |
+
+物件摘要相同時，腳本輸出 `same as the experiments` 並以 0 結束；不同時以 1 結束。
+
+已知的差異來源：
+- 素材伺服器上的 Office 場景若更新，物件 id、數量或外框都可能改變。
+- Isaac Sim 版本不同時，外框計算（`UsdGeom.BBoxCache`）可能有細微差異，座標四捨五入到 0.001 m 後仍可能不同。
+- 在作者機器上，12-13 到 12-18 之間多次重啟模擬器都得到同一個整檔摘要（`experiments/visibility/visibility.json`、`experiments/tasks/tasks_bank12b_v25.json` 記錄的都是 `9b7ec2ec…`）；換機器後是否相同**尚未驗證**。
 
 ## 5. 使用測試版軟體、未來可能無法取得同版
 

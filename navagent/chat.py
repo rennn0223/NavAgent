@@ -48,6 +48,7 @@ MSG = {
         "at_spec": "已在〈{label}〉旁邊，等確認",
         "confirmed": "已確認目標：〈{label}〉",
         "confirmed_seq": "已確認目標：依序 {labels}",
+        "confirmed_near": "已確認目標：〈{ref}〉旁邊的〈{label}〉",
         "keep_going": "繼續往〈{label}〉行駛",
         "retarget": "改去〈{label}〉：{why}",
         "why_class": "你要的是〈{new}〉，不是〈{old}〉",
@@ -96,6 +97,11 @@ MSG = {
                  "/mode    切換 single（單次意圖）或 multi（多輪）\n/help    這段說明\n/exit    停車並離開"),
         "bye": "再見。",
         "welcome": "NavAgent 對話介面 {v}（後端：{backend}）。打 /help 看用法。",
+        "rules_tag": "（規則模式，不是語言模型）",
+        "rules_banner": "目前是規則模式：用關鍵字規則找目標，不是語言模型，也不連任何模型服務。",
+        "rules_cant": "規則模式聽不懂這句話；接上語言模型後可以處理",
+        "rules_no_multi": "規則模式只有單次意圖，無法改成一步一步處理；接上語言模型後可以處理",
+        "rules_mode_only": "規則模式只有單次意圖；要用多輪請接上語言模型",
     },
     "en": {
         "thinking": "Understanding…",
@@ -103,6 +109,7 @@ MSG = {
         "at_spec": "Next to the {label}, waiting for confirmation",
         "confirmed": "Target confirmed: {label}",
         "confirmed_seq": "Target confirmed: {labels}, in this order",
+        "confirmed_near": "Target confirmed: the {label} next to the {ref}",
         "keep_going": "Continuing to the {label}",
         "retarget": "Going to the {label} instead: {why}",
         "why_class": "you asked for the {new}, not the {old}",
@@ -152,6 +159,11 @@ MSG = {
                  "/exit    stop and quit"),
         "bye": "Bye.",
         "welcome": "NavAgent chat {v} (backend: {backend}). Type /help for usage.",
+        "rules_tag": " (rule mode, not a language model)",
+        "rules_banner": "Rule mode: targets come from a keyword rule, not a language model; no model service is used.",
+        "rules_cant": "Rule mode does not understand this sentence; a language model can handle it",
+        "rules_no_multi": "Rule mode has single intent only and cannot go step by step; a language model can handle it",
+        "rules_mode_only": "Rule mode has single intent only; connect a language model for multi-turn",
     },
 }
 YES = {"y", "yes", "是", "好", "對", "可以", "ok"}
@@ -356,7 +368,10 @@ class Narrator:
         elif event == "si_intent" and d.get("valid") and d["intent"]["unanswerable"] is None:
             self.intent = d["intent"]
             steps = d["intent"]["steps"]
-            if len(steps) == 1:
+            if len(steps) == 1 and steps[0].get("relation"):
+                self.say(m["confirmed_near"].format(label=self.label(steps[0]["class"]),
+                                                    ref=self.label(steps[0]["relation"]["ref"])))
+            elif len(steps) == 1:
                 self.say(m["confirmed"].format(label=self.label(steps[0]["class"])))
             else:
                 self.say(m["confirmed_seq"].format(labels=" → ".join(f"〈{self.label(s['class'])}〉" for s in steps)))
@@ -441,9 +456,14 @@ class ChatSession:
     def __init__(self, llm, memory, validator, nav, *, backend: str = "mock", mode: str = "single",
                  strategy: str = "S1g", confirm_each_move: bool = False, lang: str = "zh", verbose: bool = False,
                  out: Callable[[str], None] = print, log_dir: Path | None = None, approach_retry: int = 0,
-                 progress_s: float = PROGRESS_S):
+                 progress_s: float = PROGRESS_S, rules_mode: bool = False):
+        """``rules_mode``: the client is navagent.rules_mode.RulesClient (no language model); single intent only,
+        and every instruction's first and last line say so."""
         if mode not in MODES:
             raise ValueError(mode)
+        if rules_mode and mode != "single":
+            raise ValueError("rule mode supports single intent only")
+        self.rules_mode = rules_mode
         self.llm, self.memory, self.validator, self.nav = llm, memory, validator, nav
         self.backend, self.mode, self.strategy = backend, mode, strategy
         self.confirm_each_move, self.lang, self.verbose = confirm_each_move, lang, verbose
@@ -463,6 +483,7 @@ class ChatSession:
         self.log_path = log_dir / f"chat_{stamp}.jsonl"
         self._log_lock = threading.Lock()
         self._record("session", chat_version=CHAT_VERSION, backend=backend, mode=mode, strategy=strategy,
+                     rules_mode=rules_mode,
                      confirm_each_move=confirm_each_move, llm=llm.manifest(), memory=memory.source,
                      objects=len(memory.objects))
 
@@ -520,6 +541,8 @@ class ChatSession:
             arg = arg.strip().lower()
             if arg not in MODES:
                 self.say(self.m["mode_bad"])
+            elif self.rules_mode and arg != "single":
+                self.say(self.m["rules_mode_only"])
             else:
                 self.mode = arg
                 self.say(self.m["mode_set"].format(mode=self.m["mode_" + arg]))
@@ -553,6 +576,8 @@ class ChatSession:
             self.say(m["status_wait"].format(q=self._pending))
         self.say(m["status_mode"].format(mode=m["mode_" + self.mode], strategy=self.strategy,
                                          confirm=m["on"] if self.confirm_each_move else m["off"]))
+        if self.rules_mode:
+            self.say(m["rules_banner"])
         if self.verbose:
             x, y, yaw = self.nav.pose()
             self.say(f"  · pose x={x:.2f} y={y:.2f} yaw={yaw:.2f}; backend={self.backend}; log={self.log_path}")
@@ -609,7 +634,7 @@ class ChatSession:
                           arrival_poll=True, approach_retry=self.approach_retry, mode=MODES[self.mode],
                           ask_fn=self._ask)
         self._record("instruction", text=instruction, mode=MODES[self.mode], agent=agent.manifest())
-        self.say(self.m["thinking"])
+        self.say(self.m["thinking"] + (self.m["rules_tag"] if self.rules_mode else ""))
 
         def work() -> None:
             ticker_stop = threading.Event()
@@ -633,8 +658,14 @@ class ChatSession:
             self.outcomes.append({"instruction": instruction, "stopped": stop.reason, **out})
             self._record("outcome", stopped=stop.reason, **out)
             text = narrator.outcome(out, stop)
+            if self.rules_mode and not stop.is_set():
+                if out.get("status") == "NOT_FOUND":
+                    text = self.m["rules_cant"]
+                elif out.get("status") == "GAVE_UP":
+                    text = self.m["rules_no_multi"]
             if text is not None:
-                self.say(text)
+                tag = self.rules_mode and text not in (self.m["rules_cant"], self.m["rules_no_multi"])
+                self.say(text + (self.m["rules_tag"] if tag else ""))
 
         self._worker = threading.Thread(target=work, daemon=True)
         self._worker.start()

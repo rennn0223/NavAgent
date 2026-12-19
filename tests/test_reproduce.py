@@ -3,6 +3,7 @@ committed per-episode CSVs and scripts. Reads committed files only; no model, no
 from __future__ import annotations
 
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 
@@ -31,3 +32,29 @@ class TestRecompute(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestObjectsDigest(unittest.TestCase):
+    """REPRODUCE.md section 4 (user request round 2 part 3): objects.json is not published; a regenerated one is
+    checked by the digest of its objects array, which does not depend on the scene path in the file."""
+
+    def test_digest_ignores_scene_path(self):
+        import hashlib
+        import importlib.util
+        import tempfile
+        spec = importlib.util.spec_from_file_location(
+            "objects_digest", Path(__file__).resolve().parents[1] / "experiments" / "reproduce" / "objects_digest.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        objs = [{"id": "Sofa_1", "label": "sofa", "prim": "/World/office/Sofa_1", "box": [0.0, 1.5, 2.0, 3.0],
+                 "z": [0.0, 0.8]}]
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a.json", Path(tmp) / "b.json"
+            a.write_text(json.dumps({"scene": "/home/x/NavAgent.usd", "objects": objs}))
+            b.write_text(json.dumps({"scene": "/opt/y/NavAgent.usd", "objects": objs}))
+            da, db = mod.digests(a), mod.digests(b)
+        self.assertNotEqual(da["file"], db["file"])
+        self.assertEqual(da["objects"], db["objects"])
+        self.assertEqual(da["objects"], hashlib.sha256(json.dumps(objs).encode()).hexdigest())
+        self.assertEqual(da["n_objects"], 1)
+

@@ -43,6 +43,7 @@ navagent-chat --backend ros --io-dir <sim io dir> --endpoint ... --model ...    
 ```
 
 - **Backends** (`--backend`): `mock` (default) needs no ROS: a built-in demo room, timed driving (`--speed`, m/s), always arrives. `ros` uses the experiments' Nav2 backend with the SIS1g settings; it needs a repository checkout, ROS 2 Jazzy sourced, the system python, the simulator running with `--io-dir`, and Nav2 (REPRODUCE.md section 3).
+- **Rule mode** (`--model rules`, try this first): no model service at all. The target comes from the keyword rule of the round-23 colloquial test (`navagent/rules_mode.py`: a verbatim copy of `si_offline.keyword_intent`, checked against the original on every bank item and colloquial sentence by `tests/test_rules_mode.py`; `navagent/rules.py` unchanged). The start banner and the first and last line of every answer say "規則模式，不是語言模型". A sentence without a class keyword gets "規則模式聽不懂這句話；接上語言模型後可以處理" and nothing is guessed. Single intent only; a fallback cannot go multi-turn and says so.
 - **Model**: `--endpoint`/`--model` (or `NAVAGENT_LLM_ENDPOINT`/`NAVAGENT_LLM_MODEL`). Any OpenAI-compatible server. `--api-style vllm` (default) sends the experiments' body (thinking off, Qwen sampling); `--api-style openai` sends only standard fields. The key comes only from the environment variable named by `--api-key-env` (default `NAVAGENT_API_KEY`); there is no option that takes the key, and it is never written to the log.
 - **Mode**: default single intent with gated move-first (`--mode single --strategy S1g`); on a fallback condition it hands over to multi-turn exactly as in the experiments and the screen says why. `--mode multi` or `/mode multi` switches to multi-turn.
 - **Screen**: 理解中 / 先往〈物件〉移動，確認中 / 已確認目標 / 改去〈物件〉：原因 / 行駛中與剩餘距離 / 已到達 / 需要你確認：〈問題〉 / 做不到：〈原因〉. Object ids, agent events and the pose only with `--verbose`. `--lang en` for English.
@@ -51,6 +52,50 @@ navagent-chat --backend ros --io-dir <sim io dir> --endpoint ... --model ...    
 - **Safety**: `--confirm-each-move` is on by default for `ros` and off for `mock`: before every navigation goal (move-first, go_to and approach retries) the destination is shown and the robot waits for `y`; anything else cancels the instruction. A real robot still needs the user's explicit consent before every move (NTB-5); the chat is not an emergency stop.
 - **Logs**: one JSONL file per conversation in `~/.local/state/navagent/chat/` (outside the repository; `--log-dir` to change): your lines, every status line, every agent event and the outcome. No API key, no reasoning content.
 - **Piped input**: with input that is not a terminal, each line waits until the previous instruction has finished or asks a question (except `/stop`), and is echoed.
+
+Rule mode (mock backend, `--model rules --speed 1.5`, recorded 2026-12-20 on this branch; real output, no model):
+
+```text
+$ navagent-chat --backend mock --model rules --speed 1.5
+NavAgent 對話介面 0.1.0（後端：mock）。打 /help 看用法。
+目前是規則模式：用關鍵字規則找目標，不是語言模型，也不連任何模型服務。
+> 去沙發
+理解中…（規則模式，不是語言模型）
+先往〈沙發〉移動，確認中
+已確認目標：〈沙發〉
+繼續往〈沙發〉行駛
+行駛中，剩餘約 1.7 m
+已到達〈沙發〉
+完成。（規則模式，不是語言模型）
+> 沙發旁邊的盆栽
+理解中…（規則模式，不是語言模型）
+已確認目標：〈沙發〉旁邊的〈盆栽〉
+行駛中：前往〈盆栽〉，約 2.3 m
+已到達〈盆栽〉
+完成。（規則模式，不是語言模型）
+> 先去飲水機再去椅子
+理解中…（規則模式，不是語言模型）
+已確認目標：依序 〈飲水機〉 → 〈椅子〉
+行駛中：前往〈飲水機〉，約 12.1 m
+行駛中，剩餘約 7.7 m
+行駛中，剩餘約 3.2 m
+已到達〈飲水機〉
+行駛中：前往〈椅子〉，約 5.9 m
+行駛中，剩餘約 4.6 m
+行駛中，剩餘約 0.1 m
+已到達〈椅子〉
+完成。（規則模式，不是語言模型）
+> 我要喝水
+理解中…（規則模式，不是語言模型）
+規則模式聽不懂這句話；接上語言模型後可以處理
+> 廁所
+理解中…（規則模式，不是語言模型）
+規則模式聽不懂這句話；接上語言模型後可以處理
+> /mode multi
+規則模式只有單次意圖；要用多輪請接上語言模型
+> /exit
+再見。
+```
 
 Sample session (mock backend, `--speed 1.5`, recorded 2026-12-20 on this branch). **The model here is the stand-in server `tests/fake_openai_server.py`, which answers with the keyword rule, not a language model** (the 35B service was stopped); it shows the screen flow, not model quality. The refusal text comes from that stand-in.
 

@@ -1,7 +1,8 @@
 """``navagent-doctor``: check what the chat front end needs, item by item. Stdlib only; never starts anything.
 
-Required for the demo: Python >= 3.10, the navagent package with its chat modules, the two commands on PATH, a
-writable log directory and a reachable model endpoint. ``--ros`` adds the optional ROS 2 / Nav2 checks.
+Required for the demo: Python >= 3.10, the navagent package with its chat modules, the two commands on PATH and a
+writable log directory. The model endpoint is reported but not required: rule mode (--model rules) needs none.
+``--ros`` adds the optional ROS 2 / Nav2 checks.
 Only status codes are shown for the endpoint: no response body of an error and never the API key.
 """
 from __future__ import annotations
@@ -23,17 +24,26 @@ T = {
     "zh": {"ok": "通過", "miss": "缺少", "warn": "注意", "title": "NavAgent 環境檢查", "py": "Python 版本",
            "pkg": "navagent 套件", "cmd": "命令", "logdir": "紀錄目錄可寫入", "ep": "模型端點",
            "ep_ok": "可連上（HTTP {code}），{n} 個模型{has}", "ep_has": "，含 {m}", "ep_not": "，不含 {m}",
-           "ep_fail": "連不上：{why}", "key": "API 金鑰環境變數 {env}", "key_set": "已設定（內容不顯示）",
+           "ep_fail": "連不上：{why}。規則模式（navagent-chat --model rules）不需要模型端點；要接語言模型時才需要",
+           "ep_rules": "規則模式不需要模型端點", "key": "API 金鑰環境變數 {env}", "key_set": "已設定（內容不顯示）",
            "key_unset": "未設定（本機服務通常不需要）", "skip": "略過", "ros": "ROS 2", "nav2": "Nav2 套件",
            "rospy": "ROS Python 模組", "nav2_ver": "Nav2 版本", "nav2_ver_d": "{v}（實驗用 {want}）", "sum_ok": "展示版所需項目全部通過。", "sum_bad": "有 {n} 項缺少，見上方。",
-           "not_on_path": "不在 PATH 上", "see": "ROS、Isaac Sim 與場景素材不由安裝腳本處理，請看 REPRODUCE.md 第 3 節。"},
+           "not_on_path": "不在 PATH 上", "not_found": "找不到，請重新安裝",
+           "off_path": "已安裝在 {d}，但這個目錄不在 PATH 上",
+           "path_hint": "  把這一行加到 ~/.bashrc（zsh 用 ~/.zshrc），再開一個新的終端機：",
+           "path_hint2": "  （用 pipx 安裝的也可以執行 pipx ensurepath，效果相同）",
+           "see": "ROS、Isaac Sim 與場景素材不由安裝腳本處理，請看 REPRODUCE.md 第 3 節。"},
     "en": {"ok": "ok", "miss": "missing", "warn": "note", "title": "NavAgent environment check", "py": "Python version",
            "pkg": "navagent package", "cmd": "command", "logdir": "log directory writable", "ep": "model endpoint",
            "ep_ok": "reachable (HTTP {code}), {n} model(s){has}", "ep_has": ", includes {m}", "ep_not": ", not {m}",
-           "ep_fail": "not reachable: {why}", "key": "API key variable {env}", "key_set": "set (value not shown)",
+           "ep_fail": "not reachable: {why}. Rule mode (navagent-chat --model rules) needs no endpoint; a language model does",
+           "ep_rules": "rule mode needs no model endpoint", "key": "API key variable {env}", "key_set": "set (value not shown)",
            "key_unset": "not set (local servers usually need none)", "skip": "skipped", "ros": "ROS 2",
            "nav2": "Nav2 packages", "nav2_ver": "Nav2 version", "nav2_ver_d": "{v} (experiments used {want})", "rospy": "ROS Python modules", "sum_ok": "Everything the demo needs is there.",
-           "sum_bad": "{n} item(s) missing, see above.", "not_on_path": "not on PATH",
+           "sum_bad": "{n} item(s) missing, see above.", "not_on_path": "not on PATH", "not_found": "not found; reinstall",
+           "off_path": "installed in {d}, but that directory is not on PATH",
+           "path_hint": "  Add this line to ~/.bashrc (zsh: ~/.zshrc) and open a new terminal:",
+           "path_hint2": "  (for a pipx install, pipx ensurepath does the same)",
            "see": "ROS, Isaac Sim and the scene assets are not handled by the installer; see REPRODUCE.md section 3."},
 }
 
@@ -80,6 +90,19 @@ def package_version(pkg: str) -> str | None:
     return text[a + 9:b].strip() if 0 <= a < b else None
 
 
+def installed_dir(cmd: str) -> str | None:
+    """Where ``cmd`` is installed although PATH does not find it: next to the running doctor (pipx or install.sh
+    link), $PIPX_BIN_DIR, ~/.local/bin, or the virtual environment's bin. None if nowhere."""
+    cands = [os.path.dirname(os.path.abspath(sys.argv[0])) if sys.argv and sys.argv[0] else "",
+             os.environ.get("PIPX_BIN_DIR", ""), os.path.join(os.path.expanduser("~"), ".local", "bin"),
+             os.path.dirname(sys.executable)]
+    for d in cands:
+        f = os.path.join(d, cmd) if d else ""
+        if f and os.path.isfile(f) and os.access(f, os.X_OK):
+            return d
+    return None
+
+
 def run(args, out=print) -> int:
     t = T[args.lang]
     bad = 0
@@ -105,9 +128,23 @@ def run(args, out=print) -> int:
         line(True, t["pkg"], f"{ver}, chat {chat.CHAT_VERSION}")
     except Exception as exc:
         line(False, t["pkg"], type(exc).__name__)
+    hint_dirs = []
     for cmd in ("navagent-chat", "navagent-doctor"):
         p = shutil.which(cmd)
-        line(bool(p), f"{t['cmd']} {cmd}", p or t["not_on_path"])
+        if p:
+            line(True, f"{t['cmd']} {cmd}", p)
+            continue
+        where = installed_dir(cmd)
+        if where is None:
+            line(False, f"{t['cmd']} {cmd}", t["not_found"])
+        else:
+            line(False, f"{t['cmd']} {cmd}", t["off_path"].format(d=where))
+            if where not in hint_dirs:
+                hint_dirs.append(where)
+    for d in hint_dirs:
+        out(t["path_hint"])
+        out(f'    export PATH="{d}:$PATH"')
+        out(t["path_hint2"])
     from .chat import default_log_dir
     d = Path(args.log_dir) if args.log_dir else default_log_dir()
     try:
@@ -121,7 +158,9 @@ def run(args, out=print) -> int:
     key_set = bool(os.environ.get(args.api_key_env))
     line("warn" if not key_set else True, t["key"].format(env=args.api_key_env),
          t["key_set"] if key_set else t["key_unset"])
-    if args.skip_endpoint:
+    if args.model == "rules":
+        line(None, t["ep"], t["ep_rules"])
+    elif args.skip_endpoint:
         line(None, t["ep"], args.endpoint)
     else:
         ok, info = check_endpoint(args.endpoint, args.model, args.api_key_env)
@@ -130,7 +169,7 @@ def run(args, out=print) -> int:
             line(True if info["has_model"] else "warn", f"{t['ep']} {args.endpoint}",
                  t["ep_ok"].format(code=info["code"], n=info["n_models"], has=has))
         else:
-            line(False, f"{t['ep']} {args.endpoint}", t["ep_fail"].format(why=info["error"]))
+            line("warn", f"{t['ep']} {args.endpoint}", t["ep_fail"].format(why=info["error"]))
     if args.ros:
         distro = os.environ.get("ROS_DISTRO")
         line(distro == ROS_DISTRO, t["ros"], f"ROS_DISTRO={distro or '-'}（需要 {ROS_DISTRO}）" if args.lang == "zh"

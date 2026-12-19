@@ -51,6 +51,36 @@ class TestInstallScript(unittest.TestCase):
         self.assertIn("left", p.stdout)
         self.assertTrue((b / "navagent-chat").is_symlink())
 
+    def test_uninstall_keeps_a_venv_we_did_not_install(self):
+        """--prefix points at a place that holds a 'venv' folder this script did not create (no marker file):
+        --uninstall must not delete it, must say why, and must leave the links alone (user request round 2, 1.1)."""
+        prefix = Path(self.home) / "someone_else"
+        venv = prefix / "venv"
+        (venv / "bin").mkdir(parents=True)
+        (venv / "important.txt").write_text("keep me")
+        b = Path(self.home) / "bin"
+        b.mkdir()
+        (b / "navagent-chat").symlink_to(venv / "bin" / "navagent-chat")
+        p = self.run_sh("--uninstall", "--prefix", str(prefix), "--bin-dir", str(b))
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("has no .navagent-install-sh file, so this script did not install it", p.stdout)
+        self.assertEqual((venv / "important.txt").read_text(), "keep me")
+        self.assertTrue((b / "navagent-chat").is_symlink())
+
+    def test_uninstall_removes_a_marked_venv(self):
+        prefix = Path(self.home) / "mine"
+        venv = prefix / "venv"
+        (venv / "bin").mkdir(parents=True)
+        (venv / ".navagent-install-sh").write_text("installed by NavAgent install.sh\n")
+        b = Path(self.home) / "bin"
+        b.mkdir()
+        for c in ("navagent-chat", "navagent-doctor"):
+            (b / c).symlink_to(venv / "bin" / c)
+        p = self.run_sh("--uninstall", "--prefix", str(prefix), "--bin-dir", str(b))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertFalse(venv.exists())
+        self.assertEqual(list(b.iterdir()), [])
+
     def test_unknown_option_fails(self):
         p = self.run_sh("--bogus")
         self.assertEqual(p.returncode, 1)

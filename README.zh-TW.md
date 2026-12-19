@@ -12,7 +12,7 @@
 
 一行指令能裝到的：`navagent-chat`（打字對話，內建 mock 後端：一間假想的 16 m × 10 m 房間、計時模擬行駛）與 `navagent-doctor`（環境檢查）。只用 Python 3.10+ 標準函式庫。
 
-一行指令裝不了的：Isaac Sim、場景與機器人素材、ROS 2／Nav2、大模型與其權重。要接真的模擬器，請照 [REPRODUCE.md](REPRODUCE.md) 另外準備。對話需要一個相容 OpenAI 格式的模型端點（本機 vLLM、Ollama 或雲端服務都可以）；金鑰只從環境變數讀（預設變數名 `NAVAGENT_API_KEY`）。
+一行指令裝不了的：Isaac Sim、場景與機器人素材、ROS 2／Nav2、大模型與其權重。要接真的模擬器，請照 [REPRODUCE.md](REPRODUCE.md) 另外準備。不接模型也能試：`--model rules` 用實驗的關鍵字規則找目標（規則模式，不是語言模型）。要接語言模型時，需要一個相容 OpenAI 格式的端點（本機 vLLM、Ollama 或雲端服務都可以）；金鑰只從環境變數讀（預設變數名 `NAVAGENT_API_KEY`）。
 
 三種寫法（`navagent-2.5.0` 是要綁定的版本標籤，尚未建立；建立前請把它換成分支名 `ui-chat`）：
 
@@ -34,12 +34,19 @@ bash install.sh
 
 `install.sh` 不用 sudo、不改系統套件、不下載模型權重、不啟動任何服務、不收集使用資料。其他選項：`--prefix`、`--bin-dir`、`--yes`、`--with-ros`（只檢查 ROS 2 Jazzy 與 Nav2，不安裝）、`--uninstall`。支援 Linux；macOS 的分支已寫，但**未驗證**。
 
-裝好之後：
+裝好之後，先用規則模式試（不需要任何模型服務）：
+
+```bash
+navagent-doctor --model rules
+navagent-chat --backend mock --model rules        # 規則模式：每次回應都標示「規則模式，不是語言模型」
+```
+
+規則模式只認得類別關鍵字（沙發、桌子、飲水機……），「我要喝水」這類句子會回「規則模式聽不懂這句話；接上語言模型後可以處理」，不會亂猜。要接語言模型：
 
 ```bash
 navagent-doctor --endpoint <相容 OpenAI 的網址> --model <模型名稱>
-navagent-chat   --endpoint <相容 OpenAI 的網址> --model <模型名稱>            # 本機 vLLM（與實驗相同的請求格式）
-navagent-chat   --endpoint <網址> --model <名稱> --api-style openai          # 其他相容 OpenAI 的服務
+navagent-chat --backend mock --endpoint <網址> --model <模型名稱>                     # 本機 vLLM（與實驗相同的請求格式）
+navagent-chat --backend mock --endpoint <網址> --model <模型名稱> --api-style openai  # 其他相容 OpenAI 的服務
 ```
 
 使用說明與操作畫面見 [navagent/README.md](navagent/README.md#chat-front-end-navagent-chat)。
