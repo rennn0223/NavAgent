@@ -58,6 +58,18 @@ navagent-chat --backend mock --endpoint <網址> --model <模型名稱>         
 navagent-chat --backend mock --endpoint <網址> --model <模型名稱> --api-style openai  # 其他相容 OpenAI 的服務
 ```
 
+**模型在另一台機器上**（例如你已經能用 SSH 登入的 GPU 主機）：讓那台的模型服務只聽它自己的 `127.0.0.1`，你的電腦再透過 SSH 通道連過去。
+
+```bash
+# 終端機 1（你的電腦）：把本機 8001 埠轉到主機自己的 127.0.0.1:8001（-N：不在遠端執行指令）
+ssh -N -L 8001:127.0.0.1:8001 <帳號>@<主機>
+# 終端機 2（你的電腦）：端點現在就在本機
+navagent-doctor --endpoint http://127.0.0.1:8001/v1 --model <模型名稱>
+navagent-chat --backend mock --endpoint http://127.0.0.1:8001/v1 --model <模型名稱>
+```
+
+為什麼用通道、不直接開埠：vLLM 這類相容 OpenAI 的服務通常沒有自己的登入機制，連得到那個埠的人就能用模型。走通道時，埠不會暴露在網路上，不用改防火牆，傳輸有加密，只有能用 SSH 登入的人才進得來；關掉那個 `ssh` 指令，連線就斷了。你電腦上的 8001 埠若已被占用，換一個本機埠即可（`-L 18001:127.0.0.1:8001`，端點改成 `http://127.0.0.1:18001/v1`）。`<模型名稱>` 是服務在 `/v1/models` 列出的 `id`，`navagent-doctor` 也會顯示。
+
 使用說明與操作畫面見 [navagent/README.md](navagent/README.md#chat-front-end-navagent-chat)。
 
 ## 執行

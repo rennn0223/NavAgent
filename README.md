@@ -58,6 +58,18 @@ navagent-chat --backend mock --endpoint <URL> --model <name>                    
 navagent-chat --backend mock --endpoint <URL> --model <name> --api-style openai   # other OpenAI-compatible services
 ```
 
+**Model on another machine** (for example a GPU server you can already log in to with SSH): keep the model server listening only on that machine's `127.0.0.1` and reach it through an SSH tunnel from your own computer.
+
+```bash
+# terminal 1, on your computer: forward local port 8001 to port 8001 on the server's own 127.0.0.1 (-N: no remote command)
+ssh -N -L 8001:127.0.0.1:8001 <user>@<server>
+# terminal 2, on your computer: the endpoint is now local
+navagent-doctor --endpoint http://127.0.0.1:8001/v1 --model <name>
+navagent-chat --backend mock --endpoint http://127.0.0.1:8001/v1 --model <name>
+```
+
+Why a tunnel instead of opening the port: an OpenAI-compatible server such as vLLM usually has no login of its own, so anyone who can reach its port can use the model. With the tunnel the port is never exposed on the network, no firewall rule changes, the traffic is encrypted, and only people who can log in with SSH get in; closing the `ssh` command closes the access. If port 8001 is already taken on your computer, pick another local port (`-L 18001:127.0.0.1:8001`, then `http://127.0.0.1:18001/v1`). `<name>` is the `id` that the server lists at `/v1/models`; `navagent-doctor` shows it.
+
 Usage and a sample session: [navagent/README.md](navagent/README.md#chat-front-end-navagent-chat).
 
 ## Running
