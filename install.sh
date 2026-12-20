@@ -4,20 +4,32 @@
 # no usage data. Read it before running it; see README "安裝" and REPRODUCE.md.
 #
 #   ./install.sh [--dry-run] [--yes] [--prefix DIR] [--bin-dir DIR] [--ref TAG] [--source DIR|URL]
-#                [--python PATH] [--with-ros] [--uninstall]
+#                [--python PATH] [--no-uv] [--with-ros] [--uninstall]
+#
+# Which Python builds the environment (first match wins; the plan's first line names the source):
+#   1. --python PATH, which must be Python 3.10 or newer (otherwise the script stops);
+#   2. the first of python3, python3.13, python3.12, python3.11, python3.10 on PATH that is 3.10+;
+#   3. if uv is on PATH: uv python find --no-python-downloads ">=3.10";
+#   4. if uv is on PATH: a standalone Python 3.12 downloaded by uv into uv's own folder, listed as
+#      step 0 of the plan and run only after you confirm (never in --dry-run). No sudo; the system
+#      Python is not touched; --uninstall does not remove it (uv python uninstall 3.12 does).
+#   --no-uv turns off 3 and 4. With none of them the script stops and says what to do; it never
+#   installs uv or Python itself.
 set -euo pipefail
 
 REPO_URL="https://github.com/rennn0223/NavAgent"
-NAVAGENT_REF="navagent-2.5.1"
+NAVAGENT_REF="navagent-2.5.2"
 MIN_PY_MINOR=10
 NAV2_VERSION="1.3.14"
 MARKER=".navagent-install-sh"
+UV_PY_VERSION="3.12"
 
 PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/navagent"
 BIN_DIR="$HOME/.local/bin"
 REF="$NAVAGENT_REF"
 SOURCE=""
 PYTHON=""
+NO_UV=0
 DRY_RUN=0
 ASSUME_YES=0
 WITH_ROS=0
@@ -39,9 +51,17 @@ Options:
   --bin-dir DIR    where the two commands are linked (default: $BIN_DIR)
   --ref TAG        release tag to install (default: $NAVAGENT_REF)
   --source SRC     install from a local checkout or an archive URL instead of the tag
-  --python PATH    Python 3.$MIN_PY_MINOR+ to build the environment with (default: python3)
+  --python PATH    Python 3.$MIN_PY_MINOR+ to build the environment with (default: the first of
+                   python3, python3.13 ... python3.10 on PATH that is new enough; then uv, see below)
+  --no-uv          never use uv: neither to find a Python nor to download one
   --with-ros       after installing, only CHECK for ROS 2 Jazzy and Nav2; installs nothing for ROS
   --uninstall      remove the environment and the two command links (conversation logs are kept)
+
+If no Python 3.$MIN_PY_MINOR+ is found and uv is on PATH, the script asks uv for one
+(uv python find); if uv has none either, the plan gets a step 0 that downloads a standalone
+Python $UV_PY_VERSION with uv into uv's own folder (no sudo, system Python untouched), run only after
+you confirm. --uninstall does not remove that Python; uv python uninstall $UV_PY_VERSION does.
+This script never installs uv or Python itself.
 EOF
 }
 
@@ -54,6 +74,7 @@ while [ $# -gt 0 ]; do
         --ref) [ $# -ge 2 ] || die "--ref needs a tag"; REF="$2"; shift ;;
         --source) [ $# -ge 2 ] || die "--source needs a path or URL"; SOURCE="$2"; shift ;;
         --python) [ $# -ge 2 ] || die "--python needs a path"; PYTHON="$2"; shift ;;
+        --no-uv) NO_UV=1 ;;
         --with-ros) WITH_ROS=1 ;;
         --uninstall) UNINSTALL=1 ;;
         -h|--help) usage; exit 0 ;;
@@ -124,6 +145,13 @@ if [ "$UNINSTALL" -eq 1 ]; then
         say "  remove link          $BIN_DIR/$c (only if it points into $VENV)"
     done
     say "  keep                 conversation logs (${XDG_STATE_HOME:-$HOME/.local/state}/navagent; delete by hand if unwanted)"
+    if [ -f "$VENV/$MARKER" ]; then
+        marker_text="$(<"$VENV/$MARKER")"
+        case "$marker_text" in
+            *"downloaded by uv"*)
+                say "  keep                 the Python $UV_PY_VERSION that uv downloaded for it (remove it with: uv python uninstall $UV_PY_VERSION)" ;;
+        esac
+    fi
     if [ "$DRY_RUN" -eq 1 ]; then
         say "(dry run: nothing removed)"
         exit 0
@@ -153,15 +181,109 @@ if [ "$UNINSTALL" -eq 1 ]; then
     exit 0
 fi
 
-if [ -z "$PYTHON" ]; then
-    PYTHON="$(command -v python3 || true)"
+py_probe() {
+    "$1" -c "import sys, platform; print(platform.python_version(), int(sys.version_info >= (3, $MIN_PY_MINOR)))" 2>/dev/null || true
+}
+
+py_new_enough() {
+    case "$(py_probe "$1")" in
+        *" 1") return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+no_python_help() {
+    local py3 probe
+    {
+        say "install.sh: no Python 3.$MIN_PY_MINOR or newer was found."
+        py3="$(command -v python3 || true)"
+        if [ -z "$py3" ]; then
+            say "  There is no python3 on PATH."
+        else
+            probe="$(py_probe "$py3")"
+            if [ -z "$probe" ]; then
+                say "  python3 is $py3, and it did not run as Python."
+            else
+                say "  python3 is $py3 (Python ${probe% *}), which is older than 3.$MIN_PY_MINOR."
+            fi
+        fi
+        say "  Also tried on PATH: python3.13 python3.12 python3.11 python3.10 (missing or older than 3.$MIN_PY_MINOR)."
+        if [ "$NO_UV" -eq 1 ]; then
+            say "  uv: not used (--no-uv)."
+        else
+            say "  uv: not on PATH."
+        fi
+        say "Two ways forward:"
+        if [ "$NO_UV" -eq 1 ]; then
+            say "  a. install uv, then run this script again without --no-uv; uv finds or downloads a Python $UV_PY_VERSION"
+        else
+            say "  a. install uv, then run this script again; uv finds or downloads a Python $UV_PY_VERSION"
+        fi
+        say "     (no sudo; it goes into uv's own folder and does not touch the system Python):"
+        if [ "$OS" = "macOS" ]; then
+            say "       brew install uv"
+            say "     or the official installer:"
+            say "       curl -LsSf https://astral.sh/uv/install.sh | sh"
+        else
+            say "       curl -LsSf https://astral.sh/uv/install.sh | sh"
+        fi
+        say "  b. install Python 3.$MIN_PY_MINOR or newer yourself and name it:"
+        say "       bash install.sh --python /path/to/python3.12"
+        say "This script does not install uv or Python for you."
+    } >&2
+}
+
+PY_SOURCE=""
+UV=""
+UV_DOWNLOAD=0
+if [ -n "$PYTHON" ]; then
+    given="$PYTHON"
+    case "$given" in
+        */*) ;;
+        *) PYTHON="$(command -v "$given" || true)" ;;
+    esac
+    if [ -z "$PYTHON" ] || [ ! -f "$PYTHON" ] || [ ! -x "$PYTHON" ]; then
+        die "--python $given: not an executable file"
+    fi
+    probe="$(py_probe "$PYTHON")"
+    case "$probe" in
+        *" 1") ;;
+        "") die "--python $given: it did not run as Python" ;;
+        *) die "--python $given is Python ${probe% *}, older than 3.$MIN_PY_MINOR" ;;
+    esac
+    PY_SOURCE="given with --python"
+else
+    for name in python3 python3.13 python3.12 python3.11 python3.10; do
+        cand="$(command -v "$name" || true)"
+        if [ -n "$cand" ] && py_new_enough "$cand"; then
+            PYTHON="$cand"
+            PY_SOURCE="found on PATH as $name"
+            break
+        fi
+    done
 fi
-[ -n "$PYTHON" ] || die "python3 not found: install Python 3.$MIN_PY_MINOR or newer first"
-PY_OK="$("$PYTHON" -c "import sys; print(int(sys.version_info >= (3, $MIN_PY_MINOR)))" 2>/dev/null || echo 0)"
-[ "$PY_OK" = "1" ] || die "$PYTHON is older than 3.$MIN_PY_MINOR"
-"$PYTHON" -c "import venv, ensurepip" 2>/dev/null \
-    || die "$PYTHON cannot create virtual environments (Debian/Ubuntu: the python3-venv package is missing; this script does not install system packages)"
-PY_VER="$("$PYTHON" -c 'import platform; print(platform.python_version())')"
+if [ -z "$PYTHON" ] && [ "$NO_UV" -eq 0 ]; then
+    UV="$(command -v uv || true)"
+    if [ -n "$UV" ]; then
+        cand="$("$UV" --no-cache python find --no-python-downloads ">=3.$MIN_PY_MINOR" 2>/dev/null || true)"
+        if [ -n "$cand" ] && py_new_enough "$cand"; then
+            PYTHON="$cand"
+            PY_SOURCE="found by uv ($UV python find)"
+        else
+            UV_DOWNLOAD=1
+            PY_SOURCE="to be downloaded by uv ($UV), step 0"
+        fi
+    fi
+fi
+if [ -z "$PYTHON" ] && [ "$UV_DOWNLOAD" -eq 0 ]; then
+    no_python_help
+    exit 1
+fi
+if [ -n "$PYTHON" ]; then
+    "$PYTHON" -c "import venv, ensurepip" 2>/dev/null \
+        || die "$PYTHON cannot create virtual environments (Debian/Ubuntu: the python3-venv package is missing; this script does not install system packages)"
+    PY_VER="$("$PYTHON" -c 'import platform; print(platform.python_version())')"
+fi
 
 if [ -n "$SOURCE" ]; then
     PKG="$SOURCE"
@@ -169,8 +291,17 @@ else
     PKG="$REPO_URL/archive/refs/tags/$REF.tar.gz"
 fi
 
-say "NavAgent demo installer ($OS, Python $PY_VER at $PYTHON)"
+say "NavAgent demo installer ($OS)"
 say "Plan:"
+if [ "$UV_DOWNLOAD" -eq 1 ]; then
+    say "  Python source: $PY_SOURCE"
+    UV_DIR="$("$UV" --no-cache python dir 2>/dev/null || true)"
+    say "  0. download Python $UV_PY_VERSION with uv:  $UV --no-cache python install --no-bin $UV_PY_VERSION"
+    say "     a standalone Python kept in uv's own folder${UV_DIR:+ ($UV_DIR)}; no sudo; the system Python is not touched"
+    say "     install.sh --uninstall does not remove it; remove it with: uv python uninstall $UV_PY_VERSION"
+else
+    say "  Python source: $PY_SOURCE; Python $PY_VER at $PYTHON"
+fi
 say "  1. create virtual environment   $VENV"
 say "  2. install the navagent package from"
 say "                                  $PKG"
@@ -205,6 +336,20 @@ if [ "$ASSUME_YES" -eq 0 ] && [ -t 0 ]; then
     esac
 fi
 
+if [ "$UV_DOWNLOAD" -eq 1 ]; then
+    say "downloading Python $UV_PY_VERSION with uv..."
+    "$UV" --no-cache python install --no-bin "$UV_PY_VERSION" \
+        || die "uv python install --no-bin $UV_PY_VERSION failed (an old uv may not know --no-bin: update uv and run again); nothing else was changed"
+    PYTHON="$("$UV" --no-cache python find --no-python-downloads "$UV_PY_VERSION" 2>/dev/null || true)"
+    UV_LEFT="the Python $UV_PY_VERSION uv downloaded stays; remove it with: uv python uninstall $UV_PY_VERSION"
+    [ -n "$PYTHON" ] || die "uv python find $UV_PY_VERSION found nothing after the download; $UV_LEFT"
+    py_new_enough "$PYTHON" || die "$PYTHON from uv is not Python 3.$MIN_PY_MINOR+; $UV_LEFT"
+    "$PYTHON" -c "import venv, ensurepip" 2>/dev/null || die "$PYTHON from uv cannot create virtual environments; $UV_LEFT"
+    PY_VER="$("$PYTHON" -c 'import platform; print(platform.python_version())')"
+    PY_SOURCE="downloaded by uv ($UV python install --no-bin $UV_PY_VERSION)"
+    say "using Python $PY_VER at $PYTHON"
+fi
+
 LINKED=()
 cleanup() {
     local status=$?
@@ -216,7 +361,11 @@ cleanup() {
             rm -rf "$VENV"
         fi
         rmdir "$PREFIX" 2>/dev/null || true
-        printf 'install.sh: failed; nothing was left behind.\n' >&2
+        if [ "$UV_DOWNLOAD" -eq 1 ]; then
+            printf 'install.sh: failed; nothing was left behind except the Python %s uv downloaded (remove it with: uv python uninstall %s).\n' "$UV_PY_VERSION" "$UV_PY_VERSION" >&2
+        else
+            printf 'install.sh: failed; nothing was left behind.\n' >&2
+        fi
     fi
 }
 trap cleanup EXIT
@@ -236,8 +385,13 @@ for c in "${COMMANDS[@]}"; do
     ln -s "$VENV/bin/$c" "$BIN_DIR/$c"
     LINKED+=("$BIN_DIR/$c")
 done
-printf 'installed by NavAgent install.sh (%s); --uninstall removes this environment only while this file exists\n' \
-    "${SOURCE:-$REF}" > "$VENV/$MARKER"
+{
+    printf 'installed by NavAgent install.sh (%s); --uninstall removes this environment only while this file exists\n' "${SOURCE:-$REF}"
+    printf 'python: %s (%s)\n' "$PYTHON" "$PY_SOURCE"
+    if [ "$UV_DOWNLOAD" -eq 1 ]; then
+        printf 'that Python was downloaded by uv; remove it with: uv python uninstall %s\n' "$UV_PY_VERSION"
+    fi
+} > "$VENV/$MARKER"
 rm -f "$VENV/.navagent-installing"
 say "installed: $(printf '%s ' "${COMMANDS[@]}")in $BIN_DIR"
 case ":$PATH:" in

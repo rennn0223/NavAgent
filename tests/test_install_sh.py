@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -32,7 +33,7 @@ class TestInstallScript(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("create virtual environment", p.stdout)
         self.assertIn(".local/share/navagent/venv", p.stdout)
-        self.assertIn("archive/refs/tags/navagent-2.5.1.tar.gz", p.stdout)
+        self.assertIn("archive/refs/tags/navagent-2.5.2.tar.gz", p.stdout)
         self.assertIn("Not done: sudo, system packages, model weights, starting services, usage data.", p.stdout)
         self.assertIn("(dry run: nothing changed)", p.stdout)
         self.assertEqual(os.listdir(self.home), [])
@@ -89,7 +90,178 @@ class TestInstallScript(unittest.TestCase):
     def test_no_sudo_in_script(self):
         text = SCRIPT.read_text()
         self.assertNotIn("sudo ", text.replace("no sudo", "").replace("with sudo", "").replace("sudo,", ""))
-        self.assertIn('NAVAGENT_REF="navagent-2.5.1"', text)
+        self.assertIn('NAVAGENT_REF="navagent-2.5.2"', text)
+
+
+TOOLS = ("uname", "id", "cat", "readlink", "rm", "mkdir", "rmdir", "touch", "ln", "sed", "head")
+
+
+@unittest.skipIf(shutil.which("bash") is None, "bash not available")
+class TestFindPython(unittest.TestCase):
+    """Which Python install.sh uses (branch ui-chat, user request 2026-12-20 round 4): an old python3, uv, --python,
+    --no-uv. The PATH holds only the tools the script needs plus fakes; nothing is downloaded and uv's install
+    subcommand must never be called in these dry runs."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.home = root / "home"
+        self.home.mkdir()
+        self.tools = root / "tools"
+        self.tools.mkdir()
+        for t in TOOLS:
+            found = shutil.which(t)
+            if found:
+                (self.tools / t).symlink_to(found)
+        self.fake = root / "fake"
+        self.fake.mkdir()
+        self.uv_log = root / "uv.log"
+        self.real_python = os.path.realpath(sys.executable)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write_exe(self, name, body):
+        f = self.fake / name
+        f.write_text("#!/bin/sh\n" + body)
+        f.chmod(0o755)
+        return f
+
+    def old_python3(self, name="python3"):
+        return self.write_exe(name, 'echo "3.9.6 0"\n')
+
+    def fake_uv(self, finds=None):
+        found = f'echo "{finds}"; exit 0' if finds else 'echo "error: No interpreter found" >&2; exit 2'
+        self.write_exe("uv", f'''echo "$*" >> "{self.uv_log}"
+[ "$1" = "--no-cache" ] || {{ echo "uv called without --no-cache" >&2; exit 3; }}
+shift
+case "$1 $2" in
+    "python find") {found} ;;
+    "python dir") echo /fake-uv-home/python ;;
+    "python install") exit 0 ;;
+    *) exit 2 ;;
+esac
+''')
+
+    def uv_calls(self):
+        return self.uv_log.read_text().splitlines() if self.uv_log.exists() else []
+
+    def run_sh(self, *args):
+        env = {"HOME": str(self.home), "PATH": f"{self.fake}:{self.tools}"}
+        return subprocess.run([shutil.which("bash"), str(SCRIPT), *args], env=env, capture_output=True, text=True,
+                              timeout=60)
+
+    def test_old_python3_and_no_uv_explains_both_ways_and_exits_1(self):
+        old = self.old_python3()
+        p = self.run_sh("--dry-run")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertIn(f"python3 is {old} (Python 3.9.6), which is older than 3.10.", p.stderr)
+        self.assertIn("uv: not on PATH.", p.stderr)
+        self.assertIn("a. install uv, then run this script again", p.stderr)
+        self.assertIn("curl -LsSf https://astral.sh/uv/install.sh | sh", p.stderr)
+        self.assertNotIn("brew install uv", p.stderr)
+        self.assertIn("b. install Python 3.10 or newer yourself and name it:", p.stderr)
+        self.assertIn("bash install.sh --python /path/to/python3.12", p.stderr)
+        self.assertIn("This script does not install uv or Python for you.", p.stderr)
+        self.assertEqual(p.stdout, "")
+        self.assertEqual(os.listdir(self.home), [])
+
+    def test_macos_message_offers_brew_and_the_official_installer(self):
+        self.old_python3()
+        (self.tools / "uname").unlink()
+        self.write_exe("uname", "echo Darwin\n")
+        p = self.run_sh("--dry-run")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("brew install uv", p.stderr)
+        self.assertIn("curl -LsSf https://astral.sh/uv/install.sh | sh", p.stderr)
+
+    def test_no_python3_at_all(self):
+        p = self.run_sh("--dry-run")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("There is no python3 on PATH.", p.stderr)
+
+    def test_old_python3_and_uv_finds_one(self):
+        self.old_python3()
+        self.fake_uv(finds=self.real_python)
+        p = self.run_sh("--dry-run")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        first = p.stdout.splitlines()[2]
+        self.assertTrue(first.startswith("  Python source: found by uv"), first)
+        self.assertIn(self.real_python, first)
+        self.assertNotIn("0. download", p.stdout)
+        self.assertEqual(self.uv_calls(), ['--no-cache python find --no-python-downloads >=3.10'])
+
+    def test_old_python3_and_uv_finds_none_plans_a_download_but_dry_run_does_not(self):
+        self.old_python3()
+        self.fake_uv(finds=None)
+        p = self.run_sh("--dry-run")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        lines = p.stdout.splitlines()
+        self.assertEqual(lines[1], "Plan:")
+        self.assertTrue(lines[2].startswith("  Python source: to be downloaded by uv"), lines[2])
+        self.assertIn(f"  0. download Python 3.12 with uv:  {self.fake}/uv --no-cache python install --no-bin 3.12", p.stdout)
+        self.assertIn("a standalone Python kept in uv's own folder (/fake-uv-home/python); no sudo; "
+                      "the system Python is not touched", p.stdout)
+        self.assertIn("install.sh --uninstall does not remove it; remove it with: uv python uninstall 3.12", p.stdout)
+        self.assertIn("(dry run: nothing changed)", p.stdout)
+        self.assertFalse(any("python install" in c for c in self.uv_calls()), self.uv_calls())
+        self.assertEqual(self.uv_calls(), ["--no-cache python find --no-python-downloads >=3.10", "--no-cache python dir"])
+        self.assertEqual(os.listdir(self.home), [])
+
+    def test_no_uv_flag_skips_uv_even_when_it_could_help(self):
+        old = self.old_python3()
+        self.fake_uv(finds=self.real_python)
+        p = self.run_sh("--dry-run", "--no-uv")
+        self.assertEqual(p.returncode, 1, p.stdout)
+        self.assertIn(f"python3 is {old} (Python 3.9.6), which is older than 3.10.", p.stderr)
+        self.assertIn("uv: not used (--no-uv).", p.stderr)
+        self.assertIn("run this script again without --no-uv", p.stderr)
+        self.assertEqual(self.uv_calls(), [])
+
+    def test_old_python3_but_python312_on_path(self):
+        self.old_python3()
+        (self.fake / "python3.12").symlink_to(self.real_python)
+        self.fake_uv(finds=None)
+        p = self.run_sh("--dry-run")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn(f"  Python source: found on PATH as python3.12; Python", p.stdout.splitlines()[2])
+        self.assertIn(f"at {self.fake}/python3.12", p.stdout)
+        self.assertEqual(self.uv_calls(), [])
+
+    def test_python_flag_pointing_at_an_old_python_fails(self):
+        old = self.old_python3("oldpy")
+        self.fake_uv(finds=self.real_python)
+        p = self.run_sh("--dry-run", "--python", str(old))
+        self.assertEqual(p.returncode, 1)
+        self.assertIn(f"--python {old} is Python 3.9.6, older than 3.10", p.stderr)
+        self.assertEqual(self.uv_calls(), [])
+
+    def test_python_flag_not_executable_fails(self):
+        p = self.run_sh("--dry-run", "--python", str(self.fake / "nothing-here"))
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("not an executable file", p.stderr)
+
+    def test_python_flag_new_enough_is_named_as_the_source(self):
+        self.old_python3()
+        p = self.run_sh("--dry-run", "--python", self.real_python)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertTrue(p.stdout.splitlines()[2].startswith("  Python source: given with --python; Python"))
+
+    def test_uninstall_plan_mentions_a_python_uv_downloaded(self):
+        venv = self.home / ".local" / "share" / "navagent" / "venv"
+        venv.mkdir(parents=True)
+        (venv / ".navagent-install-sh").write_text(
+            "installed by NavAgent install.sh\npython: /x (to be downloaded by uv)\n"
+            "that Python was downloaded by uv; remove it with: uv python uninstall 3.12\n")
+        p = self.run_sh("--uninstall", "--dry-run")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("the Python 3.12 that uv downloaded for it (remove it with: uv python uninstall 3.12)", p.stdout)
+
+    def test_help_lists_no_uv(self):
+        p = self.run_sh("--help")
+        self.assertEqual(p.returncode, 0)
+        self.assertIn("--no-uv", p.stdout)
+        self.assertIn("This script never installs uv or Python itself.", p.stdout)
 
 
 if __name__ == "__main__":

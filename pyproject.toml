@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "navagent"
-version = "2.5.1"
+version = "2.5.2"
 description = "LLM picks the goal, Nav2 drives: thesis code plus a chat front end with a no-ROS demo backend"
 readme = "README.md"
 license = { file = "LICENSE" }
