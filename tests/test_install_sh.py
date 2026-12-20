@@ -33,7 +33,7 @@ class TestInstallScript(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("create virtual environment", p.stdout)
         self.assertIn(".local/share/navagent/venv", p.stdout)
-        self.assertIn("archive/refs/tags/navagent-2.5.2.tar.gz", p.stdout)
+        self.assertIn("archive/refs/tags/navagent-2.5.3.tar.gz", p.stdout)
         self.assertIn("Not done: sudo, system packages, model weights, starting services, usage data.", p.stdout)
         self.assertIn("(dry run: nothing changed)", p.stdout)
         self.assertEqual(os.listdir(self.home), [])
@@ -90,7 +90,7 @@ class TestInstallScript(unittest.TestCase):
     def test_no_sudo_in_script(self):
         text = SCRIPT.read_text()
         self.assertNotIn("sudo ", text.replace("no sudo", "").replace("with sudo", "").replace("sudo,", ""))
-        self.assertIn('NAVAGENT_REF="navagent-2.5.2"', text)
+        self.assertIn('NAVAGENT_REF="navagent-2.5.3"', text)
 
 
 TOOLS = ("uname", "id", "cat", "readlink", "rm", "mkdir", "rmdir", "touch", "ln", "sed", "head")
@@ -262,6 +262,103 @@ esac
         self.assertEqual(p.returncode, 0)
         self.assertIn("--no-uv", p.stdout)
         self.assertIn("This script never installs uv or Python itself.", p.stdout)
+
+
+FAKE_PY = r'''#!/bin/sh
+case "$1" in
+    -c)
+        case "$2" in
+            *version_info*) echo "3.12.0 1" ;;
+            *"import venv"*) exit 0 ;;
+            *python_version*) echo "3.12.0" ;;
+        esac ;;
+    -m)
+        if [ "$2" = venv ]; then
+            mkdir -p "$3/bin"
+            cp "$0" "$3/bin/python"
+            exit 0
+        fi
+        if [ "$2" = pip ]; then
+            d="$(dirname "$0")"
+            for c in navagent-chat navagent-doctor; do
+                printf '#!/bin/sh\n' > "$d/$c"
+                chmod 755 "$d/$c"
+            done
+            exit 0
+        fi ;;
+esac
+'''
+
+
+@unittest.skipIf(shutil.which("bash") is None, "bash not available")
+class TestPathHint(unittest.TestCase):
+    """After installing, a bin dir that is not on PATH gets two lines: one for this terminal and one that adds it for
+    new terminals, for the user's shell (user request 2026-12-20 round 5, item 6). The script edits no startup file.
+    Offline: a fake python3 plays venv and pip."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.home = root / "home"
+        self.home.mkdir()
+        self.tools = root / "tools"
+        self.tools.mkdir()
+        for t in TOOLS + ("dirname", "cp", "chmod"):
+            found = shutil.which(t)
+            if found:
+                (self.tools / t).symlink_to(found)
+        fake = root / "fake"
+        fake.mkdir()
+        (fake / "python3").write_text(FAKE_PY)
+        (fake / "python3").chmod(0o755)
+        self.path = f"{fake}:{self.tools}"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def install(self, shell, extra_path=""):
+        env = {"HOME": str(self.home), "PATH": self.path + extra_path, "SHELL": shell}
+        return subprocess.run([shutil.which("bash"), str(SCRIPT), "--yes", "--source", "/nowhere"], env=env,
+                              capture_output=True, text=True, timeout=60)
+
+    def assert_no_startup_file_changed(self):
+        for f in (".zshrc", ".bashrc", ".bash_profile", ".profile"):
+            self.assertFalse((self.home / f).exists(), f)
+
+    def test_zsh(self):
+        p = self.install("/bin/zsh")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn(f"note: {self.home}/.local/bin is not on your PATH", p.stdout)
+        self.assertIn("  for this terminal, now:\n    export PATH=\"$HOME/.local/bin:$PATH\"\n", p.stdout)
+        self.assertIn("    echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.zshrc\n", p.stdout)
+        self.assertIn("This script does not change your shell settings", p.stdout)
+        self.assert_no_startup_file_changed()
+
+    def test_bash_on_linux(self):
+        p = self.install("/bin/bash")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("    echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.bashrc\n", p.stdout)
+        self.assert_no_startup_file_changed()
+
+    def test_bash_on_macos_uses_bash_profile(self):
+        (self.tools / "uname").unlink()
+        (self.tools / "uname").write_text("#!/bin/sh\necho Darwin\n")
+        (self.tools / "uname").chmod(0o755)
+        p = self.install("/bin/bash")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn(">> ~/.bash_profile\n", p.stdout)
+
+    def test_other_shell_gets_the_line_without_a_file(self):
+        p = self.install("/usr/bin/fish")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("add this line to your shell's startup file", p.stdout)
+        self.assertNotIn(">> ~/", p.stdout)
+
+    def test_no_hint_when_bin_dir_is_on_path(self):
+        p = self.install("/bin/zsh", extra_path=f":{self.home}/.local/bin")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertNotIn("is not on your PATH", p.stdout)
+        self.assertIn("installed: navagent-chat navagent-doctor", p.stdout)
 
 
 if __name__ == "__main__":

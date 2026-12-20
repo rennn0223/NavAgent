@@ -18,7 +18,7 @@
 set -euo pipefail
 
 REPO_URL="https://github.com/rennn0223/NavAgent"
-NAVAGENT_REF="navagent-2.5.2"
+NAVAGENT_REF="navagent-2.5.3"
 MIN_PY_MINOR=10
 NAV2_VERSION="1.3.14"
 MARKER=".navagent-install-sh"
@@ -350,6 +350,33 @@ if [ "$UV_DOWNLOAD" -eq 1 ]; then
     say "using Python $PY_VER at $PYTHON"
 fi
 
+path_hint() {
+    local rc line
+    case "${SHELL##*/}" in
+        zsh) rc=".zshrc" ;;
+        bash)
+            if [ "$OS" = "macOS" ]; then rc=".bash_profile"; else rc=".bashrc"; fi ;;
+        *) rc="" ;;
+    esac
+    local shown_dir="$BIN_DIR"
+    case "$BIN_DIR" in
+        "$HOME"/*) shown_dir="\$HOME/${BIN_DIR#"$HOME"/}" ;;
+    esac
+    line="export PATH=\"$shown_dir:\$PATH\""
+    say "note: $BIN_DIR is not on your PATH, so the two commands are not found yet."
+    say "  for this terminal, now:"
+    say "    $line"
+    if [ -n "$rc" ]; then
+        say "  for new terminals too (adds one line to ~/$rc):"
+        say "    echo '$line' >> ~/$rc"
+    else
+        say "  for new terminals too: add this line to your shell's startup file:"
+        say "    $line"
+    fi
+    say "  This script does not change your shell settings; after --uninstall remove that line by hand."
+    say "  Or run the commands with their full path: $VENV/bin/navagent-chat"
+}
+
 LINKED=()
 cleanup() {
     local status=$?
@@ -396,7 +423,7 @@ rm -f "$VENV/.navagent-installing"
 say "installed: $(printf '%s ' "${COMMANDS[@]}")in $BIN_DIR"
 case ":$PATH:" in
     *":$BIN_DIR:"*) ;;
-    *) say "note: $BIN_DIR is not on your PATH; add it, or run $VENV/bin/navagent-chat directly" ;;
+    *) path_hint ;;
 esac
 say "try it first (no model needed, rule mode):"
 say "    navagent-chat --backend mock --model rules"

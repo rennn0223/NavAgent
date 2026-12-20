@@ -14,34 +14,34 @@
 
 一行指令裝不了的：Isaac Sim、場景與機器人素材、ROS 2／Nav2、大模型與其權重。要接真的模擬器，請照 [REPRODUCE.md](REPRODUCE.md) 另外準備。不接模型也能試：`--model rules` 用實驗的關鍵字規則找目標（規則模式，不是語言模型）。要接語言模型時，需要一個相容 OpenAI 格式的端點（本機 vLLM、Ollama 或雲端服務都可以）；金鑰只從環境變數讀（預設變數名 `NAVAGENT_API_KEY`）。
 
-四種寫法（都綁定版本標籤 `navagent-2.5.2`）：
+四種寫法（都綁定版本標籤 `navagent-2.5.3`）：
 
 ```bash
 # a. pipx 一行：pipx 自己管理虛擬環境；需要先有 pipx 與 git
-pipx install "git+https://github.com/rennn0223/NavAgent@navagent-2.5.2"
+pipx install "git+https://github.com/rennn0223/NavAgent@navagent-2.5.3"
 
 # b. curl 下載後直接執行：install.sh 建立 ~/.local/share/navagent/venv，連結 ~/.local/bin 下的兩個命令
-curl -fsSL https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.2/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.3/install.sh | bash
 
 # c. 先下載、檢視內容、再執行（建議初次使用者用這個）
-curl -fsSLO https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.2/install.sh
+curl -fsSLO https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.3/install.sh
 less install.sh
 bash install.sh --dry-run      # 只列出要做的事與安裝位置
 bash install.sh
 
 # d. uv 一行：uv 自己管理環境，需要時自行下載一份 Python 3.12；需要先有 uv 與 git
-uv tool install --python 3.12 "git+https://github.com/rennn0223/NavAgent@navagent-2.5.2"
+uv tool install --python 3.12 "git+https://github.com/rennn0223/NavAgent@navagent-2.5.3"
 ```
 
-選用（中文使用者）：模型有時會用簡體字回答。裝了選用套件 [OpenCC](https://github.com/BYVoid/OpenCC)（固定 1.4.2 版，Apache-2.0，查字典轉換、不連網）之後，你用中文輸入時，畫面上的模型反問會轉成台灣用語的繁體字；英文輸入照原樣顯示；對話紀錄保留模型原文。這是唯一的第三方套件，預設不安裝：`pipx install "navagent[zh] @ git+https://github.com/rennn0223/NavAgent@navagent-2.5.2"`；用 install.sh 安裝的，執行 `navagent-doctor` 會印出要執行的那一行（`<venv>/bin/python -m pip install OpenCC==1.4.2`）。沒裝也能正常使用，只是文字維持模型原樣。
+選用（中文使用者）：模型有時會用簡體字回答。裝了選用套件 [OpenCC](https://github.com/BYVoid/OpenCC)（固定 1.4.2 版，Apache-2.0，查字典轉換、不連網）之後，你用中文輸入時，畫面上的模型反問會轉成台灣用語的繁體字；英文輸入照原樣顯示；對話紀錄保留模型原文。這是唯一的第三方套件，預設不安裝：`pipx install "navagent[zh] @ git+https://github.com/rennn0223/NavAgent@navagent-2.5.3"`；用 install.sh 安裝的，執行 `navagent-doctor` 會印出要執行的那一行（`<venv>/bin/python -m pip install OpenCC==1.4.2`）。沒裝也能正常使用，只是文字維持模型原樣。
 
 差別：a 需要 pipx 與 git，移除用 `pipx uninstall navagent`。b、c 需要 `curl`，以及 Python 3.10 以上（含 venv 模組）或 uv 兩者之一，移除用 `bash install.sh --uninstall`。b 是把網路上的腳本直接交給 shell 執行，執行前看不到內容，只會在開始前印出計畫。c 先讓你讀過腳本。d 需要 uv 與 git，移除用 `uv tool uninstall navagent`（uv 下載的 Python 會留著，要移除請執行 `uv python uninstall 3.12`）。a 與 d 也會一併裝上 v1 的命令 `ros2-agent`。
 
 **系統的 Python 太舊時**（例如 macOS 內建的 3.9），`install.sh` 不會只看 `python3` 就停下，而是依序採用第一個可用的：`--python PATH`（必須是 3.10 以上，否則直接結束）；PATH 上的 `python3`、`python3.13`、`python3.12`、`python3.11`、`python3.10`；PATH 上有 [uv](https://docs.astral.sh/uv/) 時，uv 已經有的 3.10 以上 Python（`uv python find`）；最後仍是透過 uv，由 uv 下載一份獨立的 Python 3.12。下載列為計畫的第 0 步，`--dry-run` 一定不會執行；真正安裝時，要在你確認之後、建立環境之前才下載。它放在 uv 自己的資料夾，不用 sudo，也不動系統的 Python；`install.sh --uninstall` 不會移除它，要移除請執行 `uv python uninstall 3.12`。計畫的第一行會寫出 Python 的來源。`--no-uv` 會關掉這兩個 uv 步驟。沒有可用的 Python 也沒有 uv 時，腳本以結束代碼 1 結束，說明找到的 `python3` 是哪一個，並給兩條路：裝好 uv 後重跑，或自行安裝 Python 3.10 以上再用 `--python` 指定。腳本不會替你安裝 uv 或 Python。
 
-`install.sh` 不用 sudo、不改系統套件、不下載模型權重、不啟動任何服務、不收集使用資料。其他選項：`--prefix`、`--bin-dir`、`--yes`、`--python`、`--no-uv`、`--with-ros`（只檢查 ROS 2 Jazzy 與 Nav2，不安裝）、`--uninstall`。支援 Linux。
+`install.sh` 不用 sudo、不改系統套件、不下載模型權重、不啟動任何服務、不收集使用資料。其他選項：`--prefix`、`--bin-dir`、`--yes`、`--python`、`--no-uv`、`--with-ros`（只檢查 ROS 2 Jazzy 與 Nav2，不安裝）、`--uninstall`。支援 Linux。命令所在的資料夾（`~/.local/bin`）不在 PATH 上時，腳本最後會依你的 shell（zsh 或 bash）印出兩行：一行讓目前這個終端機馬上能用，一行讓之後開的終端機也能用。腳本本身不會修改 shell 的設定檔。
 
-macOS：**未驗證**。內建的 `/usr/bin/python3` 是 3.9，版本不夠。建議先裝 uv（`brew install uv`，或官方安裝指令 `curl -LsSf https://astral.sh/uv/install.sh | sh`），再用寫法 c（先 `--dry-run`）或寫法 d。
+macOS：**已驗證**（2026-12-20，使用者在自己的 MacBook 上實測）。驗證條件：Apple 晶片（arm64）、Homebrew 安裝的 uv、系統內建的 Python 3.9；用寫法 c 的 `install.sh`（先 dry-run 再安裝，由 uv 下載 Python 3.12），再跑 `navagent-doctor --model rules` 與規則模式對話（`--backend mock --model rules`）。內建的 `/usr/bin/python3` 是 3.9，版本不夠，所以請先裝 uv（`brew install uv`，或官方安裝指令 `curl -LsSf https://astral.sh/uv/install.sh | sh`），再用寫法 c（先 `--dry-run`）。**macOS 上尚未驗證：** Intel Mac、寫法 a（pipx）、寫法 d（uv tool）、接語言模型。
 
 裝好之後，先用規則模式試（不需要任何模型服務）：
 

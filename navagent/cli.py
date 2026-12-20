@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -58,7 +59,51 @@ def load_chat_ros():
     return chat_ros
 
 
-def build_session(args, out=print):
+class Prompt:
+    """The "> " prompt of a terminal session (user report 2026-12-20 round 5). It is drawn only when the next line
+    is expected: when the program is idle, or by the worker after a turn's last line or a question. While the robot
+    drives no prompt is shown, but typed lines are still read, so /stop works. Output that arrives while a prompt is
+    on screen clears that line first and draws the prompt again below it, so the prompt is always last."""
+
+    CLEAR = "\r\x1b[K"
+
+    def __init__(self, stream=None, text: str = "> "):
+        self.stream = stream if stream is not None else sys.stdout
+        self.text = text
+        self.shown = False
+        self.closed = False
+        self._lock = threading.Lock()
+
+    def show(self) -> None:
+        with self._lock:
+            if self.shown or self.closed:
+                return
+            self.stream.write(self.text)
+            self.stream.flush()
+            self.shown = True
+
+    def taken(self) -> None:
+        """A line was read: the prompt on screen now holds it."""
+        with self._lock:
+            self.shown = False
+
+    def close(self) -> None:
+        with self._lock:
+            self.closed = True
+
+    def write(self, text: str) -> None:
+        with self._lock:
+            if self.shown:
+                self.stream.write(self.CLEAR)
+            self.stream.write(text + "\n")
+            if self.shown and not self.closed:
+                self.stream.write(self.text)
+            elif self.shown:
+                self.shown = False
+            self.stream.flush()
+
+
+def build_session(args, out=print, on_ready=None):
     rules_mode = args.model == "rules"
     if rules_mode:
         from .rules_mode import RulesClient
@@ -80,7 +125,7 @@ def build_session(args, out=print):
     session = chat.ChatSession(llm, memory, validator, nav, backend=args.backend, mode=args.mode,
                                strategy=args.strategy, confirm_each_move=confirm, lang=args.lang,
                                verbose=args.verbose, out=out, log_dir=args.log_dir, approach_retry=retry,
-                               rules_mode=rules_mode)
+                               rules_mode=rules_mode, on_ready=on_ready)
     return session, close
 
 
@@ -100,27 +145,45 @@ def chat_main(argv=None) -> int:
     """Interactive loop. With piped input (not a terminal) each instruction line waits until the previous one has
     finished or asks a question (except /stop), and is echoed, so a file of lines plays like a typed conversation."""
     args = parser().parse_args(argv)
-    session, close = build_session(args)
+    interactive = sys.stdin.isatty()
+    prompt = Prompt() if interactive else None
+    if prompt is not None:
+        session, close = build_session(args, out=prompt.write, on_ready=prompt.show)
+    else:
+        session, close = build_session(args)
     print(chat.welcome(args.lang, args.backend))
     if session.rules_mode:
         print(chat.MSG[args.lang]["rules_banner"])
     if args.verbose:
         print(f"  · endpoint={args.endpoint} model={args.model} log={session.log_path}")
-    interactive = sys.stdin.isatty()
     try:
         while True:
+            if prompt is not None and (not session.busy() or session.waiting_for() is not None):
+                prompt.show()
             try:
-                line = input("> " if interactive else "")
+                line = input()
             except EOFError:
+                if prompt is not None:
+                    prompt.taken()
+                    prompt.close()
+                    print()
                 finish_on_eof(session)
                 break
             except KeyboardInterrupt:
+                if prompt is not None:
+                    prompt.taken()
                 print()
                 if session.busy():
                     session.do_stop("user")
                     continue
+                if prompt is not None:
+                    prompt.close()
                 session.handle_line("/exit")
                 break
+            if prompt is not None:
+                prompt.taken()
+                if line.strip().lower() in ("/exit", "/quit"):
+                    prompt.close()
             if not interactive and line.strip().lower() != "/stop":
                 while session.busy() and session.waiting_for() is None:
                     time.sleep(0.1)

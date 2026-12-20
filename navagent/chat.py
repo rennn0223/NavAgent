@@ -25,7 +25,7 @@ from .agent import Agent
 from .llm import ChatClient, LLMError
 from . import zh
 
-CHAT_VERSION = "0.1.1"
+CHAT_VERSION = "0.1.2"
 MODES = {"single": "single-intent", "multi": "multi"}
 API_STYLES = ("vllm", "openai")
 DEFAULT_KEY_ENV = "NAVAGENT_API_KEY"
@@ -474,9 +474,11 @@ class ChatSession:
                  strategy: str = "S1g", confirm_each_move: bool = False, lang: str = "zh", verbose: bool = False,
                  out: Callable[[str], None] = print, log_dir: Path | None = None, approach_retry: int = 0,
                  progress_s: float = PROGRESS_S, rules_mode: bool = False,
-                 convert: Callable[[str], str] | None = None):
+                 convert: Callable[[str], str] | None = None, on_ready: Callable[[], None] | None = None):
         """``rules_mode``: the client is navagent.rules_mode.RulesClient (no language model); single intent only,
-        and every instruction's first and last line say so."""
+        and every instruction's first and last line say so. ``on_ready`` is called from the worker after a turn's
+        last line and after a question, i.e. when the next typed line is expected (the terminal draws its prompt
+        then)."""
         if mode not in MODES:
             raise ValueError(mode)
         if rules_mode and mode != "single":
@@ -491,6 +493,7 @@ class ChatSession:
         self.m = MSG[lang]
         self._out = out
         self._out_lock = threading.Lock()
+        self.on_ready = on_ready
         self._answers: queue.Queue = queue.Queue()
         self._pending: str | None = None
         self._worker: threading.Thread | None = None
@@ -611,6 +614,7 @@ class ChatSession:
             return None
         self._pending = text
         self.say(text)
+        self._ready()
         try:
             while True:
                 try:
@@ -622,6 +626,10 @@ class ChatSession:
                 return None if ans is None or self.stop.is_set() else ans
         finally:
             self._pending = None
+
+    def _ready(self) -> None:
+        if self.on_ready is not None:
+            self.on_ready()
 
     def model_text(self, text: str) -> str:
         """Model text for the screen: Simplified -> Traditional (Taiwan) when the user wrote Chinese, unchanged when
@@ -681,6 +689,8 @@ class ChatSession:
                 out = {"status": "ERROR", "error": type(exc).__name__}
             finally:
                 ticker_stop.set()
+                if th.is_alive():
+                    th.join(1.0)
             if stop.is_set():
                 self.nav.cancel()
             self.outcomes.append({"instruction": instruction, "stopped": stop.reason, **out})
@@ -694,6 +704,7 @@ class ChatSession:
             if text is not None:
                 tag = self.rules_mode and text not in (self.m["rules_cant"], self.m["rules_no_multi"])
                 self.say(text + (self.m["rules_tag"] if tag else ""))
+            self._ready()
 
         self._worker = threading.Thread(target=work, daemon=True)
         self._worker.start()

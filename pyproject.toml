@@ -1,13 +1,15 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "navagent"
-version = "2.5.2"
+version = "2.5.3"
 description = "LLM picks the goal, Nav2 drives: thesis code plus a chat front end with a no-ROS demo backend"
 readme = "README.md"
-license = { file = "LICENSE" }
+# SPDX expression (PEP 639; setuptools 77+). The table form { file = ... } is deprecated.
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 # The demo (navagent-chat --backend mock, navagent-doctor) needs only the standard library.
 dependencies = []
@@ -27,7 +29,7 @@ navagent-doctor = "navagent.doctor:main"
 ros2-agent = "ros2_agent.cli:main"
 
 [tool.setuptools]
-packages = ["navagent", "ros2_agent"]
+packages = ["navagent", "ros2_agent", "ros2_agent.resources"]
 
 [tool.setuptools.package-data]
-ros2_agent = ["resources/*.json"]
+"ros2_agent.resources" = ["*.json"]

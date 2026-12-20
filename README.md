@@ -14,34 +14,34 @@ What one command installs: `navagent-chat` (type to talk to the robot; built-in 
 
 What it cannot install: Isaac Sim, the scene and robot assets, ROS 2/Nav2, a large model or its weights. For the real simulator follow [REPRODUCE.md](REPRODUCE.md). You can try it without any model: `--model rules` picks targets with the experiments' keyword rule (rule mode, not a language model). A language model needs an OpenAI-compatible endpoint (local vLLM, Ollama, or a hosted service); the API key is read only from an environment variable (default name `NAVAGENT_API_KEY`).
 
-Four ways (all pinned to the release tag `navagent-2.5.2`):
+Four ways (all pinned to the release tag `navagent-2.5.3`):
 
 ```bash
 # a. pipx, one line: pipx manages the virtual environment; needs pipx and git
-pipx install "git+https://github.com/rennn0223/NavAgent@navagent-2.5.2"
+pipx install "git+https://github.com/rennn0223/NavAgent@navagent-2.5.3"
 
 # b. download and run in one line: install.sh creates ~/.local/share/navagent/venv and links two commands in ~/.local/bin
-curl -fsSL https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.2/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.3/install.sh | bash
 
 # c. download, read, then run (recommended the first time)
-curl -fsSLO https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.2/install.sh
+curl -fsSLO https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.3/install.sh
 less install.sh
 bash install.sh --dry-run      # only lists what it would do and where
 bash install.sh
 
 # d. uv, one line: uv manages the environment and, if needed, downloads its own Python 3.12; needs uv and git
-uv tool install --python 3.12 "git+https://github.com/rennn0223/NavAgent@navagent-2.5.2"
+uv tool install --python 3.12 "git+https://github.com/rennn0223/NavAgent@navagent-2.5.3"
 ```
 
-Optional, for Chinese users: the model sometimes answers in Simplified Chinese. With the optional package [OpenCC](https://github.com/BYVoid/OpenCC) (pinned 1.4.2, Apache-2.0, dictionary based and offline) the chat shows the model's questions in Traditional Chinese with Taiwan phrasing when you type Chinese; English input is shown as is, and logs keep the model's original text. It is the only third-party package and it is not installed by default: `pipx install "navagent[zh] @ git+https://github.com/rennn0223/NavAgent@navagent-2.5.2"`, or for install.sh the line `navagent-doctor` prints (`<venv>/bin/python -m pip install OpenCC==1.4.2`). Without it, nothing breaks; the text stays as the model wrote it.
+Optional, for Chinese users: the model sometimes answers in Simplified Chinese. With the optional package [OpenCC](https://github.com/BYVoid/OpenCC) (pinned 1.4.2, Apache-2.0, dictionary based and offline) the chat shows the model's questions in Traditional Chinese with Taiwan phrasing when you type Chinese; English input is shown as is, and logs keep the model's original text. It is the only third-party package and it is not installed by default: `pipx install "navagent[zh] @ git+https://github.com/rennn0223/NavAgent@navagent-2.5.3"`, or for install.sh the line `navagent-doctor` prints (`<venv>/bin/python -m pip install OpenCC==1.4.2`). Without it, nothing breaks; the text stays as the model wrote it.
 
 Differences: a needs pipx and git; remove with `pipx uninstall navagent`. b and c need `curl` and either a Python 3.10+ (with the venv module) or uv; remove with `bash install.sh --uninstall`. b hands a script from the network straight to the shell; you see only the plan it prints. c lets you read the script first. d needs uv and git; remove with `uv tool uninstall navagent` (a Python that uv downloaded stays: `uv python uninstall 3.12`). a and d also install the v1 command `ros2-agent`.
 
 **When the system Python is too old** (for example the 3.9 that macOS ships), `install.sh` does not stop at `python3`. It uses the first that works: `--python PATH` (must be 3.10+, otherwise it stops); `python3`, `python3.13`, `python3.12`, `python3.11`, `python3.10` on PATH; if [uv](https://docs.astral.sh/uv/) is on PATH, a Python 3.10+ that uv already has (`uv python find`); and last, still with uv, a standalone Python 3.12 that uv downloads. The download is listed as step 0 of the plan, `--dry-run` never performs it, and it runs only after you confirm, before the environment is created. It goes into uv's own folder, needs no sudo and does not touch the system Python; `install.sh --uninstall` does not remove it, `uv python uninstall 3.12` does. The plan's first line says where the Python comes from. `--no-uv` turns both uv steps off. With no usable Python and no uv the script exits with code 1 and says which `python3` it found and the two ways forward: install uv and run it again, or install Python 3.10+ yourself and pass `--python`. It never installs uv or Python for you.
 
-`install.sh` uses no sudo, changes no system packages, downloads no model weights, starts no services and collects no usage data. Options: `--prefix`, `--bin-dir`, `--yes`, `--python`, `--no-uv`, `--with-ros` (only checks for ROS 2 Jazzy and Nav2; installs nothing), `--uninstall`. Linux is supported.
+`install.sh` uses no sudo, changes no system packages, downloads no model weights, starts no services and collects no usage data. Options: `--prefix`, `--bin-dir`, `--yes`, `--python`, `--no-uv`, `--with-ros` (only checks for ROS 2 Jazzy and Nav2; installs nothing), `--uninstall`. Linux is supported. If the command folder (`~/.local/bin`) is not on your PATH, the script ends by printing two lines for your shell (zsh or bash): one to use the commands in the current terminal and one that adds the folder for new terminals. It does not edit your shell's startup files itself.
 
-macOS: **not verified**. The built-in `/usr/bin/python3` is 3.9, too old. Install uv first (`brew install uv`, or the official installer `curl -LsSf https://astral.sh/uv/install.sh | sh`), then use way c (with `--dry-run` first) or way d.
+macOS: **verified** (2026-12-20, by the user on their MacBook) under these conditions: Apple silicon (arm64), uv from Homebrew, the system Python 3.9, way c with `install.sh` (dry run, then install; uv downloaded Python 3.12), `navagent-doctor --model rules` and a rule-mode conversation (`--backend mock --model rules`). The built-in `/usr/bin/python3` is 3.9, too old, so install uv first (`brew install uv`, or the official installer `curl -LsSf https://astral.sh/uv/install.sh | sh`), then use way c (with `--dry-run` first). **Not verified on macOS:** Intel Macs, way a (pipx), way d (uv tool), and connecting a language model.
 
 After installing, try rule mode first (no model service needed):
 
