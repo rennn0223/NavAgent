@@ -32,7 +32,7 @@ class TestInstallScript(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("create virtual environment", p.stdout)
         self.assertIn(".local/share/navagent/venv", p.stdout)
-        self.assertIn("archive/refs/tags/navagent-2.5.0.tar.gz", p.stdout)
+        self.assertIn("archive/refs/tags/navagent-2.5.1.tar.gz", p.stdout)
         self.assertIn("Not done: sudo, system packages, model weights, starting services, usage data.", p.stdout)
         self.assertIn("(dry run: nothing changed)", p.stdout)
         self.assertEqual(os.listdir(self.home), [])
@@ -89,7 +89,7 @@ class TestInstallScript(unittest.TestCase):
     def test_no_sudo_in_script(self):
         text = SCRIPT.read_text()
         self.assertNotIn("sudo ", text.replace("no sudo", "").replace("with sudo", "").replace("sudo,", ""))
-        self.assertIn('NAVAGENT_REF="navagent-2.5.0"', text)
+        self.assertIn('NAVAGENT_REF="navagent-2.5.1"', text)
 
 
 if __name__ == "__main__":

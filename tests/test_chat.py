@@ -124,7 +124,7 @@ class TestChatCases(ChatCase):
         out = self.run_one(s, "帶我去二樓")
         self.assertEqual(out["status"], "NOT_FOUND")
         self.assertEqual(self.nav.goals, [])
-        self.assertEqual(self.lines[-1], "做不到：The memory only covers this floor.")
+        self.assertEqual(self.lines[-1], "做不到：要去的地方不在機器人的記憶裡，或這句話不是要移動的指令")
 
     def test_ask_back_then_answer(self):
         """Multi-turn: ask_user shows the question, waits, the answer goes back to the model, the loop continues."""
@@ -190,7 +190,7 @@ class TestChatCases(ChatCase):
         out = self.run_one(s, "去沙發")
         self.assertEqual(out["fallback"], "F-STUCK")
         self.assertIn("改成一步一步問模型（車子卡住了）", self.lines)
-        self.assertEqual(self.lines[-1], "做不到：cannot get there")
+        self.assertEqual(self.lines[-1], "做不到：模型判斷這個指令完成不了（先前：車子卡住了）")
 
 
 class TestConfirmAndCommands(ChatCase):

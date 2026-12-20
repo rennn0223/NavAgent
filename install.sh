@@ -8,7 +8,7 @@
 set -euo pipefail
 
 REPO_URL="https://github.com/rennn0223/NavAgent"
-NAVAGENT_REF="navagent-2.5.0"
+NAVAGENT_REF="navagent-2.5.1"
 MIN_PY_MINOR=10
 NAV2_VERSION="1.3.14"
 MARKER=".navagent-install-sh"

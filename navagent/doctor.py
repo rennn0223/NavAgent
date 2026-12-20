@@ -22,7 +22,10 @@ NAV2_PACKAGES = ("nav2_bringup", "nav2_msgs", "nav2_bt_navigator", "nav2_control
 ROS_PY = ("rclpy", "nav2_msgs", "tf2_ros", "nav_msgs", "geometry_msgs", "sensor_msgs", "lifecycle_msgs")
 T = {
     "zh": {"ok": "通過", "miss": "缺少", "warn": "注意", "title": "NavAgent 環境檢查", "py": "Python 版本",
-           "pkg": "navagent 套件", "cmd": "命令", "logdir": "紀錄目錄可寫入", "ep": "模型端點",
+           "pkg": "navagent 套件",
+           "s2t": "簡轉繁（選用）",
+           "s2t_missing": "未安裝 OpenCC；模型回的簡體字會原樣顯示。要轉成繁體請執行：{cmd}",
+           "s2t_other": "裝的是 {p}，不是指定的 OpenCC {want}；轉換結果可能不同。建議執行：{cmd}", "cmd": "命令", "logdir": "紀錄目錄可寫入", "ep": "模型端點",
            "ep_ok": "可連上（HTTP {code}），{n} 個模型{has}", "ep_has": "，含 {m}", "ep_not": "，不含 {m}",
            "ep_fail": "連不上：{why}。規則模式（navagent-chat --model rules）不需要模型端點；要接語言模型時才需要",
            "ep_rules": "規則模式不需要模型端點", "key": "API 金鑰環境變數 {env}", "key_set": "已設定（內容不顯示）",
@@ -34,7 +37,10 @@ T = {
            "path_hint2": "  （用 pipx 安裝的也可以執行 pipx ensurepath，效果相同）",
            "see": "ROS、Isaac Sim 與場景素材不由安裝腳本處理，請看 REPRODUCE.md 第 3 節。"},
     "en": {"ok": "ok", "miss": "missing", "warn": "note", "title": "NavAgent environment check", "py": "Python version",
-           "pkg": "navagent package", "cmd": "command", "logdir": "log directory writable", "ep": "model endpoint",
+           "pkg": "navagent package",
+           "s2t": "Simplified->Traditional (optional)",
+           "s2t_missing": "OpenCC not installed; Simplified Chinese from the model is shown as is. To convert, run: {cmd}",
+           "s2t_other": "{p} is installed, not the pinned OpenCC {want}; output may differ. Suggested: {cmd}", "cmd": "command", "logdir": "log directory writable", "ep": "model endpoint",
            "ep_ok": "reachable (HTTP {code}), {n} model(s){has}", "ep_has": ", includes {m}", "ep_not": ", not {m}",
            "ep_fail": "not reachable: {why}. Rule mode (navagent-chat --model rules) needs no endpoint; a language model does",
            "ep_rules": "rule mode needs no model endpoint", "key": "API key variable {env}", "key_set": "set (value not shown)",
@@ -103,6 +109,19 @@ def installed_dir(cmd: str) -> str | None:
     return None
 
 
+def zh_check(line, t) -> None:
+    """Optional OpenCC (pip extra 'zh'): Simplified -> Traditional for model text on screen. Never a failure."""
+    from . import zh
+    pkg = zh.package()
+    cmd = f"{sys.executable} -m pip install OpenCC=={zh.OPENCC_PIN}"
+    if pkg is None or not zh.available():
+        line("warn", t["s2t"], t["s2t_missing"].format(cmd=cmd))
+    elif pkg != ("OpenCC", zh.OPENCC_PIN):
+        line("warn", t["s2t"], t["s2t_other"].format(p=f"{pkg[0]} {pkg[1]}", want=zh.OPENCC_PIN, cmd=cmd))
+    else:
+        line(True, t["s2t"], f"{pkg[0]} {pkg[1]} ({zh.CONFIG})")
+
+
 def run(args, out=print) -> int:
     t = T[args.lang]
     bad = 0
@@ -126,6 +145,7 @@ def run(args, out=print) -> int:
             ver = "source tree"
         from . import chat, mock  # noqa: F401
         line(True, t["pkg"], f"{ver}, chat {chat.CHAT_VERSION}")
+        zh_check(line, t)
     except Exception as exc:
         line(False, t["pkg"], type(exc).__name__)
     hint_dirs = []

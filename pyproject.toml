@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "navagent"
-version = "2.5.0"
+version = "2.5.1"
 description = "LLM picks the goal, Nav2 drives: thesis code plus a chat front end with a no-ROS demo backend"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -13,6 +13,9 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
+# Optional: Simplified -> Traditional Chinese (Taiwan) for model text shown by navagent-chat (navagent/zh.py).
+# Pinned so the conversion is the same everywhere; without it the text is shown unchanged.
+zh = ["OpenCC==1.4.2"]
 # --backend ros needs ROS 2 Jazzy with Nav2 (rclpy, nav2_msgs, tf2_ros, ...). Those come from the ROS apt
 # repository, not from PyPI, so this group installs nothing; install.sh --with-ros only checks for them.
 # See REPRODUCE.md section 3.

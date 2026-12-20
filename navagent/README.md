@@ -27,6 +27,7 @@ instruction ─▶ Agent (slow, LLM, one tool per turn) ─▶ GoalValidator ─
 | `seq_baseline.py` | Baseline **B2** (velocity sequences, after Unitree RobotSkills): plan guards, plan timeline, lidar reflex, executor. Breaks NTB-1 on purpose; simulation only. |
 | `chat.py` | Chat front end (not an experiment runner): `ChatSession` runs each instruction in a worker thread with the unchanged `Agent`, narrates its log events in plain language, makes `ask_user` a round trip (`ChatAgent`, chat only), `/stop`, confirm-each-move, JSONL conversation log. `EndpointClient`: any OpenAI-compatible server, key from an environment variable only. |
 | `mock.py` | Demo backend for the chat: `MockNav` (straight line at a fixed speed in wall time, always arrives, ignores obstacles) and a made-up 16 m x 10 m room (15 objects). Not the Office scene; not used by any experiment. |
+| `zh.py` | Optional Simplified -> Traditional (Taiwan) conversion of model text for the chat screen (OpenCC s2twp if installed) |
 | `cli.py`, `doctor.py` | Entry points `navagent-chat` and `navagent-doctor` (pyproject). `--backend ros` loads `experiments/nav2_agent/chat_ros.py` from a repository checkout: the SIS1g settings of the experiments (oracle memory v2.1, path-binned + 2 retries, unstick) through `run_m1.make_validator`. It reads the object dump, so it stays on the runner side. Not yet run against the simulator. |
 | `config/carter1_nav.launch.xml` | Nav2 for carter1 only, no RViz. |
 | `config/nav2_carter1.yaml` | Stock carter1 office params with three fixes, each commented `navagent:`: AMCL `map_topic` was `/carter2/map`; the local costmap 3D-lidar layer read `/scan`, which has no publisher; `xy_goal_tolerance` 0.25 → 0.10. |
@@ -47,6 +48,7 @@ navagent-chat --backend ros --io-dir <sim io dir> --endpoint ... --model ...    
 - **Model**: `--endpoint`/`--model` (or `NAVAGENT_LLM_ENDPOINT`/`NAVAGENT_LLM_MODEL`). Any OpenAI-compatible server. `--api-style vllm` (default) sends the experiments' body (thinking off, Qwen sampling); `--api-style openai` sends only standard fields. The key comes only from the environment variable named by `--api-key-env` (default `NAVAGENT_API_KEY`); there is no option that takes the key, and it is never written to the log.
 - **Mode**: default single intent with gated move-first (`--mode single --strategy S1g`); on a fallback condition it hands over to multi-turn exactly as in the experiments and the screen says why. `--mode multi` or `/mode multi` switches to multi-turn.
 - **Screen**: 理解中 / 先往〈物件〉移動，確認中 / 已確認目標 / 改去〈物件〉：原因 / 行駛中與剩餘距離 / 已到達 / 需要你確認：〈問題〉 / 做不到：〈原因〉. Object ids, agent events and the pose only with `--verbose`. `--lang en` for English.
+- **Model's words** (chat 0.1.1): the reason after 做不到 is a fixed explanation chosen by the outcome code (refused / gave up, with the earlier fallback / stuck / no answer from the model service / too many turns ...); the model's own reason is appended only with `--verbose`, as written. The model's question (`ask_user`) is shown converted Simplified -> Traditional Chinese with Taiwan phrasing when you typed Chinese, and as is when you typed English. The conversion uses the optional OpenCC package (`navagent[zh]`, pinned 1.4.2, offline); without it the question is shown unchanged and `navagent-doctor` prints the install line. The log always keeps the model's original text. Prompts, the agent and the experiment code are untouched; rule mode does not use the model's words at all.
 - **Asking back**: when the model calls `ask_user`, the question is shown, the robot stops, your answer goes back to the model as the tool result and the conversation continues. This exists only in the chat front end; `run_m1.py` still ends the episode at `ask_user`.
 - **Commands**: `/status`, `/stop` (cancel the goal and stop; works any time, also while the model is answering), `/mode single|multi`, `/help`, `/exit`. Ctrl-C = `/stop` while working, `/exit` otherwise.
 - **Safety**: `--confirm-each-move` is on by default for `ros` and off for `mock`: before every navigation goal (move-first, go_to and approach retries) the destination is shown and the robot waits for `y`; anything else cancels the instruction. A real robot still needs the user's explicit consent before every move (NTB-5); the chat is not an emergency stop.
@@ -55,11 +57,11 @@ navagent-chat --backend ros --io-dir <sim io dir> --endpoint ... --model ...    
 
 With a real model (35B, mock backend, 2026-12-20; seven scenarios plus five colloquial sentences, what the model asked back and how it continued): [docs/examples/CHAT_REAL_MODEL_2026-12-20.md](../docs/examples/CHAT_REAL_MODEL_2026-12-20.md). Not experimental data.
 
-Rule mode (mock backend, `--model rules --speed 1.5`, recorded 2026-12-20 on this branch; real output, no model):
+Rule mode (mock backend, `--model rules --speed 1.5`, recorded again 2026-12-20 for chat 0.1.1; identical to the 0.1.0 recording apart from the version in the first line; real output, no model):
 
 ```text
 $ navagent-chat --backend mock --model rules --speed 1.5
-NavAgent 對話介面 0.1.0（後端：mock）。打 /help 看用法。
+NavAgent 對話介面 0.1.1（後端：mock）。打 /help 看用法。
 目前是規則模式：用關鍵字規則找目標，不是語言模型，也不連任何模型服務。
 > 去沙發
 理解中…（規則模式，不是語言模型）
@@ -99,10 +101,10 @@ NavAgent 對話介面 0.1.0（後端：mock）。打 /help 看用法。
 再見。
 ```
 
-Sample session (mock backend, `--speed 1.5`, recorded 2026-12-20 on this branch). **The model here is the stand-in server `tests/fake_openai_server.py`, which answers with the keyword rule, not a language model** (the 35B service was stopped); it shows the screen flow, not model quality. The refusal text comes from that stand-in.
+Sample session (mock backend, `--speed 1.5`, recorded 2026-12-20 on this branch). **The model here is the stand-in server `tests/fake_openai_server.py`, which answers with the keyword rule, not a language model** (the 35B service was stopped); it shows the screen flow, not model quality. Recorded again for chat 0.1.1: the refusal line is now the fixed explanation, not the stand-in's English text.
 
 ```text
-NavAgent 對話介面 0.1.0（後端：mock）。打 /help 看用法。
+NavAgent 對話介面 0.1.1（後端：mock）。打 /help 看用法。
 > 去沙發
 理解中…
 先往〈沙發〉移動，確認中
@@ -129,7 +131,7 @@ NavAgent 對話介面 0.1.0（後端：mock）。打 /help 看用法。
 模式：單次意圖（失敗時退回多輪）；先動：S1g；每次移動前確認：關
 > 帶我去二樓
 理解中…
-做不到：No known object matches the instruction.
+做不到：要去的地方不在機器人的記憶裡，或這句話不是要移動的指令
 > 去飲水機
 理解中…
 先往〈飲水機〉移動，確認中
@@ -151,6 +153,53 @@ NavAgent 對話介面 0.1.0（後端：mock）。打 /help 看用法。
 > /exit
 再見。
 ```
+
+Model text on screen (chat 0.1.1, recorded 2026-12-20). **The model is again the stand-in server**, started with `--lang-style mirror` so that it writes Simplified Chinese for a Chinese instruction and English for an English one, as the 35B did; OpenCC 1.4.2 was installed. Mock backend, `--mode multi --speed 3`:
+
+```text
+NavAgent 對話介面 0.1.1（後端：mock）。打 /help 看用法。
+> 帶我去那邊
+理解中…
+需要你確認：請問您想讓我帶您去哪個地方？例如沙發、桌子、飲水機。
+> 沙發
+在記憶裡找〈沙發〉
+行駛中：前往〈沙發〉，約 6.2 m
+已到達〈沙發〉
+完成。
+> take me over there
+理解中…
+需要你確認：Which kind of place should I take you to? For example a sofa, a table or the water cooler.
+> water cooler
+在記憶裡找〈飲水機〉
+行駛中：前往〈飲水機〉，約 14.2 m
+行駛中，剩餘約 5.4 m
+已到達〈飲水機〉
+完成。
+> /mode single
+模式改為：單次意圖（失敗時退回多輪）（下一個指令起生效）
+> 帶我去二樓
+理解中…
+做不到：要去的地方不在機器人的記憶裡，或這句話不是要移動的指令
+> /exit
+再見。
+```
+
+The same with `--verbose` (only the question and outcome lines shown here): the model's own reason is appended, unconverted.
+
+```text
+> 帶我去那邊
+需要你確認：請問您想讓我帶您去哪個地方？例如沙發、桌子、飲水機。
+> 沙發
+> take me over there
+需要你確認：Which kind of place should I take you to? For example a sofa, a table or the water cooler.
+> water cooler
+> /mode single
+> 帶我去二樓
+做不到：要去的地方不在機器人的記憶裡，或這句話不是要移動的指令（模型原文：记忆里没有符合这句话的东西。）
+> /exit
+```
+
+The log keeps the model's original text: for the first question, `"kind": "model_text"` with `"original": "请问您想让我带您去哪个地方？…"` and `"shown": "請問您想讓我帶您去哪個地方？…"`.
 
 ## Running M1 (simulation, headless)
 

@@ -23,8 +23,9 @@ from typing import Callable
 
 from .agent import Agent
 from .llm import ChatClient, LLMError
+from . import zh
 
-CHAT_VERSION = "0.1.0"
+CHAT_VERSION = "0.1.1"
 MODES = {"single": "single-intent", "multi": "multi"}
 API_STYLES = ("vllm", "openai")
 DEFAULT_KEY_ENV = "NAVAGENT_API_KEY"
@@ -72,6 +73,10 @@ MSG = {
         "ask": "需要你確認：{q}",
         "confirm_move": "要開往〈{label}〉附近嗎？約 {d:.1f} m。回答 y 開始，n 取消這個指令",
         "cant": "做不到：{why}",
+        "why_refused": "要去的地方不在機器人的記憶裡，或這句話不是要移動的指令",
+        "why_gave_up": "模型判斷這個指令完成不了",
+        "why_gave_up_after": "模型判斷這個指令完成不了（先前：{why}）",
+        "raw_reason": "（模型原文：{raw}）",
         "done": "完成。",
         "stopped": "已停止：目標已取消，車子停下。",
         "declined": "已取消：你沒有同意這次移動，車子不動。",
@@ -133,6 +138,10 @@ MSG = {
         "ask": "Please confirm: {q}",
         "confirm_move": "Drive to the {label}? About {d:.1f} m. Answer y to go, n to cancel this instruction",
         "cant": "Cannot do it: {why}",
+        "why_refused": "the place is not in the robot's memory, or the sentence is not a request to move",
+        "why_gave_up": "the model judged that this instruction cannot be completed",
+        "why_gave_up_after": "the model judged that this instruction cannot be completed (earlier: {why})",
+        "raw_reason": " (model's words: {raw})",
         "done": "Done.",
         "stopped": "Stopped: goal canceled, the robot is standing still.",
         "declined": "Canceled: you did not approve this move; the robot stays put.",
@@ -427,8 +436,14 @@ class Narrator:
             self.last_progress = d
             self.say(self.m["remaining"].format(d=d))
 
+    def _raw(self, text) -> str:
+        """The model's own reason, appended only with --verbose and unconverted (round 3: the plain screen shows
+        a fixed explanation chosen by the outcome code, never the model's words)."""
+        return self.m["raw_reason"].format(raw=shown(text)) if self.verbose and text else ""
+
     def outcome(self, out: dict, stop: StopControl) -> str | None:
-        """Final line of an instruction; None after /stop or /exit (the stop line was already shown)."""
+        """Final line of an instruction; None after /stop or /exit (the stop line was already shown). The reason is
+        a fixed text per outcome code (NOT_FOUND, GAVE_UP with its fallback code, STUCK, ...)."""
         m = self.m
         if stop.is_set():
             return m["declined"] if stop.reason == "declined" else None
@@ -436,9 +451,11 @@ class Narrator:
         if st == "DONE":
             return m["done"]
         if st == "NOT_FOUND":
-            return m["cant"].format(why=shown(out.get("unanswerable") or ""))
+            return m["cant"].format(why=m["why_refused"]) + self._raw(out.get("unanswerable"))
         if st == "GAVE_UP":
-            return m["cant"].format(why=shown((out.get("call") or {}).get("args", {}).get("reason", "")))
+            fb = out.get("fallback")
+            why = m["why_gave_up_after"].format(why=m.get(fb, fb)) if fb else m["why_gave_up"]
+            return m["cant"].format(why=why) + self._raw((out.get("call") or {}).get("args", {}).get("reason"))
         why = {"STUCK": "why_stuck", "LLM_ERROR": "why_llm", "MAX_TURNS": "why_turns",
                "CONTRACT_ERROR": "why_contract", "ASKED": "why_asked"}.get(st)
         return m["cant"].format(why=m[why] if why else str(st))
@@ -456,7 +473,8 @@ class ChatSession:
     def __init__(self, llm, memory, validator, nav, *, backend: str = "mock", mode: str = "single",
                  strategy: str = "S1g", confirm_each_move: bool = False, lang: str = "zh", verbose: bool = False,
                  out: Callable[[str], None] = print, log_dir: Path | None = None, approach_retry: int = 0,
-                 progress_s: float = PROGRESS_S, rules_mode: bool = False):
+                 progress_s: float = PROGRESS_S, rules_mode: bool = False,
+                 convert: Callable[[str], str] | None = None):
         """``rules_mode``: the client is navagent.rules_mode.RulesClient (no language model); single intent only,
         and every instruction's first and last line say so."""
         if mode not in MODES:
@@ -464,6 +482,8 @@ class ChatSession:
         if rules_mode and mode != "single":
             raise ValueError("rule mode supports single intent only")
         self.rules_mode = rules_mode
+        self._to_tw = convert or zh.to_tw
+        self._instruction = ""
         self.llm, self.memory, self.validator, self.nav = llm, memory, validator, nav
         self.backend, self.mode, self.strategy = backend, mode, strategy
         self.confirm_each_move, self.lang, self.verbose = confirm_each_move, lang, verbose
@@ -603,8 +623,15 @@ class ChatSession:
         finally:
             self._pending = None
 
+    def model_text(self, text: str) -> str:
+        """Model text for the screen: Simplified -> Traditional (Taiwan) when the user wrote Chinese, unchanged when
+        not. The log keeps the original (kind "model_text")."""
+        out = self._to_tw(text) if zh.has_cjk(self._instruction) else text
+        self._record("model_text", original=text, shown=out)
+        return out
+
     def _ask(self, question: str) -> str | None:
-        return self._prompt(self.m["ask"].format(q=shown(question)))
+        return self._prompt(self.m["ask"].format(q=shown(self.model_text(question))))
 
     def _confirm(self, pose) -> bool:
         objs = list(self.memory.objects.values())
@@ -633,6 +660,7 @@ class ChatSession:
                           max_turns=MAX_TURNS, toolset="m1n", strategy=self.strategy, find_ref="committed",
                           arrival_poll=True, approach_retry=self.approach_retry, mode=MODES[self.mode],
                           ask_fn=self._ask)
+        self._instruction = instruction
         self._record("instruction", text=instruction, mode=MODES[self.mode], agent=agent.manifest())
         self.say(self.m["thinking"] + (self.m["rules_tag"] if self.rules_mode else ""))
 

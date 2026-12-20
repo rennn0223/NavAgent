@@ -14,21 +14,23 @@ What one command installs: `navagent-chat` (type to talk to the robot; built-in 
 
 What it cannot install: Isaac Sim, the scene and robot assets, ROS 2/Nav2, a large model or its weights. For the real simulator follow [REPRODUCE.md](REPRODUCE.md). You can try it without any model: `--model rules` picks targets with the experiments' keyword rule (rule mode, not a language model). A language model needs an OpenAI-compatible endpoint (local vLLM, Ollama, or a hosted service); the API key is read only from an environment variable (default name `NAVAGENT_API_KEY`).
 
-Three ways (`navagent-2.5.0` is the release tag the installer pins; it does not exist yet, use the branch name `ui-chat` until it does):
+Three ways (all pinned to the release tag `navagent-2.5.1`):
 
 ```bash
 # a. pipx, one line: pipx manages the virtual environment; needs pipx and git
-pipx install "git+https://github.com/rennn0223/NavAgent@navagent-2.5.0"
+pipx install "git+https://github.com/rennn0223/NavAgent@navagent-2.5.1"
 
 # b. download and run in one line: install.sh creates ~/.local/share/navagent/venv and links two commands in ~/.local/bin
-curl -fsSL https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.1/install.sh | bash
 
 # c. download, read, then run (recommended the first time)
-curl -fsSLO https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.0/install.sh
+curl -fsSLO https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.1/install.sh
 less install.sh
 bash install.sh --dry-run      # only lists what it would do and where
 bash install.sh
 ```
+
+Optional, for Chinese users: the model sometimes answers in Simplified Chinese. With the optional package [OpenCC](https://github.com/BYVoid/OpenCC) (pinned 1.4.2, Apache-2.0, dictionary based and offline) the chat shows the model's questions in Traditional Chinese with Taiwan phrasing when you type Chinese; English input is shown as is, and logs keep the model's original text. It is the only third-party package and it is not installed by default: `pipx install "navagent[zh] @ git+https://github.com/rennn0223/NavAgent@navagent-2.5.1"`, or for install.sh the line `navagent-doctor` prints (`<venv>/bin/python -m pip install OpenCC==1.4.2`). Without it, nothing breaks; the text stays as the model wrote it.
 
 Differences: a needs pipx and git; remove with `pipx uninstall navagent`. b and c need only `python3` (with the venv module) and `curl`; remove with `bash install.sh --uninstall`. b hands a script from the network straight to the shell; you see only the plan it prints. c lets you read the script first.
 

@@ -14,21 +14,23 @@
 
 一行指令裝不了的：Isaac Sim、場景與機器人素材、ROS 2／Nav2、大模型與其權重。要接真的模擬器，請照 [REPRODUCE.md](REPRODUCE.md) 另外準備。不接模型也能試：`--model rules` 用實驗的關鍵字規則找目標（規則模式，不是語言模型）。要接語言模型時，需要一個相容 OpenAI 格式的端點（本機 vLLM、Ollama 或雲端服務都可以）；金鑰只從環境變數讀（預設變數名 `NAVAGENT_API_KEY`）。
 
-三種寫法（`navagent-2.5.0` 是要綁定的版本標籤，尚未建立；建立前請把它換成分支名 `ui-chat`）：
+三種寫法（都綁定版本標籤 `navagent-2.5.1`）：
 
 ```bash
 # a. pipx 一行：pipx 自己管理虛擬環境；需要先有 pipx 與 git
-pipx install "git+https://github.com/rennn0223/NavAgent@navagent-2.5.0"
+pipx install "git+https://github.com/rennn0223/NavAgent@navagent-2.5.1"
 
 # b. curl 下載後直接執行：install.sh 建立 ~/.local/share/navagent/venv，連結 ~/.local/bin 下的兩個命令
-curl -fsSL https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.1/install.sh | bash
 
 # c. 先下載、檢視內容、再執行（建議初次使用者用這個）
-curl -fsSLO https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.0/install.sh
+curl -fsSLO https://raw.githubusercontent.com/rennn0223/NavAgent/navagent-2.5.1/install.sh
 less install.sh
 bash install.sh --dry-run      # 只列出要做的事與安裝位置
 bash install.sh
 ```
+
+選用（中文使用者）：模型有時會用簡體字回答。裝了選用套件 [OpenCC](https://github.com/BYVoid/OpenCC)（固定 1.4.2 版，Apache-2.0，查字典轉換、不連網）之後，你用中文輸入時，畫面上的模型反問會轉成台灣用語的繁體字；英文輸入照原樣顯示；對話紀錄保留模型原文。這是唯一的第三方套件，預設不安裝：`pipx install "navagent[zh] @ git+https://github.com/rennn0223/NavAgent@navagent-2.5.1"`；用 install.sh 安裝的，執行 `navagent-doctor` 會印出要執行的那一行（`<venv>/bin/python -m pip install OpenCC==1.4.2`）。沒裝也能正常使用，只是文字維持模型原樣。
 
 差別：a 需要 pipx 與 git，移除用 `pipx uninstall navagent`。b、c 只需要 `python3`（含 venv 模組）與 `curl`，移除用 `bash install.sh --uninstall`。b 是把網路上的腳本直接交給 shell 執行，執行前看不到內容，只會在開始前印出計畫。c 先讓你讀過腳本。
 
