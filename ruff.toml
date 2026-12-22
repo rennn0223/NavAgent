@@ -1,0 +1,31 @@
+# ruff (maintenance round item 4, 2026-12-22). Only rules that catch errors are on: E9 (syntax errors) and F
+# (pyflakes: undefined names, unused imports and variables, broken f-strings, ...). No formatting or style rules.
+# Auto-fixes were applied only to navagent/{chat,cli,doctor,zh,rules_mode,mock}.py and tests/. Experiment code is
+# frozen; its known findings are listed below file by file, so a new finding anywhere still fails CI.
+target-version = "py310"
+line-length = 120
+
+[lint]
+select = ["E9", "F"]
+
+[lint.per-file-ignores]
+# Known and left unfixed (experiment and helper code is not changed in this round). See docs/RUFF_UNFIXED.md.
+"experiments/memory_v2/affected_tasks.py" = ["F841"]
+"experiments/nav2_agent/run_m1.py" = ["F821"]
+"experiments/tasks/render_audit.py" = ["F401"]
+"experiments/v2.1_stage4/candidates.py" = ["F401"]
+"experiments/v2.2/diag/switch_probe.py" = ["F401"]
+"experiments/v2.3/analyze_v23.py" = ["F401"]
+"experiments/v2.3/diag/contact_classes.py" = ["F401"]
+"experiments/v2.3/diag/static_replay/match.py" = ["F841"]
+"experiments/v2.3/diag/static_replay/record.py" = ["F401"]
+"experiments/v2.3/diag/unstick_probe.py" = ["F841"]
+"experiments/v2.3/env_v1.5/approach_drive.py" = ["F401"]
+"experiments/v2.3/env_v1.5/compare_snaps.py" = ["F401"]
+"experiments/v2.3/env_v1.5_r10/amcl_replay.py" = ["F401"]
+"experiments/v2.3/env_v1.5_r10/approach_probe.py" = ["F401"]
+"experiments/v2.3/r12/stall_analysis.py" = ["F841"]
+"experiments/v2.4/findref_search/search.py" = ["F401"]
+"experiments/v2.4/supp11/r1_offline.py" = ["F401", "F841"]
+"experiments/v2.5/posthoc/r22_posthoc.py" = ["F841"]
+"scripts/usd_landmarks.py" = ["F401"]

@@ -3,7 +3,7 @@
 - **v2 `navagent/`、`experiments/`**（碩士論文）：LLM 做高階決策，經 Nav2 控制機器人（SPEC Part IV）。
 - **v1 `ros2_agent/`**：僅預覽的 POC，凍結；規則見附錄。
 
-必讀：`SPEC.md`（編號需求為 MUST／SHOULD 依據）、`CODE_REVIEW.md`、`experiments/CONDITIONS.md`。
+必讀：`docs/v1/SPEC.md`（編號需求為 MUST／SHOULD 依據）、`docs/v1/CODE_REVIEW.md`、`experiments/CONDITIONS.md`。
 
 ## 一、固定規則
 

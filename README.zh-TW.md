@@ -2,7 +2,7 @@
 
 # ROS 2 Agent 0.2.0
 
-規範見 [SPEC.md](SPEC.md)，審查紀錄見 [docs/reviews/](docs/reviews/) 與 [CODE_REVIEW.md](CODE_REVIEW.md)。
+規範見 [docs/v1/SPEC.md](docs/v1/SPEC.md)，審查紀錄見 [docs/reviews/](docs/reviews/) 與 [docs/v1/CODE_REVIEW.md](docs/v1/CODE_REVIEW.md)。
 
 > **本 repo 有兩部分。** 本文件說明 v1：`ros2_agent/` 的僅預覽 POC。v2 系統在 `navagent/`（碩士論文，SPEC Part IV），會透過 Nav2 在 Isaac Sim 中實際執行目標，見 [navagent/README.md](navagent/README.md)。v2 之前的純視覺逐步導航實驗在 [experiments/vision_nav/](experiments/vision_nav/README.md)。
 

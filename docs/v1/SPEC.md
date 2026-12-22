@@ -1,3 +1,5 @@
+> 版本說明：本檔是 SPEC v2.0（2026-12-12，最後修改 commit aaa7c73），2026-12-22 從根目錄移來。Part I～III 描述 v1 僅預覽 POC（`ros2_agent/`，凍結）；Part IV（§22～26，含 NTB-1～NTB-8）描述 v2 `navagent/`，仍是 CLAUDE.md 引用的現行規則。
+
 # ROS 2 Agent — 規格 v2.0
 
 > **v2.0（2026-12-12）**：Part I～III 為 v1 僅預覽 POC（`ros2_agent/`），內容凍結，規則只適用於該套件。Part IV 為 v2 執行系統（`navagent/`，碩士論文）：LLM 做高階決策，經 Nav2 實際控制機器人。v1 當初限定僅預覽，是因為開發者在美國無法連到 DGX Spark；現已可遠端連線，故擴充為執行系統。

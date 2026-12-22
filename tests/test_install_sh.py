@@ -12,9 +12,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "install.sh"
+# install.sh refuses to run as root (it installs into the user's home; that refusal is intended and checked by
+# TestRootRefusal). Run as root, every test that executes the script would only see that refusal, so those classes are
+# skipped there (maintenance round item 3, 2026-12-22; e.g. a container that runs the tests as root).
+IS_ROOT = hasattr(os, "geteuid") and os.geteuid() == 0
+ROOT_REASON = "running as root: install.sh refuses root by design (see TestRootRefusal)"
 
 
 @unittest.skipIf(shutil.which("bash") is None, "bash not available")
+@unittest.skipIf(IS_ROOT, ROOT_REASON)
 class TestInstallScript(unittest.TestCase):
     def run_sh(self, *args, home=None):
         home = home or self.home
@@ -97,6 +103,7 @@ TOOLS = ("uname", "id", "cat", "readlink", "rm", "mkdir", "rmdir", "touch", "ln"
 
 
 @unittest.skipIf(shutil.which("bash") is None, "bash not available")
+@unittest.skipIf(IS_ROOT, ROOT_REASON)
 class TestFindPython(unittest.TestCase):
     """Which Python install.sh uses (branch ui-chat, user request 2026-12-20 round 4): an old python3, uv, --python,
     --no-uv. The PATH holds only the tools the script needs plus fakes; nothing is downloaded and uv's install
@@ -224,7 +231,7 @@ esac
         self.fake_uv(finds=None)
         p = self.run_sh("--dry-run")
         self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertIn(f"  Python source: found on PATH as python3.12; Python", p.stdout.splitlines()[2])
+        self.assertIn("  Python source: found on PATH as python3.12; Python", p.stdout.splitlines()[2])
         self.assertIn(f"at {self.fake}/python3.12", p.stdout)
         self.assertEqual(self.uv_calls(), [])
 
@@ -291,6 +298,7 @@ esac
 
 
 @unittest.skipIf(shutil.which("bash") is None, "bash not available")
+@unittest.skipIf(IS_ROOT, ROOT_REASON)
 class TestPathHint(unittest.TestCase):
     """After installing, a bin dir that is not on PATH gets two lines: one for this terminal and one that adds it for
     new terminals, for the user's shell (user request 2026-12-20 round 5, item 6). The script edits no startup file.
@@ -363,3 +371,37 @@ class TestPathHint(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipIf(shutil.which("bash") is None, "bash not available")
+class TestRootRefusal(unittest.TestCase):
+    """As root the script stops before doing anything, in every mode (maintenance round item 3, 2026-12-22).
+    A fake ``id`` that answers 0 plays root, so this also runs for a normal user; as real root it uses the real id."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.home = root / "home"
+        self.home.mkdir()
+        self.tools = root / "tools"
+        self.tools.mkdir()
+        for t in TOOLS:
+            found = shutil.which(t)
+            if found and t != "id":
+                (self.tools / t).symlink_to(found)
+        fake_id = self.tools / "id"
+        fake_id.write_text('#!/bin/sh\n[ "$1" = "-u" ] && { echo 0; exit 0; }\necho "uid=0(root) gid=0(root)"\n')
+        fake_id.chmod(0o755)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_root_is_refused_in_every_mode(self):
+        for args in ((), ("--dry-run",), ("--yes",), ("--uninstall",)):
+            with self.subTest(args=args):
+                env = {"HOME": str(self.home), "PATH": str(self.tools)}
+                p = subprocess.run([shutil.which("bash"), str(SCRIPT), *args], env=env, capture_output=True,
+                                   text=True, timeout=60)
+                self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+                self.assertIn("do not run as root or with sudo", p.stderr)
+                self.assertEqual(list(self.home.iterdir()), [])

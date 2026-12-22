@@ -1,3 +1,5 @@
+> 版本說明：本檔審查的是 v1 POC `ros2_agent/`（commit 20dd314，對照 SPEC v1.0，2026-12-02），不涵蓋 v2 `navagent/`；2026-12-22 從根目錄移來。
+
 # NavAgent 程式審查（對照 SPEC v1.0）
 
 - 對象：`rennn0223/NavAgent` commit `20dd314`（2026-12-02）

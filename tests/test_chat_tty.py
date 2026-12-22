@@ -6,7 +6,6 @@ typed line after the prompt. Rule mode with the mock backend: no model, no netwo
 from __future__ import annotations
 
 import os
-import re
 import select
 import subprocess
 import sys
