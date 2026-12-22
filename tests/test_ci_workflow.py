@@ -60,6 +60,12 @@ class TestCIWorkflow(unittest.TestCase):
                 "  - name: plain\n")
         self.assertEqual(unquoted_colon_values(text), [])
 
+    def test_ci_installs_pyyaml_so_the_parse_test_runs_there(self):
+        """maintenance round 2: on Actions the parse test below was skipped (no PyYAML); CI now installs it."""
+        text = WORKFLOW.read_text(encoding="utf-8")
+        self.assertRegex(text, r"pip install [^\n]*\bpyyaml\b")
+        self.assertIn("pytest -q -rs", text)
+
     @unittest.skipIf(yaml is None, "PyYAML not installed; the stdlib check above still runs")
     def test_parses_as_yaml_with_three_jobs(self):
         data = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))

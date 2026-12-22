@@ -22,9 +22,9 @@ ROOT_REASON = "running as root: install.sh refuses root by design (see TestRootR
 @unittest.skipIf(shutil.which("bash") is None, "bash not available")
 @unittest.skipIf(IS_ROOT, ROOT_REASON)
 class TestInstallScript(unittest.TestCase):
-    def run_sh(self, *args, home=None):
+    def run_sh(self, *args, home=None, path_prefix=None):
         home = home or self.home
-        env = {"HOME": home, "PATH": "/usr/bin:/bin"}
+        env = {"HOME": home, "PATH": (path_prefix + ":" if path_prefix else "") + "/usr/bin:/bin"}
         return subprocess.run(["bash", str(SCRIPT), *args], env=env, capture_output=True, text=True, timeout=60)
 
     def setUp(self):
@@ -34,8 +34,20 @@ class TestInstallScript(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def fake_linux_host(self):
+        """A fake `uname` (Linux) and a fake python3 (3.12) outside HOME, so the result does not depend on the host:
+        macOS's /usr/bin/python3 is 3.9.6 (first Actions run on macos-latest, maintenance round 2)."""
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        fake = Path(d.name)
+        (fake / "uname").write_text("#!/bin/sh\necho Linux\n")
+        (fake / "python3").write_text(FAKE_PY)
+        for f in ("uname", "python3"):
+            (fake / f).chmod(0o755)
+        return str(fake)
+
     def test_dry_run_lists_plan_and_changes_nothing(self):
-        p = self.run_sh("--dry-run")
+        p = self.run_sh("--dry-run", path_prefix=self.fake_linux_host())
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("create virtual environment", p.stdout)
         self.assertIn(".local/share/navagent/venv", p.stdout)
@@ -45,7 +57,8 @@ class TestInstallScript(unittest.TestCase):
         self.assertEqual(os.listdir(self.home), [])
 
     def test_prefix_and_bin_dir(self):
-        p = self.run_sh("--dry-run", "--prefix", self.home + "/x", "--bin-dir", self.home + "/b")
+        p = self.run_sh("--dry-run", "--prefix", self.home + "/x", "--bin-dir", self.home + "/b",
+                        path_prefix=self.fake_linux_host())
         self.assertIn(self.home + "/x/venv", p.stdout)
         self.assertIn(self.home + "/b/navagent-chat", p.stdout)
 
@@ -160,6 +173,8 @@ esac
 
     def test_old_python3_and_no_uv_explains_both_ways_and_exits_1(self):
         old = self.old_python3()
+        (self.tools / "uname").unlink()
+        self.write_exe("uname", "echo Linux\n")
         p = self.run_sh("--dry-run")
         self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
         self.assertIn(f"python3 is {old} (Python 3.9.6), which is older than 3.10.", p.stderr)
@@ -343,6 +358,9 @@ class TestPathHint(unittest.TestCase):
         self.assert_no_startup_file_changed()
 
     def test_bash_on_linux(self):
+        (self.tools / "uname").unlink()
+        (self.tools / "uname").write_text("#!/bin/sh\necho Linux\n")
+        (self.tools / "uname").chmod(0o755)
         p = self.install("/bin/bash")
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertIn("    echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.bashrc\n", p.stdout)
