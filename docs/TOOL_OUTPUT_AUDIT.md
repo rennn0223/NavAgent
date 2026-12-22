@@ -100,6 +100,10 @@ mock 的限制：
 ## 工具以外，LLM 看得到的位置資訊
 
 - 每回合第一則 user 訊息（`Agent.observation`）帶有 `robot: {x, y}`，是組 prompt 當下的估計位置，所以也隨位置而變。它不是工具回傳，不在上表中。
+- 取得時間與 S0／S1 的關係（已查證，`navagent/agent.py` `_run`）：
+  - **多輪模式（multi）**：第一則訊息的 observation 在 `_speculate` 之前組好（第 583 行 observation，第 588 行 `_speculate`，同處有註解 "after the observation: the first prompt holds the start pose, as in S0"），所以這裡的 x、y 是推測式移動開始之前的位置，S0 與 S1／S1g 相同。
+  - **single-intent 模式**：`_run` 先呼叫 `_speculate`，再進 `_single_intent`；後者在第 641 行**重新**呼叫 `observation`，那時推測目標已經用 `nav.navigate` 送出。所以 SIS1g 送給 LLM 的 x、y 是推測開始之後才讀的，和 SIS0 不保證相同。差距大小取決於 `navigate` 返回到讀取位置之間車子走了多少；依呼叫順序判斷應該很小，但沒有量過（推論）。
+  - 退回多輪時（`_si_fallback`，第 722 行），observation 取的是退回當下的位置，本來就隨位置而變。
 - single-intent 模式下，find、go_to、wait、done 由程式呼叫，LLM 看不到結果。只有退回多輪時，第一則訊息的 `single_intent.executed` 會帶出已執行的步驟（類別、near、是否到達），不含距離。
 
 ## 對論文分析的影響（推論）

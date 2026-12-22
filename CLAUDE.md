@@ -1,9 +1,9 @@
 # NavAgent — Claude Code 專案規則
 
-- **v2 `navagent/`、`experiments/`**（碩士論文）：LLM 做高階決策，經 Nav2 控制機器人（SPEC Part IV）。
+- **v2 `navagent/`、`experiments/`**（碩士論文）：LLM 做高階決策，經 Nav2 控制機器人（規則見 `docs/RULES_v2.md`，即 SPEC Part IV）。
 - **v1 `ros2_agent/`**：僅預覽的 POC，凍結；規則見附錄。
 
-必讀：`docs/v1/SPEC.md`（編號需求為 MUST／SHOULD 依據）、`docs/v1/CODE_REVIEW.md`、`experiments/CONDITIONS.md`。
+必讀：`docs/RULES_v2.md`（v2 現行規則 NTB-1～NTB-8）、`docs/v1/SPEC.md`（編號需求為 MUST／SHOULD 依據）、`docs/v1/CODE_REVIEW.md`、`experiments/CONDITIONS.md`。
 
 ## 一、固定規則
 
@@ -29,7 +29,7 @@
 - 不得推送：原始實驗 log、內網位址、帳號、金鑰、使用者的電子郵件。repo 公開，推前檢查。
 
 ### v2 程式規則
-- 遵守 SPEC §23 NTB-1～NTB-8（LLM 不輸出速度；目標先經確定性驗證；快層不等 LLM）。
+- 遵守 `docs/RULES_v2.md` §23 NTB-1～NTB-8（LLM 不輸出速度；目標先經確定性驗證；快層不等 LLM）。
 - 核心邏輯只用標準函式庫；ROS 2 相依只放轉接模組；新增第三方相依先說明理由並寫進 README。
 - 單元測試只用 fake 介面，不呼叫真實模型或 ROS 2。
 
