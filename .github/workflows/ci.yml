@@ -52,5 +52,5 @@ jobs:
           python-version: "3.12"
       - name: Install ruff
         run: python -m pip install ruff==0.17.8
-      - name: ruff check (ruff.toml: E9 and F only, no formatting)
+      - name: "ruff check (ruff.toml: E9 and F only, no formatting)"
         run: ruff check --output-format github .
