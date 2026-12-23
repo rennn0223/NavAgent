@@ -4,6 +4,8 @@
 
 規範見 [docs/v1/SPEC.md](docs/v1/SPEC.md)，審查紀錄見 [docs/reviews/](docs/reviews/) 與 [docs/v1/CODE_REVIEW.md](docs/v1/CODE_REVIEW.md)。
 
+**論文實驗對應的版本：** 標籤 [`sim-freeze-2026-12-18`](https://github.com/rennn0223/NavAgent/tree/sim-freeze-2026-12-18)（模擬在 2026-12-18 凍結，環境 v1.8；見 [experiments/FREEZE.md](experiments/FREEZE.md)）。它包含所有模擬結果，以及這些結果用到的題組、預測與評分規則；每一輪實際執行的 commit 另記在該輪的 manifest。此標籤之後只有離線分析（標明事後分析），以及口語句子的離線測試（句子與答案另外凍結在 commit 0d3ecc2）。重算結果見 [REPRODUCE.md](REPRODUCE.md)；實驗索引見 [experiments/README.md](experiments/README.md)。
+
 > **本 repo 有兩部分。** 本文件說明 v1：`ros2_agent/` 的僅預覽 POC。v2 系統在 `navagent/`（碩士論文，SPEC Part IV），會透過 Nav2 在 Isaac Sim 中實際執行目標，見 [navagent/README.md](navagent/README.md)。v2 之前的純視覺逐步導航實驗在 [experiments/vision_nav/](experiments/vision_nav/README.md)。
 
 自然語言 → 單次模型決策 → 確定性驗證 → ROS 2 指令預覽。**所有指令尚未執行**；不啟動 ROS 2、不控制機器人、不啟動模型。Python 3.10+，執行時無第三方相依套件。
