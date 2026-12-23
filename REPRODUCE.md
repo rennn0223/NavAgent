@@ -22,10 +22,12 @@
 
 ```bash
 git clone https://github.com/rennn0223/NavAgent && cd NavAgent
-git checkout ui-chat          # 或之後建立的版本標籤
+git checkout main            # 目前的版本：含分析腳本、對話介面與這份說明
 python3 experiments/reproduce/recompute_from_csv.py
 python3 -m unittest discover -s tests -v      # 全部測試，含 tests/test_reproduce.py
 ```
+
+要對照論文實驗當時的版本，改用 `git checkout sim-freeze-2026-12-18`：這個標籤是模擬凍結時的狀態，包含所有模擬結果與其題組、預測、評分規則；`main` 在它之後多了離線分析、離線的口語句子測試、文件、測試與對話介面，模擬的結果與實驗用程式沒有改動。`recompute_from_csv.py` 是在標籤之後才加入的，所以重算請用 `main`。
 
 `recompute_from_csv.py` 讀回 CSV，呼叫當時產生結果表的**同一組函式**（`analyze_r19.tables`、`analyze_r20.bank12/si4b/checkb`、`analyze_r21.bank12b`、`r22_posthoc.clean_all`、`rescore_si110.rescore`），再和已 commit 的結果檔逐鍵比對。它不寫入 repo。
 

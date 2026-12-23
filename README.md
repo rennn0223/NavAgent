@@ -26,7 +26,6 @@ Limits: one scene, one robot, simulation only. When an instruction names somethi
 
 ## Try it: chat demo (`navagent-chat`; no simulator, no ROS)
 
-
 What one command installs: `navagent-chat` (type to talk to the robot; built-in mock backend: a made-up 16 m x 10 m room with timed driving) and `navagent-doctor` (environment check). Python 3.10+ standard library only.
 
 What it cannot install: Isaac Sim, the scene and robot assets, ROS 2/Nav2, a large model or its weights. For the real simulator follow [REPRODUCE.md](REPRODUCE.md). You can try it without any model: `--model rules` picks targets with the experiments' keyword rule (rule mode, not a language model). A language model needs an OpenAI-compatible endpoint (local vLLM, Ollama, or a hosted service); the API key is read only from an environment variable (default name `NAVAGENT_API_KEY`).
@@ -58,7 +57,7 @@ Differences: a needs pipx and git; remove with `pipx uninstall navagent`. b and 
 
 `install.sh` uses no sudo, changes no system packages, downloads no model weights, starts no services and collects no usage data. Options: `--prefix`, `--bin-dir`, `--yes`, `--python`, `--no-uv`, `--with-ros` (only checks for ROS 2 Jazzy and Nav2; installs nothing), `--uninstall`. Linux is supported. If the command folder (`~/.local/bin`) is not on your PATH, the script ends by printing two lines for your shell (zsh or bash): one to use the commands in the current terminal and one that adds the folder for new terminals. It does not edit your shell's startup files itself.
 
-macOS: **verified** (2026-12-20, by the user on their MacBook) under these conditions: Apple silicon (arm64), uv from Homebrew, the system Python 3.9, way c with `install.sh` (dry run, then install; uv downloaded Python 3.12), `navagent-doctor --model rules` and a rule-mode conversation (`--backend mock --model rules`). The built-in `/usr/bin/python3` is 3.9, too old, so install uv first (`brew install uv`, or the official installer `curl -LsSf https://astral.sh/uv/install.sh | sh`), then use way c (with `--dry-run` first). **Not verified on macOS:** Intel Macs, way a (pipx), way d (uv tool), and connecting a language model.
+macOS: **verified** (2026-12-20, by the user on their MacBook) under these conditions: macOS 26.6 (build 25G72), Apple silicon (arm64), uv from Homebrew, the system Python 3.9, way c with `install.sh` from releases 2.5.2 and 2.5.3 (dry run, then install; uv downloaded Python 3.12), `navagent-doctor --model rules`, and a rule-mode conversation (`--backend mock --model rules`) including `/stop` while driving. The built-in `/usr/bin/python3` is 3.9, too old, so install uv first (`brew install uv`, or the official installer `curl -LsSf https://astral.sh/uv/install.sh | sh`), then use way c (with `--dry-run` first). **Not verified on macOS:** Intel Macs, way a (pipx), way d (uv tool), and connecting a language model.
 
 After installing, try rule mode first (no model service needed):
 

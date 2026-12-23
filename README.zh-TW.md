@@ -26,7 +26,6 @@ NavAgent 把控制分成兩層：慢層由 LLM 選目標（去哪個物件、要
 
 ## 試用：對話展示版（`navagent-chat`，不需要模擬器與 ROS）
 
-
 一行指令能裝到的：`navagent-chat`（打字對話，內建 mock 後端：一間假想的 16 m × 10 m 房間、計時模擬行駛）與 `navagent-doctor`（環境檢查）。只用 Python 3.10+ 標準函式庫。
 
 一行指令裝不了的：Isaac Sim、場景與機器人素材、ROS 2／Nav2、大模型與其權重。要接真的模擬器，請照 [REPRODUCE.md](REPRODUCE.md) 另外準備。不接模型也能試：`--model rules` 用實驗的關鍵字規則找目標（規則模式，不是語言模型）。要接語言模型時，需要一個相容 OpenAI 格式的端點（本機 vLLM、Ollama 或雲端服務都可以）；金鑰只從環境變數讀（預設變數名 `NAVAGENT_API_KEY`）。
@@ -58,7 +57,7 @@ uv tool install --python 3.12 "git+https://github.com/rennn0223/NavAgent@navagen
 
 `install.sh` 不用 sudo、不改系統套件、不下載模型權重、不啟動任何服務、不收集使用資料。其他選項：`--prefix`、`--bin-dir`、`--yes`、`--python`、`--no-uv`、`--with-ros`（只檢查 ROS 2 Jazzy 與 Nav2，不安裝）、`--uninstall`。支援 Linux。命令所在的資料夾（`~/.local/bin`）不在 PATH 上時，腳本最後會依你的 shell（zsh 或 bash）印出兩行：一行讓目前這個終端機馬上能用，一行讓之後開的終端機也能用。腳本本身不會修改 shell 的設定檔。
 
-macOS：**已驗證**（2026-12-20，使用者在自己的 MacBook 上實測）。驗證條件：Apple 晶片（arm64）、Homebrew 安裝的 uv、系統內建的 Python 3.9；用寫法 c 的 `install.sh`（先 dry-run 再安裝，由 uv 下載 Python 3.12），再跑 `navagent-doctor --model rules` 與規則模式對話（`--backend mock --model rules`）。內建的 `/usr/bin/python3` 是 3.9，版本不夠，所以請先裝 uv（`brew install uv`，或官方安裝指令 `curl -LsSf https://astral.sh/uv/install.sh | sh`），再用寫法 c（先 `--dry-run`）。**macOS 上尚未驗證：** Intel Mac、寫法 a（pipx）、寫法 d（uv tool）、接語言模型。
+macOS：**已驗證**（2026-12-20，使用者在自己的 MacBook 上實測）。驗證條件：macOS 26.6（組建 25G72）、Apple 晶片（arm64）、Homebrew 安裝的 uv、系統內建的 Python 3.9；用寫法 c 的 `install.sh`（2.5.2 與 2.5.3 兩版；先 dry-run 再安裝，由 uv 下載 Python 3.12），再跑 `navagent-doctor --model rules` 與規則模式對話（`--backend mock --model rules`），包含行駛中的 `/stop`。內建的 `/usr/bin/python3` 是 3.9，版本不夠，所以請先裝 uv（`brew install uv`，或官方安裝指令 `curl -LsSf https://astral.sh/uv/install.sh | sh`），再用寫法 c（先 `--dry-run`）。**macOS 上尚未驗證：** Intel Mac、寫法 a（pipx）、寫法 d（uv tool）、接語言模型。
 
 裝好之後，先用規則模式試（不需要任何模型服務）：
 
