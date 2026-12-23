@@ -1,16 +1,31 @@
 English | [繁體中文](README.zh-TW.md)
 
-# ROS 2 Agent 0.2.0
+# NavAgent
 
-The specification is in [docs/v1/SPEC.md](docs/v1/SPEC.md); review records are in [docs/reviews/](docs/reviews/) and [docs/v1/CODE_REVIEW.md](docs/v1/CODE_REVIEW.md) (written in Traditional Chinese).
+A mobile robot driven by an LLM that starts moving while the model is still thinking and asks the model only once, while checking that the robot heads for the same target as it would without these speedups.
 
-**Thesis experiments:** the version that corresponds to the thesis experiments is tag [`sim-freeze-2026-12-18`](https://github.com/rennn0223/NavAgent/tree/sim-freeze-2026-12-18) (simulation frozen 2026-12-18, environment v1.8; see [experiments/FREEZE.md](experiments/FREEZE.md)). It holds every simulation result together with its task sets, predictions and scoring rules; each round also records the exact commit it ran in its manifest. Work after that tag is offline analysis, marked post hoc, and the offline colloquial-sentence test, whose sentences and answers were frozen separately in commit 0d3ecc2. To recompute the results, see [REPRODUCE.md](REPRODUCE.md); the index of experiments is [experiments/README.md](experiments/README.md).
+## What this is
 
-> **Two parts.** This README describes v1, the preview-only POC in `ros2_agent/`. The v2 system in `navagent/` (thesis, SPEC Part IV) executes goals through Nav2 in Isaac Sim; see [navagent/README.md](navagent/README.md). The vision-only step-by-step experiment that preceded it is in [experiments/vision_nav/](experiments/vision_nav/README.md).
+NavAgent splits control into two layers: a slow layer, where an LLM picks the target (which object to go to, whether to ask the user), and a fast layer, where [Nav2](https://nav2.org/) drives the robot. Between them sits an execution framework in `navagent/`: it validates every target before Nav2 gets it, can start driving toward the likely target before the model answers, can turn one model answer into all the steps of a task (single-intent mode), and decides when the robot has arrived. Everything runs in Isaac Sim (Office scene, Carter robot); object positions come from the simulator's object list (oracle memory), not from a camera. **There are only simulation results so far; experiments on a real robot have not been done.** This is the system of a master's thesis (in progress).
 
-Natural language → a single model decision → deterministic validation → ROS 2 command preview. **No command is ever executed**: it does not start ROS 2, control a robot, or start a model. Python 3.10+, with no third-party runtime dependencies.
+## Main results
 
-## Installing the chat demo (v2 `navagent-chat`; no simulator, no ROS)
+The four groups are multi-turn or single-intent, each either waiting for the model or speculating (driving ahead). L is the model latency added to every call, in simulated seconds. Model: Qwen4-35B-A3B-FP8 ("35B") unless noted. Times are medians in simulated seconds.
+
+| Result | Value | Source |
+|---|---|---|
+| Episode time ≥ turns × L | v2.3: 324/324 episodes; si9: 216/216 episodes | [v2.3/RESULTS_V23.md](experiments/v2.3/RESULTS_V23.md) (row "§2 structural"; per episode in [results/v23.json](experiments/v2.3/results/v23.json)), [v2.5/RESULTS_r19.md](experiments/v2.5/RESULTS_r19.md) §3, D8 |
+| Four groups, L = 4 (si9, 27 episodes each) | single-intent + speculate 13.2 s, single-intent + wait 17.1 s, multi-turn + speculate 20.8 s, multi-turn + wait 25.15 s | [v2.5/RESULTS_r19.md](experiments/v2.5/RESULTS_r19.md) §3 |
+| Four groups, L = 8 | 17.05 s, 21.1 s, 32.85 s, 37.15 s (same order) | same, §3 |
+| Target sequence same as multi-turn + wait | each of the other three groups: 27/27 at L = 4 and 27/27 at L = 8 | same, §3, D2 |
+| New tasks (bank12b): same first target | 85/85 pairs in which both groups sent a target | [v2.5/RESULTS_r21.md](experiments/v2.5/RESULTS_r21.md) §3.1 |
+| 4B model (Qwen3.5-4B), single-intent: successes | 27/27 at L = 4; 27/27 without added latency | [v2.5/RESULTS_r20.md](experiments/v2.5/RESULTS_r20.md) §4 |
+| Colloquial sentences: correct target (of 171) | Chinese: 35B single-intent 131, 35B multi-turn first turn 128, keyword rule 99; English translation: 124, 115, 63 | [v2.5/colloquial/RESULTS_colloquial.md](experiments/v2.5/colloquial/RESULTS_colloquial.md) §2 |
+
+Limits: one scene, one robot, simulation only. When an instruction names something the system has no label for, single-intent mode does not ask a clarifying question; it refuses or sends a guessed target ([RESULTS_colloquial.md](experiments/v2.5/colloquial/RESULTS_colloquial.md) §6). All rows of the thesis evidence, with their limits, are in [v2.5/SUMMARY_P4.md](experiments/v2.5/SUMMARY_P4.md).
+
+## Try it: chat demo (`navagent-chat`; no simulator, no ROS)
+
 
 What one command installs: `navagent-chat` (type to talk to the robot; built-in mock backend: a made-up 16 m x 10 m room with timed driving) and `navagent-doctor` (environment check). Python 3.10+ standard library only.
 
@@ -74,129 +89,33 @@ Why a tunnel instead of opening the port: an OpenAI-compatible server such as vL
 
 Usage and a sample session: [navagent/README.md](navagent/README.md#chat-front-end-navagent-chat).
 
-## Running
+## Reproduction and the thesis version
 
-From the project root:
+**Thesis experiments:** the version that corresponds to the thesis experiments is tag [`sim-freeze-2026-12-18`](https://github.com/rennn0223/NavAgent/tree/sim-freeze-2026-12-18) (simulation frozen 2026-12-18, environment v1.8; see [experiments/FREEZE.md](experiments/FREEZE.md)). It holds every simulation result together with its task sets, predictions and scoring rules; each round also records the exact commit it ran in its manifest. Work after that tag is offline analysis, marked post hoc, and the offline colloquial-sentence test, whose sentences and answers were frozen separately in commit 0d3ecc2.
 
-```bash
-python3 -m ros2_agent --help
-python3 -m unittest discover -s tests -v
-python3 -m ros2_agent --check-validation
-python3 -m ros2_agent --doctor
-python3 -m ros2_agent
-```
+- [REPRODUCE.md](REPRODUCE.md): recompute the results from the committed data, rerun the offline tests, or rebuild the full simulation.
+- [experiments/README.md](experiments/README.md): index from thesis chapters and propositions to folders, prediction files and result files.
+- [docs/TOOL_OUTPUT_AUDIT.md](docs/TOOL_OUTPUT_AUDIT.md): which tool outputs change with the robot's position or with time, and how they differ between waiting and speculating.
 
-Interactive commands: `/doctor`, `/model`, `/model <model name>`, `/help`, `/exit`. `/model` only switches the request settings for the current service; the service type and endpoint are switched with launch arguments. It never runs pull, serve or a model start. Each input is an independent request — for example "go to the kitchen, then home, then the kitchen again"; a follow-up such as "go there again" does not inherit the previous task.
+## How the method can be checked
 
-```bash
-python3 -m ros2_agent --prompt '列出 ROS 2 節點'   # "List ROS 2 nodes"
-python3 -m ros2_agent --provider ollama --doctor
-python3 -m ros2_agent --provider ollama --prompt 'Go to kitchen then home'
-python3 -m ros2_agent --provider openai --endpoint https://your-compatible-service/v1 --model your-model
-```
+Each round's predictions were committed with their SHA-256 before the first episode; later corrections go into separate errata files and the original is not edited. Predictions that missed are published next to the hits (for example D6 at L = 8 in [RESULTS_r19.md](experiments/v2.5/RESULTS_r19.md)). Per-episode data of rounds 19–22 are in the repo and the result tables can be recomputed with Python alone ([REPRODUCE.md](REPRODUCE.md) §1); raw episode logs are not published, and the final test set and the colloquial scoring also need the simulator's object list.
 
-For APIs that need authentication, set the `ROS2_AGENT_API_KEY` environment variable; it is used only for the Authorization header. Do not put credentials in the endpoint, model name, natural-language input or fixtures. Endpoints containing credentials or a query string are rejected. Model HTTP requests do not use environment proxies such as `http_proxy` / `https_proxy` and do not follow redirects (3xx is treated as an error), so Authorization is only ever sent to the configured endpoint; services reachable only through a proxy are not supported yet. Timeouts and connection failures are reported separately.
+## Repository layout
 
-Defaults — vLLM: `http://127.0.0.1:8001/v1`, `nvidia/Qwen3.8-Flash-Next-FP4-Local`; Ollama: `http://127.0.0.1:11439`, `qwen3.6:35b`. Overridable with `--endpoint`, `--model`, `--timeout`, `--max-tokens`, `--registry`, `--fixture`, `--log-dir`.
+| Path | Contents |
+|---|---|
+| `navagent/` | v2 system: agent loop and tools, target validation, Nav2 adapter, chat front end |
+| `experiments/` | runners, task sets, predictions, results ([index](experiments/README.md)) |
+| `scripts/`, `USD/` | Isaac Sim scripts (simulator, perception) and the scene file |
+| `tests/` | unit tests (fakes only; no model, ROS 2 or simulator) |
+| `docs/` | v2 rules ([RULES_v2.md](docs/RULES_v2.md)), audits, proposals; v1 documents in `docs/v1/` |
+| `install.sh` | installer for the chat demo |
+| `ros2_agent/`, `data/` | v1 preview-only POC and its evaluation set (frozen) |
 
-Sampling parameters are always set explicitly on the command line: `--temperature`, `--top-p`, `--top-k`, `--min-p`, `--presence-penalty`, `--repetition-penalty`, `--seed`; the program has no built-in recommended values. Unset parameters are not sent (the server or Modelfile defaults then apply, and the request body faithfully records that they were not sent). `--evaluate` requires the first six to all be set; if any is missing it refuses to run and lists the missing parameters (exit code 64). Thinking is off by default and always sent explicitly: vLLM gets `chat_template_kwargs.enable_thinking`, Ollama gets `think`; add `--think` to turn it on. For vLLM, `top_k`, `min_p` and `repetition_penalty` are sent as top-level fields; for Ollama, parameters go into `options`, with `repetition_penalty` mapped to `repeat_penalty`. In environments with setuptools you can also `python3 -m pip install -e .` and use `ros2-agent`.
+## Earlier version v1 (`ros2_agent/`)
 
-Before starting a local model, the operator must re-check the model metadata, available GPU/shared memory and the load state of both services. `/doctor` only reads the current service's model list, Ollama's loaded-model list and the host's available memory; when GPU memory cannot be confirmed it is explicitly reported as unknown and must not be taken as permission to load a model. The POC never loads models. For Ollama it first checks `/api/tags` and `/api/ps`, and only sends inference to a target model that is already loaded, to avoid an unchecked auto-load through chat; this check is timed outside model latency and recorded separately as `preflight_latency_seconds`, so model latency stays comparable across the two services. `/doctor` keeps Ollama's `digest` and vLLM's `root` to confirm model identity. Concurrent loading and load-state races in external services are managed by the operator; never load both model stacks at once without checking. Cloud-compatible APIs need no local GPU.
-
-## Tools and boundaries
-
-`ros2_agent/resources/tools.json` defines each capability, input schema, output description, preconditions and command mapping; `environment.json` is a trusted synthetic fixture, not real sensor observations.
-
-| Tool ID | Capability | Command mapping |
-| --- | --- | --- |
-| list_nodes | List nodes | ros2 node list |
-| list_topics | List topics and types | ros2 topic list -t |
-| get_robot_pose | Read the robot pose in the map frame (TF: map → base_link) | ros2 run tf2_ros tf2_echo map base_link |
-| get_navigation_status | Read the current navigation goal status once (executing, succeeded, aborted, etc.) | ros2 topic echo /navigate_to_pose/_action/status --once |
-| navigate_to_waypoint | Navigation proposal to a single named place | ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose … |
-
-The navigation targets are currently `home`, `kitchen` and `office`, with Chinese aliases 「家」「廚房」「辦公室」 (stored in the fixture's `aliases` and visible to the model; the validator only accepts the English keys). Coordinates and poses come from the fixture, and the model's only motion parameter is the waypoint. Navigation requires fixture `localized=true`, `navigation_ready=true` and an existing target. There are no tools for battery, obstacles, speed, arbitrary coordinates, relative motion, conditional tasks, cancelling navigation or a manipulator; if a task needs a missing capability, the model must answer UNSUPPORTED rather than doing part of it; if the requested place is not in the list, the model must answer CLARIFICATION and list the available places.
-
-**What the model can see**: each tool exposes only `id`, `description`, `input_schema` and `output_description`; the environment exposes only `fixture_id`, `source`, `robot`, and each waypoint's English key and aliases. Preconditions, command mappings, localization and navigation state, frame/topic/action names and coordinates are used only by the program and checked by the validator — the model never sees them. The system prompt is written in English and asks the model to write its message in the user's input language. The full arm A system prompt is stored in `tests/snapshots/system_prompt_A.txt`, and tests compare it verbatim.
-
-`--knowledge <file path>` appends that file's content to the end of the system prompt as a `<ros2_knowledge>` block (arm B); without it, there is no such block (arm A). Each log's request event records `arm` and `knowledge_sha256`.
-
-A sequence is only the proposed order of operations and keeps repeated targets; this version has no navigation-completion monitoring or task scheduling. The navigation message structure follows [Nav2 NavigateToPose](https://api.nav2.org/actions/humble/navigatetopose.html), and the CLI mapping follows the [ROS 2 action CLI definition](https://github.com/ros2/ros2_documentation/blob/rolling/source/ROS-Framework/interfaces/actions/Working-with-actions/Understanding-ROS2-Actions/Understanding-ROS2-Actions.rst). Goals use YAML in JSON form as a single shell-quoted argv token; the program never calls a shell or subprocess to execute a preview.
-
-## Decisions and trust boundary
-
-The model returns strict JSON:
-
-```json
-{"decision":"TOOL_CALL","calls":[{"tool_id":"navigate_to_waypoint","arguments":{"waypoint":"kitchen"}}],"message":"Proposal to navigate to the kitchen"}
-```
-
-Four decisions: TOOL_CALL, CLARIFICATION, UNSUPPORTED, NO_TOOL. Anything other than TOOL_CALL must have `calls=[]`; TOOL_CALL needs at least one operation, up to 32. `message` plays no part in command generation. An unknown tool, a wrong argument type, extra fields, a failed precondition, insufficient environment or any illegal operation rejects the whole proposal — no partial commands are shown. JSON fences, duplicate JSON keys and non-finite numbers are not accepted. Truncated replies are never accepted, even if they contain parseable JSON.
-
-Each request records `model_decision` (the decision the model proposed; null if unparseable) separately from `system_status` (the processing status determined by the program), plus a reason code. In single-request mode (`--prompt`) the exit code follows `system_status`:
-
-| `system_status` | Meaning | Exit code |
-| --- | --- | --- |
-| ACCEPTED | TOOL_CALL and everything passed validation; preview shown | 0 |
-| NO_ACTION | Not TOOL_CALL and the contract is valid | 0 |
-| REJECTED | TOOL_CALL with a valid contract but failed validation (e.g. `UNKNOWN_TOOL`, `PRECONDITION_FAILED:localized`) | 1 |
-| CONTRACT_ERROR | Unparseable or violates the envelope contract (e.g. `INVALID_JSON`, `CALLS_NOT_EMPTY`) | 1 |
-| TRUNCATED | The model stopped at the output limit | 1 |
-| TIMEOUT / PROVIDER_ERROR | Model service timed out / connection or response error | 2 |
-| INTERNAL_ERROR / AUDIT_ERROR | Internal program error / log write failure | 3 |
-| CANCELLED | Ctrl-C during processing; interactive mode keeps waiting for the next request | 130 |
-
-Validation errors only show the reason code and field names defined by the schema; key names supplied by the model are never echoed.
-
-`contracts.py` defines the JSON contracts; `providers.py` provides a unified `propose(messages, schema)` and HTTP adapters; `harness.py` handles the single call and logging; `validation.py` validates and maps; `cli.py` is the text interface; `evaluation.py` scores independently. The harness does not depend on the CLI or the ROS runtime.
-
-Tools can be added directly as registry entries without rewriting the CLI or harness. The schema supports object, array, string, boolean, number and integer, plus properties, required, additionalProperties=false, items, enum, minLength, maxLength, maxItems, minimum and maximum; unsupported keywords raise an error at load time rather than being silently ignored. Preconditions support strict equals on a fixture path, or contains_argument (a dictionary contains the argument key). A command mapping is an argv list; whole-string `{arguments.name}` and `{environment.path}` are trusted mapping references; a `$waypoint` path segment uses the validated argument as a dictionary key. JSON objects are serialized into a single token. At startup it checks that every `{environment.path}` exists in the fixture, that `{arguments.name}` is used only for parameters whose schema has an `enum` (so free model text never reaches argv), and that all fixture numbers are finite; otherwise it refuses to start. The registry and fixture are trusted configuration maintained by developers and cannot be overridden by the model.
-
-Passing validation only means the defined structure and preconditions are satisfied; it does not guarantee that the model understood correctly, that the environment is safe, or that the task is done. CLI tool previews do not show the model's free-text explanation; for other decisions a program-generated label is shown first (such as `模型回覆（需要澄清）：`, "Model reply (clarification needed):"), followed by the model's message, whose content still needs evaluation by semantic tests. Model text is always filtered before display: Unicode control and format characters (ESC, CR, Backspace, C1, bidi overrides, etc.) and line/paragraph separators are replaced with `�`, keeping only newlines; text over 500 characters is truncated; each line is prefixed with `  │ `, so the model cannot clear the screen, rewrite the cursor line, or pose as a system message. The last line of every response is always a program-generated status line, for example `[ACCEPTED] 僅預覽，未執行` ("preview only, not executed"), `[NO_ACTION] 未執行任何操作` ("no operation executed"), `[REJECTED] 提案未通過驗證 — 未執行` ("proposal failed validation — not executed").
-
-## Logs
-
-Default directory `logs/`; each request creates one `<UTC yyyymmddTHHMMSSZ>_<uuid4>.jsonl`. Files are created exclusively with permissions 0600; events are appended, flushed and fsynced one by one, and original records are never overwritten. If the log file cannot be created, the model is not called and the status is AUDIT_ERROR. The normal CLI hides raw replies and traces.
-
-**Write before display**: the text the user sees is produced by the harness, written first as a `display` event and then a `summary` (the commit marker, containing `system_status`, `model_decision` and `stages_completed`); only after both are synced does the CLI print. If any event fails to write, processing stops and the screen only shows `[AUDIT_ERROR] 紀錄不完整，結果不予顯示` ("record incomplete, result not shown"; exit code 3 in single-request mode), with the original status kept in the result's `underlying_status`; interactive mode does not exit and you can enter the next request. A record without a `summary` is always treated as incomplete.
-
-Events include request (the actual full messages and their SHA-256, schema, user input, model settings, and the request body actually sent — without messages and without keys), visible_raw_response, raw_tool_proposal (raw visible text), parsed_proposal (when parseable), validation_result, command_preview, error (when an error occurs), display (the full text the user saw) and summary (status, latency/usage, events written). Replies are logged before parsing; when there is no reply there is no raw response to keep, so error and summary are retained. Unknown usage is recorded explicitly as `unknown`. There are no automatic retries, and model proposals are never downgraded or patched. From API replies, only visible content, finish reason and token usage are kept (for vLLM all numeric fields plus `prompt_tokens_details`), along with Ollama's `*_count` / `*_duration` timing fields (including `load_duration`, to tell afterwards whether a load was triggered) and the model name in the response; thinking, reasoning_content, HTTP headers, service error bodies and credentials are excluded. Unexpected errors record only a safe type and summary. Logs contain user input; manage their retention yourself.
-
-## Fixed evaluation
-
-`data/evaluation.json` (v0.3.0) is maintained separately from the prompt and is the single source of expected answers: 45 semantic cases (25 Chinese, 20 English; 27 TOOL_CALL, 7 CLARIFICATION, 8 UNSUPPORTED, 3 NO_TOOL, of which 3 use `environment_patch` to set "not localized" and expect REJECTED), plus 22 valid/invalid validation cases. Each semantic case has `split`, `lang`, `category`, `scored`, `environment_patch`, `acceptable_alternatives` and an `expected` that includes `system_status`. The dataset must be committed before any run that uses it, and a run's expected answers must not be changed after seeing model output. Unit tests use a controllable model stand-in, and stand-in results are never treated as real model accuracy.
-
-```bash
-python3 -m ros2_agent --check-validation
-# Fill in <value> with the model card's non-thinking recommended values
-SAMPLING="--temperature <value> --top-p <value> --top-k <value> --min-p <value> --presence-penalty <value> --repetition-penalty <value>"
-python3 -m ros2_agent --evaluate --max-tokens 2048 $SAMPLING \
-  --git-commit "$(git rev-parse HEAD)" \
-  --git-dirty "$([ -z "$(git status --porcelain)" ] && echo false || echo true)"
-python3 -m ros2_agent --provider ollama --evaluate --max-tokens 2048 $SAMPLING --git-commit "$(git rev-parse HEAD)" --git-dirty false
-```
-
-Each evaluation calls the model once per sample with no retries; `--cases` selects a dataset path. Before comparing runs, confirm the fixed items in the manifest (dataset, prompt, sampling parameters, output limit) match.
-
-**Run directory**: each `--evaluate` creates `runs/<UTC yyyymmddTHHMMSSZ>_<8 chars>/` (changeable with `--runs-dir`) and writes, in order:
-
-- `manifest.json` (written first): model settings and actual sampling parameters, thinking switch, dataset SHA-256, full system prompt, tools and environment content, knowledge content and SHA-256, context hash per arm, trials, `order_seed` and the full sample order, `git_commit` / `git_dirty` (`unknown` if not provided), scorer version and start time.
-- `requests/`: one log file per request (including warm-up).
-- `summary.json` (written last): `run_status`, `formal`, all metrics and per-sample results; also written if stopped midway, marked `INCOMPLETE`.
-
-The package never calls git or subprocess; the commit and working-tree state are passed in by the user with `--git-commit` and `--git-dirty`. `formal` is `true` only when the run is `COMPLETE`, a commit is provided, `git_dirty=false` and all sampling parameters are set.
-
-**Samples and order**: with `--knowledge`, arm A (no knowledge) is compared with arm B (with knowledge); otherwise only A runs. Each case × each arm × `--trials` (default 3) forms the samples, which are shuffled with `--order-seed` (default 0) and run in order; the same seed gives the same order. Before the formal samples, one warm-up request (`Warm-up request. Reply with NO_TOOL.`, arm A) is sent and not scored. A case's `environment_patch` shallowly overrides the fixture for that sample. Cases with `scored: false` still run and stay in per-sample results but are not counted in metrics. (`--seed` is the sampling seed sent to the model and is unrelated to ordering.)
-
-**Scoring**: the raw proposal is compared with the expected answer; matching the expected answer or any `acceptable_alternatives` counts as a pass. Each arm reports: Decision Accuracy (also broken down by expected decision), Exact Call Match and Tool Sequence Match (for cases expecting TOOL_CALL), Contract Compliance, `status_counts`, and End-to-End Success (`system_status` matches the expectation; for ACCEPTED/REJECTED the calls must also match, for NO_ACTION the decision must match). There is also the pass count out of k per case, pass^k (share of cases passing all k times), and, with two arms, the paired difference (number of cases where A passed all and B did not, and vice versa). Every rate comes with numerator and denominator; when the denominator is 0, the rate is null. CONTRACT_ERROR, TRUNCATED, TIMEOUT, PROVIDER_ERROR, INTERNAL_ERROR, AUDIT_ERROR and CANCELLED all count as misses and stay in the denominator; an illegal proposal earns no End-to-End credit just because it was blocked. Validator accept/reject rates are computed from separate fixed proposals.
-
-`contract_compliance` = (ACCEPTED + NO_ACTION + REJECTED) ÷ (those three + CONTRACT_ERROR + TRUNCATED). Pressing Ctrl-C during evaluation, or failing to create a log file, stops it immediately with `run_status` = `INCOMPLETE` and exit code 1 for `--evaluate`; a normal finish is `COMPLETE` with exit code 0. Evaluation checks that the last event of every record is `summary`; records where it is not are counted in `audit_incomplete`.
-
-Reports separate first_request from subsequent_request, with **cold_start=unknown**: the first request does not prove a cold start. Cold-start experiments require the operator to control the service lifecycle after checking memory and services, and to keep external evidence. Model latency is reported separately from total latency including log I/O; usage is kept per sample and missing values are never fabricated. vLLM/OpenAI use JSON object mode and Ollama uses JSON mode; the same JSON contract is placed in the prompt for both. Comparisons between the two model/service configurations cannot be attributed directly to the inference framework.
-
-## Verification status
-
-Offline tests cover the CLI, tool extension, schema, preconditions, ordering and repeated targets, proposal truncation, no-retry on errors, raw records, absence of multi-turn state, provider adapters and independent scoring. The two provided local endpoints were not reachable during this environment check, so no real model inference or comparison results have been obtained yet; offline tests are not treated as completing the semantic Definition of Done. No ROS 2 command has been executed.
+The repo started as a preview-only POC: natural language → one model decision → deterministic validation → ROS 2 command preview; no command is ever executed. It is frozen. Its description, usage and fixed evaluation are in [docs/v1/README.md](docs/v1/README.md); specification [docs/v1/SPEC.md](docs/v1/SPEC.md), reviews [docs/reviews/](docs/reviews/) and [docs/v1/CODE_REVIEW.md](docs/v1/CODE_REVIEW.md). The vision-only step-by-step experiment that preceded v2 is in [experiments/vision_nav/](experiments/vision_nav/README.md).
 
 ## License
 
